@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probe to Push · Interactive experiment</title>
+<style>
+:root {
+  --wide:#847499; --guarded:#475e7c;
+  --paper:#f8f7f1; --ink:#192e2c; --muted:#566866; --line:#cdd5ce; --pale:#ebece5;
+  --accent:#006b60; --orange:#df541e; --blind:#63768a; --mlp:var(--orange);
+  --fit:#006b60; --oracle:#847499; --mono:Consolas,"SFMono-Regular",monospace;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; color:var(--ink); background:var(--paper); font:15px/1.45 "Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
+}
+main { max-width:1350px; padding:0 clamp(18px,4vw,58px); margin:auto }
+button,select,input { font:inherit; color:inherit; cursor:pointer; accent-color:var(--accent) }
+button,select {
+  border:1px solid var(--line); border-radius:6px; background:transparent; min-height:36px;
+  padding:5px 10px; font-size:14px; font-weight:600;
+}
+select { padding-right:5px }
+button:hover:not(:disabled),select:hover { background:#e3e9e2 }
+button:disabled { cursor:default; opacity:.4 }
+:focus-visible { outline:3px solid #cb631c; outline-offset:3px }
+strong,b { font-weight:650 }
+svg { display:block }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(30px,3.2vw,42px); letter-spacing:-.048em; line-height:1.05; font-weight:660 }
+h2 { font-size:20px; letter-spacing:-.035em; font-weight:650 }
+small,.note { font-size:13px; color:var(--muted); line-height:1.55 }
+.label { font:600 11px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.075em; color:var(--muted) }
+header,.row,.chooser,.group,.transport,.head,.stepper,.result,.legend { display:flex; align-items:center }
+header { gap:22px; justify-content:space-between; padding:32px 0 26px; border-bottom:1px solid var(--ink) }
+.brand { display:flex; gap:15px; align-items:flex-start }
+.brand svg { margin-top:3px; flex:none; width:42px; height:auto }
+.brand p { margin-top:7px; font-size:15px; color:var(--muted) }
+.chooser { gap:18px; flex-wrap:wrap; flex:none; max-width:100% }
+header { flex-wrap:wrap }
+#experiment { max-width:100% }
+#route { margin-top:8px; color:var(--accent); font-weight:600 }
+.chooser .label { display:block; margin-bottom:6px }
+.group { padding:3px; border-radius:8px; background:var(--pale); gap:1px }
+.group button { border:0; min-height:32px; color:var(--muted); white-space:nowrap }
+.group [aria-pressed=true],.group [aria-pressed=true]:hover { color:white; background:var(--ink) }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(280px,26vw,345px); gap:clamp(22px,3vw,48px); margin:26px 0 28px }
+aside { border-left:1px solid var(--line); padding-left:clamp(22px,2.6vw,36px) }
+.row { flex-wrap:wrap; gap:12px 20px }
+.row>div { display:flex; gap:8px; align-items:center }
+.row .label { margin-right:2px }
+.stepper button { min-width:32px; padding:5px; font-size:21px; line-height:1 }
+.stepper>* { border-radius:0; margin-left:-1px }
+.stepper button:first-child { border-radius:6px 0 0 6px; margin-left:0 }
+.stepper button:last-child { border-radius:0 6px 6px 0 }
+.stepper select { font:600 14px var(--mono) }
+#goals button { font:600 14px var(--mono); padding-inline:12px }
+.link { display:inline-flex; gap:7px; align-items:center; color:var(--accent); border-color:transparent; font-size:13px; padding:4px }
+.link svg { width:16px; height:16px }
+#miss { margin-left:auto }
+#bench { margin-top:22px; --name:100px; --error:102px }
+.cols { display:grid; grid-template-columns:var(--name) minmax(0,1fr) var(--error); align-items:center }
+.head { justify-content:space-between; gap:6px }
+#targetLabel {
+  position:absolute; transform:translateX(-50%); white-space:nowrap; color:var(--accent);
+  font:600 13px/1.4 var(--mono); padding:3px 6px; border-radius:4px; background:#d7ede4;
+}
+#targetBox { position:relative; height:26px }
+.right { text-align:right }
+.lanes { position:relative; margin:6px 0 0 }
+#scale,#axes { position:absolute; left:calc(var(--name) + 14px); right:calc(var(--error) + 14px); inset-block:0 }
+#axes { top:100%; font:12px var(--mono); color:var(--muted) }
+.tick { position:absolute; top:0; height:100%; border-left:1px solid #dfe2db }
+.tickText { position:absolute; transform:translateX(-50%); white-space:nowrap; top:6px }
+.zone { position:absolute; height:100%; border-inline:1px solid #80bdac;
+  background:repeating-linear-gradient(135deg,#e0f0ea,#e0f0ea 4px,#d2ebe3 4px,#d2ebe3 6px) }
+.center { position:absolute; height:100%; border-left:1.5px dashed var(--accent) }
+.lane { position:relative; height:clamp(67px,8.7vh,84px); border-top:1px solid #d9dfd8 }
+.lane:last-child { border-bottom:1px solid #d9dfd8 }
+.method { font-size:15px; font-weight:650; display:flex; align-items:center; gap:7px; white-space:nowrap }
+.key { display:inline-block; width:9px; height:9px; background:var(--tone); border-radius:2px; flex-shrink:0 }
+.force { font:13px/1.6 var(--mono); color:var(--muted); margin-left:16px }
+.track { margin-inline:14px; position:relative; height:2px; background:#cfd7d1; color:var(--tone) }
+.trace { height:100%; background:currentColor; position:absolute; opacity:.75 }
+.dot { width:5px; height:5px; position:absolute; top:50%; transform:translate(-50%,-50%); background:currentColor; border-radius:100% }
+.block {
+  position:absolute; left:0; top:50%; transform:translate(-50%,-50%); height:24px; width:30px;
+  background:currentColor; border:2px solid var(--paper); border-radius:6px; box-shadow:0 1px 3px #192e2c33;
+}
+.block:after { content:""; position:absolute; left:50%; top:3px; bottom:3px; width:2px; transform:translateX(-50%); background:white }
+.block[data-out=left],.block[data-out=right] { border:0; border-radius:0; width:16px; height:18px; clip-path:polygon(0 50%,100% 0,100% 100%) }
+.block[data-out=right] { transform:translate(-50%,-50%) rotate(180deg) }
+.block[data-out]:after { display:none }
+.result { flex-direction:column; align-items:flex-end; gap:3px }
+.delta { font:600 15px var(--mono); white-space:nowrap }
+.badge { color:#954113; font-size:12px; line-height:1.4; font-weight:650 }
+.hit { color:var(--accent) }
+.legend { justify-content:space-between; gap:8px; margin-top:24px }
+.legend span { font-size:12px; color:var(--muted) }
+#focus[aria-pressed=true] { background:#d9ede4 }
+.transport { gap:14px; border-block:1px solid var(--line); padding:14px 0 }
+#play { background:var(--accent); color:white; border:0; min-width:98px; display:flex; align-items:center; justify-content:center; gap:8px }
+#play:hover { background:var(--ink) }
+#play svg { width:15px; height:15px }
+#slider { min-width:0; flex:1; height:28px; margin:0 }
+#clock { font:600 14px var(--mono); white-space:nowrap }
+#speed { font:14px var(--mono); padding-left:5px }
+#criteria { margin-top:13px }
+#truth { display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px; align-items:center; margin-top:10px }
+#values { font:600 14px var(--mono) }
+#probe { width:100%; height:118px; margin-top:10px; overflow:visible }
+#probe text { font:11px var(--mono); fill:var(--muted) }
+#metrics { margin-top:18px; padding-top:14px; border-top:1px solid var(--line) }
+#scope { display:block; margin-top:2px }
+#summary { margin-top:12px; display:grid; grid-template-columns:auto 1fr 52px auto; align-items:center; gap:11px 9px }
+#summary .method { font-size:13px }
+#summary .number { font:600 14px var(--mono); text-align:right }
+.bar { background:#e1e5dd; height:8px; border-radius:2px }
+.bar i { display:block; height:100%; background:var(--tone); border-radius:2px }
+#shift { margin-top:14px }
+footer { border-top:1px solid var(--ink); padding:20px 0 32px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px 38px }
+footer b { font-size:14px }
+footer p { margin-top:5px }
+@media(max-width:1100px) {
+  .brand svg { width:34px }
+  .brand p { max-width:340px; font-size:14px }
+  .chooser { gap:10px }
+  .row { gap:8px 14px }
+  .row .label { font-size:10px }
+  #goals button { padding-inline:8px }
+  .stepper button { min-width:28px }
+  #bench { --name:84px; --error:90px }
+  .delta { font-size:14px }
+  .method { font-size:14px }
+}
+@media(max-width:960px) {
+  header { padding-block:22px; flex-wrap:wrap; gap:15px }
+  .brand p { max-width:unset }
+  .workspace { grid-template-columns:100%; margin:20px 0 }
+  aside { border-left:0; border-top:1px solid var(--ink); padding:18px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:30px }
+  #metrics { margin:0; padding:0; border:0 }
+  #probe { height:128px }
+  .lane { height:66px }
+}
+@media(max-width:670px) {
+  .brand { gap:10px }
+  .brand p { font-size:13px }
+  .chooser { width:100%; flex-wrap:wrap; gap:8px 15px }
+  .chooser .group button { font-size:13px; padding:5px 8px }
+  .row { gap:7px 15px; justify-content:space-between }
+  .row>div { align-items:flex-start; flex-direction:column; gap:4px }
+  #miss { min-height:27px; padding:1px 0; margin-top:2px }
+  #bench { margin-top:11px; --name:75px; --error:81px }
+  #bench .label { font-size:10px; letter-spacing:0 }
+  #targetLabel { font-size:11px; padding-inline:3px }
+  .method { font-size:13px; gap:5px }
+  .key { width:7px; height:7px }
+  .force { margin-left:12px; font-size:12px }
+  .lane { height:59px }
+  .block { width:22px; height:21px; border-radius:5px }
+  .delta { font-size:12px }
+  #axes { font-size:10px }
+  .legend { margin:26px 0 5px }
+  .legend span, .link { font-size:12px }
+  .transport { gap:8px; padding-block:11px }
+  #play { min-width:76px; font-size:13px; padding-inline:6px; gap:4px }
+  #play svg { width:12px }
+  #speed,#clock { font-size:12px }
+  aside,footer { grid-template-columns:1fr }
+  aside { gap:20px }
+  #probe { height:132px }
+}
+@media(max-width:455px) {
+  main { padding-inline:14px }
+  header { padding-block:17px }
+  .chooser { justify-content:space-between; gap:6px }
+  .chooser .group button { font-size:12px; padding-inline:6px }
+  .row { gap:6px }
+  #goals button { padding-inline:7px; font-size:13px }
+  .stepper select { font-size:13px; padding-left:6px }
+  .legend span { max-width:46% }
+  #focus { max-width:49%; text-align:left }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 48 45">
+        <path d="M1 11H17 M1 22H25 M1 33H11" stroke="#df541e" stroke-width="3.5"/>
+        <rect x="23" y="4" width="18" height="14" rx="3" fill="#006b60"/>
+        <rect x="31" y="15" width="16" height="14" rx="3" fill="#192e2c"/>
+        <rect x="17" y="26" width="18" height="14" rx="3" fill="#006b60"/>
+      </svg>
+      <div>
+        <h1>Probe to Push</h1>
+        <p>Can 300 ms of motion tell us how hard to push?</p>
+      </div>
+    </div>
+    <div class="chooser">
+      <div>
+        <label for="experiment" class="label">Experiment</label>
+        <select id="experiment">
+          <option value="first">01 · One probe</option>
+          <option value="second">02 · Robustness</option>
+        </select>
+      </div>
+      <div>
+        <span class="label">Simulator</span>
+        <div id="engines" class="group" role="group" aria-label="Simulator">
+          <button value="physx">Isaac Sim · PhysX</button><button value="mujoco">MuJoCo</button>
+        </div>
+      </div>
+      <div>
+        <span class="label">Test split</span>
+        <div id="splits" class="group" role="group" aria-label="Test split">
+          <button value="ID">In range</button><button value="OOD">Heavy</button><button value="light" hidden>Light</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="workspace">
+    <section aria-label="Target push comparison">
+      <div class="row">
+        <div>
+          <label class="label" for="object">Object</label>
+          <div class="stepper">
+            <button id="prev" aria-label="Previous object">‹</button>
+            <select id="object"></select>
+            <button id="next" aria-label="Next object">›</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Goal (mm)</span>
+          <div id="goals" class="group" role="group" aria-label="Goal in millimetres"></div>
+        </div>
+        <button class="link" id="miss">Next MLP miss
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10H17M11 4L17 10 11 16"/></svg>
+        </button>
+      </div>
+      <div id="bench">
+        <div class="cols">
+          <span class="label">Method</span>
+          <div id="targetBox"><span id="targetLabel"></span></div>
+          <span class="label right">Error at 3 s</span>
+        </div>
+        <div class="lanes">
+          <div id="scale" aria-hidden="true"></div>
+          <div id="axes" aria-hidden="true"></div>
+          <div id="rows"></div>
+        </div>
+        <div class="legend">
+          <span>Center X (mm) · Dots every 100 ms</span>
+          <button class="link" id="focus" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play"></button>
+        <input id="slider" type="range" min="0" max="3" step="0.001" value="3" aria-label="Playback time in seconds">
+        <output id="clock" for="slider"></output>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+      </div>
+      <p class="note" id="criteria">A hit requires the block’s center to finish within ±20 mm of the goal and its 3D speed to stay at or below 10 mm/s for the final 100 ms. A positive error means overshoot. Arrows indicate positions outside the zoomed view.</p>
+    </section>
+    <aside>
+      <section aria-labelledby="probe-title">
+        <h2 id="probe-title">Probe displacement <small>(mm)</small></h2>
+        <div id="truth"><span class="label">Ground truth</span><span id="values"></span></div>
+        <svg id="probe" role="img" aria-label="Measured displacement versus probe time"></svg>
+        <p class="note">5 N for 50 ms, then free motion. The estimator receives 18 positions at 60 Hz with 0.5 mm of Gaussian noise (σ).</p>
+        <p class="note" id="route"></p>
+      </section>
+      <section id="metrics" aria-labelledby="metric-title">
+        <h2 id="metric-title">All trials in this split</h2>
+        <small id="scope"></small>
+        <div id="summary"></div>
+        <p class="note" id="shift"></p>
+      </section>
+    </aside>
+  </div>
+  <footer>
+    <div><b>One block, four estimates</b><p class="note" id="explain"></p></div>
+    <div><b>One shared controller</b><p class="note">After each reset, the controller applies a 50 ms force at the center of mass, capped at 20 N. Switching simulators uses a fresh probe and replans the push with the same frozen network.</p></div>
+    <div><b>Reading the replay</b><p class="note">Markers show center position, with linear interpolation between recorded 60 Hz frames. The 240 Hz simulation determines hits. MAE is the mean absolute error at 3 s, including misses.</p></div>
+  </footer>
+</main>
+<script>
+"use strict";
+const data = __DATA__;
+const $ = id => document.getElementById(id);
+const arms = {
+ first:{blind:"Blind", mlp:"MLP", fit:"Physics fit", oracle:"Oracle"},
+ second:{mlp:"MLP", wide:"Wide", guarded:"Guarded", fit:"Physics fit"}
+};
+let methods, experiment = "first";
+for (const cohort of [data.first,data.second]) for (const rows of Object.values(cohort)) {
+  for (const record of rows) for (const r of Object.values(record.methods)) {
+    r.x = r.x.map(v => v/1e6);
+    while (r.x.length < 181) r.x.push(r.x.at(-1));
+    r.x[180] = r.end;
+  }
+}
+const mm = x => x * 1000;
+const position = (row, i) => mm(row.x[i] - row.x[0]);
+const error = (trial, key) => position(trial.methods[key], 180) - mm(trial.goal);
+const pct = x => x * 100 + "%";
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+const group = (id, value) => {
+  for (const button of $(id).children) button.setAttribute("aria-pressed", button.value === String(value));
+};
+let engine = "physx", split = "ID", objectId, goal = 0.35, focused = false;
+let trials, trial, objects, goals, t = 3, animation = null, previousTime;
+let xmin, xmax;
+const ratio = x => (x - xmin) / (xmax - xmin);
+
+function method(key, name) {
+  return '<span class="method" style="--tone:var(--' + key + ')"><span class="key"></span>' + name + '</span>';
+}
+
+function refreshSplit() {
+  const second = experiment === "second";
+  methods = Object.entries(arms[experiment]);
+  $("splits").lastElementChild.hidden = !second;
+  if (!second && split === "light") split = "OOD";
+  trials = data[experiment][engine].filter(c => c.split === split);
+  $("explain").textContent = second ?
+    "Wide learns from a broader range of mass and friction. Guarded checks the original MLP’s predicted motion against the probe and calls the physics fit only if the RMS error exceeds the validation cutoff." :
+    "Blind uses training medians. The MLP learns from PhysX probes. The physics fit solves constrained least squares. Only the oracle receives the true mass and friction coefficient μ.";
+  objects = [...new Set(trials.map(c => c.id))];
+  goals = [...new Set(trials.map(c => c.goal))];
+  if (!objects.includes(objectId)) objectId = objects[0];
+  if (!goals.includes(goal)) goal = goals[0];
+  group("engines", engine);
+  group("splits", split);
+  $("object").replaceChildren(...objects.map(id => new Option(id, id)));
+  $("goals").replaceChildren(...goals.map(g => {
+    const button = document.createElement("button");
+    button.value = g;
+    button.textContent = Math.round(mm(g));
+    button.onclick = () => { goal = g; refreshTrial(); };
+    return button;
+  }));
+  $("miss").disabled = trials.every(c => c.methods.mlp.hit);
+  $("scope").textContent = (engine === "physx" ? "PhysX" : "MuJoCo") + " · " +
+    objects.length + " objects × " + goals.length + " goals · " + trials.length + " trials";
+  $("shift").textContent = split === "ID" ?
+    "New objects within the original training ranges for mass and friction." :
+    split === "light" ? "Lighter and more slippery than either network’s training data." :
+    second ? "Heavier and rougher than the original training data. This group is inside the wider model’s training range." :
+    "These objects are both heavier and higher in friction than any training object.";
+  if (second) $("shift").textContent += " Routed to physics for " + (trials.filter(c => c.routed).length / goals.length) + " of " + objects.length + " objects.";
+  $("summary").innerHTML = '<span class="label">Method</span><span></span><span class="label right">Hit rate</span><span class="label right">MAE</span>' +
+    methods.map(([key, name]) => {
+      const hits = trials.filter(c => c.methods[key].hit).length;
+      const rate = hits / trials.length;
+      const mae = trials.reduce((sum, c) => sum + Math.abs(error(c, key)), 0) / trials.length;
+      return method(key, name) + '<div class="bar"><i style="--tone:var(--' + key + ');width:' +
+        pct(rate) + '"></i></div><span class="number" title="' + hits + ' hits of ' + trials.length +
+        '">' + (rate*100).toFixed(1) + '%</span><span class="number">' +
+        (mae > 0 && mae < 0.1 ? '&lt;0.1' : mae.toFixed(1)) + ' mm</span>';
+    }).join("");
+  refreshTrial();
+}
+
+function refreshTrial() {
+  pause();
+  trial = trials.find(c => c.id === objectId && c.goal === goal);
+  $("object").value = objectId;
+  group("goals", goal);
+  $("values").textContent = trial.mass.toFixed(3) + " kg  ·  μ " + trial.mu.toFixed(3);
+  $("route").textContent = experiment === "second" ?
+    "RMS " + mm(trial.residual).toFixed(3) + " mm · cutoff " + mm(data.cutoff).toFixed(3) +
+    " mm → " + (trial.routed ? "Physics fit" : "MLP") : "";
+  $("rows").innerHTML = methods.map(([key, name]) => {
+    const row = trial.methods[key], e = error(trial, key);
+    const delta = (Math.abs(e) < 0.05 ? "" : e < 0 ? "−" : "+") + Math.abs(e).toFixed(1);
+    return '<div class="lane cols" style="--tone:var(--' + key + ')"><div>' + method(key, name) +
+      '<div class="force">' + row.force.toFixed(2) + ' N</div></div><div class="track" id="' + key +
+      '"><div class="trace"></div><div class="block"></div></div>' +
+      '<div class="result"><span class="delta">' + delta + ' mm</span>' +
+      (row.hit ? '<span class="badge hit">✓ Hit</span>' : '<span class="badge">× Miss</span>') +
+      '</div></div>';
+  }).join("");
+  t = 3;
+  renderCharts();
+}
+
+function niceCeil(value) {
+  const base = Math.pow(10, Math.floor(Math.log10(value)));
+  return [1, 2, 2.5, 5, 10].find(step => step * base >= value) * base;
+}
+
+function renderCharts() {
+  const target = Math.round(mm(trial.goal));
+  const width = $("scale").clientWidth;
+  const furthest = Math.max(target + 20, ...methods.map(([key]) => {
+    const row = trial.methods[key];
+    return mm(Math.max(...row.x) - row.x[0]);
+  }));
+  xmin = focused ? target - 100 : 0;
+  xmax = focused ? target + 100 : Math.ceil(furthest * 1.12 / 10) * 10;
+  const step = niceCeil((xmax - xmin) / Math.max(1, width / 55));
+  $("scale").innerHTML = '<div class="zone" style="left:' + pct(ratio(target - 20)) +
+    ';width:' + pct(40 / (xmax - xmin)) + '"></div><div class="center" style="left:' + pct(ratio(target)) + '"></div>';
+  $("axes").replaceChildren();
+  for (let x = Math.ceil(xmin / step) * step; x <= xmax; x += step) {
+    const tick = document.createElement("div"), label = document.createElement("span");
+    tick.className = "tick";
+    label.className = "tickText";
+    label.textContent = Math.round(x);
+    label.style.left = tick.style.left = pct(ratio(x));
+    $("scale").prepend(tick);
+    $("axes").append(label);
+  }
+  const tag = $("targetLabel");
+  tag.textContent = target + " ± 20 mm";
+  const half = tag.offsetWidth / 2;
+  tag.style.left = clamp(14 + ratio(target) * width, half, $("targetBox").clientWidth - half) + "px";
+  $("focus").setAttribute("aria-pressed", focused);
+  $("focus").textContent = focused ? "↔ Show full path" : "⊕ Zoom to target";
+  for (const [key] of methods) {
+    const track = $(key), row = trial.methods[key];
+    track.querySelectorAll(".dot").forEach(dot => dot.remove());
+    for (let i = 6; i <= 180; i += 6) {
+      const x = ratio(position(row, i));
+      if (x < 0 || x > 1) continue;
+      const dot = document.createElement("div");
+      dot.className = "dot";
+      dot.style.left = pct(x);
+      dot.dataset.time = i / 60;
+      track.insertBefore(dot, track.lastElementChild);
+    }
+  }
+  plotProbe();
+  seek(t);
+}
+
+function plotProbe() {
+  const svg = $("probe"), w = svg.clientWidth, h = svg.clientHeight;
+  const values = trial.probe.map(mm);
+  const top = Math.ceil(Math.max(1, ...values) / 10) * 10;
+  const bottom = Math.min(0, Math.floor(Math.min(...values) / 10) * 10);
+  const X = i => 36 + (w - 64) * i / 18;
+  const Y = value => h - 23 - (h - 35) * (value - bottom) / (top - bottom);
+  const samples = values.map((v, i) => X(i) + "," + Y(v));
+  svg.setAttribute("aria-label", "Measured displacement after 300 milliseconds is " + values[18].toFixed(1) + " millimetres");
+  svg.innerHTML = '<rect x="36" y="12" width="' + (X(3) - 36) + '" height="' + (h - 35) + '" fill="#f5dfcc"/>' +
+    [bottom, (bottom + top) / 2, top].map(v =>
+      '<path d="M36 ' + Y(v) + 'H' + X(18) + '" stroke="#d8ded6"/><text text-anchor="end" x="29" y="' +
+      (Y(v) + 4) + '">' + v + '</text>').join("") +
+    [0, 9, 18].map(i => '<text text-anchor="middle" x="' + X(i) + '" y="' + (h-6) + '">' +
+      (i === 18 ? "300 ms" : i * 1000 / 60) + '</text>').join("") +
+    '<polyline fill="none" stroke="#006b60" stroke-width="1.8" points="' +
+    samples.join(" ") + '"/>' + values.map((v, i) =>
+      '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="3" fill="' + (i === 0 ? "#f8f7f1" : "#006b60") +
+      '" stroke="' + (i === 0 ? "#006b60" : "#f8f7f1") + '"><title>' + (i*1000/60).toFixed(1) +
+      ' ms · ' + v.toFixed(2) + ' mm</title></circle>').join("");
+}
+
+function seek(seconds) {
+  t = clamp(seconds, 0, 3);
+  const frame = t * 60, i = Math.floor(frame), j = Math.min(i + 1, 180);
+  for (const [key] of methods) {
+    const row = trial.methods[key], track = $(key), marker = track.querySelector(".block");
+    const x = position(row, i) + (frame - i) * (position(row, j) - position(row, i));
+    const r = ratio(x);
+    marker.style.left = track.querySelector(".trace").style.width = pct(clamp(r, 0, 1));
+    if (r < 0 || r > 1) marker.dataset.out = r < 0 ? "left" : "right";
+    else marker.removeAttribute("data-out");
+    marker.title = x.toFixed(1) + " mm at " + t.toFixed(3) + " s";
+    for (const dot of track.querySelectorAll(".dot")) dot.hidden = Number(dot.dataset.time) > t;
+  }
+  $("clock").textContent = t.toFixed(2) + " s";
+  $("slider").value = t;
+  const action = animation !== null ? "Pause" : t === 3 ? "Replay" : "Play";
+  if ($("play").textContent !== action) {
+    const glyph = {
+      Pause:'<path d="M4 2v12M12 2v12" stroke="white" stroke-width="4"/>',
+      Replay:'<path d="M2 8a6 6 0 1 0 2-4M1 1v5h5" fill="none" stroke="white" stroke-width="1.8"/>',
+      Play:'<path d="M3 1v14L15 8Z" fill="white"/>'
+    };
+    $("play").innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + glyph[action] + '</svg>' + action;
+  }
+}
+
+function pause() {
+  if (animation !== null) cancelAnimationFrame(animation);
+  animation = null;
+}
+
+function animate(now) {
+  const next = t + Math.max(0, now - previousTime) / 1000 * Number($("speed").value);
+  previousTime = now;
+  animation = next < 3 ? requestAnimationFrame(animate) : null;
+  seek(next);
+}
+
+$("play").onclick = () => {
+  if (animation !== null) {
+    pause();
+    seek(t);
+  } else {
+    previousTime = performance.now();
+    animation = requestAnimationFrame(animate);
+    seek(t === 3 ? 0 : t);
+  }
+};
+$("slider").oninput = e => { pause(); seek(Number(e.target.value)); };
+$("experiment").onchange = e => { experiment = e.target.value; objectId = null; refreshSplit(); };
+$("focus").onclick = () => { focused = !focused; renderCharts(); };
+for (const button of $("engines").children) button.onclick = () => { engine = button.value; refreshSplit(); };
+for (const button of $("splits").children) button.onclick = () => { split = button.value; refreshSplit(); };
+$("object").onchange = e => { objectId = e.target.value; refreshTrial(); };
+function step(direction) {
+  const index = (objects.indexOf(objectId) + direction + objects.length) % objects.length;
+  objectId = objects[index];
+  refreshTrial();
+}
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("miss").onclick = () => {
+  const index = trials.indexOf(trial);
+  for (let i = 1; i <= trials.length; i++) {
+    const c = trials[(index + i) % trials.length];
+    if (!c.methods.mlp.hit) {
+      objectId = c.id;
+      goal = c.goal;
+      refreshTrial();
+      return;
+    }
+  }
+};
+window.addEventListener("resize", renderCharts);
+$("experiment").value = experiment;
+refreshSplit();
+</script>
+</body>
+</html>

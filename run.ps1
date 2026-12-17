@@ -1,0 +1,68 @@
+[CmdletBinding()]
+param(
+    [ValidateSet('Verify','Smoke','Full')]
+    [string]$Mode = 'Verify',
+    [string]$IsaacRoot = $env:ISAAC_SIM_ROOT,
+    [string]$AnalysisPython = $env:PROBE_PYTHON,
+    [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9_-]*$')]
+    [string]$RunName = ('run_' + (Get-Date -Format 'yyyyMMdd_HHmmss'))
+)
+
+$ErrorActionPreference = 'Stop'
+Push-Location -LiteralPath $PSScriptRoot
+try {
+    if (-not $AnalysisPython) {
+        $localEnv = Join-Path $HOME 'miniconda3\envs\orcalab\python.exe'
+        if (Test-Path -LiteralPath $localEnv) { $AnalysisPython = $localEnv }
+        else { $AnalysisPython = 'python' }
+    }
+    function Invoke-ProbeAnalysis {
+        & $AnalysisPython -B @args
+        if ($LASTEXITCODE -ne 0) { throw "Python failed ($LASTEXITCODE) for $args" }
+    }
+
+    if ($Mode -eq 'Verify') {
+        Invoke-ProbeAnalysis -m unittest discover -s tests -v
+        Invoke-ProbeAnalysis -m probe_push.verify reference
+        return
+    }
+
+    if (-not $IsaacRoot) { $IsaacRoot = 'C:\omninverse' }
+    $kitPython = Join-Path $IsaacRoot 'python.bat'
+    if (-not (Test-Path -LiteralPath $kitPython)) {
+        throw 'Set ISAAC_SIM_ROOT to the Isaac Sim folder containing python.bat.'
+    }
+    if ($Mode -eq 'Full') {
+        Invoke-ProbeAnalysis -c 'import numpy, mujoco, matplotlib'
+    }
+    $runs = Join-Path $PSScriptRoot 'runs'
+    New-Item -Path $runs -ItemType Directory -Force | Out-Null
+    $out = Join-Path $runs $RunName
+    if (Test-Path -LiteralPath $out) { throw "Already exists. Choose a new RunName for $out" }
+
+    function Invoke-ProbeKit([string]$Job, [string]$Marker) {
+        $log = Join-Path $runs ($RunName + '_' + $Job + '.log')
+        Write-Host "Starting Isaac Sim $Job. Log at $log"
+        & $kitPython -B -u (Join-Path $PSScriptRoot 'isaac_run.py') $Job --out $out *> $log
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $out $Marker))) {
+            Get-Content -LiteralPath $log -Tail 20
+            throw "Kit did not finish $Job. See $log"
+        }
+    }
+    if ($Mode -eq 'Smoke') {
+        Invoke-ProbeKit 'smoke' 'isaac_complete.txt'
+        Write-Host "Diagnostic scenes and traces at $out"
+        return
+    }
+    Invoke-ProbeKit 'run' 'isaac_complete.txt'
+    Invoke-ProbeAnalysis -m probe_push.experiment $out
+    Invoke-ProbeKit 'followup' 'followup_complete.txt'
+    Invoke-ProbeAnalysis -m probe_push.followup $out
+    Invoke-ProbeAnalysis -m probe_push.verify $out
+    Invoke-ProbeAnalysis -m probe_push.report $out
+    Invoke-ProbeAnalysis -m probe_push.figure $out
+    Invoke-ProbeKit 'validate' 'usd_complete.txt'
+    Write-Host "Run complete. Open $(Join-Path $out 'replay.html')"
+} finally {
+    Pop-Location
+}
