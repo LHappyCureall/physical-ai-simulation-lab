@@ -6,9 +6,11 @@ import sys
 import traceback
 
 parser = argparse.ArgumentParser()
-parser.add_argument("job", choices=("smoke", "calibrate", "pilot", "test", "demo"))
+parser.add_argument("job", choices=("smoke", "calibrate", "pilot", "test", "confirm", "demo"))
 parser.add_argument("--out", required=True, type=Path)
 parser.add_argument("--calibration", type=Path, help="Optional response sweep CSV for pilot, test or demo")
+parser.add_argument("--renders", type=int, choices=range(3, 9), default=5,
+                    help="Render passes per frozen physics observation (original test used 3)")
 args = parser.parse_args()
 if args.calibration:
     if args.job in ("smoke", "calibrate"):
@@ -34,7 +36,7 @@ app = SimulationApp(dict(headless=True, multi_gpu=False, width=512, height=288,
 code = 1
 try:
     from probe_push.franka_scene import Bench
-    bench = Bench(out)
+    bench = Bench(out, args.renders)
     if args.job == "smoke":
         bench.smoke()
     else:

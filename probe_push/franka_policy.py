@@ -68,9 +68,9 @@ def cases(job):
         return [(.465, .018, .25, .20)]
     if job == "pilot":
         return [(.455, -.032, .19, .128), (.465, .018, .25, .20), (.47, .049, .32, .285)]
-    if job != "test":
+    if job not in ("test", "confirm"):
         raise ValueError(job)
-    rng = np.random.default_rng(20261217)
+    rng = np.random.default_rng(20261218 if job == "confirm" else 20261217)
     return [(*rng.uniform([.435, -.055], [.48, .055]), rng.uniform(m, m+.085),
              rng.uniform(mu, mu+.045)) for mu in (.12, .18, .245)
             for m in (.155, .25) for _ in range(2)]

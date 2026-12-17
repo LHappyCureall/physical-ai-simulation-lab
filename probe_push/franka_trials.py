@@ -47,7 +47,7 @@ def stroke(bench, origin, speed, directory, capture=True, probe=True, recorder=N
         states.append([*state, *bench.block.get_velocities()[0], *bench.tcp(),
                        *bench.arm.get_dof_positions()[0,bench.order]])
         if capture and (k == last or k % (4 if probe else 24) == 0):
-            det,rgb,depth = bench.observe(3)
+            det,rgb,depth = bench.observe()
             obs.append([k/HZ, *([np.nan]*4 if det is None else [det[s] for s in ("x","y","z","quality")])])
             if (k==0 or (not seen_contact and len(forces) and np.max(np.abs(forces))>.1)
                     or k == last):
@@ -155,7 +155,7 @@ def run(bench, out, job, calibration=None):
     model = Response(out/"calibration.csv")
     plans = cases(job)
     fingerprint = hashlib.sha256(sweep).hexdigest()
-    (out/"plan.json").write_text(json.dumps(dict(job=job, cases=plans, calibration=fingerprint,
+    (out/"plan.json").write_text(json.dumps(dict(job=job, cases=plans, calibration=fingerprint, renders=bench.renders,
         hz=HZ, goal_m=GOAL, probe=PROBE, budget=BUDGET), indent=2)+"\n")
     recorder = None
     if job == "demo":

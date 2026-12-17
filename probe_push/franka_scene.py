@@ -112,8 +112,9 @@ def build(stage):
 
 
 class Bench:
-    def __init__(self, out):
+    def __init__(self, out, renders=5):
         self.out = out
+        self.renders = renders
         self.world = World(stage_units_in_meters=1., physics_dt=DT, rendering_dt=1/60,
                            device="cpu", backend="numpy")
         ctx = omni.usd.get_context()
@@ -175,8 +176,8 @@ class Bench:
         self.world.step(render=False)
         return self.pair.get_contact_force_matrix(DT).reshape(-1,3).sum(0).copy()
 
-    def observe(self, renders=2):
-        for _ in range(renders):
+    def observe(self, renders=None):
+        for _ in range(renders or self.renders):
             self.world.render()
         rgb = self.camera.get_data("rgb")[0].numpy()[:,:,:3].copy()
         depth = self.camera.get_data("distance_to_image_plane")[0].numpy().reshape(H,W).copy()
