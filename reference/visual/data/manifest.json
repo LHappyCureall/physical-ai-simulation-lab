@@ -1,0 +1,99 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "physics_hz": 240,
+  "fps": 30,
+  "frames": 120,
+  "half_extent_m": [
+    0.28,
+    0.15
+  ],
+  "shapes": [
+    [
+      1.0,
+      0.036,
+      0.023
+    ],
+    [
+      0.0,
+      0.029,
+      0.029
+    ],
+    [
+      1.0,
+      0.028,
+      0.028
+    ],
+    [
+      0.0,
+      0.025,
+      0.025
+    ]
+  ],
+  "materials": [
+    [
+      0.12,
+      0.06,
+      0.92
+    ],
+    [
+      0.18,
+      0.23,
+      0.72
+    ],
+    [
+      0.24,
+      0.4,
+      0.48
+    ]
+  ],
+  "damping": 0.08,
+  "gravity": 0.0,
+  "wall_friction": 0.1,
+  "wall_restitution": 0.8,
+  "combine": "average",
+  "bounce_threshold_mps": 0.03,
+  "solver": "TGS",
+  "iterations": [
+    16,
+    4
+  ],
+  "batch_size": 64,
+  "smoke": false,
+  "state": [
+    "x",
+    "y",
+    "vx",
+    "vy",
+    "yaw_rad",
+    "omega_rad_s"
+  ],
+  "attrs": [
+    "box",
+    "hx",
+    "hy",
+    "mass",
+    "friction",
+    "restitution"
+  ],
+  "contact": "Sum of pair normal impulse magnitudes in N s per interval, excluding walls",
+  "files": {
+    "train.npz": {
+      "seed": 2026121850,
+      "rows": 1536,
+      "bodies": 4,
+      "sha256": "856e6fdb7039f3d70a642dda02f5279eddbdf3735fad34f5a190aa8b682ccf91"
+    },
+    "val.npz": {
+      "seed": 2026121851,
+      "rows": 128,
+      "bodies": 4,
+      "sha256": "ee000007b02c37d89163851afd38e3e62eafc96eef5cc13021d2d9819a263e18"
+    },
+    "test.npz": {
+      "seed": 2026121852,
+      "rows": 128,
+      "bodies": 4,
+      "sha256": "7432a5db4277523ae47a9892a929c0dbc0f8315ad36b06ecf13ba15fd8a9e186"
+    }
+  }
+}

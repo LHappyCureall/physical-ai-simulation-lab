@@ -10,7 +10,7 @@ from .evaluate import predict
 from .dynamics import ballistic,forecast
 from .train import load_model
 from .observer import load_observer
-from .score import event_masks,_paired,_compare,HISTORY
+from .score import measures,_compare
 
 
 class FreeFlight(nn.Module):
@@ -40,26 +40,6 @@ def ensemble(vision,attrs,encoder,networks):
         point=(weights*paths).sum(0)/weights.sum(0)
     spread=(paths-point).norm(dim=-1).mean(0)
     return point.numpy(),spread.numpy()
-
-
-def measures(record,extras):
-    truth=record["state"][:,HISTORY:,:,:2].astype(float)
-    chain=event_masks(record["contact"])[2][:,HISTORY:]
-    keep=chain.any(1)
-    result={}
-    for key in ("prior","open_loop","median","free_flight","corrected","blind","uniform","half_second"):
-        xy=extras[key] if key in ("median","free_flight") else record[key][:,HISTORY:,:,:2]
-        if xy.shape!=truth.shape or not np.isfinite(xy).all():
-            raise ValueError("Missing predictions")
-        err=np.linalg.norm(xy-truth,axis=-1).mean(2)*1000
-        result[key]=dict(ade_mm=err.mean(1),after_chain_mm=(err[keep]*chain[keep]).sum(1)/chain[keep].sum(1),
-                         final_mm=err[:,-1])
-    means={k:{m:float(v.mean()) if len(v) else None for m,v in vals.items()} for k,vals in result.items()}
-    paired={}
-    for new,old in [("median","prior"),("median","open_loop"),("corrected","free_flight"),
-                    ("corrected","half_second"),("blind","uniform")]:
-        paired[f"{new}_minus_{old}"]={m:_paired(result[new][m]-result[old][m]) for m in result[new]}
-    return dict(worlds=len(truth),chain_worlds=int(keep.sum()),means=means,paired=paired)
 
 
 def compute(record,models):

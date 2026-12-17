@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collision forecasts · Physical AI Simulation Lab</title>
+<style>
+:root {
+  --paper:#f8f8f3; --ink:#152f35; --muted:#516769; --line:#cbd6d2; --pale:#e7ede7;
+  --green:#006f5f; --rust:#b24c1b; --blue:#485da5; --mono:Consolas,"SFMono-Regular",monospace;
+}
+* { box-sizing:border-box }
+body { margin:0; font:15px/1.4 "Segoe UI",system-ui,sans-serif; color:var(--ink);
+  background:var(--paper); font-variant-numeric:tabular-nums }
+main { margin:auto; padding:20px 28px 28px; max-width:1330px }
+header,.title,.switches,.line,.transport,.badge,.heading,.links,.item,.chartHead,.control { display:flex; align-items:center }
+header,.line,.chartHead,.heading,.control { justify-content:space-between }
+header { gap:18px; border-bottom:1px solid var(--ink); padding-bottom:15px; flex-wrap:wrap }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(26px,3.3vw,37px); letter-spacing:-.05em; line-height:1.05; font-weight:660 }
+h2 { font-size:17px; font-weight:650; letter-spacing:-.025em }
+small,.muted,footer { color:var(--muted); font-size:13px }
+.eyebrow { display:block; font:600 11px/1.3 var(--mono); color:var(--muted); letter-spacing:.08em;
+  text-transform:uppercase; margin-bottom:5px }
+.title { gap:14px }
+.title svg { flex:none }
+button,input,select,summary { cursor:pointer; font:inherit; color:inherit; accent-color:var(--green) }
+button,select { border:1px solid #aec0bb; background:transparent; border-radius:6px; padding:5px 10px;
+  min-height:34px; font-size:14px; font-weight:600 }
+button:disabled { opacity:.36; cursor:default }
+button:hover:not(:disabled),select:hover { background:var(--pale) }
+:focus-visible { outline:3px solid #ba5c27; outline-offset:3px }
+select { padding-right:6px }
+.switches { flex-wrap:wrap; gap:8px 16px; font-size:13px; color:var(--muted) }
+.switches label { white-space:nowrap; cursor:pointer }
+.switches input { margin:0 5px 0 0; vertical-align:-2px }
+.control { flex-wrap:wrap; gap:12px; margin:13px 0 }
+.badge { background:#dceee7; color:#065849; border-radius:5px; font-weight:650; font-size:13px; gap:7px;
+  padding:4px 9px }
+.badge.history { color:#745113; background:#f6e8c5 }
+.badge.roll { color:#41517f; background:#e1e7f3 }
+.line { gap:8px }
+.workspace { display:grid; grid-template-columns:minmax(0,2.28fr) minmax(325px,1fr); gap:26px }
+.views { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px }
+.heading { margin-bottom:5px; gap:4px; flex-wrap:wrap; line-height:1.3 }
+.heading output { font:600 16px var(--mono) }
+.heading small { font-size:12px }
+.prior { color:var(--rust) }
+.open_loop { color:var(--blue) }
+.corrected { color:var(--green) }
+.series { display:inline-flex; align-items:center; gap:7px }
+.series:before { content:""; width:16px; border-top:3px solid }
+.prior .series:before { border-top-style:dashed }
+.open_loop .series:before { border-top-style:dotted }
+canvas { display:block; width:100%; touch-action:manipulation }
+.board { background:#122d37; border-radius:6px; aspect-ratio:28/15 }
+aside { border-left:1px solid var(--line); padding-left:24px; min-width:0 }
+aside section+section { padding-top:14px; margin-top:14px; border-top:1px solid var(--line) }
+table { border-collapse:collapse; font-size:14px; width:100%; text-align:right; margin:5px 0 }
+th,td { padding:5px 0 5px 6px; white-space:nowrap }
+th { font-weight:600 }
+thead { color:var(--muted); font-size:12px }
+th:first-child { text-align:left; padding-left:0 }
+tbody th { text-align:left }
+.links { gap:6px }
+.links button { font-size:16px; padding:1px 8px; min-height:28px }
+#contact { font:600 20px/1.4 var(--mono); margin:6px 0 0 }
+#pairs { min-height:1.4em }
+.item { gap:8px; padding:6px; font-size:13px; width:100%; text-align:left; border:1px solid transparent;
+  min-height:34px; margin-top:2px }
+.item[aria-pressed=true] { border-color:#8eafa6; background:#e2efe9 }
+.item small { margin-left:auto; font-size:12px; font-weight:500 }
+.shape { width:18px; height:18px; border:1px solid #142d3540; display:inline-block; border-radius:2px }
+.item:nth-child(1) .shape { height:12px }
+.item:nth-child(even) .shape { border-radius:50% }
+#clear { font-size:12px; color:var(--green); border:none; padding:3px 6px; min-height:28px }
+#details { font-size:12px; margin-top:7px; line-height:1.5 }
+.transport { margin:17px 0 12px; padding:12px 0; border-block:1px solid var(--line); gap:10px }
+.transport button { display:grid; place-items:center; min-width:34px; padding:0; font:600 19px system-ui }
+.transport svg { width:16px; height:16px; fill:currentColor }
+#play { display:flex; justify-content:center; gap:5px; min-width:89px; background:var(--green);
+  color:white; font:600 14px "Segoe UI",system-ui; border-color:var(--green) }
+#play:hover { background:#005b50 }
+#play.playing .start,#play:not(.playing) .pause { display:none }
+#timeline { flex:auto; margin:0 6px; height:23px; min-width:65px }
+#time,#frame { font:600 15px var(--mono); white-space:nowrap }
+#frame { font-size:13px; color:var(--muted) }
+.chartHead { gap:8px; flex-wrap:wrap }
+.chartHead h2 { font-size:16px }
+#plot { touch-action:none; cursor:crosshair; height:161px; margin:3px 0 0 }
+footer { margin-top:12px; border-top:1px solid var(--line); padding-top:11px; line-height:1.55 }
+footer p { margin-top:6px; max-width:108ch }
+summary { font-weight:600; color:var(--green); width:fit-content }
+@media(max-height:860px) and (min-width:1010px) {
+  main { max-width:1170px; padding-top:12px }
+  header { padding-bottom:10px }
+  .control { margin:8px 0 }
+  .transport { margin:10px 0 8px; padding:7px 0 }
+  aside section+section { margin-top:9px; padding-top:9px }
+  .item { min-height:30px; padding:3px }
+  #plot { height:136px }
+}
+@media(max-width:1050px) {
+  main { padding-inline:18px }
+  .workspace { gap:18px; grid-template-columns:minmax(0,2fr) 305px }
+  aside { padding-left:14px }
+  .views { gap:10px }
+  .heading h2,.heading output { font-size:14px }
+  .heading small { font-size:11px }
+}
+@media(max-width:940px) {
+  main { padding:14px }
+  .workspace { grid-template-columns:1fr; gap:12px }
+  aside { display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; border:0; padding:0 }
+  aside section+section { margin:0; padding:0; border:0 }
+  aside section:last-child { grid-row:1/3; grid-column:2 }
+  .transport { gap:7px }
+  .views { gap:12px }
+}
+@media(max-width:680px) {
+  header { gap:12px; padding-bottom:12px }
+  header label { display:flex; align-items:center; justify-content:space-between; width:100% }
+  header label .eyebrow { margin:0 }
+  .title svg { width:36px; height:36px }
+  .title { gap:10px }
+  .control { gap:8px; margin:10px 0 }
+  .control .line { flex-wrap:wrap }
+  .control small { font-size:12px }
+  .switches { font-size:12px; gap:6px 10px }
+  .views { gap:9px }
+  .heading { gap:2px; flex-direction:column; align-items:start }
+  .heading small,.heading output { line-height:18px; font-size:12px }
+  .heading h2 { font-size:13px }
+  .heading .series:before { width:10px }
+  .transport { flex-wrap:wrap; gap:5px; padding:9px 0 }
+  #timeline { order:-1; flex-basis:100% }
+  #time { margin-left:auto }
+  #frame { font-size:11px }
+  #play { min-width:72px }
+  .transport button { min-width:28px }
+  aside { grid-template-columns:1fr; gap:9px }
+  aside section:last-child { grid-area:auto }
+  aside section+section { border-top:1px solid var(--line); padding-top:9px }
+  .workspace { display:contents }
+  main { display:flex; flex-direction:column }
+  aside { order:1 }
+  footer { order:2 }
+  #plot { margin-bottom:10px }
+}
+@media(max-width:410px) {
+  main { padding:10px }
+  .transport { gap:3px }
+  #rate { padding:2px }
+  #frame { font-size:10px }
+  #time { font-size:13px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title">
+      <svg viewBox="0 0 48 48" width="47" height="47" aria-hidden="true">
+        <rect x="2" y="6" width="21" height="14" rx="2" transform="rotate(-15 12 13)" fill="#e7ae26"/>
+        <circle cx="36" cy="12" r="9" fill="#cb523d"/>
+        <rect x="4" y="26" width="17" height="17" rx="2" transform="rotate(12 12 34)" fill="#16886a"/>
+        <circle cx="35" cy="35" r="8" fill="#9053b8"/>
+      </svg>
+      <div><span class="eyebrow">Physical AI Simulation Lab &nbsp;/&nbsp; V5–V6</span><h1>Collision forecasts</h1></div>
+    </div>
+    <label><span class="eyebrow">Recorded world</span><select id="case"></select></label>
+  </header>
+  <div class="control">
+    <div class="line"><span id="phase" class="badge"></span><small id="explain"></small></div>
+    <div class="switches">
+      <label><input type="checkbox" id="trails" checked>Trails</label>
+      <label><input type="checkbox" id="outlines" checked>PhysX outlines</label>
+      <label><input type="checkbox" id="observations" checked>RGB-D centers</label>
+    </div>
+  </div>
+  <div class="workspace">
+    <section class="views" aria-label="Synchronized top views">
+      <article>
+        <div class="heading"><h2>PhysX reference</h2><small>560 × 300 mm</small></div>
+        <canvas class="board" aria-label="Recorded object trajectories"></canvas>
+      </article>
+      <article>
+        <div class="heading prior"><h2 class="series">One-step training</h2><output id="prior"></output></div>
+        <canvas class="board" aria-label="Open rollout after one-step training"></canvas>
+      </article>
+      <article>
+        <div class="heading open_loop"><h2 class="series">Multi-step tuning</h2><output id="open_loop"></output></div>
+        <canvas class="board" aria-label="Open rollout after multi-step tuning"></canvas>
+      </article>
+      <article>
+        <div class="heading corrected"><h2 class="series">RGB-D feedback</h2><output id="corrected"></output></div>
+        <canvas class="board" aria-label="Multi-step tuned forecast before camera correction"></canvas>
+      </article>
+    </section>
+    <aside>
+      <section>
+        <div class="line"><h2>Position error</h2><small>mm</small></div>
+        <table aria-label="Displacement errors in millimetres">
+          <thead><tr><th>Method</th><th>Now</th><th>Mean</th><th>At 4 s</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <small>Mean over frames 4–120</small>
+      </section>
+      <section>
+        <div class="line"><h2>Pair impulse</h2><div class="links">
+          <button id="earlier" title="Previous contact onset" aria-label="Previous contact onset">←</button>
+          <button id="later" title="Next contact onset" aria-label="Next contact onset">→</button>
+        </div></div>
+        <div id="contact"></div><div class="muted" id="pairs"></div>
+      </section>
+      <section>
+        <div class="line"><h2>Object focus</h2><button id="clear">Show all</button></div>
+        <div id="objects"></div>
+        <div class="muted" id="details"></div>
+      </section>
+    </aside>
+  </div>
+  <div class="transport" role="group" aria-label="Replay controls">
+    <button id="reset" title="Return to start (Home)" aria-label="Return to start">↺</button>
+    <button id="previous" title="Previous frame" aria-label="Previous frame">‹</button>
+    <button id="play" title="Play or pause (Space)">
+      <svg viewBox="0 0 24 24"><path class="start" d="M6 3v18l15-9z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      <span>Play</span>
+    </button>
+    <button id="next" title="Next frame" aria-label="Next frame">›</button>
+    <input type="range" id="timeline" min="0" max="120" value="30" aria-label="Frame number">
+    <output id="time"></output><output id="frame"></output>
+    <select id="rate" aria-label="Playback rate">
+      <option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+  </div>
+  <div class="chartHead"><h2>Position error &amp; contact</h2><small>Shading marks history. Green ticks mark RGB-D feedback.</small></div>
+  <canvas id="plot" aria-label="Error traces in millimetres and recorded pair impulse in newton seconds. Drag to seek."></canvas>
+  <footer>
+    <details><summary>How to read the experiment</summary>
+      <p>This view replays the archived Franka launch and the first six test worlds at 30 Hz.
+        The Franka history includes paddle contact ending at frame 2. Forecasting starts from frame 3. The arenas show recorded planar
+        object states, with X pointing right and Y pointing up. Each grid cell spans 50 mm.</p>
+      <p>Frames 0–3 supply the initial RGB-D history. During history the three forecast views show measured poses.
+        The one-step and multi-step models then run without new observations. The feedback variant uses the
+        multi-step model and assimilates RGB-D measurements every three frames starting at frame 6.
+        Each displayed forecast is saved before that frame’s measurement can affect later predictions.</p>
+      <p>Colored paths span the last 0.6 seconds. White dashed outlines show the reference poses.
+        Crosses mark detected centers on camera frames. Disc orientation is visually indistinguishable.
+        The error at each frame is the average Euclidean center distance to PhysX for the selected objects.</p>
+      <p>Bars show the sum of normal impulses between distinct object pairs in the interval ending at each frame.
+        Each pair counts once. Wall and paddle contacts are excluded. The arrows beside Pair impulse jump to
+        new pair contacts above 0.001 N·s. Select a shape to inspect its errors and contacts.</p>
+      <p>Drag the chart or slider to seek. Use Space for playback, Left and Right to step, and Home or End to jump.</p>
+    </details>
+  </footer>
+</main>
+<script>
+"use strict";
+const cases = __VISUAL_CASES__;
+const $ = id => document.getElementById(id);
+const text = (id,s) => { $(id).textContent = s };
+const fmt = (v,n=1) => v.toFixed(n);
+const methods = [
+  ["prior","One-step","#b24c1b",[6,4]],
+  ["open_loop","Multi-step","#485da5",[2,3]],
+  ["corrected","Feedback","#006f5f",[]]
+];
+const colors = ["#ffd354","#ff7569","#65df9a","#c69afa"];
+const names = ["Yellow box","Red disc","Green square","Purple disc"];
+const pairs = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const boards = [...document.querySelectorAll(".board")];
+const keys = ["state",...methods.map(m=>m[0])];
+const hz=30, last=120, historyEnd=3;
+const camera = t => t<=historyEnd || t%3===0;
+let row, focus=-1, step=30, errors, contacts, onsets, activePairs;
+let playing=false, request, startedAt, startedFrame;
+
+function load() {
+  pause();
+  row = cases[+$("case").value];
+  $("objects").replaceChildren();
+  row.attrs.forEach(([box,hx,hy,m],i) => {
+    const b=document.createElement("button"), shape=document.createElement("span"), info=document.createElement("small");
+    shape.className="shape"; shape.style.background=colors[i];
+    b.className="item"; b.onclick=()=>choose(i);
+    const size=box ? fmt(hx*2000,0)+" × "+fmt(hy*2000,0) : "Ø "+fmt(hx*2000,0);
+    info.textContent=size+" mm  ·  "+fmt(m*1000,0)+" g";
+    b.append(shape,names[i],info); $("objects").append(b);
+  });
+  choose(-1);
+}
+
+function choose(i) {
+  focus = i===focus ? -1 : i;
+  const indices = focus<0 ? [0,1,2,3] : [focus];
+  document.querySelectorAll(".item").forEach((b,j)=>b.setAttribute("aria-pressed",j===focus));
+  $("clear").disabled=focus<0;
+  errors={};
+  $("metrics").replaceChildren();
+  for (const [key,name] of methods) {
+    const trace = row[key].map((frame,t) => {
+      if (t<=historyEnd) return null;
+      let sum=0;
+      for (const j of indices) {
+        const [x,y]=row.state[t][j];
+        sum+=Math.hypot(frame[j][0]-x,frame[j][1]-y);
+      }
+      return 1000*sum/indices.length;
+    });
+    errors[key]=trace;
+    const mean=trace.slice(4).reduce((a,b)=>a+b,0)/(last-historyEnd);
+    const tr=document.createElement("tr");
+    tr.className=key;
+    tr.innerHTML='<th><span class="series">'+name+'</span></th><td id="'+key+'Now"></td><td>'+fmt(mean)+'</td><td>'+fmt(trace[last])+'</td>';
+    $("metrics").append(tr);
+  }
+  activePairs=pairs.map((_,j)=>j).filter(j=>focus<0 || pairs[j].includes(focus));
+  contacts=[0,...row.contact.map(frame=>activePairs.reduce((sum,j)=>sum+frame[j],0))];
+  onsets=[];
+  row.contact.forEach((frame,t) => {
+    if (activePairs.some(j=>frame[j]>.001 && (!t || row.contact[t-1][j]<=.001))) onsets.push(t+1);
+  });
+  draw();
+}
+
+function readouts() {
+  const history=step<=historyEnd, update=!history && camera(step);
+  const seen=row.vision[step].filter(Boolean).length;
+  text("phase",history ? "RGB-D history" : update ? "Feedback frame" : "Forecast");
+  $("phase").className="badge"+(history ? " history" : update ? "" : " roll");
+  text("explain",history ? seen+"/4 detected · scoring starts at frame 4"
+    : update ? seen+"/4 detected · forecast scored before update" : "Between RGB-D observations");
+  for (const [key] of methods) {
+    text(key,history ? "Input" : fmt(errors[key][step])+" mm");
+    text(key+"Now",history ? "—" : fmt(errors[key][step]));
+  }
+  text("contact",step ? fmt(contacts[step],4)+" N·s" : "—");
+  const hits = activePairs.filter(j=>step && row.contact[step-1][j]>.001);
+  const next=onsets.find(t=>t>step);
+  text("pairs",hits.length ? hits.map(j=>pairs[j].map(k=>names[k].split(" ")[0]).join(" × ")).join("  ·  ")
+    : next ? "Next contact at frame "+next : "No later contact above threshold");
+  $("earlier").disabled=!onsets.some(t=>t<step);
+  $("later").disabled=!next;
+  if (focus<0) {
+    text("details","Select an object to isolate its error and pair impulses.");
+  } else {
+    const [,,,,mu,e]=row.attrs[focus], pose=row.vision[step][focus];
+    const measurement=!camera(step) ? "No camera sample" : pose ? "Coverage "+fmt(100*pose[3],0)+"%" : "Detection missing";
+    text("details","Friction "+fmt(mu,2)+"  ·  Restitution "+fmt(e,2)+"  ·  "+measurement);
+  }
+}
+
+function context(canvas) {
+  const {width:w,height:h}=canvas.getBoundingClientRect(), d=window.devicePixelRatio || 1;
+  if (canvas.width!==Math.round(w*d) || canvas.height!==Math.round(h*d)) {
+    canvas.width=Math.round(w*d); canvas.height=Math.round(h*d);
+  }
+  const c=canvas.getContext("2d");
+  c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,w,h);
+  return [c,w,h];
+}
+
+function line(c,x,y,u,v,color,width=1) {
+  c.beginPath(); c.moveTo(x,y); c.lineTo(u,v);
+  c.strokeStyle=color; c.lineWidth=width; c.stroke();
+}
+
+function pose(key,t,i) {
+  return key!=="state" && t<=historyEnd ? row.vision[t][i] : row[key][t][i];
+}
+
+function board(canvas,key) {
+  const [c,w,h]=context(canvas), scale=w/.56;
+  const X=x=>w/2+x*scale, Y=y=>h/2-y*scale;
+  c.save();
+  for (let i=-5;i<=5;i++) line(c,X(i*.05),0,X(i*.05),h,i?"#24434d":"#42616b");
+  for (let i=-2;i<=2;i++) line(c,0,Y(i*.05),w,Y(i*.05),i?"#24434d":"#42616b");
+  const indices=focus<0 ? [0,1,2,3] : [0,1,2,3].filter(i=>i!==focus).concat(focus);
+  if ($("trails").checked) {
+    c.lineCap="round";
+    for (const i of indices) for (let t=Math.max(1,step-17);t<=step;t++) {
+      const p=pose(key,t-1,i), q=pose(key,t,i);
+      if (!p || !q) continue;
+      c.globalAlpha=(focus<0 || focus===i ? .86 : .12)*(1-(step-t)/18);
+      line(c,X(p[0]),Y(p[1]),X(q[0]),Y(q[1]),colors[i],Math.max(1.4,w/150));
+    }
+  }
+  function shape([x,y,yaw],i,ghost) {
+    const [box,a,b]=row.attrs[i], u=a*scale,v=b*scale;
+    c.save(); c.translate(X(x),Y(y)); c.rotate(-yaw);
+    c.beginPath();
+    if (box) c.rect(-u,-v,2*u,2*v);
+    else c.arc(0,0,u,0,2*Math.PI);
+    if (ghost) {
+      c.globalAlpha=.86; c.setLineDash([3,4]); c.strokeStyle="white"; c.lineWidth=1.25; c.stroke();
+    } else {
+      c.globalAlpha=focus<0 || i===focus ? 1 : .23;
+      c.fillStyle=colors[i]; c.fill(); c.strokeStyle="#0a232c"; c.lineWidth=1; c.stroke();
+      if (box) {
+        line(c,-.57*u,0,.57*u,0,"#213536",Math.max(1.1,w/240));
+        if (a===b) line(c,0,-.57*v,0,.57*v,"#213536",Math.max(1.1,w/240));
+      }
+    }
+    c.restore();
+  }
+  if (key!=="state" && $("outlines").checked) {
+    for (const i of indices) if (focus<0 || focus===i) shape(row.state[step][i],i,true);
+  }
+  for (const i of indices) {
+    const p=pose(key,step,i);
+    if (p) shape(p,i,false);
+  }
+  if ($("observations").checked && camera(step)) {
+    c.globalAlpha=1;
+    for (const i of indices) {
+      const p=row.vision[step][i];
+      if (!p || (focus>=0 && focus!==i)) continue;
+      const x=X(p[0]), y=Y(p[1]), r=Math.max(2.2,w/105);
+      for (const [color,width] of [["#152f35",3],["white",1.3]]) {
+        line(c,x-r,y-r,x+r,y+r,color,width); line(c,x-r,y+r,x+r,y-r,color,width);
+      }
+    }
+  }
+  c.restore();
+}
+
+const left=60, right=15;
+function plot() {
+  const [c,w,h]=context($("plot")), zero=h-60, bottom=h-22;
+  const maxError=Math.max(1,...Object.values(errors).flat());
+  const unit=10**Math.floor(Math.log10(maxError/2));
+  const peak=unit*Math.ceil(maxError/unit);
+  const maxImpulse=Math.max(.001,...contacts);
+  const X=t=>left+(w-left-right)*t/last, Y=mm=>zero-(zero-13)*mm/peak;
+  c.save();
+  c.fillStyle="#e9ddbc"; c.fillRect(left,5,X(3.5)-left,bottom-5);
+  c.font="12px system-ui"; c.textAlign="right"; c.fillStyle="#526867";
+  for (const y of [0,peak/2,peak]) {
+    line(c,left,Y(y),w-right,Y(y),"#ced9d4");
+    c.fillText(+y.toFixed(1)+(y===peak?" mm":""),left-6,Y(y)+4);
+  }
+  for (let t=6;t<=last;t+=3) {
+    line(c,X(t),zero+3,X(t),zero+8,"#158d79",1.5);
+  }
+  for (const [key,,color,dash] of methods) {
+    c.beginPath(); c.setLineDash(dash);
+    for (let t=4;t<=last;t++) c.lineTo(X(t),Y(errors[key][t]));
+    c.strokeStyle=color; c.lineWidth=2.3; c.stroke();
+  }
+  c.setLineDash([]);
+  c.fillText(fmt(maxImpulse,3),left-6,bottom-17);
+  c.fillText("N·s",left-6,bottom-1);
+  line(c,left,bottom,w-right,bottom,"#bdcfc9");
+  for (let t=1;t<=last;t++) {
+    if (contacts[t]>0) line(c,X(t),bottom,X(t),bottom-26*contacts[t]/maxImpulse,"#405e67",Math.max(1,(w-left-right)/155));
+  }
+  c.textAlign="center";
+  for (let i=0;i<=4;i++) c.fillText(i+" s",X(i*hz),h-4);
+  line(c,X(step),3,X(step),bottom,"#162e33",1.2);
+  if (step>historyEnd) for (const [key,,color] of methods) {
+    c.beginPath(); c.arc(X(step),Y(errors[key][step]),4,0,2*Math.PI);
+    c.fillStyle=color; c.fill(); c.strokeStyle="white"; c.lineWidth=1.3; c.stroke();
+  }
+  c.restore();
+}
+
+function draw() {
+  $("timeline").value=step;
+  text("time",fmt(step/hz,2)+" s");
+  text("frame",String(step).padStart(3,"0")+" / 120");
+  $("previous").disabled=!step; $("next").disabled=step===last;
+  readouts();
+  boards.forEach((c,i)=>board(c,keys[i]));
+  plot();
+}
+
+function pause() {
+  playing=false; cancelAnimationFrame(request);
+  $("play").classList.remove("playing");
+  $("play").querySelector("span").textContent="Play";
+}
+function seek(value) {
+  pause(); step=Math.max(0,Math.min(last,Math.round(value))); draw();
+}
+function animate(time) {
+  const t=startedFrame+Math.floor(Math.max(0,time-startedAt)*hz*(+$("rate").value)/1000);
+  if (step!==t) { step=Math.min(last,t); draw() }
+  if (step===last) pause();
+  else request=requestAnimationFrame(animate);
+}
+function toggle() {
+  if (playing) return pause();
+  if (step===last) seek(0);
+  playing=true; $("play").classList.add("playing");
+  $("play").querySelector("span").textContent="Pause";
+  startedAt=performance.now(); startedFrame=step;
+  request=requestAnimationFrame(animate);
+}
+function seekPlot(e) {
+  const bounds=$("plot").getBoundingClientRect();
+  seek(last*(e.clientX-bounds.left-left)/(bounds.width-left-right));
+}
+$("plot").onpointerdown=e=>{ $("plot").setPointerCapture(e.pointerId); seekPlot(e) };
+$("plot").onpointermove=e=>{ if ($("plot").hasPointerCapture(e.pointerId)) seekPlot(e) };
+boards.forEach((canvas,k)=>{
+  function hit(e) {
+    const b=canvas.getBoundingClientRect(), x=.56*((e.clientX-b.left)/b.width-.5);
+    const y=.30*(.5-(e.clientY-b.top)/b.height);
+    for (let i=0;i<4;i++) {
+      const p=pose(keys[k],step,i);
+      if (!p) continue;
+      const [box,a,b]=row.attrs[i], dx=x-p[0], dy=y-p[1], c=Math.cos(p[2]),s=Math.sin(p[2]);
+      if (box ? Math.abs(dx*c+dy*s)<=a && Math.abs(dy*c-dx*s)<=b : dx*dx+dy*dy<=a*a) return i;
+    }
+    return -1;
+  }
+  canvas.onpointermove=e=>{ canvas.style.cursor=hit(e)<0 ? "default" : "pointer" };
+  canvas.onclick=e=>choose(hit(e));
+});
+$("reset").onclick=()=>seek(0);
+$("previous").onclick=()=>seek(step-1); $("next").onclick=()=>seek(step+1);
+$("earlier").onclick=()=>seek(onsets.filter(t=>t<step).at(-1));
+$("later").onclick=()=>seek(onsets.find(t=>t>step));
+$("clear").onclick=()=>choose(-1);
+$("play").onclick=toggle;
+$("rate").onchange=()=>{ startedAt=performance.now(); startedFrame=step };
+$("timeline").oninput=e=>seek(+e.target.value);
+for (const id of ["trails","outlines","observations"]) $(id).onchange=draw;
+document.addEventListener("keydown",e=>{
+  if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches("input,select,summary")) return;
+  if (e.code==="Space" && !e.target.matches("button")) { e.preventDefault(); toggle() }
+  const jumps={ArrowLeft:step-1,ArrowRight:step+1,Home:0,End:last};
+  if (Object.hasOwn(jumps,e.key)) { e.preventDefault(); seek(jumps[e.key]) }
+});
+document.addEventListener("visibilitychange",()=>{ if (document.hidden) pause() });
+window.addEventListener("resize",draw);
+cases.forEach((_,i)=>$("case").add(new Option(i ? "Test world 0"+(i-1) : "Franka launch",i)));
+$("case").onchange=load;
+load();
+</script>
+</body>
+</html>

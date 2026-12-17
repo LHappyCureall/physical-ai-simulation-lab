@@ -1,0 +1,87 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "physics_hz": 240,
+  "fps": 30,
+  "frames": 120,
+  "half_extent_m": [
+    0.28,
+    0.15
+  ],
+  "shapes": [
+    [
+      1.0,
+      0.036,
+      0.023
+    ],
+    [
+      0.0,
+      0.029,
+      0.029
+    ],
+    [
+      1.0,
+      0.028,
+      0.028
+    ],
+    [
+      0.0,
+      0.025,
+      0.025
+    ]
+  ],
+  "materials": [
+    [
+      0.12,
+      0.06,
+      0.92
+    ],
+    [
+      0.18,
+      0.23,
+      0.72
+    ],
+    [
+      0.24,
+      0.4,
+      0.48
+    ]
+  ],
+  "damping": 0.08,
+  "gravity": 0.0,
+  "wall_friction": 0.1,
+  "wall_restitution": 0.8,
+  "combine": "average",
+  "bounce_threshold_mps": 0.03,
+  "solver": "TGS",
+  "iterations": [
+    16,
+    4
+  ],
+  "batch_size": 64,
+  "smoke": false,
+  "state": [
+    "x",
+    "y",
+    "vx",
+    "vy",
+    "yaw_rad",
+    "omega_rad_s"
+  ],
+  "attrs": [
+    "box",
+    "hx",
+    "hy",
+    "mass",
+    "friction",
+    "restitution"
+  ],
+  "contact": "Sum of pair normal impulse magnitudes in N s per interval, excluding walls",
+  "files": {
+    "confirm.npz": {
+      "seed": 2026121853,
+      "rows": 128,
+      "bodies": 4,
+      "sha256": "52d0ae2dd5a4dd46624944f3eba1c8eb9544d6aa12fbc844477af504c49d00ec"
+    }
+  }
+}

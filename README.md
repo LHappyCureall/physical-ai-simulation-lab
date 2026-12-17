@@ -2,13 +2,32 @@
 
 **What can a robot learn from one push, and how long can it predict what happens next?**
 
+## V5–V6 · Predicting the next collision from RGB-D
+
+[Franka video · 11.5 s](reference/visual/franka/demo.mp4) · [Collision replay](reference/visual/replay.html) · [Study and reproduction](docs/VISUAL.md) · [中文说明](docs/README.zh-CN.md)
+
+[![Franka starting a chain of impacts between four sliders in Isaac Sim](reference/visual/franka/demo.png)](reference/visual/franka/demo.mp4)
+
+A camera tracks a rectangle, a square and two discs on a planar air table. Four models trained for a combined **146,000 updates** across dynamics, visual motion estimation, multi-step prediction and material identification. We froze the forecast methods before generating a fresh set of 128 scenes. Of these, 114 had a chain of impacts.
+
+| Mean centre error after a chain | Baseline | Improved prediction |
+|---|---:|---:|
+| Four initial RGB-D frames, then up to 3.9 s without updates | Single-step model 123.03 mm | 16-trajectory median 109.95 mm |
+| New RGB-D every 100 ms, scored before each correction | Damped free flight 1.86 mm | Learned contacts with known materials 1.04 mm |
+
+The 10 Hz results cover one to three frames ahead. Long forecasts still drift. The median helped on average but lost to the single-step model on the one recorded Franka launch. The motion classifier identified 80.47% of materials in the fresh set and only one of four on that launch.
+
+[Comparison plot](reference/visual/results.png) · [Frozen model evaluation](reference/visual/confirm/comparison.json) · [Model code](visual_lab/)
+
+## V2–V3 · Closing the loop through contact
+
 [Franka video · 10 s](reference/franka/demo.mp4) · [Contact inspector](reference/franka/inspect.html) · [Multi-object replay](reference/world/replay.html) · [中文说明](docs/README.zh-CN.md)
 
 [![Franka Panda pushing a slider in Isaac Sim with overhead RGB-D, identification and measured contact force](reference/franka/demo.png)](reference/franka/demo.mp4)
 
 A Franka Panda locates a slider, probes it with a paddle, estimates mass and sliding friction, then chooses up to two more pushes. On **12 new test sliders**, the adaptive controller reached the target **12 times**, compared with **4** for a fixed-parameter controller. Both used the same visual feedback, probe and action budget. The video shows a separate demonstration recorded in Isaac Sim.
 
-## V2–V3 · Closing the loop through contact
+### Control experiment
 
 The camera sees colour and depth. A PhysX sensor measures the normal force between the hand and slider. The agent fits a friction model to motion and impulse. A response model learned from 168 calibration strokes selects a speed. The arm follows joint targets. The object stays where it lands after every push.
 
@@ -46,7 +65,7 @@ The first study isolates the inverse problem with a known force pulse, noisy dis
 
 ## Verify without a simulator
 
-Download a linked HTML file and open it locally to inspect recordings. For a full audit, clone the repository and run the following from its root with Python 3.12. The four simulation stages use separate datasets and scoring rules.
+Download a linked HTML file and open it locally to inspect recordings. For a full audit, clone the repository and run the following from its root with Python 3.12. Each study has its own dataset and scoring rules.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -56,6 +75,7 @@ python -m probe_push.franka_verify reference/franka/initial
 python -m probe_push.franka_verify reference/franka
 python -m probe_push.franka_verify reference/franka/confirm
 python -m world_lab.audit reference/world
+python -m visual_lab.audit reference/visual
 ```
 
 On Windows, `.\run.ps1 -Mode Verify` groups these checks. PyTorch is optional for auditing recorded data. Install [training dependencies](requirements-world.txt) to include the graph tests and regenerate model predictions. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.
