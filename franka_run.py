@@ -8,13 +8,13 @@ import traceback
 parser = argparse.ArgumentParser()
 parser.add_argument("job", choices=("smoke", "calibrate", "pilot", "test", "confirm", "demo"))
 parser.add_argument("--out", required=True, type=Path)
-parser.add_argument("--calibration", type=Path, help="Optional response sweep CSV for pilot, test or demo")
+parser.add_argument("--calibration", type=Path, help="Optional response sweep CSV for pilot, test, confirm or demo")
 parser.add_argument("--renders", type=int, choices=range(3, 9), default=5,
                     help="Render passes per frozen physics observation (original test used 3)")
 args = parser.parse_args()
 if args.calibration:
     if args.job in ("smoke", "calibrate"):
-        parser.error("Only pilot, test and demo consume a calibration file")
+        parser.error("Only pilot, test, confirm and demo consume a calibration file")
     args.calibration = args.calibration.resolve(strict=True)
 out = args.out.resolve()
 out.mkdir(parents=True, exist_ok=False)

@@ -1,0 +1,79 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "physics_hz": 240,
+  "fps": 30,
+  "frames": 180,
+  "half_width_m": 0.6,
+  "restitution": 0.8,
+  "gravity": 0.0,
+  "friction": 0.0,
+  "damping": 0.0,
+  "batch_size": 64,
+  "scale": 1.0,
+  "smoke": false,
+  "state": [
+    "x",
+    "y",
+    "vx",
+    "vy"
+  ],
+  "attrs": [
+    "mass",
+    "radius"
+  ],
+  "action": [
+    "Jx",
+    "Jy"
+  ],
+  "files": {
+    "train_2.npz": {
+      "seed": 2026121802,
+      "rows": 256,
+      "bodies": 2,
+      "sha256": "6bfa591f69411da94d3fa8bc5f8af0fc46a738bd7ffacaa69d5c1fe4bee4cacd"
+    },
+    "train_3.npz": {
+      "seed": 2026121803,
+      "rows": 256,
+      "bodies": 3,
+      "sha256": "1613fa113aab2fe134b61d6dd9b0eb790ced5e3a2e0e01a9defdd24ad4e1b849"
+    },
+    "train_4.npz": {
+      "seed": 2026121804,
+      "rows": 256,
+      "bodies": 4,
+      "sha256": "a3a033a8865349d92606f86e74a72dfcb902f0d07c62603c72858b3762088192"
+    },
+    "val_3.npz": {
+      "seed": 2026121813,
+      "rows": 48,
+      "bodies": 3,
+      "sha256": "fbb49ff5490f649358987e308dfffb83673b8097c1b7ac33601b351a5a95036e"
+    },
+    "val_4.npz": {
+      "seed": 2026121814,
+      "rows": 48,
+      "bodies": 4,
+      "sha256": "753613c2e64179172790850f0c33a2107d334e6cc244a22990c7f1eb0cdfb475"
+    },
+    "test_4.npz": {
+      "seed": 2026121824,
+      "rows": 64,
+      "bodies": 4,
+      "sha256": "f5ad24fb7b11d1355d9ac7604dcbfcf8f173300a9989f5f8063f7cccad688ce0"
+    },
+    "test_6.npz": {
+      "seed": 2026121826,
+      "rows": 64,
+      "bodies": 6,
+      "sha256": "036dc997b388bfe8f4bd739fa954cf20c5146f6a5f7ddb12d9060cc8a0701e18"
+    },
+    "test_8.npz": {
+      "seed": 2026121828,
+      "rows": 64,
+      "bodies": 8,
+      "sha256": "35a6f5d1dea8381a228535a1458e34e0f7c23baa30a4059f9159d7abecdd40c9"
+    }
+  },
+  "bounce_threshold_mps": null
+}

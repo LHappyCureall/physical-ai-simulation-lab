@@ -1,0 +1,55 @@
+{
+  "job": "test",
+  "pairs": 12,
+  "episodes": 24,
+  "calibration_rows": 168,
+  "prior": {
+    "successes": 4,
+    "x_mae_mm": 14.171493351459509,
+    "xy_mae_mm": 14.217585441424744,
+    "max_rest_mps": 1.6621062396080103e-05,
+    "strokes": 32,
+    "mean_strokes": 2.6666666666666665
+  },
+  "adaptive": {
+    "successes": 1,
+    "x_mae_mm": 20.265524089336406,
+    "xy_mae_mm": 20.299027582208783,
+    "max_rest_mps": 1.6763234204725985e-05,
+    "strokes": 28,
+    "mean_strokes": 2.3333333333333335
+  },
+  "paired": {
+    "adaptive_only": 1,
+    "prior_only": 4,
+    "both": 0,
+    "neither": 7
+  },
+  "fit": {
+    "count": 11,
+    "rejected": 1,
+    "mass_mape_pct": 21.96600415269226,
+    "mu_mape_pct": 24.565103568767128,
+    "rmse_mm": 1.2776930427522912
+  },
+  "vision": {
+    "frames": 1544,
+    "visible": 1544,
+    "x_mae_mm": 2.026735994838492,
+    "x_max_mm": 37.97362476587296,
+    "probe_x_mae_mm": 1.0615421452870093,
+    "push_x_mae_mm": 5.393691283971572,
+    "endpoint_x_mae_mm": 0.2824073955416691,
+    "endpoint_x_max_mm": 0.6189306080340851,
+    "xy_mae_mm": 2.144833798705491,
+    "xy_max_mm": 37.975964018170274,
+    "xy_p95_mm": 7.235892008609163
+  },
+  "contact": {
+    "strokes": 60,
+    "contacts": 60,
+    "min_impulse_Ns": 0.07508175924109915,
+    "max_force_N": 42.88224813110068,
+    "max_approach_N": 0.0
+  }
+}

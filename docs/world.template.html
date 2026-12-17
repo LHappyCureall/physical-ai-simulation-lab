@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-object rollouts · Physical AI Simulation Lab</title>
+<style>
+:root {
+  --paper:#f8f8f3; --ink:#163034; --muted:#526867; --line:#c9d6d2; --soft:#e5ece7;
+  --model:#006d61; --base:#b54b1a; --court:#122d37; --mono:Consolas,"SFMono-Regular",monospace;
+}
+* { box-sizing:border-box }
+body { margin:0; font:15px/1.38 "Segoe UI",system-ui,sans-serif; color:var(--ink);
+  background:var(--paper); font-variant-numeric:tabular-nums }
+main { max-width:1212px; margin:auto; padding:22px 26px 26px }
+header,.row,.controls,.panelHead,.readout,.transport,.buttons,.switches,.key,.clock { display:flex; align-items:center }
+header,.row,.panelHead,.readout { justify-content:space-between }
+header { padding-bottom:17px; border-bottom:1px solid var(--ink); gap:14px; flex-wrap:wrap }
+.title { display:flex; align-items:center; gap:14px }
+.title svg { flex:none }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(26px,3.1vw,37px); font-weight:650; letter-spacing:-.05em; line-height:1.08 }
+h2 { font-size:19px; font-weight:650; letter-spacing:-.025em }
+.overline { display:block; font:600 11px/1.3 var(--mono); text-transform:uppercase; color:var(--muted);
+  letter-spacing:.07em; margin-bottom:5px }
+.controls { gap:20px }
+button,select,input { font:inherit; cursor:pointer; accent-color:var(--model); color:inherit }
+button,select { border:1px solid #adbfbb; border-radius:6px; min-height:35px; padding:4px 10px;
+  font-weight:600; font-size:14px; background:transparent }
+button:hover:not(:disabled),select:hover { background:var(--soft) }
+button:disabled { opacity:.4; cursor:default }
+:focus-visible { outline:3px solid #de652e; outline-offset:3px }
+.buttons { background:var(--soft); padding:3px; border-radius:7px }
+.buttons button { border:0; min-height:29px; min-width:34px; padding:2px 8px; border-radius:5px }
+.buttons button:hover:not(:disabled) { background:#c9d8d1 }
+.buttons button[aria-pressed=true],.buttons button[aria-pressed=true]:hover { background:var(--ink); color:white }
+.boards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin:16px 0 12px }
+.panelHead { gap:4px }
+.panelHead output { font:600 18px/1.2 var(--mono); letter-spacing:-.035em }
+.panelHead .tag { font-size:12px; font-weight:600; color:var(--muted); background:var(--soft); padding:3px 8px; border-radius:4px }
+.model { color:var(--model) }
+.base { color:var(--base) }
+.boards p,.readout,.row,.switches,footer { font-size:13px; color:var(--muted) }
+.boards p { margin:1px 0 9px }
+canvas { display:block; width:100%; touch-action:manipulation }
+.court { background:var(--court); border-radius:6px; aspect-ratio:1/1 }
+.readout { margin-top:8px; gap:5px; flex-wrap:wrap }
+.readout output { font-weight:650; color:var(--ink) }
+.transport { gap:12px; padding:12px 0; border-block:1px solid var(--line) }
+.transport button { display:grid; place-items:center; padding:0; min-width:35px }
+.transport svg { width:17px; height:17px; fill:currentColor }
+#play { background:var(--model); border-color:var(--model); color:white; display:flex; gap:6px; min-width:92px;
+  align-items:center; justify-content:center }
+#play:hover { background:#005b51 }
+#play.playing .start,#play:not(.playing) .pause { display:none }
+#timeline { flex:auto; margin:0 5px; min-width:70px; height:26px }
+.clock { font-family:var(--mono); font-size:14px; white-space:nowrap; gap:14px }
+#time { font-weight:bold; font-size:16px }
+#frame { color:var(--muted) }
+.row { gap:10px; flex-wrap:wrap; margin:15px 0 6px }
+.row h2 { color:var(--ink); font-size:17px }
+.switches { gap:18px }
+.switches label { cursor:pointer }
+.switches input { vertical-align:-2px; margin:0 6px 0 0 }
+.event { color:#a9620b; margin-left:3px; font-size:10px }
+.analysis { display:grid; grid-template-columns:minmax(0,1fr) 324px; gap:28px; align-items:center }
+#trace { height:132px; touch-action:none; cursor:crosshair }
+table { border-collapse:collapse; font-size:14px; width:100%; text-align:right }
+th,td { padding:8px 0 8px 8px; border-bottom:1px solid var(--line); white-space:nowrap }
+th { font-weight:600 }
+th:first-child { text-align:left; padding-left:0 }
+thead { color:var(--muted); font-size:12px }
+.key { gap:7px }
+.key:before { content:""; width:18px; border-top:3px solid }
+.base .key:before { border-top-style:dashed }
+footer { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); line-height:1.55 }
+footer b { color:var(--ink) }
+details { margin-top:6px }
+summary { color:var(--model); font-weight:600; cursor:pointer; width:fit-content }
+details p { max-width:104ch; margin-top:6px }
+@media(max-height:810px) and (min-width:970px) {
+  main { max-width:1110px; padding-top:14px }
+  header { padding-bottom:12px }
+  .boards { margin-block:11px }
+  #trace { height:114px }
+}
+@media(max-width:960px) {
+  main { padding:15px }
+  .boards { gap:14px }
+  .controls { gap:12px }
+  .panelHead output { font-size:15px }
+  h2 { font-size:16px }
+  .readout { font-size:12px; gap:2px }
+  .transport { gap:7px }
+  .clock { flex-direction:column; gap:0; font-size:12px }
+  .analysis { gap:14px; grid-template-columns:minmax(0,1fr) 280px }
+}
+@media(max-width:760px) {
+  .title svg { width:40px; height:40px }
+  header { gap:14px }
+  .controls { width:100%; justify-content:space-between }
+  .panelHead { flex-direction:column; align-items:flex-start }
+  .panelHead .tag { padding:0; font-size:13px; line-height:18px; background:transparent }
+  .boards p { display:none }
+  .court { margin-top:7px }
+  .readout { flex-direction:column; align-items:flex-start }
+  .analysis { grid-template-columns:1fr; gap:0 }
+  .transport { flex-wrap:wrap }
+  #timeline { order:-1; flex-basis:100% }
+  .clock { margin-left:auto }
+  .row { margin:12px 0 }
+  .switches { flex-wrap:wrap; gap:5px 14px }
+}
+@media(max-width:540px) {
+  main { padding-inline:12px }
+  select { padding:3px 5px }
+  .boards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; margin:12px 0 }
+  .boards article:first-child { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr;
+    gap:5px 12px; align-items:center }
+  .boards article:first-child .panelHead { align-self:end }
+  .boards article:first-child .readout { align-self:start }
+  .boards article:first-child canvas { margin-top:0; grid-row:1/3; grid-column:1 }
+  .panelHead { flex-direction:row; flex-wrap:wrap; align-items:baseline }
+  .panelHead h2 { font-size:15px }
+  .panelHead output { font-size:14px }
+  .panelHead .tag { width:100% }
+  .boards article:not(:first-child) .panelHead { flex-direction:column; gap:0 }
+  .transport { gap:6px }
+  #play { min-width:76px; gap:4px }
+}
+@media(max-width:355px) {
+  .controls { gap:5px }
+  .buttons button { min-width:28px }
+  .transport button { min-width:31px }
+  .transport { gap:4px }
+  .switches { gap:6px; font-size:12px }
+  .clock { font-size:11px }
+  #time { font-size:14px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M9 33L19 10 39 29Z" fill="none" stroke="#62827e" stroke-width="2"/>
+        <circle cx="9" cy="33" r="8" fill="#006d61"/><circle cx="19" cy="10" r="6" fill="#b54b1a"/>
+        <circle cx="38" cy="29" r="9" fill="#163034"/>
+      </svg>
+      <div><span class="overline">Physical AI Simulation Lab &nbsp;/&nbsp; V4</span><h1>Multi-object rollouts</h1></div>
+    </div>
+    <div class="controls">
+      <div><span class="overline" id="objectsLabel">Objects</span>
+        <div class="buttons" role="group" aria-labelledby="objectsLabel">
+          <button value="4">4</button><button value="6">6</button><button value="8">8</button>
+        </div>
+      </div>
+      <label><span class="overline">Test case</span><select id="sample"></select></label>
+      <label><span class="overline">Focus</span><select id="focus"></select></label>
+    </div>
+  </header>
+  <section class="boards" aria-label="Synchronized top views">
+    <article>
+      <div class="panelHead"><h2>PhysX</h2><span class="tag">Reference</span></div>
+      <p>Frictionless arena · 1.2 × 1.2 m</p>
+      <canvas class="court" aria-label="Recorded PhysX positions"></canvas>
+      <div class="readout"><span>Speed <output id="speed"></output></span><span>Impulse <output id="force"></output></span></div>
+    </article>
+    <article>
+      <div class="panelHead"><h2>Graph model</h2><output class="model" id="graphError" aria-label="Graph position error"></output></div>
+      <p>Learned pairwise impulses</p>
+      <canvas class="court" aria-label="Learned model predictions"></canvas>
+      <div class="readout"><span>Δp MAE <output id="graphP"></output></span><span>Δv MAE <output id="graphV"></output></span></div>
+    </article>
+    <article>
+      <div class="panelHead"><h2>Independent</h2><output class="base" id="baseError" aria-label="Independent position error"></output></div>
+      <p>Wall response and external impulses only</p>
+      <canvas class="court" aria-label="Predictions without object interactions"></canvas>
+      <div class="readout"><span>Δp MAE <output id="baseP"></output></span><span>Δv MAE <output id="baseV"></output></span></div>
+    </article>
+  </section>
+  <div class="transport" role="group" aria-label="Playback">
+    <button id="restart" aria-label="Return to start" title="Return to start (Home)">
+      <svg viewBox="0 0 24 24"><path d="M3 5v6h6L6.6 8.6a7 7 0 1 1-1 6H3.5a9 9 0 1 0 1.7-7.4Z"/></svg>
+    </button>
+    <button id="back" aria-label="Previous frame" title="Previous frame (Left)">
+      <svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zM19 5 8 12l11 7z"/></svg>
+    </button>
+    <button id="play" title="Play or pause (Space)">
+      <svg viewBox="0 0 24 24"><path class="start" d="M6 3v18l15-9z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      <span>Play</span>
+    </button>
+    <button id="next" aria-label="Next frame" title="Next frame (Right)">
+      <svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg>
+    </button>
+    <input type="range" id="timeline" min="0" max="180" value="90" aria-label="Rollout step">
+    <div class="clock"><output id="time"></output><output id="frame"></output></div>
+    <select id="rate" aria-label="Playback rate">
+      <option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+  </div>
+  <div class="row">
+    <h2>Position error <span style="font-weight:400">(mm)</span></h2>
+    <div class="switches">
+      <label><input id="trails" type="checkbox" checked>Trails</label>
+      <label><input id="ghosts" type="checkbox" checked>PhysX outlines</label>
+      <label><input id="impulses" type="checkbox" checked>Impulses<span class="event" aria-hidden="true">▼</span></label>
+    </div>
+  </div>
+  <section class="analysis" aria-label="Prediction accuracy">
+    <canvas id="trace" aria-label="Position error over six seconds. Drag to seek, or use the playback slider."></canvas>
+    <table aria-label="Position errors in millimetres">
+      <thead><tr><th>Full rollout</th><th title="Average displacement error (ADE)">Mean</th>
+        <th title="Final displacement error (FDE)">At 6 s</th></tr></thead>
+      <tbody>
+        <tr class="model"><th><span class="key">Graph model</span></th><td id="graphMean"></td><td id="graphEnd"></td></tr>
+        <tr class="base"><th><span class="key">Independent</span></th><td id="baseMean"></td><td id="baseEnd"></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <footer>
+    <div id="selection"></div>
+    <details><summary>How to read this replay</summary>
+      <p>Both predictions start from the same state and receive the same external impulses at 30 Hz.
+        The graph model predicts interactions between objects. Independent objects can pass through each other.
+        Each object count includes the first four archived test cases, numbered from zero.</p>
+      <p>Each grid cell spans 0.2 m. X points right and Y points up. Sphere radii are drawn to scale.
+        Trails cover the last 0.6 s. White dashed rings mark reference positions.
+        Gold arrows show the direction of external impulses in the latest step. Their length is fixed.
+        Select a gold triangle above the graph to inspect the first frame after that impulse.
+        Speed is the mean PhysX speed and impulse is the sum of input magnitudes over the focused objects.</p>
+      <p>Position error is the mean Euclidean distance from the PhysX centers at the selected time.
+        The table averages the 180 predicted frames and reports the final frame separately.
+        Δp and Δv compare each model’s frame-to-frame changes with the recorded changes.
+        MAE averages absolute component errors over X, Y and the focused objects.</p>
+      <p>Drag the chart or the slider to seek. Use Space for playback, Left and Right for a single step,
+        and Home or End to jump to either boundary.</p>
+    </details>
+  </footer>
+</main>
+<script>
+"use strict";
+const archive = __WORLD_REPLAY__;
+const $ = id => document.getElementById(id);
+const courts = [...document.querySelectorAll(".court")];
+const counts = [...document.querySelectorAll(".buttons button")];
+const models = [["predicted","graph","#006d61"],["baseline","base","#b54b1a"]];
+const colors = ["#6aecd2","#ffc479","#a5b1ff","#ff91b1","#78d6ff","#cfeb77","#dda5fc","#ff9c7f"];
+const Hz = 30, last = 180, size = 1.2;
+const fmt = (n, digits=1) => n.toFixed(digits);
+const label = (id, text) => { $(id).textContent = text };
+let count = 6, step = +$("timeline").value, sample, selected, errors, events;
+let playing = false, request, startedAt, startedStep;
+
+function load(n) {
+  pause();
+  if (n !== count || !sample) {
+    const previous = +$("sample").value || 0;
+    count = n;
+    counts.forEach(b => b.setAttribute("aria-pressed", +b.value === count));
+    $("sample").replaceChildren(...archive[n].map((_,i) => new Option("Case 0"+i,i)));
+    $("sample").value = previous;
+    $("focus").replaceChildren(new Option("All objects",-1));
+    for (let i=0; i<n; i++) $("focus").add(new Option("Object "+(i+1),i));
+  }
+  sample = archive[n][+$("sample").value];
+  focusObjects();
+}
+
+function focusObjects() {
+  const id = +$("focus").value;
+  selected = id < 0 ? sample.attrs.map((_,i) => i) : [id];
+  events = sample.action.flatMap((action,t) =>
+    selected.some(i => Math.hypot(...action[i]) > 0) ? [t+1] : []);
+  label("selection", id < 0
+    ? "Select a sphere in any view to inspect its mass, radius and individual prediction errors."
+    : "Object "+(id+1)+"  ·  "+fmt(sample.attrs[id][0]*1000)+" g  ·  radius "+fmt(sample.attrs[id][1]*1000)+
+      " mm. Select it again to restore the group view.");
+  errors = {};
+  for (const [name,key] of models) {
+    const trace = sample[name].map((state,t) => {
+      let distance = 0;
+      for (const i of selected) {
+        const [x,y] = sample.state[t][i];
+        distance += Math.hypot(state[i][0]-x, state[i][1]-y);
+      }
+      return distance*1000/selected.length;
+    });
+    errors[key] = trace;
+    label(key+"Mean",fmt(trace.slice(1).reduce((a,b) => a+b,0)/last)+" mm");
+    label(key+"End",fmt(trace[last])+" mm");
+  }
+  draw();
+}
+
+function readouts() {
+  let speed = 0, impulse = 0;
+  for (const i of selected) {
+    const [,,vx,vy] = sample.state[step][i];
+    speed += Math.hypot(vx,vy);
+    if (step) impulse += Math.hypot(...sample.action[step-1][i]);
+  }
+  label("speed",fmt(speed/selected.length,2)+" m/s");
+  label("force",step ? fmt(impulse,3)+" N·s" : "—");
+  for (const [name,key] of models) {
+    label(key+"Error",fmt(errors[key][step])+" mm");
+    for (const [suffix,unit,k] of [["P"," mm",0],["V"," mm/s",2]]) {
+      let sum = 0;
+      if (step) {
+        const delta = (s,i,j) => s[step][i][j]-s[step-1][i][j];
+        for (const i of selected) {
+          for (let j=k; j<k+2; j++) {
+            sum += Math.abs(delta(sample[name],i,j)-delta(sample.state,i,j));
+          }
+        }
+      }
+      label(key+suffix,step ? fmt(sum*1000/(2*selected.length))+unit : "—");
+    }
+  }
+}
+
+function context(canvas) {
+  const {width:w,height:h} = canvas.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  if (canvas.width !== Math.round(w*d) || canvas.height !== Math.round(h*d)) {
+    canvas.width = Math.round(w*d);
+    canvas.height = Math.round(h*d);
+  }
+  const c = canvas.getContext("2d");
+  c.setTransform(d,0,0,d,0,0);
+  c.clearRect(0,0,w,h);
+  return [c,w,h];
+}
+
+function line(c,x,y,u,v,color,width=1) {
+  c.beginPath(); c.moveTo(x,y); c.lineTo(u,v);
+  c.strokeStyle = color; c.lineWidth = width; c.stroke();
+}
+
+function court(canvas,states) {
+  const [c,w] = context(canvas), scale = w/size;
+  const X = x => w/2+x*scale, Y = y => w/2-y*scale;
+  const disk = ([x,y],i) => { c.beginPath(); c.arc(X(x),Y(y),sample.attrs[i][1]*scale,0,2*Math.PI) };
+  c.save();
+  for (let i=1; i<6; i++) {
+    const p = i*w/6, color = i === 3 ? "#43616a" : "#27454f";
+    line(c,p,0,p,w,color); line(c,0,p,w,p,color);
+  }
+  c.strokeStyle = "#45606b"; c.strokeRect(.5,.5,w-1,w-1);
+  if ($("trails").checked) {
+    c.lineCap = "round";
+    for (let i=0; i<count; i++) {
+      for (let t=Math.max(1,step-17); t<=step; t++) {
+        const [x,y] = states[t-1][i], [u,v] = states[t][i];
+        c.globalAlpha = (selected.includes(i) ? .72 : .12)*(1-(step-t)/18);
+        line(c,X(x),Y(y),X(u),Y(v),colors[i],Math.max(1.5,w/120));
+      }
+    }
+  }
+  if (states !== sample.state && $("ghosts").checked) {
+    c.globalAlpha = .72;
+    c.setLineDash([3,4]);
+    for (const i of selected) {
+      disk(sample.state[step][i],i); c.lineWidth = 1.2; c.strokeStyle = "white"; c.stroke();
+    }
+  }
+  c.setLineDash([]);
+  c.textAlign = "center"; c.textBaseline = "middle";
+  const drawOrder = selected.length === 1
+    ? sample.attrs.map((_,i) => i).filter(i => i !== selected[0]).concat(selected) : selected;
+  for (const i of drawOrder) {
+    const [x,y] = states[step][i], r = sample.attrs[i][1]*scale;
+    c.globalAlpha = selected.includes(i) ? 1 : .25;
+    disk(states[step][i],i);
+    c.fillStyle = colors[i]; c.fill();
+    c.strokeStyle = "#132b32"; c.lineWidth = 1; c.stroke();
+    if (r >= 5) {
+      c.fillStyle = "#102731"; c.font = "bold "+Math.min(r*1.2,14)+"px system-ui";
+      c.fillText(i+1,X(x),Y(y));
+    }
+  }
+  if (step && $("impulses").checked) {
+    for (const i of selected) {
+      const [u,v] = sample.action[step-1][i];
+      if (Math.hypot(u,v) === 0) continue;
+      const [x,y] = states[step-1][i], L = Math.max(15,w*.10);
+      c.save(); c.globalAlpha = 1;
+      c.translate(X(x),Y(y)); c.rotate(Math.atan2(-v,u));
+      line(c,Math.min(7,L*.3),0,L,0,"#ffe080",2.4);
+      line(c,L-6,-5,L,0,"#ffe080",2.4); line(c,L-6,5,L,0,"#ffe080",2.4);
+      c.restore();
+    }
+  }
+  c.restore();
+}
+
+const left = 41, right = 16;
+function chart() {
+  const [c,w,h] = context($("trace"));
+  const peak = Math.max(1,...errors.graph,...errors.base);
+  const unit = 10**Math.floor(Math.log10(peak/3));
+  const tick = [1,2,2.5,5,10].find(k => k*unit*3 >= peak)*unit;
+  const X = t => left+(w-left-right)*t/last;
+  const Y = e => h-23-(h-35)*e/(3*tick);
+  c.save(); c.font = "12px system-ui"; c.fillStyle = "#526867"; c.textAlign = "right";
+  for (let i=0; i<=3; i++) {
+    line(c,left,Y(i*tick),w-right,Y(i*tick),"#cdd9d5");
+    c.fillText(+(i*tick).toFixed(2),left-7,Y(i*tick)+4);
+  }
+  c.textAlign = "center";
+  for (let i=0; i<=6; i++) c.fillText(i+" s",X(i*Hz),h-4);
+  for (const [,key,color] of models) {
+    const trace = errors[key];
+    c.beginPath();
+    c.setLineDash(key === "base" ? [6,4] : []);
+    trace.forEach((v,i) => c.lineTo(X(i),Y(v)));
+    c.lineWidth = 2.4; c.strokeStyle = color; c.stroke();
+  }
+  c.setLineDash([]);
+  line(c,X(step),4,X(step),Y(0),"#163034",1.2);
+  if ($("impulses").checked) {
+    c.fillStyle = "#a9620b";
+    for (const t of events) {
+      c.beginPath(); c.moveTo(X(t)-5,0); c.lineTo(X(t)+5,0); c.lineTo(X(t),8); c.fill();
+    }
+  }
+  for (const [,key,color] of models) {
+    c.beginPath(); c.arc(X(step),Y(errors[key][step]),4,0,2*Math.PI);
+    c.fillStyle = color; c.fill(); c.lineWidth = 1.5; c.strokeStyle = "#fff"; c.stroke();
+  }
+  c.restore();
+}
+
+function draw() {
+  $("timeline").value = step;
+  $("back").disabled = step === 0;
+  $("next").disabled = step === last;
+  label("time",fmt(step/Hz,2)+" s");
+  label("frame",String(step).padStart(3,"0")+" / "+last);
+  readouts();
+  courts.forEach((canvas,k) => court(canvas,sample[["state","predicted","baseline"][k]]));
+  chart();
+}
+
+function pause() {
+  playing = false; cancelAnimationFrame(request);
+  $("play").classList.remove("playing");
+  $("play").querySelector("span").textContent = "Play";
+}
+
+function seek(t) {
+  pause();
+  step = Math.min(last,Math.max(0,Math.round(t)));
+  draw();
+}
+
+function animate(now) {
+  const target = Math.min(last, startedStep+Math.floor(Math.max(0,now-startedAt)*Hz*(+$("rate").value)/1000));
+  if (target !== step) { step = target; draw() }
+  if (step === last) pause();
+  else request = requestAnimationFrame(animate);
+}
+
+function toggle() {
+  if (playing) return pause();
+  if (step === last) seek(0);
+  playing = true;
+  $("play").classList.add("playing");
+  $("play").querySelector("span").textContent = "Pause";
+  startedAt = performance.now(); startedStep = step;
+  request = requestAnimationFrame(animate);
+}
+
+function seekChart(e) {
+  const bounds = $("trace").getBoundingClientRect();
+  const x = e.clientX-bounds.left-left, dx = (bounds.width-left-right)/last;
+  if ($("impulses").checked && e.clientY-bounds.top < 14) {
+    const event = events.find(t => Math.abs(x-t*dx) <= 8);
+    if (event !== undefined) return seek(event);
+  }
+  seek(x/dx);
+}
+$("trace").onpointerdown = e => { $("trace").setPointerCapture(e.pointerId); seekChart(e) };
+$("trace").onpointermove = e => { if ($("trace").hasPointerCapture(e.pointerId)) seekChart(e) };
+$("timeline").oninput = e => seek(+e.target.value);
+$("restart").onclick = () => seek(0);
+$("back").onclick = () => seek(step-1);
+$("next").onclick = () => seek(step+1);
+$("play").onclick = toggle;
+$("rate").onchange = () => { startedAt = performance.now(); startedStep = step };
+counts.forEach(b => b.onclick = () => load(+b.value));
+$("sample").onchange = () => load(count);
+$("focus").onchange = focusObjects;
+for (const id of ["trails","ghosts","impulses"]) $(id).onchange = draw;
+courts.forEach((canvas,k) => {
+  function hit(e) {
+    const b = canvas.getBoundingClientRect();
+    const x = ((e.clientX-b.left)/b.width-.5)*size;
+    const y = (.5-(e.clientY-b.top)/b.height)*size;
+    const states = sample[["state","predicted","baseline"][k]][step];
+    let best = -1, distance = Infinity;
+    states.forEach(([u,v],i) => {
+      const d = Math.hypot(x-u,y-v);
+      if (d <= Math.max(sample.attrs[i][1],size*8/b.width) && d < distance) {
+        best = i; distance = d;
+      }
+    });
+    return best;
+  }
+  canvas.onpointermove = e => { canvas.style.cursor = hit(e) < 0 ? "default" : "pointer" };
+  canvas.onclick = e => {
+    const i = hit(e);
+    if (i >= 0) {
+      $("focus").value = +$("focus").value === i ? -1 : i;
+      focusObjects();
+    }
+  };
+});
+document.addEventListener("keydown",e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("select,input,summary")) return;
+  if (e.code === "Space" && !e.target.matches("button")) { e.preventDefault(); toggle() }
+  const jumps = {ArrowLeft:step-1, ArrowRight:step+1, Home:0, End:last};
+  if (Object.hasOwn(jumps,e.key)) { e.preventDefault(); seek(jumps[e.key]) }
+});
+document.addEventListener("visibilitychange",() => { if (document.hidden) pause() });
+window.addEventListener("resize",draw);
+load(count);
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probe to Push · Contact inspector</title>
+<style>
+:root{--ink:#183434;--muted:#516767;--paper:#f7f6ef;--line:#d5dfdb;--teal:#006e63;--rust:#bd4719}
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0}
+main{max-width:1190px;margin:auto;padding:32px 26px}header,nav,.top,.row,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:2px solid;padding-bottom:20px}small,label{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:650;color:var(--muted)}
+h1{font-size:clamp(25px,4vw,40px);letter-spacing:-1.5px;line-height:1.2;margin:5px 0}p{margin:.5em 0;color:var(--muted)}
+select{background:white;color:var(--ink);font:600 16px system-ui;border:1px solid #abc1bb;border-radius:6px;padding:9px;margin-left:6px}
+nav{padding:20px 0}#panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+section{padding:20px;background:white;border:1px solid var(--line);border-radius:10px;min-width:0}
+h2{margin:0;font-size:21px}b,output,strong{font-variant-numeric:tabular-nums}.top b{padding:5px 9px;font-size:14px;border-radius:5px;background:#eaf4f0;color:var(--teal)}
+.top .miss{color:var(--rust);background:#fff3e9}canvas{display:block;width:100%;height:320px}
+.legend{justify-content:flex-start;font-size:14px;margin-top:18px}.legend span:before{content:"";display:inline-block;background:currentColor;width:13px;height:3px;margin:0 5px 4px 0}
+.legend .dots:before{width:9px;height:9px;border-radius:50%;margin-bottom:1px}
+.teal{color:var(--teal)}.dots,.rust{color:var(--rust)}
+.row{font-size:14px;padding:10px 0;border-top:1px solid var(--line)}.row output{text-align:right;font-weight:650}
+#time{width:100%;accent-color:var(--teal);cursor:pointer;margin:16px 0}
+footer{margin-top:15px;color:var(--muted);font-size:14px}.soft{font-size:14px;margin-top:15px}
+@media(max-width:800px){#panels{grid-template-columns:1fr}main{padding:16px}section{padding:14px}nav{gap:10px}canvas{height:265px}}
+</style></head>
+<body><main>
+<header><div><small>Physical AI Simulation Lab &nbsp; / &nbsp; Franka Panda</small>
+<h1>Where did the push go?</h1><p>Compare two Isaac Sim recordings of the same slider.</p></div>
+<div><small>Reference material</small><br><strong id="truth"></strong></div></header>
+<nav>
+<label>Slider<select id="case"></select></label>
+<label>Policy<select id="policy"><option value="adaptive">Online identification</option><option value="prior">Fixed prior</option></select></label>
+<label>Action<select id="action"></select></label>
+</nav>
+<div id="panels">
+<section><div class="top"><h2>First run · 3 passes</h2><b></b></div><p></p><canvas aria-label="First run motion and contact"></canvas><div class="readout"></div></section>
+<section><div class="top"><h2>Repeat · 5 passes</h2><b></b></div><p></p><canvas aria-label="Repeat motion and contact"></canvas><div class="readout"></div></section>
+</div>
+<div class="legend"><span class="teal">Simulated X travel</span><span class="dots">RGB-D samples</span><span>Contact force along X</span></div>
+<input id="time" aria-label="Physics tick" type="range" min="0" max="193" value="60">
+<div class="row"><b id="timestamp"></b><span>Drag to inspect a physics step. Arrow keys advance by 1/240 s.</span></div>
+<footer>Each action starts after the approach. Travel is measured from the episode start. The force plot shows the hand–slider pair at 240 Hz. Dots show recorded camera samples at their requested times. The cursor reports the latest available sample. Badges report the final result of the entire episode. The target is +140 mm.</footer>
+</main>
+<script>
+const cases=__CASES__;
+const by=id=>document.getElementById(id), panels=[...document.querySelectorAll("section")];
+const slider=by("case"), policy=by("policy"), action=by("action"), time=by("time");
+const fmt=(x,n=1)=>x.toFixed(n), sign=x=>(x>0?"+":"")+fmt(x);
+const pair=()=>["initial","repeat"].map(k=>cases[+slider.value].runs[k+"_"+policy.value]);
+const strokes=()=>pair().map(r=>r.strokes[+action.value]);
+const material=(m,u)=>fmt(m*1000)+" g  ·  μ "+fmt(u,3);
+function line(c,x1,y1,x2,y2,color,w=1){
+  c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.lineWidth=w;c.strokeStyle=color;c.stroke();
+}
+function graph(canvas,s,xmax,fmax,n,t){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;
+  canvas.width=w*d;canvas.height=h*d;
+  const c=canvas.getContext("2d");c.scale(d,d);
+  c.font="12px system-ui";c.fillStyle="#516767";
+  if(!s){c.fillText("This episode ended before the selected push.",5,32);return}
+  const X=i=>42+(w-54)*i/n,Y=x=>.56*h-(.56*h-26)*x/xmax,F=f=>h-28-(.28*h-22)*f/fmax;
+  function tick(y,v){line(c,42,y,w-12,y,"#dbe4e0");c.textAlign="right";c.fillText(v,36,y+4)}
+  c.fillText("X travel (mm)",0,12);c.fillText("Contact (N)",0,h*.65);
+  for(let i=0;i<=4;i++)tick(Y(i*xmax/4),i*xmax/4);
+  tick(F(0),0);tick(F(fmax),fmax);
+  for(let i=1;i<s.x.length;i++){
+    line(c,X(i-1),Y(s.x[i-1]),X(i),Y(s.x[i]),"#006e63",2);
+    if(s.force[i-1]>.001)line(c,X(i),F(0),X(i),F(s.force[i-1]),"#183434",3)
+  }
+  for(const [i,x] of s.vision){c.beginPath();c.arc(X(i),Y(x),2.4,0,Math.PI*2);c.fillStyle="#bd4719";c.fill()}
+  line(c,X(t),20,X(t),h-25,"#b9820e",1.4);
+  c.fillStyle="#516767";c.textAlign="center";
+  for(let i=0;i<=4;i++){let k=Math.round(n*i/4);c.fillText(fmt(k*1000/240,0),X(k),h-9)}
+  c.textAlign="left";c.fillText("ms",0,h-9)
+}
+function display(){
+  const ss=strokes(), n=+time.max,t=+time.value;
+  const xm=Math.ceil(Math.max(1,...ss.filter(Boolean).flatMap(s=>s.x))/20)*20;
+  const fm=Math.ceil(Math.max(1,...ss.filter(Boolean).flatMap(s=>s.force))/10)*10;
+  by("timestamp").textContent=fmt(1000*t/240,1)+" ms  ·  Step "+t;
+  pair().forEach((r,j)=>{
+    const p=panels[j], s=ss[j], badge=p.querySelector("b");
+    badge.className=r.success?"":"miss";
+    badge.textContent=(r.success?"Hit":"Miss")+"  "+sign(r.error)+" mm";
+    p.querySelector("p").textContent=r.estimates?"Probe fit   "+material(...r.estimates):r.abort||"Uses the calibration medians";
+    graph(p.querySelector("canvas"),s,xm,fm,n,t);
+    const out=p.querySelector(".readout");out.replaceChildren();
+    if(!s)return;
+    const i=Math.min(t,s.x.length-1), obs=s.vision.filter(([k])=>k<=i).at(-1);
+    for(const [label,value] of [
+      ["Commanded peak",fmt(s.command,3)+" m/s"],["True travel",fmt(s.x[i],2)+" mm"],
+      ["Last image",obs?fmt(obs[1],2)+" mm at "+fmt(1000*obs[0]/240,1)+" ms":"Unavailable"],
+      ["Pair force",fmt(i?s.force[i-1]:0,2)+" N"]]){
+      const row=document.createElement("div"),v=document.createElement("output");
+      row.className="row";v.textContent=value;row.append(label,v);out.append(row)
+    }
+  })
+}
+function changeAction(){
+  time.max=Math.max(...strokes().filter(Boolean).map(s=>s.x.length-1));
+  time.value=Math.min(60,+time.max);display()
+}
+function changeCase(){
+  const row=cases[+slider.value];by("truth").textContent=material(row.mass,row.mu);
+  action.replaceChildren();
+  const count=Math.max(...pair().map(r=>r.strokes.length));
+  for(let i=0;i<count;i++)action.add(new Option(i?"Push "+i:"Probe",i));
+  changeAction()
+}
+cases.forEach((r,i)=>slider.add(new Option(String(i).padStart(2,"0"),i)));
+slider.value="3";slider.onchange=policy.onchange=changeCase;action.onchange=changeAction;
+time.oninput=display;window.addEventListener("resize",display);changeCase();
+</script></body></html>
