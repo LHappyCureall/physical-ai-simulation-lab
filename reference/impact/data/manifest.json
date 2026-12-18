@@ -1,0 +1,71 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "physics_hz": 120,
+  "half_width_m": 0.45,
+  "wall_thickness_m": 0.08,
+  "body_restitution": [
+    0.55,
+    0.78,
+    0.94
+  ],
+  "wall_restitution": 0.8,
+  "combine": "average",
+  "contact_offset_m": 0.0005,
+  "rest_offset_m": 0.0,
+  "bounce_threshold_mps": 0.03,
+  "gravity": 0.0,
+  "friction": 0.0,
+  "linear_damping": 0.06,
+  "spin": false,
+  "solver": "TGS",
+  "iterations": [
+    8,
+    4
+  ],
+  "ccd": true,
+  "device": "cpu",
+  "batch_size": 48,
+  "smoke": false,
+  "state": [
+    "x_m",
+    "y_m",
+    "vx_mps",
+    "vy_mps"
+  ],
+  "attrs": [
+    "mass_kg",
+    "radius_m",
+    "material_index"
+  ],
+  "actions": [
+    "Fx_N",
+    "Fy_N"
+  ],
+  "convention": "World-frame COM force at tick t advances state[t] to state[t+1]",
+  "files": {
+    "test.npz": {
+      "worlds": 128,
+      "bodies": 4,
+      "ticks": 1200,
+      "peak_speed_mps": 2.5480809211730957,
+      "max_wall_overlap_m": 0.013285398483276367,
+      "sha256": "aaaf3096ce7bc6397ece10279c3c634a4e69eed28961457886315e60c837630e"
+    },
+    "rapid.npz": {
+      "worlds": 128,
+      "bodies": 4,
+      "ticks": 1200,
+      "peak_speed_mps": 1.7100231647491455,
+      "max_wall_overlap_m": 0.009795218706130981,
+      "sha256": "838cb9a2b0b1a2728c73b13ad5d3c99dc03ed174ad897943caf0f11b985e2fac"
+    },
+    "crowded.npz": {
+      "worlds": 96,
+      "bodies": 6,
+      "ticks": 1200,
+      "peak_speed_mps": 2.296513319015503,
+      "max_wall_overlap_m": 0.011609792709350586,
+      "sha256": "bb367c4a24d4170c64f6588f4f84d2e49bdca39cd0e1ed4a8c8774a7fd14d84b"
+    }
+  }
+}
