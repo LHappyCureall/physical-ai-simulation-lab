@@ -146,7 +146,7 @@ def _batch(initial, attrs, actions):
     return state
 
 
-def generate(out, splits, batch_size=48, smoke=False):
+def generate(out, splits, batch_size=48, smoke=False, *, layouts=SPLITS, sampler=sample):
     meta = dict(isaac=(Path(os.environ["ISAAC_PATH"])/"VERSION").read_text().strip(),
                 physics_hz=HZ, half_width_m=LIMIT, wall_thickness_m=THICKNESS,
                 body_restitution=RESTITUTION, wall_restitution=WALL_E, combine="average",
@@ -157,8 +157,8 @@ def generate(out, splits, batch_size=48, smoke=False):
                 attrs=["mass_kg", "radius_m", "material_index"], actions=["Fx_N", "Fy_N"],
                 convention="World-frame COM force at tick t advances state[t] to state[t+1]", files={})
     for split in splits:
-        worlds, n, ticks = SPLITS[split]
-        initial, attrs, actions = sample(split)
+        worlds, n, ticks = layouts[split]
+        initial, attrs, actions = sampler(split)
         if (initial.shape != (worlds, n, 4) or attrs.shape != (worlds, n, 3)
                 or actions.shape != (worlds, ticks, n, 2)
                 or any(a.dtype != np.float32 or not np.isfinite(a).all() for a in (initial, attrs, actions))

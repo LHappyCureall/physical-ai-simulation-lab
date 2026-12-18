@@ -46,7 +46,7 @@ def response(i, j, c, g, model):
     return speed, shift
 
 
-def rollout(initial, attrs, actions, model, observations=None):
+def rollout(initial, attrs, actions, model, observations=None, *, hz=HZ, limit=LIMIT, coupled=None):
     """Optionally refresh from observations[t] *after* returning the forecast at t."""
     worlds, ticks, n, _ = actions.shape
     if (initial.shape != (worlds, n, 4) or attrs.shape != (worlds, n, 3)
@@ -61,30 +61,38 @@ def rollout(initial, attrs, actions, model, observations=None):
     cat = cat.astype(int)
     i, j = np.triu_indices(n, 1)
     radius = r[:, i]+r[:, j]
-    wall = LIMIT-r
-    acc = actions.astype(float)/m[:, None, :, None]/HZ
+    wall = np.broadcast_to(np.asarray(limit), (2,))-r[..., None]
+    acc = actions.astype(float)/m[:, None, :, None]/hz
     for t in range(ticks):
         if observations is not None and t in observations:
             obs = observations[t]
             if obs.shape != initial.shape or not np.isfinite(obs).all():
                 raise ValueError('Invalid observed state')
             p, v = obs[..., :2].astype(float), obs[..., 2:].astype(float)
-        v = (v+acc[:, t])*(1-DRAG/HZ)
+        v = (v+acc[:, t])*(1-DRAG/hz)
         move = v.copy()
         # Edges are formed from predicted positions before integrating motion.
         d = p[:, i]-p[:, j]
         sq = d[..., 0]**2+d[..., 1]**2
         w, k = np.where(sq < (radius+OFFSET)**2)
-        u, a, axis = np.where(abs(p) > wall[..., None]-OFFSET)
+        u, a, axis = np.where(abs(p) > wall-OFFSET)
         if len(w)+len(u):
             dist = np.sqrt(sq[w, k])
             norm = d[w, k]/np.maximum(dist[:, None], 1e-12)
             wn = -np.eye(2)[axis]*np.sign(p[u, a, axis])[:, None]
             left, right = i[k], j[k]
-            gap = np.concatenate((dist-radius[w, k], wall[u, a]-abs(p[u, a, axis])))*HZ
+            gap = np.concatenate((dist-radius[w, k], wall[u, a, axis]-abs(p[u, a, axis])))*hz
             c = np.concatenate((-((v[w, left]-v[w, right])*norm).sum(1),
                                 -(v[u, a]*wn).sum(1)))
             mask = (c > gap) | ((c <= 0) & (gap < 0))
+            if coupled is not None and len(w)+len(u) > 1:
+                incidence = np.concatenate((w*n+left, w*n+right, u*n+a))
+                counts = np.bincount(incidence, minlength=worlds*n).reshape(worlds, n)
+                multi = (counts > 1).any(-1)
+                if multi.any():
+                    v[multi], move[multi] = coupled(p[multi], v[multi], attrs[multi], model,
+                                                    hz, limit)
+                    mask &= ~multi[np.concatenate((w, u))]
             if mask.any():
                 ca = np.concatenate((cat[w, left], cat[u, a]))
                 cb = np.concatenate((cat[w, right], np.full(len(u), 3, int)))
@@ -102,7 +110,7 @@ def rollout(initial, attrs, actions, model, observations=None):
                 for field, delta in ((v, dv), (move, dx)):
                     np.add.at(field, lidx, share*delta)
                     np.add.at(field, ridx, (share[:count]-1)*delta[:count])
-        p += move/HZ
+        p += move/hz
         result[:, t+1, :, :2] = p
         result[:, t+1, :, 2:] = v
     if not np.isfinite(result).all():

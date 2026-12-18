@@ -9,11 +9,14 @@ import traceback
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="New output directory")
-    parser.add_argument("--splits", nargs="+", required=True,
-                        choices=("train", "val", "test", "rapid", "crowded"))
+    parser.add_argument("--graph", action="store_true", help="V14 simultaneous-contact scenes")
+    parser.add_argument("--splits", nargs="+", required=True)
     parser.add_argument("--batch-size", type=int, default=48, help="Simultaneous arenas")
     parser.add_argument("--smoke", action="store_true", help="First three worlds per split")
     args = parser.parse_args()
+    allowed = ('train', 'val', 'test', 'rapid', 'star' if args.graph else 'crowded')
+    if not set(args.splits) <= set(allowed):
+        parser.error(f"Select from {allowed}")
     if not 1 <= args.batch_size <= 256 or len(set(args.splits)) != len(args.splits):
         parser.error("Use distinct splits and 1 to 256 arenas per batch")
     out = args.out.resolve()
@@ -35,7 +38,11 @@ def main():
             "--/plugins/omni.tbb.globalcontrol/maxThreadCount=4",
         ])
         from impact_lab.physx import generate
-        generate(out, args.splits, args.batch_size, args.smoke)
+        kwargs = {}
+        if args.graph:
+            from graph_lab.protocol import SPLITS, sample
+            kwargs.update(layouts=SPLITS, sampler=sample)
+        generate(out, args.splits, args.batch_size, args.smoke, **kwargs)
         (out / "complete.txt").write_text("OK\n", encoding="utf8")
     except BaseException:
         (out / "failed.txt").write_text(traceback.format_exc(), encoding="utf8")

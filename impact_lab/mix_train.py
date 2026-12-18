@@ -1,4 +1,4 @@
-"""Fit point predictions from complete 10-second, nine-member open-loop forecasts."""
+"""Fit point predictions from complete nine-member open-loop forecasts at 10 Hz."""
 import argparse
 from pathlib import Path
 import time
@@ -27,7 +27,7 @@ def fit(src, out, steps, device):
     opt = torch.optim.AdamW(net.parameters(), lr=.002, fused=device == 'cuda')
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=.00002)
     start = time.perf_counter()
-    meta = dict(seed=13581, batch_worlds=16, steps=steps, seconds_per_world=10,
+    meta = dict(seed=13581, batch_worlds=16, steps=steps, seconds_per_world=int(tx.shape[1])/10,
                 frames_per_world=int(tx.shape[1]), parameters=sum(p.numel() for p in net.parameters()),
                 training_worlds=len(tx), validation_worlds=len(vx), history=[])
     best = float('inf')
@@ -37,7 +37,7 @@ def fit(src, out, steps, device):
         return torch.linalg.vector_norm(pos-target, dim=-1)
 
     for step in range(1, steps+1):
-        # Every batch contains all bodies and all 100 evaluation times in each sampled world.
+        # Every batch contains all bodies and all evaluation times in each sampled world.
         idx = torch.randint(len(tx), (16,), device=device)
         d = distance(tx[idx], ty[idx], tt[idx])
         loss = d.mean()+.25*d[:, -1].mean()
