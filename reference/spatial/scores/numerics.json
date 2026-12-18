@@ -1,0 +1,403 @@
+{
+  "split": "s21five",
+  "frames": 381,
+  "objects": 5,
+  "first": 64,
+  "second": 63,
+  "offsets_ticks": [
+    -3,
+    0,
+    3
+  ],
+  "dt": 0.025,
+  "relative_samples": 380,
+  "unresolved_threshold_Ns": 0.0001,
+  "inputs": "Measured pose and twist, recorded mass and friction. Add gravity over dt only.",
+  "selection": "Pair impulse >0.001 N s after 12 quiet ticks. First two events per world.",
+  "residual": "Common 0.05 kg projected Signorini/Coulomb residual. Relative when initial >1e-5 N s.",
+  "deployment": "2",
+  "methods": {
+    "0": {
+      "newton": 0,
+      "krylov": 3,
+      "precondition": true,
+      "common_residual_Ns": {
+        "mean": 0.05173221580192693,
+        "median": 0.026508705878926186,
+        "p90": 0.11511384504123041,
+        "maximum": 0.21610396028808918
+      },
+      "native_residual_Ns": {
+        "mean": 0.12005412319487976,
+        "median": 0.06638543376035312,
+        "p90": 0.2926554566744304,
+        "maximum": 0.518377641163772
+      },
+      "relative_residual": {
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "maximum": 1.0
+      },
+      "unresolved": 380,
+      "normal_velocity_residual_m_s": {
+        "mean": 0.7179807115897687,
+        "median": 0.26464037341624724,
+        "p90": 1.7011805941362708,
+        "maximum": 2.6944124686939097
+      },
+      "complementarity_J": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "maximum": 0.0
+      },
+      "cone_violation_Ns": 0.0,
+      "pair_contacts": 0,
+      "floor_contacts": 0,
+      "sticking": 0,
+      "sliding": 0,
+      "max_balance_error": {
+        "body_linear_Ns": 0.0,
+        "body_angular_Nms": 0.0,
+        "total_linear_Ns": 0.0,
+        "total_angular_Nms": 0.0
+      }
+    },
+    "1": {
+      "newton": 1,
+      "krylov": 3,
+      "precondition": true,
+      "common_residual_Ns": {
+        "mean": 0.017473167045164256,
+        "median": 0.009544766894287399,
+        "p90": 0.046266541177945236,
+        "maximum": 0.09982016886874799
+      },
+      "native_residual_Ns": {
+        "mean": 0.0218997128526431,
+        "median": 0.012878677806709192,
+        "p90": 0.05538767273859388,
+        "maximum": 0.12702817771981176
+      },
+      "relative_residual": {
+        "mean": 0.31707888617799346,
+        "median": 0.31345939132911566,
+        "p90": 0.5375585167818577,
+        "maximum": 0.7739852802815637
+      },
+      "unresolved": 378,
+      "normal_velocity_residual_m_s": {
+        "mean": 0.08151534605818116,
+        "median": 0.04924489425544752,
+        "p90": 0.1979052051853786,
+        "maximum": 0.7453741435149528
+      },
+      "complementarity_J": {
+        "mean": 0.008840038152196231,
+        "median": 0.0013139922292792823,
+        "p90": 0.028633981336465896,
+        "maximum": 0.10922707444932414
+      },
+      "cone_violation_Ns": 6.938893903907228e-18,
+      "pair_contacts": 18,
+      "floor_contacts": 1506,
+      "sticking": 389,
+      "sliding": 1135,
+      "max_balance_error": {
+        "body_linear_Ns": 5.561946577567963e-17,
+        "body_angular_Nms": 1.4461810222040025e-17,
+        "total_linear_Ns": 6.973502068242161e-17,
+        "total_angular_Nms": 1.7174255224268923e-17
+      }
+    },
+    "2": {
+      "newton": 2,
+      "krylov": 3,
+      "precondition": true,
+      "common_residual_Ns": {
+        "mean": 0.004396432310982084,
+        "median": 0.002110804564638413,
+        "p90": 0.011529910833208007,
+        "maximum": 0.08384930994080135
+      },
+      "native_residual_Ns": {
+        "mean": 0.005672784540356771,
+        "median": 0.0028756982740775153,
+        "p90": 0.014894428126557599,
+        "maximum": 0.06401752152885407
+      },
+      "relative_residual": {
+        "mean": 0.07509248024306778,
+        "median": 0.05488116988715711,
+        "p90": 0.16645703854943183,
+        "maximum": 0.5189759732181887
+      },
+      "unresolved": 346,
+      "normal_velocity_residual_m_s": {
+        "mean": 0.02838993777253957,
+        "median": 0.014402348829326936,
+        "p90": 0.06091953525601079,
+        "maximum": 0.3558398605080487
+      },
+      "complementarity_J": {
+        "mean": 0.003414705481664447,
+        "median": 0.0005389195569016954,
+        "p90": 0.01107127445143165,
+        "maximum": 0.053485811924883095
+      },
+      "cone_violation_Ns": 2.7755575615628914e-17,
+      "pair_contacts": 19,
+      "floor_contacts": 1506,
+      "sticking": 273,
+      "sliding": 1252,
+      "max_balance_error": {
+        "body_linear_Ns": 5.887846720064156e-17,
+        "body_angular_Nms": 7.902041503034511e-18,
+        "total_linear_Ns": 8.344385068947086e-17,
+        "total_angular_Nms": 1.684195293391553e-17
+      }
+    },
+    "4": {
+      "newton": 4,
+      "krylov": 3,
+      "precondition": true,
+      "common_residual_Ns": {
+        "mean": 0.000676264494851837,
+        "median": 4.464481940805854e-05,
+        "p90": 0.001440471540207058,
+        "maximum": 0.02718545643778239
+      },
+      "native_residual_Ns": {
+        "mean": 0.0007918660006835204,
+        "median": 5.61033624232965e-05,
+        "p90": 0.001947311218295385,
+        "maximum": 0.02807471140315724
+      },
+      "relative_residual": {
+        "mean": 0.00820078751190252,
+        "median": 0.0010655522096762139,
+        "p90": 0.023161235503805267,
+        "maximum": 0.20708575831820353
+      },
+      "unresolved": 161,
+      "normal_velocity_residual_m_s": {
+        "mean": 0.003607834602485064,
+        "median": 0.000217380110819676,
+        "p90": 0.00876019495446248,
+        "maximum": 0.17876109211163993
+      },
+      "complementarity_J": {
+        "mean": 0.0005123309923438056,
+        "median": 1.1005416924526701e-05,
+        "p90": 0.0011596584168641058,
+        "maximum": 0.016333170703387828
+      },
+      "cone_violation_Ns": 2.7755575615628914e-17,
+      "pair_contacts": 20,
+      "floor_contacts": 1506,
+      "sticking": 248,
+      "sliding": 1278,
+      "max_balance_error": {
+        "body_linear_Ns": 6.582812753581314e-17,
+        "body_angular_Nms": 7.770031522344854e-18,
+        "total_linear_Ns": 8.460897299874981e-17,
+        "total_angular_Nms": 1.456661529714516e-17
+      }
+    },
+    "8": {
+      "newton": 8,
+      "krylov": 3,
+      "precondition": true,
+      "common_residual_Ns": {
+        "mean": 6.19544761545583e-05,
+        "median": 4.104046636446558e-08,
+        "p90": 3.92885961856392e-05,
+        "maximum": 0.0034864937150978783
+      },
+      "native_residual_Ns": {
+        "mean": 6.586875899561258e-05,
+        "median": 5.6484986057871106e-08,
+        "p90": 5.117955848477188e-05,
+        "maximum": 0.004066888247206937
+      },
+      "relative_residual": {
+        "mean": 0.0005653846067540356,
+        "median": 1.0343468149077192e-06,
+        "p90": 0.0007445133202744485,
+        "maximum": 0.02426283785091999
+      },
+      "unresolved": 27,
+      "normal_velocity_residual_m_s": {
+        "mean": 0.0002934304825559026,
+        "median": 1.4964358323321658e-07,
+        "p90": 0.00022510482615190064,
+        "maximum": 0.018638999164945824
+      },
+      "complementarity_J": {
+        "mean": 4.6312605817422405e-05,
+        "median": 1.25686499763545e-08,
+        "p90": 3.0419185600555068e-05,
+        "maximum": 0.003433042560186953
+      },
+      "cone_violation_Ns": 1.3877787807814457e-17,
+      "pair_contacts": 20,
+      "floor_contacts": 1507,
+      "sticking": 242,
+      "sliding": 1285,
+      "max_balance_error": {
+        "body_linear_Ns": 6.359601310784502e-17,
+        "body_angular_Nms": 7.181969932691308e-18,
+        "total_linear_Ns": 7.110250420355456e-17,
+        "total_angular_Nms": 1.4061228602377132e-17
+      }
+    },
+    "16": {
+      "newton": 16,
+      "krylov": 3,
+      "precondition": true,
+      "common_residual_Ns": {
+        "mean": 3.3807309453167065e-06,
+        "median": 6.310053498570132e-14,
+        "p90": 8.122845784274231e-08,
+        "maximum": 0.0006279262377799204
+      },
+      "native_residual_Ns": {
+        "mean": 3.4976010232234e-06,
+        "median": 8.194080341106247e-14,
+        "p90": 6.954179316996929e-08,
+        "maximum": 0.0006588457594194247
+      },
+      "relative_residual": {
+        "mean": 2.248624114577999e-05,
+        "median": 2.3026491274790534e-12,
+        "p90": 1.2912855703225897e-06,
+        "maximum": 0.003562981115218188
+      },
+      "unresolved": 4,
+      "normal_velocity_residual_m_s": {
+        "mean": 1.4778903654173562e-05,
+        "median": 3.1002977962657496e-13,
+        "p90": 2.7597587065608664e-07,
+        "maximum": 0.0019764405683933006
+      },
+      "complementarity_J": {
+        "mean": 3.975676272829596e-06,
+        "median": 3.1661760598533816e-14,
+        "p90": 2.1759977557848905e-08,
+        "maximum": 0.001028656738191816
+      },
+      "cone_violation_Ns": 1.3877787807814457e-17,
+      "pair_contacts": 20,
+      "floor_contacts": 1506,
+      "sticking": 241,
+      "sliding": 1285,
+      "max_balance_error": {
+        "body_linear_Ns": 6.245004513516506e-17,
+        "body_angular_Nms": 7.256868947200196e-18,
+        "total_linear_Ns": 6.301875580503746e-17,
+        "total_angular_Nms": 1.774551159143581e-17
+      }
+    },
+    "32": {
+      "newton": 32,
+      "krylov": 3,
+      "precondition": true,
+      "common_residual_Ns": {
+        "mean": 2.984125845661961e-07,
+        "median": 2.437731532799764e-14,
+        "p90": 2.7730674661158765e-13,
+        "maximum": 0.00010518630287084721
+      },
+      "native_residual_Ns": {
+        "mean": 3.0924638464123275e-07,
+        "median": 2.959987332246855e-14,
+        "p90": 5.024511036169456e-13,
+        "maximum": 0.00010965427230893246
+      },
+      "relative_residual": {
+        "mean": 1.7053164824825353e-06,
+        "median": 7.269271351737187e-13,
+        "p90": 4.4802972599399425e-12,
+        "maximum": 0.0005968484642933545
+      },
+      "unresolved": 1,
+      "normal_velocity_residual_m_s": {
+        "mean": 8.873318969305149e-07,
+        "median": 1.2212453270876722e-13,
+        "p90": 1.9910739723627557e-12,
+        "maximum": 0.0002807623614529131
+      },
+      "complementarity_J": {
+        "mean": 4.5575976307474646e-07,
+        "median": 4.618360663224614e-15,
+        "p90": 1.2845209202192304e-13,
+        "maximum": 0.00016840542599651408
+      },
+      "cone_violation_Ns": 6.938893903907228e-18,
+      "pair_contacts": 20,
+      "floor_contacts": 1506,
+      "sticking": 241,
+      "sliding": 1285,
+      "max_balance_error": {
+        "body_linear_Ns": 5.594315114139762e-17,
+        "body_angular_Nms": 7.770031522344854e-18,
+        "total_linear_Ns": 5.763878168445254e-17,
+        "total_angular_Nms": 1.4140657736845006e-17
+      }
+    },
+    "2_unscaled": {
+      "newton": 2,
+      "krylov": 3,
+      "precondition": false,
+      "common_residual_Ns": {
+        "mean": 0.01014994099712111,
+        "median": 0.006368820356325071,
+        "p90": 0.02607609177349019,
+        "maximum": 0.07166189838468053
+      },
+      "native_residual_Ns": {
+        "mean": 0.01014994099712111,
+        "median": 0.006368820356325072,
+        "p90": 0.026076091773490205,
+        "maximum": 0.07166189838468053
+      },
+      "relative_residual": {
+        "mean": 0.19833809030496183,
+        "median": 0.1942259783777951,
+        "p90": 0.3411430780403927,
+        "maximum": 0.5593784959332833
+      },
+      "unresolved": 372,
+      "normal_velocity_residual_m_s": {
+        "mean": 0.1305811724160565,
+        "median": 0.07314540127714275,
+        "p90": 0.3295761231072649,
+        "maximum": 0.9619135549943539
+      },
+      "complementarity_J": {
+        "mean": 0.015632168893087023,
+        "median": 0.0021350508995333574,
+        "p90": 0.05597902348885053,
+        "maximum": 0.18946253988822773
+      },
+      "cone_violation_Ns": 2.7755575615628914e-17,
+      "pair_contacts": 19,
+      "floor_contacts": 1501,
+      "sticking": 408,
+      "sliding": 1112,
+      "max_balance_error": {
+        "body_linear_Ns": 5.979136609301385e-17,
+        "body_angular_Nms": 8.751869051784324e-18,
+        "total_linear_Ns": 8.094395216962929e-17,
+        "total_angular_Nms": 1.3987468668449683e-17
+      }
+    }
+  },
+  "controlled_pair": {
+    "expected_Ns": 0.0288,
+    "obtained_Ns": 0.028799999997120056,
+    "speed_gap_m_s": 3.99992261534976e-11,
+    "max_spin_rad_s": 0.0
+  }
+}
