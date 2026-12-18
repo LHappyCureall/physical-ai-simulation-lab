@@ -17,9 +17,10 @@ const {pathToFileURL}=require("node:url");
       return route.abort();
     });
     await page.goto(pathToFileURL(path.resolve("reference/pose/replay.html")).href);
-    assert.equal(await page.getAttribute("[data-mode][aria-pressed=true]","data-mode"),"forecast");
+    assert.equal(await page.getAttribute("[data-mode][aria-pressed=true]","data-mode"),"optical");
     const labels=await page.locator("#scene option").allTextContents();
-    assert.ok(labels.length>1);
+    assert.equal(labels.length,22);
+    let tagged=0;
     assert.equal(new Set(labels).size,labels.length);
     for(let i=0;i<labels.length;i++){
       await page.selectOption("#scene",String(i));
@@ -37,8 +38,16 @@ const {pathToFileURL}=require("node:url");
           if(!Number.isFinite(val) || Math.abs(val-ref)>.00501)failures.push(id+" "+val+" expected "+ref);
         }
         if(+el("scrub").max!==last || el("scores").rows.length!==3)failures.push("sizes");
+        if(el("opticalKey").hidden===!!sample.optical)failures.push("legend visibility");
+        for(const id of ["posChart","rotChart"]){
+          if(el(id).querySelectorAll("polyline").length!==(sample.optical?3:2))failures.push("curve count");
+        }
         for(const b of document.querySelectorAll("[data-mode]")){
-          const k=b.dataset.mode;b.click();
+          const k=b.dataset.mode;
+          if(b.hidden!==(k in sample?false:true))failures.push("mode visibility");
+          if(b.hidden)continue;
+          b.click();
+          if(b.getAttribute("aria-pressed")!=="true")failures.push("mode selection");
           for(const focus of document.querySelectorAll("[data-focus]")){
             focus.click();
             const j=+focus.dataset.focus;
@@ -61,7 +70,14 @@ const {pathToFileURL}=require("node:url");
             }
           }
           const lanes=[sample.events];
-          if(k==="reset")lanes.push(sample.events.map((_,j)=>j>0 && j<last && j%fps===0));
+          const scheduled=sample.events.map((_,j)=>j>0 && j<last && j%fps===0);
+          if(k==="reset")lanes.push(scheduled);
+          if(k==="optical"){
+            lanes.push(sample.updates);
+            const skipped=scheduled.map((due,t)=>due && !sample.updates[t]);
+            if(skipped.some(Boolean))lanes.push(skipped);
+            if(el("events").textContent.includes("Skipped")!==skipped.some(Boolean))failures.push("missed update");
+          }
           const buttons=document.querySelectorAll(".lane");
           if(buttons.length!==lanes.length)failures.push("lane count");
           buttons.forEach((button,n)=>{
@@ -77,10 +93,13 @@ const {pathToFileURL}=require("node:url");
             }
           });
         }
-        return {id:sample.name,failures};
+        return {id:sample.name,failures,tagged:!!sample.optical};
       },i);
-      assert.deepEqual(check,{id:labels[i],failures:[]});
+      assert.equal(check.id,labels[i]);
+      assert.deepEqual(check.failures,[]);
+      tagged+=Number(check.tagged);
     }
+    assert.equal(tagged,16);
     await page.click("#next");
     assert.equal(await page.inputValue("#scene"),"0");
     await page.click("#prev");
@@ -112,6 +131,9 @@ const {pathToFileURL}=require("node:url");
     for(let i=0;i<2;i++)assert.notEqual(before[i],after[i],"Orbit failed for canvas "+i);
     await page.click("#top");await page.click("#home");
     assert.deepEqual(await capture(),before);
+    await page.selectOption("#scene","0");
+    await page.click('[data-mode="optical"]');
+    await scrub.fill("12");
     for(const width of [1380,1100,990,780,650,600,411,375,320]){
       await page.setViewportSize({width,height:1000});
       assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),"Overflow at "+width);
@@ -124,7 +146,7 @@ const {pathToFileURL}=require("node:url");
       }
     }
     assert.deepEqual(errors,[]);
-    console.log("Verified",labels.length,"pose replays, orbit controls, rotation and translation metrics, jumps and mobile layout.");
+    console.log("Verified",labels.length,"pose replays,",tagged,"tagged examples, update marks, orbit, metrics and mobile layout.");
   } finally {
     await browser.close();
   }

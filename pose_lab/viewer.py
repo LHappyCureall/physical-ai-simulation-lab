@@ -17,7 +17,17 @@ def _example(path):
         if (events.ndim != 1 or len(events) < 2 or not np.isin(events, (0, 1)).all()):
             raise ValueError(f'Expected binary interval flags in {path.name}')
         case = dict(name=path.stem, events=events.astype(int).tolist())
-        for key in ('truth', 'forecast', 'reset'):
+        keys = ['truth', 'forecast', 'reset']
+        if 'optical' in archive or 'updates' in archive:
+            updates = archive['updates']
+            t = np.arange(len(events))
+            scheduled = (t > 0) & (t < len(events)-1) & (t % FPS == 0)
+            if (updates.shape != events.shape or not np.isin(updates, (0, 1)).all()
+                    or np.any(updates[~scheduled])):
+                raise ValueError(f'Invalid RGB-D updates in {path.name}')
+            case['updates'] = updates.astype(int).tolist()
+            keys.append('optical')
+        for key in keys:
             poses = archive[key].astype(float)
             if poses.shape != (len(events), len(CELLS), 7) or not np.isfinite(poses).all():
                 raise ValueError(f'Invalid {key} poses in {path.name}')
@@ -33,6 +43,7 @@ def build_viewer(src, out):
     cases = [_example(p) for p in sorted(Path(src).glob('*.npz'))]
     if not cases:
         raise ValueError('Expected at least one pose example')
+    cases.sort(key=lambda case: 'optical' not in case)
     data = dict(cases=cases, fps=FPS, cell=CELL, height=HEIGHT, floor=FLOOR, half=HALF,
                 cells=[x.tolist() for x in CELLS], colors=COLORS.tolist())
     payload = json.dumps(data, separators=(',', ':'), allow_nan=False).replace('<', r'\u003c')
@@ -93,8 +104,10 @@ button[aria-pressed=true]:hover:not(:disabled),#play:hover{background:var(--sea)
   width:9px;height:9px;border-radius:50%;background:var(--tone,#b9efd3)}
 [data-mode=forecast]{--tone:#a63c15}
 [data-mode=forecast][aria-pressed=true]{--tone:#ffa880}
-[data-mode=reset]{--tone:#007b69}
-[data-mode=reset][aria-pressed=true]{--tone:#83ebcb}
+[data-mode=optical]{--tone:#007b69}
+[data-mode=optical][aria-pressed=true]{--tone:#83ebcb}
+[data-mode=reset]{--tone:#684a91}
+[data-mode=reset][aria-pressed=true]{--tone:#d4b9fc}
 #scene{max-width:min(49vw,275px)}
 .deck{display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,1fr);gap:22px}
 section,figure,aside{min-width:0}
@@ -181,6 +194,7 @@ footer strong{color:var(--ink)}
   #mode,#focus{width:100%;gap:4px;flex-wrap:nowrap}
   #mode button,#focus button{font-size:12px;flex:1;padding:5px 4px;justify-content:center;white-space:nowrap}
   #mode .kicker,#focus .kicker{display:none}
+  #mode button:before{display:none}
   #focus button:first-of-type{flex:1.5}
   .viewbar{margin-top:9px}
   #explain{min-height:0}
@@ -217,7 +231,8 @@ footer strong{color:var(--ink)}
   <div class="group" id="mode" role="group" aria-label="Forecast model">
     <span class="kicker">Forecast</span>
     <button data-mode="forecast" aria-pressed="true">Open loop</button>
-    <button data-mode="reset" aria-pressed="false">1 Hz refresh</button>
+    <button data-mode="optical" aria-pressed="false">Tagged RGB-D</button>
+    <button data-mode="reset" aria-pressed="false">Exact state</button>
   </div>
 </nav>
 <div class="deck">
@@ -280,7 +295,8 @@ footer strong{color:var(--ink)}
     <svg class="plot" id="rotChart" viewBox="0 0 300 118" role="img" aria-label="Angular error in degrees" preserveAspectRatio="none"></svg>
     <div class="legend">
       <span class="key" style="--tone:#a63c15">Open loop</span>
-      <span class="key" style="--tone:#007b69">1 Hz refresh</span>
+      <span id="opticalKey" class="key" style="--tone:#007b69">Tagged RGB-D</span>
+      <span class="key" style="--tone:#684a91">Exact state</span>
     </div>
     <p id="scope" class="note"></p>
   </div>
@@ -296,7 +312,7 @@ footer strong{color:var(--ink)}
 </div>
 <footer>
   <p><strong>Reading the view.</strong> These solid models use recorded and predicted poses at 10 Hz. A white dot on each shape marks the positive local Z face. The floor spans 760 mm per side.</p>
-  <p><strong>Reading the comparison.</strong> Open loop starts with the initial state. The diagnostic receives exact simulator state once a second and uses no camera measurements.</p>
+  <p><strong>Reading the comparison.</strong> The tagged examples estimate pose from artificial surface colors and depth. Exact state uses simulator measurements. Both attempt updates once per second, after scoring.</p>
 </footer>
 </main>
 <script type="application/json" id="data">__POSE_DATA__</script>
@@ -304,8 +320,9 @@ footer strong{color:var(--ink)}
 "use strict";
 const el=id=>document.getElementById(id);
 const {cases,fps,cell,height,floor,half,cells,colors}=JSON.parse(el("data").textContent);
-const names=["L","T","P"],modes=["forecast","reset"];
-const tones={forecast:"#a63c15",reset:"#007b69"};
+const names=["L","T","P"];
+const tones={forecast:"#a63c15",optical:"#007b69",reset:"#684a91"};
+const labels={forecast:"Open loop",optical:"Tagged RGB-D",reset:"Exact state"};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const mean=v=>v.reduce((a,b)=>a+b)/v.length;
 const fixed=v=>v.toFixed(2);
@@ -316,7 +333,7 @@ const palette=colors.map(c=>c.map(v=>Math.round(42+213*Math.sqrt(v))));
 const paint=(i,f=1,alpha=1)=>"rgba("+palette[i].map(c=>Math.min(255,Math.round(c*f))).join(",")+","+alpha+")";
 const svgLine=(x,y,u,v,c,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>';
 const W=1000,H=810,PI=Math.PI,homeYaw=.53,homePitch=.73;
-let yaw=homeYaw,pitch=homePitch,focusId=-1,mode="forecast",frame=0,last,item,playback=0,errors,curves;
+let yaw=homeYaw,pitch=homePitch,focusId=-1,mode="optical",frame=0,last,item,playback=0,errors,curves,modes,scheduled;
 function glyph(i){
   const x0=Math.min(...cells[i].map(v=>v[0])), y1=Math.max(...cells[i].map(v=>v[1]));
   return '<svg class="glyph" aria-hidden="true" viewBox="-.1 -.1 3.2 3.2">'+
@@ -421,7 +438,8 @@ function draw(id,key,cam){
       }
     });
     if(el("trails").checked)poses.forEach((_,i)=>{
-      const first=key==="reset" && frame>0?Math.floor((frame-1)/fps)*fps+1:0;
+      const applied=key==="reset"?scheduled:key==="optical"?item.updates:null;
+      const first=applied?applied.slice(0,frame).findLastIndex(Boolean)+1:0;
       const point=t=>{const [x,y,z]=item[key][t][i];return project([x,y,z-floor])};
       for(let t=Math.max(first+1,frame-4);t<=frame;t++){
         const fade=(6+t-frame)/6;
@@ -510,9 +528,10 @@ function chart(id,index){
     const anchor=i===0?"start":i===last?"end":"middle";
     svg+='<text x="'+(300*i/last)+'" y="112" text-anchor="'+anchor+'">'+i/fps+'s</text>';
   }
-  for(const k of [modes.find(k=>k!==mode),mode]){
+  for(const k of [...modes.filter(k=>k!==mode),mode]){
     const points=curves[k][index].map((v,t)=>(300*t/last).toFixed(3)+","+Y(v).toFixed(3)).join(" ");
     svg+='<polyline fill="none" stroke="'+tones[k]+'" stroke-linejoin="round" '+
+      (k==="reset"?'stroke-dasharray="4 2" ':'')+
       'stroke-width="'+(mode===k?2.4:1.35)+'" opacity="'+(mode===k?1:.65)+'" points="'+points+'"/>';
   }
   svg+='<g class="hair">'+svgLine(0,15,0,98,"#123936")+
@@ -521,7 +540,12 @@ function chart(id,index){
 }
 function buildEvents(){
   const lanes=[["Pair contact","#b4491b",item.events]];
-  if(mode==="reset")lanes.push(["State refresh","#007b69",item.events.map((_,j)=>j>0 && j<last && j%fps===0)]);
+  if(mode==="reset")lanes.push(["Exact state",tones.reset,scheduled]);
+  if(mode==="optical"){
+    lanes.push(["RGB-D update",tones.optical,item.updates]);
+    const skipped=scheduled.map((due,t)=>due && !item.updates[t]);
+    if(skipped.some(Boolean))lanes.push(["Skipped","#983d68",skipped]);
+  }
   el("events").replaceChildren();
   for(const [label,tone,flags] of lanes){
     const marks=flags.flatMap((yes,k)=>yes?[k]:[]);
@@ -583,14 +607,21 @@ function play(){
 }
 function update(){
   const centered=focusId>=0;
-  for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",b.dataset.mode===mode);
+  for(const b of document.querySelectorAll("[data-mode]")){
+    b.hidden=!modes.includes(b.dataset.mode);
+    b.setAttribute("aria-pressed",b.dataset.mode===mode);
+  }
+  el("opticalKey").hidden=!item.optical;
   for(const b of document.querySelectorAll("[data-focus]"))b.setAttribute("aria-pressed",+b.dataset.focus===focusId);
   el("trails").disabled=centered;
-  el("forecast").textContent=mode==="forecast"?"Open loop":"1 Hz refresh";
+  el("forecast").textContent=labels[mode];
+  const message=mode==="optical"
+    ? "Tagged RGB-D updates after scoring at "+item.updates.filter(Boolean).length+
+      " of "+scheduled.filter(Boolean).length+" one-second boundaries."
+    : mode==="reset"?"Exact simulator state is supplied once per second.":"The forecast receives no later observations.";
   el("explain").textContent=(centered?
     "Both "+names[focusId]+" shapes are centered to isolate rotation. ":
-    "Dotted lines mark height above the floor. ")+(mode==="reset"?
-    "Exact simulator state is supplied once per second.":"The forecast receives no later observations.");
+    "Dotted lines mark height above the floor. ")+message;
   el("scope").textContent=(centered?"Showing the "+names[focusId]+" shape.":"Showing the mean across three shapes.")+
     " Select a point on either chart to inspect that frame.";
   curves={};
@@ -600,12 +631,15 @@ function update(){
 }
 function scene(i,initial=false){
   stop();el("scene").selectedIndex=i;item=cases[i];last=item.truth.length-1;
+  modes=Object.keys(tones).filter(k=>k in item);
+  if(!modes.includes(mode))mode="forecast";
+  scheduled=item.events.map((_,j)=>j>0 && j<last && j%fps===0);
   el("scrub").max=last;
   el("duration").textContent=" / "+fixed(last/fps)+" s";
   el("count").textContent=(i+1)+" of "+cases.length;
   errors={};
   for(const k of modes)errors[k]=item[k].map((poses,t)=>poses.map((p,j)=>difference(p,item.truth[t][j])));
-  if(initial)frame=Math.min(fps,last);
+  if(initial)frame=Math.min(fps+2,last);
   update();
 }
 cases.forEach((x,i)=>el("scene").add(new Option(x.name,i)));

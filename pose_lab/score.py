@@ -130,6 +130,15 @@ def tumble(root, key, models, out=None, camera=True):
         valid = np.isfinite(samples).all(-1)
         error = distance(samples[valid], s[:n, ticks][valid])
         opt = project(refresh(s[:n, 0], f[:n], obs, models))
+        if out is not None:
+            for i in range(n):
+                events = np.r_[False, (pair[i] > .001).reshape(len(truth[i]), -1).any(-1)]
+                updates = np.zeros_like(events)
+                updates[HZ//STRIDE:-1:HZ//STRIDE] = np.isfinite(obs[i]).all((1, 2))
+                values = dict(truth=s[i, ::STRIDE, :, :7], events=events, updates=updates)
+                for name, seq in [('forecast', pred['forecast']), ('reset', pred['reset']), ('optical', opt)]:
+                    values[name] = np.concatenate((s[i, :1, :, :7], seq[i]))
+                np.savez_compressed(out/f'rgbd-{key}-{i:03d}.npz', **values)
         score['camera'] = dict(worlds=n, total=int(valid.size), observed=int(valid.sum()),
             post_worlds=len(window(pair[:n])[0]), repeat_worlds=len(window(pair[:n], True)[0]),
             updates=int(np.isfinite(obs).all((2, 3)).sum()), xyz_mm=float(error[0].mean()),

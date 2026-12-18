@@ -1,0 +1,92 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "hz": 120,
+  "renders": 8,
+  "smoke": false,
+  "ticks": [
+    118,
+    119,
+    120,
+    238,
+    239,
+    240,
+    358,
+    359,
+    360,
+    478,
+    479,
+    480,
+    598,
+    599,
+    600
+  ],
+  "worlds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "atlas_wh": [
+    1792,
+    896
+  ],
+  "tile_px": 448,
+  "pitch_m": 1.0,
+  "z_m": 0.15,
+  "calibration": "K_tiles and center per camera crop. lut[k,i,c] samples gray i/64 at frame k.",
+  "tags": "Visible surface colors encode object-local XYZ and object ID in pose_lab.tags.encode.",
+  "synchronization": "Unique red marker in both RGB and depth checked per frame.",
+  "depth": "Optical-axis metres. Pixels with invalid depth or depth at least 8.0455 m are zeroed in both channels, excluding table and calibration.",
+  "files": {
+    "test_camera.npz": {
+      "source": "test.npz",
+      "source_sha256": "ef14d89a66bcef55b6a82e9af81f8b14f63a4b4fcb47a9feadcac5e706b978cb",
+      "sha256": "1caf7cb5e7f2e56418d06b5f4a79ee0a2562a689a5c0c49d88177c511a68dec7",
+      "bytes": 1134946,
+      "extra_passes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "tilt_camera.npz": {
+      "source": "tilt.npz",
+      "source_sha256": "ba479165bc7e05732b0056b6030c98b8337179fd5fe0019dc91f77aa915b4cb3",
+      "sha256": "07e011c265542d8fe9f83d524a0947017e818545a7053f6b609955ea79600042",
+      "bytes": 1164045,
+      "extra_passes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
