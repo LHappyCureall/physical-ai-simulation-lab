@@ -4,6 +4,31 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+## V12 · 从一次试探预测八种未来
+
+[下载交互回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/joint/index.html) · [实验报告与复现命令](JOINT.md) · [冻结的评测规则](JOINT_PROTOCOL.md) · [模型权重与训练记录](../reference/joint/models/)
+
+V11 从静止状态重新施力。V12 让物体保留试探后获得的速度，从同一个运动状态预测接下来两秒。输入是 200 毫秒内的五帧标记位置和八套候选施力序列。模型先预测每种动作会带来什么结果，再根据目标位置选择方案。验证时读取对应的 PhysX 实测轨迹，中途不补充观测。
+
+在本机 Isaac Sim 里生成 2,304 个训练面板和 144 个验证面板，分别有 4,608 和 576 条轨迹。RTX 4090 上的 GRU 完成 16,000 次更新，直接预测两个标记的位置。另一版模型完成 6,000 次更新，学习如何给 15 种阻尼假设下的物理轨迹分配权重。两版模型均按验证集误差选取检查点，在新测试轨迹采集前[公开冻结](https://github.com/LHappyCureall/physical-ai-simulation-lab/commit/6f5ee0d)。
+
+[![V12 在常规测试中的误差和反向施力时的一次失败](../reference/joint/results.png)](JOINT.md)
+
+| [96 个新面板，768 条候选轨迹](../reference/joint/test/scores.json) | 两秒内平均轨迹误差 | 第 2 秒末误差 | 所选方案实际距目标 | 与最优方案的平均差距 |
+| --- | ---: | ---: | ---: | ---: |
+| V11 无阻尼估计 | 46.82 mm | 68.72 mm | 91.54 mm | 48.62 mm |
+| 联合拟合质量与阻尼 | 14.11 mm | 22.82 mm | 51.91 mm | 8.99 mm |
+| GRU 直接预测 | 17.38 mm | 32.23 mm | 53.94 mm | 11.03 mm |
+| 15 种假设等权平均 | 40.04 mm | 58.78 mm | 62.27 mm | 19.35 mm |
+| 根据拟合残差计算固定似然权重 | 15.40 mm | 26.13 mm | 53.58 mm | 10.67 mm |
+| **V12 学习物理轨迹的权重** | **12.62 mm** | **20.70 mm** | **49.63 mm** | **6.72 mm** |
+
+用未提供给预测器的第九条轨迹生成目标。随机选方案的期望终点误差为 214.15 mm，八套方案中实际最优的平均误差为 42.92 mm。V12 在 72/96 个面板上选中了最优方案，79/96 个面板的选择与最优方案相差不超过 5 mm。这里的 5 mm 衡量选择损失。模型与联合拟合方法相比，选择损失的改善区间包含零，现有结果还不能证明规划优势稳定。
+
+**快速反向施力暴露了长时误差。** 在[另外 96 个面板](../reference/joint/shift/scores.json)上，每 100 毫秒反向施力，幅度也更大。V12 的平均轨迹误差增至 20.39 mm，只有 36/96 个面板选出的方案与最优相差不超过 5 mm。回放器中选择 Reversals → World 004，模型选了 A，实际距目标 255.34 mm，而 F 只差 1.60 mm。
+
+**相机迁移有明确边界。** [24 个相机案例](../reference/joint/camera/scores.json)复用 V11 的 RGB-D 跟踪结果和无阻尼机构，继续施加新动作。V12 平均误差 3.78 mm，略高于 V11 的 3.67 mm。训练使用带噪声的仿真标记坐标，模型预测单个活动面板的平面运动。尚未覆盖直接从图像学习、机械臂抓握和多物体接触。
+
 ## V11 · 轻拉 200 毫秒，能否判断面板怎么开、有多重？
 
 [下载离线回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/motion/index.html) · [120 个 USD 模型](../reference/motion/test/panels.zip) · [逐例评分](../reference/motion/test/score.json) · [冻结的评测规则](MOTION_PROTOCOL.md) · [完整实验与复现命令](MOTION.md)

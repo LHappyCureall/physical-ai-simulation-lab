@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V12 · One pull, eight futures
+
+[Download the offline viewer](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/joint/index.html) · [Study and reproduction](docs/JOINT.md) · [Frozen protocol](docs/JOINT_PROTOCOL.md) · [Weights and training curves](reference/joint/models/) · [中文](docs/README.zh-CN.md)
+
+After a 200 ms pull, which force sequence will bring a sliding or hinged panel closest to a target? We trained a recurrent network and a model that learns to weight 15 physical hypotheses. Each forecasts eight possible continuations for two seconds from the same five observations. PhysX then tells us how well each choice worked.
+
+[![V12 forecast errors on 96 new panels and a failed decision after a rapid force reversal](reference/joint/results.png)](docs/JOINT.md)
+
+On **96 held-out panels**, the structured model averaged **12.62 mm** marker error over 768 trajectories. A joint fit of mass and damping reached 14.11 mm and the direct GRU reached 17.38 mm. The chosen plan finished within 5 mm of the best candidate's target error in 79/96 cases. With more frequent, stronger force reversals that count fell to 36/96. See [the largest error](docs/JOINT.md#where-the-model-fails) or open Reversals, World 004 in the viewer.
+
 ## V11 · Can a short pull reveal a hidden joint and mass?
 
 [Download the interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/motion/index.html) · [120 USD panels](reference/motion/test/panels.zip) · [Study and reproduction](docs/MOTION.md) · [Protocol](docs/MOTION_PROTOCOL.md) · [Scores](reference/motion/test/score.json)
@@ -138,6 +148,7 @@ python -m scene_lab.audit reference/scene
 python -m scene_lab.motion_score reference/motion/dev dev
 python -m scene_lab.motion_score reference/motion/test test
 python -m scene_lab.motion_jitter reference/motion/test reference/motion/jitter
+python -m joint_lab.audit reference/joint
 ```
 
 On Windows, `.\run.ps1 -Mode Verify` groups these checks. PyTorch is optional for auditing recorded data. Install [training dependencies](requirements-world.txt) to include the graph tests and regenerate model predictions. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.
