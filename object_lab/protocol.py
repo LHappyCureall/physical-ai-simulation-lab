@@ -18,6 +18,10 @@ SPLITS = {
     'c19five':(72,5,12,19305), 'c19eight':(24,8,36,19308),
     'arm20test':(384,3,1,20301),
     'c19check':(32,6,18,19406),  # separate held-out check for the geometric repair
+    # Spatial impulse continuation. New seeds retain the original held-out shapes.
+    's21train':(384,4,36,21104), 's21val':(48,4,36,21204),
+    's21five':(64,5,18,21305), 's21eight':(20,8,48,21308),
+    'arm22test':(384,3,1,22301),
 }
 
 

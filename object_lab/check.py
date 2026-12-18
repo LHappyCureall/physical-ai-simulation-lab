@@ -89,7 +89,7 @@ def _episode(z, inputs, prefix, info):
     return stats
 
 
-def validate(src, key):
+def validate(src, key, *, reidentified=None):
     """Check manifest and protocol, then return JSON-ready rollout and probe counts."""
     if key not in SPLITS:
         raise ValueError(f'Unknown split {key}')
@@ -110,22 +110,39 @@ def validate(src, key):
     _require(digest == info.get('sha256'), f'SHA-256 mismatch for {path.name}')
 
     inputs = make(key)
+    provenance = None
+    if reidentified is not None:
+        from spatial_lab.engine import estimate
+        inputs['props'], provenance = estimate(reidentified, key)
+        _require(info.get('reidentified') == provenance, 'Probe or encoder provenance mismatch')
+    else:
+        _require('reidentified' not in info, 'Provide the source probes for reidentified data')
     outputs = {p+k for p in ('', 'probe_') for k in ('state', 'pair', 'push', 'tcp')}
     with np.load(path, allow_pickle=False) as z:
         _require(sorted(z.files) == sorted(set(inputs) | outputs), f'Unexpected arrays in {path.name}')
         for name, expected_values in inputs.items():
             recorded = z[name]
-            _require(recorded.dtype == expected_values.dtype and np.array_equal(recorded, expected_values),
-                     f'Protocol mismatch for {key}/{name}')
+            correct = recorded.shape == expected_values.shape and recorded.dtype == expected_values.dtype
+            if reidentified is not None and name == 'props':
+                # Only the small neural encoder can differ across NumPy/BLAS builds.
+                correct = correct and np.allclose(recorded, expected_values, rtol=0., atol=2.e-6)
+                inputs['props'] = recorded  # check the dynamics with the actual simulated values
+            else:
+                correct = correct and np.array_equal(recorded, expected_values)
+            _require(correct, f'Protocol mismatch for {key}/{name}')
         probe = _episode(z, inputs, 'probe_', dict(info['probe'], walls=info['walls']))
         main = _episode(z, inputs, '', info)
-    return dict(split=key, sha256=digest, worlds=w, objects=n, shapes=int(np.unique(inputs['ids']).size),
-                physics_hz=HZ, impulse_threshold_Ns=IMPULSE_NS, probe=probe, **main)
+    report = dict(split=key, sha256=digest, worlds=w, objects=n, shapes=int(np.unique(inputs['ids']).size),
+                  physics_hz=HZ, impulse_threshold_Ns=IMPULSE_NS, probe=probe, **main)
+    if provenance is not None:
+        report['reidentified'] = provenance
+    return report
 
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('src', type=Path)
     parser.add_argument('keys', nargs='+', choices=SPLITS)
+    parser.add_argument('--reidentified', type=Path, help='Source directory containing measured probes')
     args = parser.parse_args()
-    print(json.dumps([validate(args.src, key) for key in args.keys], indent=2, allow_nan=False))
+    print(json.dumps([validate(args.src, key, reidentified=args.reidentified) for key in args.keys], indent=2, allow_nan=False))

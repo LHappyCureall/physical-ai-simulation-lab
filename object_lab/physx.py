@@ -14,7 +14,23 @@ from .geometry import body
 from .protocol import make
 
 
-def _stage(sample, centers, side, walls):
+def _continuous_material(stage, prim, idx, friction):
+    # The original discrete protocol shares materials at 0.001 resolution.
+    # Continuous estimates must never alias an earlier body's rounded key.
+    from pxr import PhysxSchema, UsdPhysics as P, UsdShade
+    material = UsdShade.Material.Define(stage, f'/World/EstimatedMaterial_{idx}')
+    api = P.MaterialAPI.Apply(material.GetPrim())
+    api.CreateStaticFrictionAttr(float(friction))
+    api.CreateDynamicFrictionAttr(float(friction))
+    api.CreateRestitutionAttr(.22)
+    mix = PhysxSchema.PhysxMaterialAPI.Apply(material.GetPrim())
+    mix.CreateFrictionCombineModeAttr('average')
+    mix.CreateRestitutionCombineModeAttr('average')
+    for tile in prim.GetChildren():
+        UsdShade.MaterialBindingAPI.Apply(tile).Bind(material, materialPurpose='physics')
+
+
+def _stage(sample, centers, side, walls, continuous=False):
     from pxr import Gf, PhysxSchema, Usd, UsdGeom, UsdPhysics as P
 
     layouts = tuple(map(offsets, catalog()))
@@ -58,6 +74,8 @@ def _stage(sample, centers, side, walls):
             shape = layouts[sample['ids'][i, j]]
             prim = body(stage, path, j, center+[0., 0., 1.+j*.3], sample['probe0'][i, j, 3:7],
                         shape, float(mass), float(friction))
+            if continuous:
+                _continuous_material(stage, prim, n*i+j, friction)
             PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.)
     return stage
 
@@ -165,13 +183,13 @@ def _episode(sid, initial, paddle, force, props, centers, walls):
     return state, tcp, pair, push
 
 
-def _batch(sample, walls):
+def _batch(sample, walls, continuous=False):
     worlds = len(sample['ids'])
     side = int(np.ceil(np.sqrt(worlds)))
     k = np.arange(worlds)
     centers = np.zeros((worlds, 3), 'f')
     centers[:, :2] = PITCH*(np.column_stack((k % side, k // side))-(side-1)/2)
-    stage = _stage(sample, centers, side, walls)
+    stage = _stage(sample, centers, side, walls, continuous)
     # Detach and rebuild the CPU physics scene between episodes to discard
     # constraint warm starts, sleeping islands and cached contact reports.
     from pxr import UsdUtils
@@ -188,8 +206,11 @@ def _batch(sample, walls):
         cache.Erase(key)
 
 
-def _prepare(split, smoke):
-    data = {k: np.asarray(v)[:3 if smoke else None] for k, v in make(split).items()}
+def _prepare(split, smoke, estimated=None):
+    data = make(split)
+    if estimated is not None:
+        data['props'] = estimated
+    data = {k: np.asarray(v)[:3 if smoke else None] for k, v in data.items()}
     worlds, ticks, n, _ = data['force'].shape
     if not (worlds > 0 and ticks > 0 and 2 <= n <= 8):
         raise ValueError(f'Invalid arena dimensions for {split}')
@@ -218,7 +239,7 @@ def _combine(rows):
     return {k: (sum if k.endswith('_worlds') else max)(r[k] for r in rows) for k in rows[0]}
 
 
-def generate(out, splits, batch_size=48, smoke=False):
+def generate(out, splits, batch_size=48, smoke=False, *, reidentified=None):
     meta = dict(isaac=(Path(os.environ['ISAAC_PATH'])/'VERSION').read_text().strip(),
                 physics_hz=HZ, batch_size=batch_size, smoke=smoke, gravity_m_s2=GRAVITY,
                 solver='TGS', device='cpu', ccd=True, bounce_threshold_m_s=BOUNCE,
@@ -234,14 +255,18 @@ def generate(out, splits, batch_size=48, smoke=False):
                 probe='Independent one-second trial first. Same USD stage, fresh PhysX scene before rollout.',
                 files={})
     for split in splits:
-        data = _prepare(split, smoke)
+        estimated = None
+        if reidentified is not None:
+            from spatial_lab.engine import estimate
+            estimated, provenance = estimate(reidentified, split)
+        data = _prepare(split, smoke, estimated)
         worlds, ticks, n, _ = data['force'].shape
         walls = not split.startswith('arm')
         stats, probes = [], []
         for start in range(0, worlds, batch_size):
             stop = min(start+batch_size, worlds)
             sample = {k: v[start:stop] for k, v in data.items()}
-            probe, main = _batch(sample, walls)
+            probe, main = _batch(sample, walls, continuous=estimated is not None)
             probes.append(probe)
             stats.append(main)
             print(f"[PhysX] {split} {stop}/{worlds} | {n} bodies | pairs {main['pair_worlds']} | "
@@ -254,6 +279,8 @@ def generate(out, splits, batch_size=48, smoke=False):
         meta['files'][path.name] = dict(worlds=worlds, objects=n, ticks=ticks, probe_ticks=HZ,
                                         walls=walls, sha256=sha, bytes=path.stat().st_size,
                                         probe=_combine(probes), **_combine(stats))
+        if estimated is not None:
+            meta['files'][path.name]['reidentified'] = provenance
         (out/'manifest.json').write_text(json.dumps(meta, indent=2, allow_nan=False)+'\n',
                                          encoding='utf8', newline='\n')
         del sample, data

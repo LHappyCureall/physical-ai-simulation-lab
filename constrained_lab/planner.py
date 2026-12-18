@@ -60,7 +60,8 @@ def information(obs,post,w):
     return .5*np.linalg.slogdet(np.eye(4)+cov)[1]
 
 
-def actions(observed,goal,remaining,w,layout,z,post,mode,probing,incumbent=None):
+def actions(observed,goal,remaining,w,layout,z,post,mode,probing,incumbent=None,
+            *,predictor=None,branch_cost=None):
     start = observed[0,:2]
     if np.linalg.norm(start-goal)<.007 or goal[0]<start[0]+.008:
         return dict(commands=[],reason='within tolerance or below minimum forward stroke')
@@ -84,7 +85,7 @@ def actions(observed,goal,remaining,w,layout,z,post,mode,probing,incumbent=None)
         if not len(cmd):
             break
         now = states[parent]
-        pred,extras = push(now,cmd,layout,w,z)
+        pred,extras = (push if predictor is None else predictor)(now,cmd,layout,w,z)
         nxt = pred[:,-1]
         rms = extras['rms'][:,-1,0]
         branches = extras['hypotheses'][:,-1]
@@ -98,6 +99,8 @@ def actions(observed,goal,remaining,w,layout,z,post,mode,probing,incumbent=None)
             c += miss@MIX-.012*gain+.18*rms
         else:
             c += (4 if step==remaining-1 else 1)*(miss@MIX)
+            if branch_cost is not None:
+                c += (4 if step==remaining-1 else 1)*(branch_cost(now,branches)@MIX)
         chosen = np.argsort(c,kind='stable')[:4]
         if probing:
             info['probe_gain'] = float(gain[chosen[0]])
