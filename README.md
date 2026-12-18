@@ -2,6 +2,31 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V9–V10 · Can a reconstruction pass a physical test?
+
+[Offline 3D viewer](reference/scene/index.html) · [12 USD scenes](reference/scene/meshes.zip) · [Isaac Sim video](reference/scene/probes.mp4) · [Results and submission guide](docs/SCENES.md) · [Evaluation protocol](docs/SCENE_PROTOCOL.md)
+
+We captured 16 randomized workstations in Isaac Sim. Four were used for development. We [froze the algorithms and thresholds](https://github.com/LHappyCureall/physical-ai-simulation-lab/commit/e4766ad) before capturing the other twelve. Each test scene contains four familiar mechanisms or objects and two shapes from families absent in development. Reconstruction uses calibrated depth with no category or template input.
+
+| Test across 12 new layouts | One oblique camera | Seven cameras |
+|---|---:|---:|
+| Full-scene volume IoU | 0.184 | **0.459** |
+| Volume IoU in regions with unseen shape families | 0.267 | **0.889** |
+| Silhouette IoU from two withheld views | 0.615 | **0.974** |
+| Ball retained at the expected height on the raw triangle mesh | 1/12 | **12/12** |
+
+[![An actual cabinet cross-section reveals false occupied space inside the closed cabinet](reference/scene/reconstruction.png)](docs/SCENES.md)
+
+The volume score improved on every test scene, yet the reconstruction fills much of the space behind a closed cabinet door. The raw-mesh drop test uses the known container location and keeps the entire reconstructed scene as the collider.
+
+### Four paired tests for hidden faults
+
+[![Paired drawer, door, bin and tool trials at 1.67 seconds](reference/scene/probes.jpg)](reference/scene/probes.mp4)
+
+For this separate experiment, the evaluator supplies the mechanism type and builds an isolated fixture from measured dimensions. All **48 nominal fixtures passed**. All **48 faulty twins failed** with the same control commands. The test detects four specific faults. Joint types and contact structure are provided by the fixture code.
+
+Download the HTML and open it locally. The viewer includes all twelve test scenes. For a new algorithm, use the [submission interface](scene_lab/challenge.py) to separate the seven input views from the withheld cameras and label files. These are independent metrics inspired by [3DSceneBench](https://github.com/PranaLabs/3DSceneBench).
+
 ## V8 · Can a reconstructed crate hold a ball?
 
 Two calibrated views of a workshop bay give us a shelf, a crate and a table. We fit three known templates using depth, export the assembly to USD, then drop a ball and push the crate in Isaac Sim. In a control run we fill the same crate with an invisible collider.
@@ -99,6 +124,7 @@ python -m world_lab.audit reference/world
 python -m visual_lab.audit reference/visual
 python -m asset_lab.audit reference/assets
 python -m asset_lab.bay_audit reference/bay
+python -m scene_lab.audit reference/scene
 ```
 
 On Windows, `.\run.ps1 -Mode Verify` groups these checks. PyTorch is optional for auditing recorded data. Install [training dependencies](requirements-world.txt) to include the graph tests and regenerate model predictions. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.

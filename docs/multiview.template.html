@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One view, seven views · Physical AI Simulation Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103635;--paper:#f8f6ee;--muted:#586d66;--rust:#ae461e;--line:#d1d5c9;--mono:Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif}
+main{width:min(1280px,92%);margin:auto;padding-bottom:32px}
+header,.row,.hero,.controls,.group,.metric,.bar{display:flex;align-items:center;gap:10px}
+header,.row,.hero,.controls,.metric,.bar{justify-content:space-between}
+header{height:67px;border-bottom:1px solid var(--line)}
+header strong{font-size:18px;letter-spacing:-.7px}
+header .group:before{content:"";width:18px;height:18px;background:repeating-linear-gradient(120deg,var(--ink) 0 4px,transparent 4px 6px);border-radius:3px}
+label,.label,.serial{font:600 11px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.serial{color:var(--rust)}
+h1,p,h2{margin:0}
+.hero{gap:20px;padding:25px 0 27px}
+h1{font:normal clamp(36px,4.35vw,67px)/1.08 Georgia,serif;letter-spacing:-.044em}
+h1 em{color:var(--rust);font-weight:400}
+p,.note{color:var(--muted);font-size:14px}
+.hero p{max-width:440px}
+button,select{cursor:pointer;appearance:none;font:inherit;color:inherit;border:0;background:none;padding:0}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #fa904d;outline-offset:3px}
+.stage{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(340px,1fr);gap:24px}
+.panel{display:flex;flex-direction:column;background:radial-gradient(ellipse at 52% 43%,#204c4d,#092927 82%);border-radius:19px;color:#fdfbef;overflow:hidden}
+.controls{padding:19px 20px;flex-wrap:wrap}
+.switch{display:inline-flex;background:#0f2b2c99;border:1px solid #ffffff24;padding:4px;border-radius:32px}
+.switch button{font-weight:600;font-size:13px;border-radius:32px;padding:8px 16px}
+.switch button:hover,.round:hover{background:#ffffff18}
+.switch [aria-pressed=true],.switch [aria-pressed=true]:hover{background:#fffbec;color:var(--ink)}
+#status{color:#aedacc;font:12px var(--mono)}
+.orbit{position:relative;flex:1;min-height:clamp(295px,27vw,435px)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.round,.pill{border:1px solid #ffffff44;border-radius:32px;line-height:1;height:34px;font-weight:500}
+.round{width:34px;font-size:20px}
+.pill{padding:0 13px;font-size:13px}
+.pill:hover{background:#ffffff22}
+.bar{padding:14px 19px 18px;gap:8px}
+.bar span{font-size:12px;color:#c0dad0}
+.bar .group,.row .group{gap:6px}
+aside{min-width:0}
+aside img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:14px;background:#e8e7da}
+aside>.row{margin:1px 0 12px}
+.cam{display:flex;gap:4px}
+.cam button{font-size:12px;border:1px solid var(--line);padding:5px 12px;border-radius:20px}
+.cam button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+h2{font-weight:600;font-size:19px;letter-spacing:-.04em}
+.metric h2{font-size:18px}
+.metric{margin-top:17px}
+#gain{font:600 13px var(--mono);color:var(--rust)}
+.measure{display:grid;grid-template-columns:85px 1fr 70px;align-items:center;gap:8px;font-weight:500;font-size:13px;margin-top:9px}
+.measure strong{text-align:right;font:600 16px var(--mono)}
+.track{height:9px;background:#e6e6d9;border-radius:6px}
+.track i{display:block;height:100%;border-radius:6px;background:#26867c}
+#oneBar{background:#cb5c32}
+aside p{margin-top:13px;font-size:13px}
+nav{padding:24px 0 16px}
+nav .row{margin-bottom:13px}
+select{font:14px var(--mono);color:var(--rust);border:1px solid var(--line);border-radius:15px;padding:6px 13px;appearance:auto}
+#choices{display:grid;grid-template-columns:repeat(12,1fr);gap:9px}
+.thumb{display:block;min-width:0;padding:3px;border-radius:10px;border:2px solid transparent;font:12px var(--mono)}
+.thumb img{display:block;width:100%;border-radius:6px;margin-bottom:6px;aspect-ratio:1.6}
+.thumb:hover{background:#e8eadd}
+.thumb[aria-pressed=true]{border-color:var(--rust);color:var(--rust)}
+footer{border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+footer p{font-size:13px}
+footer b{color:var(--ink)}
+@media(max-width:980px){
+.stage{grid-template-columns:1fr 304px;gap:16px}
+.hero p{max-width:362px}
+#status{width:100%;font-size:11px}
+.switch button{font-size:12px;padding:8px 11px}
+.bar span{max-width:115px}
+#choices{gap:4px;grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:790px){
+header{height:53px}header strong{font-size:15px}header .label{font-size:10px}
+.hero{display:block;padding:18px 0}.hero p{max-width:none;margin-top:9px;font-size:13px}
+.stage,footer{grid-template-columns:1fr}.controls{padding:13px}.orbit{min-height:clamp(216px,56vw,400px)}
+.bar{padding:9px 13px 13px}.bar span{font-size:11px}
+nav{padding-top:17px}#choices{grid-template-columns:repeat(4,1fr)}
+aside img{max-height:360px;object-fit:contain}footer{gap:10px}
+}
+@media(max-width:426px){
+header .label{display:none}h1{font-size:34px}.switch{width:100%}.switch button{flex:1;white-space:nowrap;padding:8px 3px;font-size:11px}
+.bar .group{gap:4px}.bar button{height:31px}.round{width:31px}.pill{padding:0 10px}
+h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong class="group">Physical AI Simulation Lab</strong><span class="label">Isaac Sim · RGB-D</span><span class="serial">V9 / Geometry</span></header>
+<div class="hero"><h1>One view, <em>seven views.</em></h1><p>How much of a scene can depth cameras recover? Turn the reconstruction around to see where unseen space stays filled. Compare it with the reference geometry.</p></div>
+<section class="stage">
+<div class="panel">
+ <div class="controls">
+  <div class="switch" aria-label="Volume">
+   <button id="one" aria-pressed="false">One view</button><button id="multi" aria-pressed="true">Seven views</button><button id="truth" aria-pressed="false">Ground truth</button>
+  </div>
+  <span id="status" role="status">Preparing volume…</span>
+ </div>
+ <div class="orbit"><canvas id="viewport" tabindex="0" aria-label="Orbit volume with arrow keys. Press plus and minus to zoom, Home to reset."></canvas></div>
+ <div class="bar"><span>Drag to orbit · Scroll to zoom</span><div class="group"><button class="round" id="minus" aria-label="Zoom out">−</button><button class="round" id="plus" aria-label="Zoom in">+</button><button class="pill" id="reset">Reset view</button></div></div>
+</div>
+<aside>
+ <div class="row"><h2>Held-out RGB</h2><div class="cam"><button id="cam0" aria-pressed="true">View 8</button><button id="cam1" aria-pressed="false">View 9</button></div></div>
+ <img id="photo" alt="Held-out Isaac Sim camera frame">
+ <div class="metric"><h2>Volume overlap · IoU</h2><span id="gain"></span></div>
+ <div class="measure"><span>One view</span><div class="track"><i id="oneBar"></i></div><strong id="oneScore"></strong></div>
+ <div class="measure"><span>Seven views</span><div class="track"><i id="multiBar"></i></div><strong id="multiScore"></strong></div>
+ <p>Intersection over union measures overlap with ground truth. Both comparison photos were withheld from reconstruction.</p>
+</aside>
+</section>
+<nav aria-label="Test scenes">
+ <div class="row"><label for="scene">12 test scenes</label><div class="group"><button id="prev" aria-label="Previous scene">←</button><select id="scene" aria-label="Select test scene"></select><button id="next" aria-label="Next scene">→</button></div></div>
+ <div id="choices"></div>
+</nav>
+<footer>
+ <p><b>Reading the volume.</b> Each cell spans <span id="pitch"></span> mm. Colors indicate six regions of the floor. They help locate objects and can split an occlusion shadow across regions.</p>
+ <p><b>Checking a camera.</b> Choose view 8 or 9 to align the orbit direction with that camera. The volume uses an orthographic projection. Camera photos retain perspective.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const DATA=__MULTIVIEW__;
+const $=id=>document.getElementById(id), canvas=$("viewport"), ctx=canvas.getContext("2d",{willReadFrequently:true});
+const [nx,ny,nz]=DATA.shape, stride=ny*nz, modes=["one","multi","truth"];
+const num=n=>n.toLocaleString("en-US");
+let current=0, mode="multi", photo=0, version=0, surface=null, az, el, zoom;
+const colors=[[104,207,178],[251,142,95],[171,175,246],[236,201,105],[109,192,231],[243,159,167]];
+const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
+function reset(){[az,el]=DATA.cameras[photo];zoom=1;paint()}
+async function extract(record){
+ const bytes=Uint8Array.from(atob(record.grid),s=>s.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+ const packed=new Uint8Array(await new Response(stream).arrayBuffer());
+ if(packed.length!==Math.ceil(nx*stride/8))throw Error("Invalid volume length");
+ const cells=new Uint8Array(nx*stride);
+ for(let i=0;i<cells.length;i++)cells[i]=(packed[i>>3]>>(7-(i&7)))&1;
+ // Only exterior samples can contribute to the visible surface.
+ const points=new Int16Array(4*record.cells);
+ let n=0;
+ for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
+  const c=Math.min(2,Math.floor(3*i/nx))+(j<ny/2?0:3);
+  for(let k=0,h=i*stride+j*nz;k<nz;k++,h++){
+   if(!cells[h])continue;
+   if(i>0&&i<nx-1&&j>0&&j<ny-1&&k>0&&k<nz-1&&cells[h-stride]&&cells[h+stride]&&cells[h-nz]&&cells[h+nz]&&cells[h-1]&&cells[h+1])continue;
+   points[n++]=i;points[n++]=j;points[n++]=k;points[n++]=c;
+  }
+ }
+ return points.slice(0,n)
+}
+// Pixel offsets for a single orthographic cube. Intersect parallel rays with
+// its slabs once per camera, then splat visible faces into a CPU depth buffer.
+function kernel(scale,right,up,eye){
+ const radius=Math.ceil(scale*.90), h=.5+.58/scale, samples=[];
+ for(let y=-radius;y<=radius;y++)for(let x=-radius;x<=radius;x++){
+  let lo=-Infinity,hi=Infinity,light=0;
+  for(let i=0;i<3;i++){
+   const u=(right[i]*x-up[i]*y)/scale,d=eye[i];
+   if(Math.abs(d)<1e-8){if(Math.abs(u)>h)lo=Infinity;continue}
+   const a=(-h-u)/d,b=(h-u)/d,last=Math.max(a,b);
+   lo=Math.max(lo,Math.min(a,b));
+   if(last<hi){hi=last;light=i===2?1.05:i===0?.66:.83}
+  }
+  if(hi>=lo&&light)samples.push(x,y,hi,light);
+ }
+ return samples
+}
+function paint(){
+ if(!surface)return;
+ const dim=canvas.getBoundingClientRect(), ratio=Math.min(2,Math.sqrt(1450000/(dim.width*dim.height)));
+ const W=canvas.width=Math.ceil(dim.width*ratio),H=canvas.height=Math.ceil(dim.height*ratio);
+ const sa=Math.sin(az),ca=Math.cos(az),se=Math.sin(el),ce=Math.cos(el);
+ const R=[-sa,ca,0],U=[-ca*se,-sa*se,ce],E=[ca*ce,sa*ce,se];
+ const scale=zoom*Math.min(.97*W/Math.hypot(nx,ny),.97*H/(Math.hypot(nx,ny)*se+nz*ce));
+ const cx=W/2,cy=H/2+scale*.34*nz*ce;
+ const pos=(x,y)=>[cx+scale*(x*R[0]+y*R[1]),cy-scale*(x*U[0]+y*U[1])];
+ ctx.beginPath();ctx.strokeStyle="#88d7c431";ctx.lineWidth=ratio*.75;
+ for(let i=-nx/2;i<=nx/2;i+=15){ctx.moveTo(...pos(i,-ny/2));ctx.lineTo(...pos(i,ny/2))}
+ for(let j=-ny/2;j<=ny/2;j+=15){ctx.moveTo(...pos(-nx/2,j));ctx.lineTo(...pos(nx/2,j))}
+ ctx.stroke();
+ const frame=ctx.getImageData(0,0,W,H), pixels=frame.data, depth=new Float32Array(W*H).fill(-Infinity);
+ const sprite=kernel(scale,R,U,E), P=surface;
+ for(let t=0;t<P.length;t+=4){
+  const x=P[t]+.5-nx/2,y=P[t+1]+.5-ny/2,z=P[t+2]+.5,color=colors[P[t+3]];
+  const X=Math.round(cx+scale*(x*R[0]+y*R[1])),Y=Math.round(cy-scale*(x*U[0]+y*U[1]+z*ce));
+  if(X < -scale||X>=W+scale||Y < -scale||Y>=H+scale)continue;
+  const D=x*E[0]+y*E[1]+z*se;
+  for(let j=0;j<sprite.length;j+=4){
+   const px=X+sprite[j],py=Y+sprite[j+1];
+   if(px<0||px>=W||py<0||py>=H)continue;
+   const m=py*W+px, d=D+sprite[j+2];
+   if(depth[m]>=d)continue;
+   depth[m]=d;
+   const lum=sprite[j+3]*(.83+.25*z/nz),k=4*m;
+   pixels[k]=color[0]*lum;pixels[k+1]=color[1]*lum;pixels[k+2]=color[2]*lum;pixels[k+3]=255;
+  }
+ }
+ ctx.putImageData(frame,0,0)
+}
+let queued=false;
+function redraw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint()})}}
+function chooseCam(i){
+ photo=i;$("photo").src=DATA.scenes[current].rgb[i];
+ for(let j=0;j<2;j++)$("cam"+j).setAttribute("aria-pressed",j===i);
+ reset()
+}
+async function load(){
+ const ticket=++version,scene=DATA.scenes[current],record=scene[mode];
+ canvas.dataset.ready="";surface=null;
+ $("status").textContent="Loading "+scene.name+"…";
+ $("scene").value=scene.name;$("photo").src=scene.rgb[photo];
+ for(const key of modes)$(key).setAttribute("aria-pressed",mode===key);
+ for(const image of $("choices").children)image.setAttribute("aria-pressed",image.id===scene.name);
+ for(const key of ["one","multi"]){
+  const pct=(scene[key].iou*100).toFixed(1)+"%";
+  $(key+"Score").textContent=pct;$(key+"Bar").style.width=pct;
+ }
+ const diff=100*(scene.multi.iou-scene.one.iou);
+ $("gain").textContent=(diff>0?"+":"")+diff.toFixed(1)+" pp";
+ try{
+  const points=await extract(record);
+  if(ticket!==version)return;
+  surface=points;paint();$("status").textContent=scene.name+" · "+num(record.cells)+" voxels";
+  canvas.dataset.ready=scene.name+"-"+mode;
+ }catch(e){$("status").textContent="Use a browser with gzip support.";throw e}
+}
+function navigate(i){current=(i+DATA.scenes.length)%DATA.scenes.length;load()}
+function spin(dx,dy){az-=dx;el=clamp(el+dy,.065,Math.PI/2-.0001);redraw()}
+function magnify(factor){zoom=clamp(zoom*factor,.52,3.6);redraw()}
+const touches=new Map();
+function span(){const [a,b]=[...touches.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY])};
+canvas.onpointermove=e=>{
+ const last=touches.get(e.pointerId);if(!last)return;
+ const length=touches.size===2?span():0;touches.set(e.pointerId,[e.clientX,e.clientY]);
+ if(length)magnify(span()/length);else spin((e.clientX-last[0])*.009,(e.clientY-last[1])*.009)
+};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>touches.delete(e.pointerId);
+canvas.addEventListener("wheel",e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0012))},{passive:false});
+canvas.onkeydown=e=>{
+ const actions={ArrowRight:()=>spin(.15,0),ArrowLeft:()=>spin(-.15,0),ArrowUp:()=>spin(0,.12),ArrowDown:()=>spin(0,-.12),Home:reset,"+":()=>magnify(1.2),"-":()=>magnify(1/1.2)};
+ if(actions[e.key]){e.preventDefault();actions[e.key]()}
+};
+$("plus").onclick=()=>magnify(1.22);$("minus").onclick=()=>magnify(1/1.22);$("reset").onclick=reset;
+$("prev").onclick=()=>navigate(current-1);$("next").onclick=()=>navigate(current+1);
+$("scene").onchange=e=>navigate(e.target.selectedIndex);
+$("pitch").textContent=DATA.pitch*1000;
+for(const key of modes)$(key).onclick=()=>{mode=key;load()};
+for(let i=0;i<2;i++)$("cam"+i).onclick=()=>chooseCam(i);
+DATA.scenes.forEach((s,i)=>{
+ const b=document.createElement("button"),img=new Image();b.className="thumb";b.id=s.name;img.src=s.rgb[0];img.alt="";
+ b.append(img,s.name);b.onclick=()=>navigate(i);$("choices").append(b);$("scene").add(new Option(s.name,s.name))
+});
+new ResizeObserver(redraw).observe(canvas);
+reset();load();
+</script></body></html>

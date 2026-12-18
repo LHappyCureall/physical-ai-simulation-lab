@@ -1,0 +1,1858 @@
+{
+  "fixtures": {
+    "summary": {
+      "per_kind": 12,
+      "per_variant": 48,
+      "total": 144,
+      "passed": {
+        "drawer": {
+          "reference": 12,
+          "reconstructed": 12,
+          "fault": 0
+        },
+        "door": {
+          "reference": 12,
+          "reconstructed": 12,
+          "fault": 0
+        },
+        "container": {
+          "reference": 12,
+          "reconstructed": 12,
+          "fault": 0
+        },
+        "tool": {
+          "reference": 12,
+          "reconstructed": 12,
+          "fault": 0
+        }
+      },
+      "passes": {
+        "reference": 48,
+        "reconstructed": 48,
+        "fault": 0
+      },
+      "discriminated": {
+        "drawer": 12,
+        "door": 12,
+        "container": 12,
+        "tool": 12
+      },
+      "paired_success": 48,
+      "missing": 0
+    },
+    "scenes": {
+      "test_00": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 193.7046959400177,
+            "hold": 193.70475554466248,
+            "terminal": 3.2931566241317656e-06,
+            "opening_fraction": 0.9999989192603755,
+            "guide_error_mm": 8.063550743786507e-06
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 193.05806005001068,
+            "hold": 193.05811965465546,
+            "terminal": 3.2931566241317656e-06,
+            "opening_fraction": 0.9999989227263109,
+            "guide_error_mm": 2.1505302934921548e-05
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 58.990066438913345,
+            "hold": 58.990021735429764,
+            "terminal": 3.2931566241317656e-06,
+            "opening_fraction": 0.3055557632516653,
+            "guide_error_mm": 0.003957746977276371
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99501218317471,
+            "hold": 81.99900167943412,
+            "terminal": 0.0011272346770567765,
+            "opening_fraction": 0.9999391729655452,
+            "guide_error_mm": 0.0015827674187356173
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.9950211447404,
+            "hold": 81.99898621488938,
+            "terminal": 0.0011558827849569298,
+            "opening_fraction": 0.9999392822529318,
+            "guide_error_mm": 0.0018398787710390643
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.000149750592556,
+            "hold": 23.999990408834435,
+            "terminal": 0.001155342506336865,
+            "opening_fraction": 0.2926847530560068,
+            "guide_error_mm": 0.001839960469663978
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 368.80387365818024,
+            "min_height_mm": 40.999993681907654,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 117.84757824953226
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 371.9562776386738,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 120.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95627284049988,
+            "min_height_mm": 217.99999475479126,
+            "final_height_mm": 217.99999475479126,
+            "rim_clearance_mm": -55.99999475479125
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.8006820678711,
+            "goal_error_mm": 0.19907751348165348,
+            "lateral_mm": 0.0017322552482296194
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.78068470954895,
+            "goal_error_mm": 0.21908909481939043,
+            "lateral_mm": 0.0003637826853572501
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": 5.9604644775390625e-05,
+            "goal_error_mm": 249.9997305872703,
+            "lateral_mm": 0.0003637826853572501
+          }
+        }
+      },
+      "test_01": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 213.26291704177856,
+            "hold": 213.26300644874573,
+            "terminal": 4.224479198747244e-06,
+            "opening_fraction": 0.9999987944815467,
+            "guide_error_mm": 4.848499629561687e-06
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 214.05570352077484,
+            "hold": 214.0558078289032,
+            "terminal": 9.812414646440115e-06,
+            "opening_fraction": 0.9999987483679722,
+            "guide_error_mm": 3.902370311593928e-05
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 65.40602216124535,
+            "hold": 65.40598863363266,
+            "terminal": 9.812414646440115e-06,
+            "opening_fraction": 0.3055556998537314,
+            "guide_error_mm": 0.004210525705211037
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99502181896094,
+            "hold": 81.9989817339279,
+            "terminal": 0.0011264474701988547,
+            "opening_fraction": 0.9999392904751334,
+            "guide_error_mm": 0.001671734818728227
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99502181896094,
+            "hold": 81.99900167943412,
+            "terminal": 0.0011308764204613908,
+            "opening_fraction": 0.9999392904751334,
+            "guide_error_mm": 0.002933993526304613
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.000202947889818,
+            "hold": 23.99997729712618,
+            "terminal": 0.0011300493273438406,
+            "opening_fraction": 0.29268540180353436,
+            "guide_error_mm": 0.002503671626870537
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 334.0350538492203,
+            "min_height_mm": 40.999993681907654,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 83.07876942506363
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 331.95628598332405,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 80.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95628774166107,
+            "min_height_mm": 177.99998819828033,
+            "final_height_mm": 177.99998819828033,
+            "rim_clearance_mm": -55.999988198280334
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.81260299682617,
+            "goal_error_mm": 0.1871677517326111,
+            "lateral_mm": 0.0026459737143894047
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.79352951049805,
+            "goal_error_mm": 0.2066973406838703,
+            "lateral_mm": 0.0038638050759015607
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": 0.0,
+            "goal_error_mm": 249.99979019165525,
+            "lateral_mm": 4.910781027656075e-05
+          }
+        }
+      },
+      "test_02": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 206.22573935985565,
+            "hold": 206.22582876682281,
+            "terminal": 4.224479198747244e-06,
+            "opening_fraction": 0.9999987433793255,
+            "guide_error_mm": 2.9693097425287363e-06
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 206.67615675926208,
+            "hold": 206.67624616622925,
+            "terminal": 3.2931566241317656e-06,
+            "opening_fraction": 0.9999988082638237,
+            "guide_error_mm": 3.9320998561411906e-05
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 63.151137471199036,
+            "hold": 63.15112257003784,
+            "terminal": 3.2931566241317656e-06,
+            "opening_fraction": 0.3055556248090231,
+            "guide_error_mm": 0.004018130186571336
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99497812081177,
+            "hold": 81.99905053236472,
+            "terminal": 0.0011355056092554605,
+            "opening_fraction": 0.9999387575708751,
+            "guide_error_mm": 0.006001738629460696
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99508478868177,
+            "hold": 81.99904022267299,
+            "terminal": 0.0011294624926847519,
+            "opening_fraction": 0.9999400583985582,
+            "guide_error_mm": 0.005541906287780257
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.000131378031966,
+            "hold": 24.000018802799104,
+            "terminal": 0.0011276348834599048,
+            "opening_fraction": 0.2926845290003898,
+            "guide_error_mm": 0.004429953255701505
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 380.5137351155281,
+            "min_height_mm": 41.00000113248825,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 129.5574676535908
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 379.95629385113716,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 128.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95630264282227,
+            "min_height_mm": 225.99998116493225,
+            "final_height_mm": 225.99999606609344,
+            "rim_clearance_mm": -55.99999606609343
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.77874755859375,
+            "goal_error_mm": 0.22148139103782916,
+            "lateral_mm": 0.00017329438937313535
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.76825714111328,
+            "goal_error_mm": 0.23193936675213656,
+            "lateral_mm": 0.0016364410165559118
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": -0.0019073486328125,
+            "goal_error_mm": 250.00217437758732,
+            "lateral_mm": 0.0002709076162565882
+          }
+        }
+      },
+      "test_03": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 218.81397211551666,
+            "hold": 218.8141062259674,
+            "terminal": 4.224479198747244e-06,
+            "opening_fraction": 0.9999986387061648,
+            "guide_error_mm": 1.1124285242969378e-05
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 219.04911243915558,
+            "hold": 219.04924654960632,
+            "terminal": 4.224479198747244e-06,
+            "opening_fraction": 0.9999986335249758,
+            "guide_error_mm": 0.0009155642940801674
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 66.9317781329155,
+            "hold": 66.93174088001251,
+            "terminal": 4.224479198747244e-06,
+            "opening_fraction": 0.30555561685237914,
+            "guide_error_mm": 0.004279625384424319
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99502629974404,
+            "hold": 81.9990543394473,
+            "terminal": 0.0011218984580239066,
+            "opening_fraction": 0.9999393451188298,
+            "guide_error_mm": 0.006276737777168855
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99514260340351,
+            "hold": 81.99911215431246,
+            "terminal": 0.0011224121899999773,
+            "opening_fraction": 0.9999407634561404,
+            "guide_error_mm": 0.01385210762348747
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.000209128531225,
+            "hold": 24.0000288241977,
+            "terminal": 0.0011219386124139419,
+            "opening_fraction": 0.29268547717721005,
+            "guide_error_mm": 0.01110775859772774
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 341.7128399014473,
+            "min_height_mm": 41.00000113248825,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 90.75655688980108
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 339.95626121759415,
+            "min_height_mm": 41.00000113248825,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 88.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95627284049988,
+            "min_height_mm": 185.99998950958252,
+            "final_height_mm": 185.99998950958252,
+            "rim_clearance_mm": -55.99998950958251
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.78923797607422,
+            "goal_error_mm": 0.21099120781074746,
+            "lateral_mm": 0.00035701441327556926
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.76158142089844,
+            "goal_error_mm": 0.23575211275836808,
+            "lateral_mm": 0.00134236837293078
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": 0.0,
+            "goal_error_mm": 249.9974060061607,
+            "lateral_mm": 0.00038869405652453004
+          }
+        }
+      },
+      "test_04": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 198.0190887451172,
+            "hold": 198.0190887451172,
+            "terminal": 0.02294921875000029,
+            "opening_fraction": 0.9998823848607291,
+            "guide_error_mm": 4.325083929890283e-06
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 197.01773071289062,
+            "hold": 197.01773071289062,
+            "terminal": 0.02294921875000029,
+            "opening_fraction": 0.9998883776060269,
+            "guide_error_mm": 2.1632134278000634e-05
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 60.207427978515625,
+            "hold": 60.207427978515625,
+            "terminal": 0.02294921875000029,
+            "opening_fraction": 0.3055598461287669,
+            "guide_error_mm": 0.0038100489225027998
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99504557131775,
+            "hold": 81.99900100554828,
+            "terminal": 0.000888197960563275,
+            "opening_fraction": 0.9999395801380213,
+            "guide_error_mm": 0.01090908859543655
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99504557131775,
+            "hold": 81.99899652458629,
+            "terminal": 0.0009247167899104625,
+            "opening_fraction": 0.9999395801380213,
+            "guide_error_mm": 0.012295729894938991
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.000174303789493,
+            "hold": 24.00010799477124,
+            "terminal": 0.0009202544891309117,
+            "opening_fraction": 0.29268505248523774,
+            "guide_error_mm": 0.01038865423293761
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 335.3702612221241,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 84.41397642311912
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 331.95628598332405,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 80.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95628774166107,
+            "min_height_mm": 177.99998819828033,
+            "final_height_mm": 177.99998819828033,
+            "rim_clearance_mm": -55.999988198280334
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.80878829956055,
+            "goal_error_mm": 0.1910998564941744,
+            "lateral_mm": 0.0072113246297259015
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.79814887046814,
+            "goal_error_mm": 0.20187346652314586,
+            "lateral_mm": 0.0053165536640018
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": 0.0002980232238769531,
+            "goal_error_mm": 249.9996709826897,
+            "lateral_mm": 0.00040549223443570037
+          }
+        }
+      },
+      "test_05": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 209.4631805419922,
+            "hold": 209.4631805419922,
+            "terminal": 0.02104187011718779,
+            "opening_fraction": 0.9998880080302297,
+            "guide_error_mm": 5.841868808142969e-06
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 210.6724395751953,
+            "hold": 210.6724395751953,
+            "terminal": 0.02104187011718779,
+            "opening_fraction": 0.999896409740252,
+            "guide_error_mm": 3.91671459504596e-05
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 64.37689208984375,
+            "hold": 64.37689208984375,
+            "terminal": 0.02104187011718779,
+            "opening_fraction": 0.30554648439381993,
+            "guide_error_mm": 0.004151579165249978
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99503593553084,
+            "hold": 81.99899652458629,
+            "terminal": 0.001055811049610611,
+            "opening_fraction": 0.9999394626284248,
+            "guide_error_mm": 0.01500020109030169
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99506036210698,
+            "hold": 81.9990292390961,
+            "terminal": 0.0010259491081967553,
+            "opening_fraction": 0.9999397605134998,
+            "guide_error_mm": 0.011805992820841308
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.00024253318236,
+            "hold": 23.999895956009937,
+            "terminal": 0.0010135826096870915,
+            "opening_fraction": 0.29268588455100436,
+            "guide_error_mm": 0.01180026138719568
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 332.2458155453205,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 81.28951888518915
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 331.95628598332405,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 80.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95628774166107,
+            "min_height_mm": 177.99998819828033,
+            "final_height_mm": 177.99998819828033,
+            "rim_clearance_mm": -55.999988198280334
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.8025894165039,
+            "goal_error_mm": 0.19720340073690623,
+            "lateral_mm": 0.0040099019680203685
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.79829788208008,
+            "goal_error_mm": 0.20311416872273638,
+            "lateral_mm": 0.010423626028099875
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": 0.00095367431640625,
+            "goal_error_mm": 249.99979019322356,
+            "lateral_mm": 0.0008868828640373749
+          }
+        }
+      },
+      "test_06": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 206.82913208007812,
+            "hold": 206.82913208007812,
+            "terminal": 0.02104187011718779,
+            "opening_fraction": 0.9998888826683621,
+            "guide_error_mm": 1.8900575687874621e-06
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 206.9340362548828,
+            "hold": 206.9340362548828,
+            "terminal": 0.02104187011718779,
+            "opening_fraction": 0.9998934243021149,
+            "guide_error_mm": 3.814715806763738e-05
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 63.23439025878906,
+            "hold": 63.23439025878906,
+            "terminal": 0.02104187011718779,
+            "opening_fraction": 0.3055449560343893,
+            "guide_error_mm": 0.004150267918424846
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.9950404163148,
+            "hold": 81.99906397525791,
+            "terminal": 0.001026109190746638,
+            "opening_fraction": 0.9999395172721316,
+            "guide_error_mm": 0.01349293991634123
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99501598973637,
+            "hold": 81.99906397525791,
+            "terminal": 0.000921815403785331,
+            "opening_fraction": 0.9999392193870289,
+            "guide_error_mm": 0.012405590463044612
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.000142819513258,
+            "hold": 24.00008987235941,
+            "terminal": 0.0009143782349099183,
+            "opening_fraction": 0.2926846685306495,
+            "guide_error_mm": 0.010563870768467279
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 373.14968183636665,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 122.19340662520476
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 371.9562776386738,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 120.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95627284049988,
+            "min_height_mm": 217.99999475479126,
+            "final_height_mm": 217.99999475479126,
+            "rim_clearance_mm": -55.99999475479125
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.79305267333984,
+            "goal_error_mm": 0.20718011150505006,
+            "lateral_mm": 0.0012717061106046201
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.79400634765625,
+            "goal_error_mm": 0.20618487656899642,
+            "lateral_mm": 0.0004492187499968714
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": -0.0019073486328125,
+            "goal_error_mm": 250.0021743778441,
+            "lateral_mm": 0.0004492187499968714
+          }
+        }
+      },
+      "test_07": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 219.20973205566406,
+            "hold": 219.20973205566406,
+            "terminal": 0.02104187011718779,
+            "opening_fraction": 0.9999022883558099,
+            "guide_error_mm": 3.947130705617141e-06
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 217.51600646972656,
+            "hold": 217.51600646972656,
+            "terminal": 0.02104187011718779,
+            "opening_fraction": 0.9998926271295757,
+            "guide_error_mm": 0.0009155363162994781
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 66.46925354003906,
+            "hold": 66.46925354003906,
+            "terminal": 0.02104187011718779,
+            "opening_fraction": 0.3055504632701206,
+            "guide_error_mm": 0.004057499116149689
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99497744658754,
+            "hold": 81.99905366556584,
+            "terminal": 0.0010148365896043288,
+            "opening_fraction": 0.9999387493486286,
+            "guide_error_mm": 0.014212461734568013
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99502562552385,
+            "hold": 81.99922397694957,
+            "terminal": 0.0010146431565090097,
+            "opening_fraction": 0.9999393368966323,
+            "guide_error_mm": 0.01382684470012946
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.000209378675493,
+            "hold": 24.0001378088146,
+            "terminal": 0.0010139761459413421,
+            "opening_fraction": 0.29268548022774993,
+            "guide_error_mm": 0.013839989681829841
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 354.8499122262001,
+            "min_height_mm": 41.00000113248825,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 103.8936444931036
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 355.9562638401985,
+            "min_height_mm": 41.00000113248825,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 104.99999886751174
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95627284049988,
+            "min_height_mm": 201.9999921321869,
+            "final_height_mm": 201.9999921321869,
+            "rim_clearance_mm": -55.9999921321869
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.78923797607422,
+            "goal_error_mm": 0.21100507509211777,
+            "lateral_mm": 0.002445281268796673
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.7711181640625,
+            "goal_error_mm": 0.22621503306976296,
+            "lateral_mm": 0.00125570895212479
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": 0.0,
+            "goal_error_mm": 249.9974060067078,
+            "lateral_mm": 0.0006516396806877101
+          }
+        }
+      },
+      "test_08": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 199.53543090820312,
+            "hold": 199.53543090820312,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.9997806610262069,
+            "guide_error_mm": 9.189338220916277e-06
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 198.07058715820312,
+            "hold": 198.07058715820312,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.9997668926620596,
+            "guide_error_mm": 2.4043955148498624e-05
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 60.53167724609375,
+            "hold": 60.53167724609375,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.3055353535132058,
+            "guide_error_mm": 0.003780902717006341
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99506036210698,
+            "hold": 81.99901064135861,
+            "terminal": 0.0007675891071983187,
+            "opening_fraction": 0.9999397605134998,
+            "guide_error_mm": 0.021754224928335474
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99506036210698,
+            "hold": 81.99901512232145,
+            "terminal": 0.0007733121501871665,
+            "opening_fraction": 0.9999397605134998,
+            "guide_error_mm": 0.02631427470770625
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.000317193357148,
+            "hold": 24.00024587364726,
+            "terminal": 0.0007726184591092533,
+            "opening_fraction": 0.2926867950409408,
+            "guide_error_mm": 0.022499810014847684
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 363.3624166250229,
+            "min_height_mm": 40.999993681907654,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 112.40613522567772
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 363.9562875032425,
+            "min_height_mm": 40.999993681907654,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 112.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95630264282227,
+            "min_height_mm": 209.99997854232788,
+            "final_height_mm": 209.99999344348907,
+            "rim_clearance_mm": -55.999993443489075
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.77946281433105,
+            "goal_error_mm": 0.22030422628864488,
+            "lateral_mm": 0.0025704306856749737
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.77684020996094,
+            "goal_error_mm": 0.2231123133685441,
+            "lateral_mm": 0.00030395507812086553
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": 0.0002980232238769531,
+            "goal_error_mm": 249.99967098254567,
+            "lateral_mm": 0.00030395507812086553
+          }
+        }
+      },
+      "test_09": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 211.20840454101562,
+            "hold": 211.20840454101562,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.9997746993742566,
+            "guide_error_mm": 1.6436052518997712e-07
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 210.19369506835938,
+            "hold": 210.19369506835938,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.9997797520374782,
+            "guide_error_mm": 3.932099942307154e-05
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 64.23574829101562,
+            "hold": 64.23574829101562,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.3055353324344351,
+            "guide_error_mm": 0.004003229699425785
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99505005210216,
+            "hold": 81.99900548651067,
+            "terminal": 0.0007318574375858589,
+            "opening_fraction": 0.9999396347817336,
+            "guide_error_mm": 0.026115214527902282
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99504557131775,
+            "hold": 81.99904470363686,
+            "terminal": 0.0008543472754070081,
+            "opening_fraction": 0.9999395801380213,
+            "guide_error_mm": 0.020086082864897593
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.00045624217995,
+            "hold": 23.999880923907256,
+            "terminal": 0.0008532066871680399,
+            "opening_fraction": 0.29268849075829206,
+            "guide_error_mm": 0.020077212098287594
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 372.8438802063465,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 121.88759934884801
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 371.9562776386738,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 120.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95627284049988,
+            "min_height_mm": 217.99999475479126,
+            "final_height_mm": 217.99999475479126,
+            "rim_clearance_mm": -55.99999475479125
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.79090690612793,
+            "goal_error_mm": 0.20886101428286225,
+            "lateral_mm": 0.002575148807852645
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.8016357421875,
+            "goal_error_mm": 0.19952834219702528,
+            "lateral_mm": 0.0028019876715246195
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": 0.00095367431640625,
+            "goal_error_mm": 249.99979019370159,
+            "lateral_mm": 0.0010127095941003805
+          }
+        }
+      },
+      "test_10": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 200.492919921875,
+            "hold": 200.492919921875,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.9997709818674211,
+            "guide_error_mm": 1.0460424942904112e-05
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 201.62969970703125,
+            "hold": 201.62969970703125,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.9997791194698837,
+            "guide_error_mm": 3.824537880526378e-05
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 61.618865966796875,
+            "hold": 61.618865966796875,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.30553661315039227,
+            "guide_error_mm": 0.0038846816078556188
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99500187316642,
+            "hold": 81.99906397525791,
+            "terminal": 0.0007677825402936378,
+            "opening_fraction": 0.9999390472337368,
+            "guide_error_mm": 0.023401337552323
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.9950211447404,
+            "hold": 81.99906397525791,
+            "terminal": 0.0007409621331362359,
+            "opening_fraction": 0.9999392822529318,
+            "guide_error_mm": 0.019939536108004915
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.00029548033774,
+            "hold": 24.000187665651367,
+            "terminal": 0.0006882482805679047,
+            "opening_fraction": 0.2926865302480212,
+            "guide_error_mm": 0.02208003250105707
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 332.7091597020626,
+            "min_height_mm": 40.99998250603676,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 81.75286631461037
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 331.95628598332405,
+            "min_height_mm": 40.999989956617355,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 80.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95628774166107,
+            "min_height_mm": 177.99998819828033,
+            "final_height_mm": 177.99998819828033,
+            "rim_clearance_mm": -55.999988198280334
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.77970123291016,
+            "goal_error_mm": 0.2205506195130589,
+            "lateral_mm": 0.003183053072973452
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.7730255126953,
+            "goal_error_mm": 0.22717266185536225,
+            "lateral_mm": 0.0018385133790099761
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": -0.0019073486328125,
+            "goal_error_mm": 250.00217438420074,
+            "lateral_mm": 0.0018385133790099761
+          }
+        }
+      },
+      "test_11": {
+        "drawer": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 187.5076904296875,
+            "hold": 187.5076904296875,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.9997436949073109,
+            "guide_error_mm": 2.2067886545906745e-06
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 188.90386962890625,
+            "hold": 188.90386962890625,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.9997548420525232,
+            "guide_error_mm": 0.0009155273523636715
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "mm",
+            "travel": 57.731689453125,
+            "hold": 57.731689453125,
+            "terminal": 0.04583740234375029,
+            "opening_fraction": 0.3055391940039025,
+            "guide_error_mm": 0.004140812836698353
+          }
+        },
+        "door": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99504624553617,
+            "hold": 81.99904022267299,
+            "terminal": 0.0007879396939927119,
+            "opening_fraction": 0.9999395883601973,
+            "guide_error_mm": 0.025849027647052714
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 81.99508411446652,
+            "hold": 81.99920022435629,
+            "terminal": 0.0008147801058555615,
+            "opening_fraction": 0.999940050176421,
+            "guide_error_mm": 0.023609339222632454
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "balanced": true,
+            "unit": "deg",
+            "travel": 24.000309092334163,
+            "hold": 24.00023944285985,
+            "terminal": 0.0008143398788718059,
+            "opening_fraction": 0.2926866962479776,
+            "guide_error_mm": 0.023614058634946065
+          }
+        },
+        "container": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 339.40667659044266,
+            "min_height_mm": 41.00000113248825,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 88.450392734182
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "drop_mm": 339.95626121759415,
+            "min_height_mm": 41.00000113248825,
+            "final_height_mm": 41.00000113248825,
+            "rim_clearance_mm": 88.99999886751175
+          },
+          "fault": {
+            "passed": false,
+            "stages": 1,
+            "drift_mm": 0.0,
+            "drop_mm": 194.95627284049988,
+            "min_height_mm": 185.99998950958252,
+            "final_height_mm": 185.99998950958252,
+            "rim_clearance_mm": -55.99998950958251
+          }
+        },
+        "tool": {
+          "reference": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.7720718383789,
+            "goal_error_mm": 0.22816062794793518,
+            "lateral_mm": 0.0012789317990063997
+          },
+          "reconstructed": {
+            "passed": true,
+            "stages": 3,
+            "drift_mm": 0.0,
+            "travel_mm": 249.77874755859375,
+            "goal_error_mm": 0.21870822143148494,
+            "lateral_mm": 0.007424848228076986
+          },
+          "fault": {
+            "passed": false,
+            "stages": 0,
+            "drift_mm": 0.0,
+            "travel_mm": 0.0,
+            "goal_error_mm": 249.9974060059422,
+            "lateral_mm": 0.00020454630317301437
+          }
+        }
+      }
+    }
+  },
+  "mesh_drop": {
+    "summary": {
+      "per_mode": 12,
+      "passed": {
+        "truth": 12,
+        "one": 1,
+        "multi": 12
+      }
+    },
+    "scenes": {
+      "test_00": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999976158142,
+          "triangles": 11736
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 123.71284514665604,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 123.7126812338829,
+          "triangles": 83358
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999976158142,
+          "triangles": 61456
+        }
+      },
+      "test_01": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.999992311000824,
+          "triangles": 13614
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 83.35599303245544,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 81.77506178617477,
+          "triangles": 83688
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999976158142,
+          "triangles": 46034
+        }
+      },
+      "test_02": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999603629112,
+          "triangles": 8132
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 64.22106921672821,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 64.22092020511627,
+          "triangles": 66294
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999603629112,
+          "triangles": 42740
+        }
+      },
+      "test_03": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 44.00000348687172,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 44.00000348687172,
+          "triangles": 17232
+        },
+        "one": {
+          "passed": true,
+          "final_height_mm": 43.997835367918015,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.737705796957016,
+          "triangles": 87798
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999976158142,
+          "triangles": 55498
+        }
+      },
+      "test_04": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999603629112,
+          "triangles": 9334
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 11.127299874621247,
+          "minimum_height_mm": 43.941933661699295,
+          "triangles": 82232
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 44.00000348687172,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99998113512993,
+          "triangles": 68248
+        }
+      },
+      "test_05": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999603629112,
+          "triangles": 11936
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 59.45278704166412,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 59.452660381793976,
+          "triangles": 81100
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999603629112,
+          "triangles": 45360
+        }
+      },
+      "test_06": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.999992311000824,
+          "triangles": 9950
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 127.51393020153046,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 127.51342356204987,
+          "triangles": 75440
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.999992311000824,
+          "triangles": 48852
+        }
+      },
+      "test_07": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999976158142,
+          "triangles": 10294
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 100.31779855489731,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 100.31767189502716,
+          "triangles": 79162
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999976158142,
+          "triangles": 47914
+        }
+      },
+      "test_08": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999976158142,
+          "triangles": 9138
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 107.36314952373505,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 107.36303776502609,
+          "triangles": 81904
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999976158142,
+          "triangles": 49406
+        }
+      },
+      "test_09": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.999992311000824,
+          "triangles": 9068
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 107.18227177858353,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 107.18213021755219,
+          "triangles": 78772
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.999992311000824,
+          "triangles": 47226
+        }
+      },
+      "test_10": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999603629112,
+          "triangles": 10702
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 13.671904935335697,
+          "minimum_height_mm": 43.98772865533829,
+          "triangles": 92648
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999603629112,
+          "triangles": 65544
+        }
+      },
+      "test_11": {
+        "truth": {
+          "passed": true,
+          "final_height_mm": 43.99999976158142,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 43.99999976158142,
+          "triangles": 13410
+        },
+        "one": {
+          "passed": false,
+          "final_height_mm": 75.59618353843689,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 75.58737695217133,
+          "triangles": 70230
+        },
+        "multi": {
+          "passed": true,
+          "final_height_mm": 44.00000348687172,
+          "drift_mm": 0.0,
+          "minimum_height_mm": 44.00000348687172,
+          "triangles": 41226
+        }
+      }
+    }
+  }
+}
