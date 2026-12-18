@@ -24,13 +24,13 @@ try {
 
     if (-not $IsaacRoot) { $IsaacRoot = 'C:\omninverse' }
     if ($Mode -eq 'Verify') {
-        # V23 uses torch even for its CPU replay. Prefer the analysis
+        # V23 and V25 use torch even for CPU replay. Prefer the analysis
         # environment, falling back to the local Kit bundle when available.
         $torchFound = & $AnalysisPython -B -c "import importlib.util; print(int(importlib.util.find_spec('torch') is not None))"
         if ($torchFound -eq '0') {
             $bundle = Join-Path $IsaacRoot 'extsDeprecated\omni.isaac.ml_archive\pip_prebundle'
             if (-not (Test-Path -LiteralPath (Join-Path $bundle 'torch\__init__.py'))) {
-                throw 'Install requirements-world.txt in the analysis environment for the V23 CPU audit.'
+                throw 'Install requirements-world.txt in the analysis environment for the V23 and V25 CPU audits.'
             }
             $env:PYTHONPATH = if ($originalPythonPath) { $originalPythonPath + [IO.Path]::PathSeparator + $bundle } else { $bundle }
         }
@@ -56,6 +56,7 @@ try {
         Invoke-ProbeAnalysis -m constrained_lab.audit reference/constrained
         Invoke-ProbeAnalysis -m spatial_lab.audit reference/spatial
         Invoke-ProbeAnalysis -m recursive_lab.audit reference/recursive
+        Invoke-ProbeAnalysis -m implicit_lab.audit reference/implicit
         return
     }
 

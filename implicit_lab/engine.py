@@ -1,6 +1,6 @@
 """Contact-implicit recurrent neural dynamics, with a variable physical step."""
 import torch
-from recursive_lab.engine import Engine as Patch, Residual, dot, mv, rotation, transform, bounds
+from recursive_lab.engine import Engine as Patch, dot, mv, rotation, transform, bounds
 from recursive_lab.manifold import build
 from pose_lab.geometry import FLOOR
 from pose_lab.physx import HALF
@@ -24,10 +24,6 @@ def factors(inv):
 
 
 class Engine(Patch):
-    def __init__(self,n,device,dtype=torch.float32):
-        super().__init__(n,device,dtype)
-        self.incidence = (self.left-self.right).T.contiguous()[None,:,None,:,None]
-
     def step(self,state,force,shape,net,dt=1/60,mode='fixed',diagnostics=False):
         p,R,v,L = state
         cells,valid,mass,mu,inertia,inv = shape
