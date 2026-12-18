@@ -40,6 +40,7 @@ try {
         Invoke-ProbeAnalysis -m graph_lab.audit reference/graph
         Invoke-ProbeAnalysis -m pose_lab.audit reference/pose
         Invoke-ProbeAnalysis -m unified_lab.audit reference/unified
+        Invoke-ProbeAnalysis -m object_lab.audit reference/objects
         return
     }
 

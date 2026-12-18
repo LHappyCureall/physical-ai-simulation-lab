@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V17–V18 · Can one probe improve a robot's next push?
+
+[Study and reproduction](docs/OBJECT.md) · [Franka video](reference/objects/franka.mp4) · [Download the interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/objects/replay.html) · [Protocol](docs/OBJECT_PROTOCOL.md) · [Weights](reference/objects/model/) · [Recorded trials](reference/objects/robot/) · [Scores](reference/objects/scores/)
+
+One object-centric graph GRU predicts rigid poses, contacts and position uncertainty from a probe and a proposed action. Trained on two to four bodies, it reduced mean position error from **114.48 to 92.83 mm** over 24 seconds on eight bodies compared with ignoring the probe. Rotation still drifted by 84.77° on average. In a separate five-body test, combining 5 Hz RGB-D with short spin extrapolation brought second-impact rotation error to **3.40°**. [Explore why a floor constraint increased position error](docs/OBJECT.md#physical-feasibility-check).
+
+On 12 matched Franka layouts, a fixed probe reduced mass estimation error from **55.1 to 22.9 g**. None of the four controllers established a reliable gain in final accuracy. [See the largest risk-aware regression](docs/OBJECT.md#anatomy-of-a-regression).
+
+[![Actual RGB-D decision frames and paired results for 48 simulated Franka trials](reference/objects/franka.png)](docs/OBJECT.md)
+
 ## V16 · When should the robot keep its plan?
 
 [Franka video](reference/unified/franka.mp4) · [Download the 3D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/unified/replay.html) · [Study and reproduction](docs/UNIFIED.md) · [Frozen protocol](docs/UNIFIED_PROTOCOL.md) · [Shared weights](reference/unified/model/) · [中文](docs/README.zh-CN.md)
