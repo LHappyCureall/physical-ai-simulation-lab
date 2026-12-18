@@ -30,7 +30,7 @@ class World(nn.Module):
         self.edge = nn.Linear(16,9)
         self.readout = block(28,48,7)
 
-    def forward(self,x,g,a,z,u,mask,ratio,hand):
+    def forward(self,x,g,a,z,u,mask,ratio,hand,features=False):
         b,t,n = u.shape[:3]
         ctx = torch.cat((x,g,a,z,x.new_full((b,n,1),float(hand))),-1).reshape(b*n,-1)
         inp = torch.cat((ctx[:,None].expand(-1,t,-1),u.transpose(1,2).reshape(b*n,t,3)),-1)
@@ -43,7 +43,8 @@ class World(nn.Module):
         logit = e[...,0]
         msg = ((torch.sigmoid(logit)*mask[:,None])[...,None]*e[...,1:]).sum(-2)
         out = self.readout(torch.cat((h,msg),-1))
-        return out[...,:6]+h[...,:6],out[...,6].clamp(-5,2),logit
+        result = out[...,:6]+h[...,:6],out[...,6].clamp(-5,2),logit
+        return (*result,out[...,7:]) if features else result
 
 
 def read(src,key):

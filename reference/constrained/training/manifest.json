@@ -1,0 +1,109 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "physics_hz": 120,
+  "batch_size": 48,
+  "smoke": false,
+  "gravity_m_s2": 9.81,
+  "solver": "TGS",
+  "device": "cpu",
+  "ccd": true,
+  "bounce_threshold_m_s": 0.03,
+  "floor_z_m": 0.1,
+  "floor_friction_restitution": [
+    0.32,
+    0.05
+  ],
+  "tumbling_half_width_m": 0.38,
+  "wall_height_m": 0.55,
+  "wall_thickness_m": 0.05,
+  "wall_friction_restitution": [
+    0.24,
+    0.3
+  ],
+  "paddle_size_m": [
+    0.024,
+    0.052,
+    0.014
+  ],
+  "state": [
+    "x",
+    "y",
+    "z",
+    "qx",
+    "qy",
+    "qz",
+    "qw",
+    "vx",
+    "vy",
+    "vz",
+    "wx",
+    "wy",
+    "wz"
+  ],
+  "units": "SI, angular velocities in rad/s. Arena-relative world axes, absolute z.",
+  "timing": "force[t] at COM and paddle[t+1] target advance state[t] to state[t+1].",
+  "tcp": "Measured kinematic paddle positions at state ticks.",
+  "impulses": "pair[t] object pairs, push[t] paddle to objects. Magnitudes of net normal impulses in N s.",
+  "props": [
+    "mass_kg",
+    "friction"
+  ],
+  "ids": "Shape catalog indices, one per object.",
+  "probe": "Independent one-second trial first. Same USD stage, fresh PhysX scene before rollout.",
+  "files": {
+    "c19val.npz": {
+      "worlds": 48,
+      "objects": 4,
+      "ticks": 2880,
+      "probe_ticks": 120,
+      "walls": true,
+      "sha256": "8fca4d18e0e3e11e45ddb602acbd8e6f531e600adf3169d65101568dd16bdec1",
+      "bytes": 21996620,
+      "probe": {
+        "initial_pos_m": 1.3328003944934608e-07,
+        "initial_quat_max": 2.384185791015625e-07,
+        "initial_vel_max": 0.0,
+        "tcp_error_m": 1.1920928955078125e-07,
+        "peak_speed_m_s": 0.5268999338150024,
+        "peak_omega_rad_s": 2.2084317207336426,
+        "pair_worlds": 0,
+        "pushed_worlds": 0
+      },
+      "initial_pos_m": 2.7194619178771973e-07,
+      "initial_quat_max": 2.384185791015625e-07,
+      "initial_vel_max": 0.0,
+      "tcp_error_m": 1.1920928955078125e-07,
+      "peak_speed_m_s": 2.39677095413208,
+      "peak_omega_rad_s": 44.50530242919922,
+      "pair_worlds": 48,
+      "pushed_worlds": 0
+    },
+    "c19train.npz": {
+      "worlds": 384,
+      "objects": 4,
+      "ticks": 2880,
+      "probe_ticks": 120,
+      "walls": true,
+      "sha256": "53e2247a21a2bea08a769034ef9ebc031f35550cd8932df491048d932089d237",
+      "bytes": 175267984,
+      "probe": {
+        "initial_pos_m": 1.3328003944934608e-07,
+        "initial_quat_max": 2.384185791015625e-07,
+        "initial_vel_max": 0.0,
+        "tcp_error_m": 1.1920928955078125e-07,
+        "peak_speed_m_s": 0.536573052406311,
+        "peak_omega_rad_s": 2.368770122528076,
+        "pair_worlds": 0,
+        "pushed_worlds": 0
+      },
+      "initial_pos_m": 3.3389702025488077e-07,
+      "initial_quat_max": 2.980232238769531e-07,
+      "initial_vel_max": 0.0,
+      "tcp_error_m": 1.1920928955078125e-07,
+      "peak_speed_m_s": 2.4346120357513428,
+      "peak_omega_rad_s": 62.038143157958984,
+      "pair_worlds": 384,
+      "pushed_worlds": 0
+    }
+  }
+}

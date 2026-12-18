@@ -84,7 +84,7 @@ def identify(p, w, n):
     return z
 
 
-def run(x, g, a, z, u, w, hand=False, graph=True):
+def run(x, g, a, z, u, w, hand=False, graph=True, features=False):
     """Return normalized motion, log planar RMS and directed edge logits."""
     b,t,n = u.shape[:3]
     ctx = np.concatenate((x,g,a,z,np.full((b,n,1),hand,'f')),-1)
@@ -101,7 +101,8 @@ def run(x, g, a, z, u, w, hand=False, graph=True):
     if not graph:
         msg.fill(0.)
     out = mlp(np.concatenate((h,msg),-1),w,'readout')
-    return out[...,:6]+h[...,:6],out[...,6].clip(-5,2),logits
+    result = out[...,:6]+h[...,:6],out[...,6].clip(-5,2),logits
+    return (*result,out[...,7:]) if features else result
 
 
 def predict(s,x,g,a,z,u,w,hand,graph=True):

@@ -12,7 +12,12 @@ SPLITS = {
     'train2':(672,2,12,17102), 'train3':(672,3,12,17103), 'train4':(672,4,12,17104),
     'val3':(96,3,12,17203), 'val5':(8,5,12,17205),
     'test3':(96,3,12,17303), 'test5':(96,5,12,17305), 'long8':(16,8,24,17308),
-    'armtrain':(9216,3,1,18101), 'armval':(288,3,1,18201), 'armtest':(288,3,1,18301)
+    'armtrain':(9216,3,1,18101), 'armval':(288,3,1,18201), 'armtest':(288,3,1,18301),
+    # V19 continuation. Disjoint seeds, same held-out shape families as V17.
+    'c19train':(384,4,24,19104), 'c19val':(48,4,24,19204),
+    'c19five':(72,5,12,19305), 'c19eight':(24,8,36,19308),
+    'arm20test':(384,3,1,20301),
+    'c19check':(32,6,18,19406),  # separate held-out check for the geometric repair
 }
 
 
