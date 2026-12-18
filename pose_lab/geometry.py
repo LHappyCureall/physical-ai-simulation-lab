@@ -59,7 +59,7 @@ def surface_box(stage, path, position, size, friction, restitution):
     return _box(stage, path, position, size, _material(stage, friction, restitution), False)
 
 
-def body(stage, path, index, position, quat, visual=False):
+def body(stage, path, index, position, quat, visual=False, *, layout=CELLS):
     from pxr import Gf, PhysxSchema, UsdGeom, UsdPhysics as P
     xform = UsdGeom.Xform.Define(stage, path)
     xform.AddTranslateOp().Set(Gf.Vec3d(*map(float, position)))
@@ -78,6 +78,6 @@ def body(stage, path, index, position, quat, visual=False):
     cfg.CreateSolverVelocityIterationCountAttr(4)
     PhysxSchema.PhysxContactReportAPI.Apply(parent).CreateThresholdAttr(0.)
     mat = _material(stage, .27, .22, COLORS[index] if visual else None)
-    for k, (x, y) in enumerate(CELLS[index]):
+    for k, (x, y) in enumerate(layout[index]):
         _box(stage, f'{path}/Tile_{k}', (x, y, 0.), (CELL, CELL, HEIGHT), mat, visual)
     return parent

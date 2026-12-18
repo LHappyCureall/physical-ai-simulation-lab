@@ -19,7 +19,7 @@ BOUNCE = .03
 NEIGHBORS = np.array([[1, 2], [0, 2], [0, 1]])
 
 
-def _stage(initial, paddle, centers, side, walls):
+def _stage(initial, paddle, centers, side, walls, layouts=None):
     from pxr import Gf, PhysxSchema, Usd, UsdGeom, UsdPhysics as P
 
     stage = Usd.Stage.CreateInMemory()
@@ -57,7 +57,8 @@ def _stage(initial, paddle, centers, side, walls):
         for j in range(3):
             # Keep actors separated while the tensor views initialize under gravity.
             path = f'/World/Object_{3*i+j}'
-            prim = body(stage, path, j, center+[0., 0., 1.+j*.3], initial[i, j, 3:7])
+            options = {} if layouts is None else dict(layout=layouts[i])
+            prim = body(stage, path, j, center+[0., 0., 1.+j*.3], initial[i, j, 3:7], **options)
             PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.)
     return stage
 
@@ -68,7 +69,7 @@ def _order(paths, count):
     return ids
 
 
-def _batch(initial, paddle, force, walls):
+def _batch(initial, paddle, force, walls, layouts=None):
     import omni.physics.tensors as tensors
     from omni.physx import get_physx_simulation_interface
     from pxr import UsdUtils
@@ -78,7 +79,7 @@ def _batch(initial, paddle, force, walls):
     k = np.arange(worlds)
     centers = np.zeros((worlds, 3), 'f')
     centers[:, :2] = PITCH*(np.column_stack((k % side, k // side))-(side-1)/2)
-    stage = _stage(initial, paddle[:, 0], centers, side, walls)
+    stage = _stage(initial, paddle[:, 0], centers, side, walls, layouts)
     cache = UsdUtils.StageCache.Get()
     key = cache.Insert(stage)
     sid, dt = key.ToLongInt(), 1./HZ
@@ -171,7 +172,7 @@ def _stats(initial, state, tcp, pair, push, paddle):
                 pushed_worlds=int((push > 1.e-5).any((1, 2)).sum()))
 
 
-def generate(out, splits, batch_size=32, smoke=False):
+def generate(out, splits, batch_size=32, smoke=False, *, experiment=None):
     meta = dict(isaac=(Path(os.environ['ISAAC_PATH'])/'VERSION').read_text().strip(),
                 physics_hz=HZ, batch_size=batch_size, smoke=smoke, gravity_m_s2=GRAVITY,
                 solver='TGS', device='cpu', ccd=True, bounce_threshold_m_s=BOUNCE,
@@ -185,9 +186,9 @@ def generate(out, splits, batch_size=32, smoke=False):
                 impulses='pair[t] object pairs, push[t] paddle to objects. Magnitudes of net normal impulses in N s.',
                 files={})
     for split in splits:
-        worlds, ticks = SPLITS[split]
-        initial, paddle = sample(split)
-        force = forces(split)
+        worlds, ticks = (SPLITS if experiment is None else experiment.SPLITS)[split]
+        initial, paddle = (sample if experiment is None else experiment.sample)(split)
+        force = (forces if experiment is None else experiment.forces)(split)
         if (initial.shape != (worlds, 3, 13) or paddle.shape != (worlds, ticks+1, 3)
                 or force.shape != (worlds, ticks, 3, 3)
                 or not all(np.isfinite(d).all() for d in (initial, paddle, force))):
@@ -203,7 +204,8 @@ def generate(out, splits, batch_size=32, smoke=False):
         for start in range(0, worlds, batch_size):
             stop = min(start+batch_size, worlds)
             sl = slice(start, stop)
-            state[sl], tcp[sl], pair[sl], push[sl] = _batch(initial[sl], paddle[sl], force[sl], walls)
+            layouts = None if experiment is None else experiment.layouts(split, start, stop)
+            state[sl], tcp[sl], pair[sl], push[sl] = _batch(initial[sl], paddle[sl], force[sl], walls, layouts)
             info = _stats(initial[sl], state[sl], tcp[sl], pair[sl], push[sl], paddle[sl])
             print(f"[PhysX] {split} {stop}/{worlds} | pairs {info['pair_worlds']} | "
                   f"pushes {info['pushed_worlds']} | initial {info['initial_pos_m']*1000:.4f} mm | "
