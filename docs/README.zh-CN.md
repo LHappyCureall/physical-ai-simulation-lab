@@ -4,6 +4,20 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+## V7 · 三件会动的物体
+
+[下载离线三维查看器](../reference/assets/index.html) · [实验和复现说明](ASSETS.md) · [参数化资产编辑器](CATALOG.md)
+
+下载 HTML 后在本地打开。可以旋转初始模型、拆分部件、切换碰撞几何，再选择录像查看与时间轴同步的测量曲线。三个场景均为本项目原创资产，在本机 Isaac Sim 中运行。
+
+| 录像 | 实测 | 模型边界 |
+|---|---|---|
+| [床幔](../reference/assets/canopy/demo.mp4) | 顶起 345.83 毫米，释放后相对静止形态的均方根偏移为 0.50 毫米 | 自编布料求解器，球的运动由脚本指定 |
+| [唱机](../reference/assets/player/demo.mp4) | 开盖 64.92°，转盘峰值 33.33 转/分，唱臂摆动 29.00° | PhysX 三个转动关节，未模拟唱针读槽 |
+| [辣椒盆栽](../reference/assets/pepper/demo.mp4) | 盆体移动范围 142.45 毫米，反向滑动的位移预测误差为 0.102 毫米 | PhysX 盆体带动茎叶近似弯曲，仅测一个花盆和两次等幅反向冲量 |
+
+编辑器可以设置收纳箱、工作台和置物架的尺寸与质量，导出 USD、URDF 与参数清单。三个默认 USD 在 Isaac Sim 中通过自由跌落测试，球落入了空心收纳箱。URDF 已检查结构，尚未做动力学验证。
+
 ## V5 和 V6 · 从 RGB-D 预测连续碰撞
 
 [Franka 击球视频](../reference/visual/franka/demo.mp4) · [交互回放](../reference/visual/replay.html) · [训练与复现说明](VISUAL.md) · [确认集结果图](../reference/visual/results.png)

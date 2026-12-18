@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asset studies · Physical AI Simulation Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e31;--teal:#006e6a;--paper:#f8f7f1;--cream:#fffdf5;--coral:#ff916a;--aqua:#94e4ce;--line:#d9dcd3;--muted:#59716e;--mono:"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{cursor:pointer;appearance:none;font:inherit;color:inherit;background:none;border:0;padding:0;transition:background .15s,color .15s,box-shadow .15s}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #f99465;outline-offset:3px}
+button[disabled],input[disabled]{cursor:default;opacity:.4}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+main{width:min(1250px,93vw);margin:auto;padding-bottom:30px}
+header,.between,.line,.media,.tag,#actions,.settings,button{display:flex;align-items:center;gap:10px}
+header,.between{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--line);margin-bottom:23px}
+.brand{font-size:18px;letter-spacing:-.035em;font-weight:650}
+.tag,.label,.serial{font:600 11px/1.4 var(--mono);letter-spacing:.115em;text-transform:uppercase}
+.tag{color:var(--teal)}
+.tag:before{content:"";width:8px;height:8px;background:var(--teal);border-radius:50%;box-shadow:0 0 0 4px #deede5}
+.label{color:#b8cbc7}
+small,.sub{color:var(--muted);font-size:13px}
+.stage{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(309px,1fr);background:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 9px 20px #2938310b}
+.surface{position:relative;background:radial-gradient(ellipse at 45% 37%,#fdfcf4,#eae9df 75%,#dedfd6);min-height:clamp(500px,38vw,600px);display:flex;align-items:stretch;flex-direction:column}
+#mode,#actions,#transport{z-index:1;position:relative;display:flex;align-items:center;justify-content:space-between;padding:18px 21px}
+.switch{display:inline-flex;padding:4px;border:1px solid #17302d14;background:#fffef8db;border-radius:40px;gap:2px}
+.switch button,.tool,#play,#speed{font-weight:600;line-height:1.25;font-size:13px;border-radius:30px;padding:10px 15px;justify-content:center}
+.switch button:hover,.tool:hover{background:#d7ebe4}
+.switch [aria-pressed=true],.switch [aria-pressed=true]:hover,#play{background:var(--ink);color:var(--cream)}
+.tool,#speed{border:1px solid #17302d18;background:#fffef8d9;border-radius:24px}
+.icon{width:38px;height:38px;padding:0}
+#rotate[aria-pressed=true]{background:var(--teal);color:white}
+.line{gap:7px}
+#frame{flex:1;position:relative}
+#viewport,#film{width:100%;height:100%;display:block;position:absolute;inset:0}
+#viewport{cursor:grab;touch-action:none}
+#viewport:active{cursor:grabbing}
+#film{object-fit:contain}
+#transport{gap:14px}
+#play{min-width:87px}
+#play:hover{background:var(--teal)}
+#position{font:13px var(--mono);white-space:nowrap}
+#position span{color:var(--muted)}
+input[type=range]{display:block;min-width:0;height:20px;margin:4px 0;width:100%;accent-color:var(--teal);cursor:pointer}
+#timeline{flex:1}
+aside{padding:clamp(24px,2.55vw,38px);color:var(--cream);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+#index{color:var(--aqua)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,2.72vw,40px);font-weight:550;letter-spacing:-.045em;line-height:1.09;margin:12px 0}
+p{color:#c6d3d1;font-size:14px}
+aside .settings{padding:6px;border-radius:13px;background:#071c1e82;margin:9px 0 17px;gap:2px}
+.settings button{flex:1;justify-content:center;border-radius:9px;padding:10px 6px;font-size:13px;font-weight:600;min-width:0}
+.settings button:hover{background:#245053}
+.settings [aria-pressed=true],.settings [aria-pressed=true]:hover{color:var(--ink);background:var(--aqua)}
+#explode{accent-color:var(--aqua)}
+#explodeGroup{font-size:14px}
+#percent{font:14px var(--mono);color:var(--aqua)}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding-top:17px;border-top:1px solid #345355}
+#stats div:last-child{grid-column:1/-1}
+#stats b{display:block;font-size:20px;letter-spacing:-.035em;font-weight:500;font-variant-numeric:tabular-nums}
+#stats .label{font-size:10.5px}
+#readout{font-size:31px;color:var(--coral);font-weight:550;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#plot{width:100%;height:114px;cursor:crosshair;touch-action:none;display:block;margin:8px 0}
+#chart small{color:#a6beba;font:12px var(--mono)}
+#chart .line{font-size:14px;color:var(--aqua)}
+#chart .label{margin-bottom:5px}
+#chart .between{flex-wrap:wrap;gap:0 8px}
+#chart select{border-radius:8px;border:1px solid #47686a;background:var(--ink);color:var(--cream);padding:6px 25px 6px 11px;font-size:14px;width:100%}
+#channelSelect{position:relative;width:100%;margin:5px 0}
+#channelSelect::after{position:absolute;content:"⌄";right:10px;top:1px;pointer-events:none}
+#explain{border-top:1px solid #345355;padding-top:12px}
+#explain p{font-size:13px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+h2{font-size:18px;letter-spacing:-.035em;font-weight:600}
+.rowhead{margin:24px 0 13px}
+nav button{text-align:left;border-radius:15px;overflow:hidden;padding:9px 14px 9px 9px;gap:15px;border:1px solid var(--line);background:#fffef9}
+nav button:hover{background:#e8f1ea}
+nav button[aria-pressed=true]{background:#e5f1e9;box-shadow:inset 0 0 0 1px var(--teal);border-color:var(--teal)}
+nav img{width:33%;max-width:120px;aspect-ratio:1.52;object-fit:cover;border-radius:9px}
+nav strong{font-size:16px;display:block;font-weight:600;line-height:1.2;letter-spacing:-.025em;margin-top:5px}
+nav .serial{color:var(--teal);font-size:10.5px}
+nav svg{margin-left:auto;color:var(--teal)}
+footer{margin-top:22px;padding-top:13px;border-top:1px solid var(--line)}
+#notice{font-size:12px;color:#a7c1bd;margin-top:7px}
+@media(max-width:980px){
+  .sub.drag,nav svg{display:none}nav button{gap:10px;padding-right:8px}
+  #mode,#actions,#transport{padding:15px}#transport{gap:9px}
+  #position span{display:none}
+  .surface{min-height:480px}
+}
+@media(max-width:805px){
+  main{width:94vw}
+  header{height:62px;margin-bottom:14px}.brand{font-size:16px}
+  .stage{grid-template-columns:1fr;border-radius:18px}
+  .surface{min-height:0;height:clamp(355px,72vw,515px)}
+  aside{display:grid;grid-template-columns:1fr 1fr;gap:18px 23px;padding:23px}
+  #stats,#explain{grid-column:1/-1}
+  #stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  #stats b{font-size:17px}
+  nav img{width:100%;max-width:none;aspect-ratio:16/9}
+  nav button{align-items:stretch;flex-direction:column;justify-content:flex-start;gap:6px;padding:6px 6px 12px}
+  nav .serial{font-size:10px}
+  nav strong{font-size:14px}
+  .tag{font-size:10px}
+  nav{gap:8px}
+  .rowhead{margin-top:18px}
+  #notice{display:none}
+}
+@media(max-width:560px){
+  aside{display:flex;padding:19px;gap:17px}
+  h1{font-size:27px;margin:7px 0}
+  .tag{letter-spacing:0;font-size:0;gap:0}
+  .tag:after{content:"Offline";margin-left:9px;font-size:10px}
+  .switch button{font-size:12px;padding:9px 11px;gap:6px}
+  .tool.icon{width:32px;height:32px}.tool:not(.icon){font-size:12px;padding:9px}
+  #mode,#actions,#transport{padding:9px 12px}
+  #mode .serial{font-size:10px;letter-spacing:0}
+  #stats .label{font-size:9px;letter-spacing:.03em}
+  #stats b{font-size:14px}
+  #play,#speed{font-size:12px;padding:9px}#play{min-width:64px}
+  #play svg,.rowhead .sub,footer span:last-child{display:none}
+  nav img{aspect-ratio:1.4}nav .serial{font-size:9px;letter-spacing:0}
+  nav strong{font-size:13px}footer{margin-top:13px}
+  .settings button{padding:8px 5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand line">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#006e6a" d="M2 10 18 2 34 10 18 18Z"/><path fill="#132e31" d="M2 14 18 22 34 14V20L18 28 2 20Z"/><path fill="#f17952" d="m2 24 16 8 16-8v4l-16 8L2 28Z"/></svg>
+    Physical AI Simulation Lab
+  </div>
+  <div class="tag">Offline collection</div>
+</header>
+<section class="stage">
+  <div class="surface">
+    <div id="mode">
+      <div class="switch" role="group" aria-label="View">
+        <button id="geometry" aria-pressed="true">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5.5 10 1.5 18 5.5V14.5L10 18.5 2 14.5Z M2 5.5 10 9.5 18 5.5 M10 9.5v9"/></svg>
+          3D model</button>
+        <button id="simulation" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.5"/><path d="M8 6 14 10 8 14Z" fill="currentColor" stroke="none"/></svg>
+          Simulation</button>
+      </div>
+      <span id="modeNote" class="serial">Initial pose</span>
+    </div>
+    <div id="frame">
+      <canvas id="viewport" tabindex="0" aria-label="Interactive asset. Use arrow keys to rotate and plus or minus to zoom."></canvas>
+      <video id="film" playsinline loop muted hidden preload="metadata" aria-label="Recorded simulation"></video>
+    </div>
+    <div id="actions">
+      <button id="rotate" class="tool" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 11C20 3 1 3 1 10c0 5 9 6 13 4m-3-3 4 3-3 4"/></svg>
+        Auto orbit</button>
+      <span class="sub drag">Drag to rotate · Scroll to zoom</span>
+      <div class="line">
+        <button id="minus" class="icon tool" aria-label="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.7"><path d="M1 7H13"/></svg></button>
+        <button id="plus" class="icon tool" aria-label="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.7"><path d="M1 7H13M7 1V13"/></svg></button>
+        <button id="reset" class="tool">Reset</button>
+      </div>
+    </div>
+    <div id="transport" hidden>
+      <button id="play">Play</button>
+      <input id="timeline" type="range" min="0" max="120" step="1" value="0" aria-label="Recording frame">
+      <div id="position"><b>0.00</b> s<span> / 4.00 s</span></div>
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option><option value="2">2×</option>
+      </select>
+    </div>
+  </div>
+  <aside>
+    <div><div id="index" class="label"></div><h1></h1><p id="subtitle"></p></div>
+    <div id="appearance">
+      <div class="label">Geometry layers</div>
+      <div class="settings" role="group" aria-label="Geometry layers">
+        <button id="visual" aria-pressed="true">Surface</button>
+        <button id="overlay" aria-pressed="false">Overlay</button>
+        <button id="collision" aria-pressed="false">Collision</button>
+      </div>
+      <div id="explodeGroup">
+        <label class="between" for="explode">Separate parts <span id="percent">0%</span></label>
+        <input id="explode" type="range" min="0" max="100" value="0">
+      </div>
+      <div id="notice"></div>
+    </div>
+    <div id="stats">
+      <div><span class="label">Triangles</span><b id="triangles"></b></div>
+      <div><span class="label">Collision parts</span><b id="count"></b></div>
+      <div><span class="label">Size · X × Y × Z</span><b id="size"></b></div>
+    </div>
+    <div id="chart" hidden>
+      <div class="label">Recorded signal</div>
+      <div id="channelSelect"><select id="signal" aria-label="Recorded signal"></select></div>
+      <div class="between"><span id="readout"></span><small id="sample"></small></div>
+      <canvas id="plot" aria-label="Signal over time. Drag to seek."></canvas>
+      <div class="between"><small>0 s</small><small>2 s</small><small>4 s</small></div>
+    </div>
+    <div id="explain" hidden><p></p></div>
+  </aside>
+</section>
+<div class="between rowhead"><h2>Asset studies</h2><span class="sub">Isaac Sim · 4 seconds per experiment</span></div>
+<nav aria-label="Asset studies"></nav>
+<footer class="sub between"><span>Original procedural assets · Isaac Sim recordings</span><span>3D snapshots at 0 s · Recordings at 30 Hz</span></footer>
+</main>
+<script>
+"use strict";
+const captures=__CAPTURES__;
+
+const $=s=>document.querySelector(s);
+const info={
+  canopy:["Daybed canopy","Cloth","A moving sphere lifts the suspended canopy, slides beneath it and withdraws.",
+    "Vertex contact in a custom cloth solver. The probe includes a 5 mm contact shell. Lift is measured from the settled shape.","lift_mm",.46,.29],
+  player:["Record player","Mechanism","Inspect the lid, spinning platter and pivoting tonearm as a single mechanism.",
+    "Joint motion from the Isaac Sim run. Use the channel selector to compare each moving part.","lid_deg",.42,.57],
+  pepper:["Pepper plant","Flexible body","Two impulses send the planter sliding. The stem bends and its leaves settle after the pot stops.",
+    "PhysX resolves the pot motion. A reduced model drives bending from the measured pot velocity.","stem_m",.35,.24]
+};
+const signals={
+  arm_deg:["Tonearm angle","°",1],platter_deg:["Platter travel","°",1],rpm:["Platter speed","rpm",1],
+  pivot_mm:["Pivot drift","mm",1],lid_target:["Target lid angle","°",1],
+  arm_target:["Target arm angle","°",1],rpm_target:["Target speed","rpm",1],
+  lift_mm:["Canopy lift","mm",1],rms_mm:["RMS displacement","mm",1],probe_z_m:["Probe height","mm",1000],
+  gap_mm:["Vertex clearance","mm",1],max_strain:["Peak strain","%",100],lid_deg:["Lid angle","°",1],
+  stem_m:["Stem deflection","mm",1000],leaf_m:["Leaf deflection","mm",1000],pot_vx_mps:["Pot velocity","m/s",1],
+  pot_x_m:["Pot position X","mm",1000],pot_z_m:["Pot position Z","mm",1000]
+};
+const viewport=$("#viewport"),ctx=viewport.getContext("2d"),film=$("#film"),plot=$("#plot");
+const pad=n=>String(n).padStart(2,"0");
+const pressed=(el,state)=>el.setAttribute("aria-pressed",String(state));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+let item,details,mode="geometry",layer="visual",angle,pitch,zoom,split=0,spinning=false;
+let batches,baseScale,canvasImage,depth;
+const swatches=[[42,170,156],[241,137,88],[83,136,182],[186,150,77],[133,119,177],[119,181,130]];
+function bounds(parts){
+  let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  for(const part of parts){
+    part.vertices.forEach((v,i)=>{
+      const k=i%3;
+      lo[k]=Math.min(lo[k],v);hi[k]=Math.max(hi[k],v);
+    });
+  }
+  return {center:hi.map((v,i)=>(v+lo[i])/2),size:hi.map((v,i)=>v-lo[i])};
+}
+function prepare(){
+  const parts=item.mesh.filter(p=>!p.hidden),{center,size}=bounds(parts);
+  $("#size").textContent=size.map(n=>(100*n).toFixed(1)).join(" × ")+" cm";
+  $("#count").textContent=item.mesh.filter(p=>p.collider).length;
+  $("#triangles").textContent=parts.reduce((s,m)=>s+m.indices.length/3,0).toLocaleString("en-US");
+  const [sx,sy,sz]=size;
+  const diagonal=Math.hypot(sx,sy);
+  baseScale={width:diagonal,height:sz*Math.cos(details[6])+diagonal*Math.sin(details[6])};
+  let colorIndex=0;
+  batches=item.mesh.map(part=>{
+    const shift=bounds([part]).center.map((p,i)=>p-center[i]);
+    const v=new Float32Array(part.vertices.map((x,i)=>x-center[i%3]));
+    return {v,shift,screen:new Float32Array(v.length),f:new Uint32Array(part.indices),
+      rgb:part.color.map(c=>c*255),solid:!part.hidden,collider:part.collider,
+      tint:part.collider?swatches[colorIndex++%swatches.length]:null};
+  });
+}
+
+// An orthographic software rasterizer keeps the standalone viewer usable
+// on machines without WebGL. Larger Z is closer to the camera.
+function draw(){
+  if(mode!=="geometry"||!item)return;
+  const dpr=clamp(window.devicePixelRatio,1.5,2);
+  const w=Math.round(viewport.clientWidth*dpr),h=Math.round(viewport.clientHeight*dpr);
+  if(!w||!h)return;
+  if(viewport.width!==w||viewport.height!==h||!canvasImage){
+    viewport.width=w;viewport.height=h;
+    canvasImage=ctx.createImageData(w,h);
+    depth=new Float32Array(w*h);
+  }
+  const pixels=canvasImage.data;
+  pixels.fill(0);depth.fill(-Infinity);
+  const cx=Math.cos(angle),sx=Math.sin(angle),cy=Math.cos(pitch),sy=Math.sin(pitch);
+  const k=.945*zoom*Math.min(w/baseScale.width,h/baseScale.height)/(1+split*.75);
+  for(const b of batches){
+    if(!(layer==="collision"?b.collider:b.solid||(layer==="overlay"&&b.collider)))continue;
+    const [dx,dy,dz]=b.shift.map(x=>x*split);
+    const v=b.v,p=b.screen;
+    for(let j=0;j<v.length;j+=3){
+      const x=v[j]+dx,y=v[j+1]+dy,z=v[j+2]+dz,facing=sx*x-cx*y;
+      p[j]=w*.5+k*(cx*x+sx*y);
+      p[j+1]=h*.5-k*(cy*z-sy*facing);
+      p[j+2]=k*(sy*z+cy*facing);
+    }
+    if(layer==="overlay"&&!b.solid)continue;
+    const c=layer==="collision"?b.tint:b.rgb,idx=b.f;
+    for(let j=0;j<idx.length;j+=3){
+      const A=3*idx[j],B=3*idx[j+1],C=3*idx[j+2];
+      const x=p[A],y=p[A+1],z=p[A+2];
+      const u=p[B]-x,vv=p[B+1]-y,zz=p[B+2]-z;
+      const s=p[C]-x,t=p[C+1]-y,tt=p[C+2]-z;
+      const det=u*t-vv*s;
+      if(Math.abs(det)<.0001)continue;
+      const x0=Math.max(0,Math.ceil(x+Math.min(0,u,s))),x1=Math.min(w-1,Math.floor(x+Math.max(0,u,s)));
+      const y0=Math.max(0,Math.ceil(y+Math.min(0,vv,t))),y1=Math.min(h-1,Math.floor(y+Math.max(0,vv,t)));
+      const nx=(vv*tt-zz*t)/det,ny=(zz*s-u*tt)/det;
+      const light=(-.45*nx-.77*ny+.45)/Math.sqrt(1+nx*nx+ny*ny);
+      const shade=.68+.38*Math.max(0,light);
+      const r=c[0]*shade+3,g=c[1]*shade+4,blue=c[2]*shade+5;
+      const du=t/det,dv=-vv/det;
+      for(let row=y0;row<=y1;row++){
+        let a=((x0-x)*t-(row-y)*s)/det,beta=((row-y)*u-(x0-x)*vv)/det;
+        for(let col=x0,n=row*w+x0;col<=x1;col++,n++,a+=du,beta+=dv){
+          if(a<-.00001||beta<-.00001||a+beta>1.00001)continue;
+          const d=z+a*zz+beta*tt;
+          if(d<depth[n])continue;
+          depth[n]=d;
+          const pixel=n*4;
+          pixels[pixel]=r;pixels[pixel+1]=g;pixels[pixel+2]=blue;pixels[pixel+3]=255;
+        }
+      }
+    }
+  }
+  ctx.putImageData(canvasImage,0,0);
+  if(layer==="overlay"){
+    ctx.strokeStyle="rgba(233,74,31,.74)";ctx.lineWidth=dpr*.8;
+    for(const b of batches.filter(x=>x.collider)){
+      const p=b.screen,idx=b.f;
+      ctx.beginPath();
+      for(let j=0;j<idx.length;j+=3){
+        const i=idx[j]*3,u=idx[j+1]*3,v=idx[j+2]*3;
+        ctx.moveTo(p[i],p[i+1]);ctx.lineTo(p[u],p[u+1]);ctx.lineTo(p[v],p[v+1]);ctx.closePath();
+      }
+      ctx.stroke();
+    }
+  }
+}
+function selectLayer(name){
+  layer=name;
+  for(const id of ["visual","collision","overlay"])pressed($("#"+id),layer===id);
+  $("#explodeGroup").hidden=name==="collision"&&batches.filter(b=>b.collider).length===1;
+  $("#notice").textContent={
+    visual:"The initial shape, before any motion.",
+    overlay:"Coral lines show contact geometry through the surface.",
+    collision:"Each colour marks a separate collision mesh."
+  }[name];
+  draw();
+}
+function orbit(value){
+  spinning=value;
+  pressed($("#rotate"),value);
+}
+function reset(){
+  angle=details[5];pitch=details[6];zoom=1;split=0;
+  $("#explode").value=0;$("#percent").textContent="0%";
+  orbit(false);draw();
+}
+function scale(factor){zoom=clamp(zoom*factor,.45,4);draw()}
+function turn(dx,dy){
+  angle+=dx;pitch=clamp(pitch+dy,-1.54,1.54);draw();
+}
+for(const id of ["visual","overlay","collision"])$("#"+id).onclick=()=>selectLayer(id);
+$("#explode").oninput=e=>{
+  split=e.target.valueAsNumber/100;
+  $("#percent").textContent=e.target.value+"%";
+  draw();
+};
+$("#rotate").onclick=()=>orbit(!spinning);
+$("#reset").onclick=reset;
+$("#plus").onclick=()=>scale(1.18);
+$("#minus").onclick=()=>scale(1/1.18);
+viewport.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0014))};
+viewport.onkeydown=e=>{
+  const keys={ArrowLeft:()=>turn(-.12,0),ArrowRight:()=>turn(.12,0),
+    ArrowUp:()=>turn(0,.1),ArrowDown:()=>turn(0,-.1),
+    "+":()=>scale(1.18),"-":()=>scale(1/1.18),Home:reset};
+  if(keys[e.key]){e.preventDefault();orbit(false);keys[e.key]()}
+};
+const pointers=new Map();
+viewport.onpointerdown=e=>{
+  orbit(false);viewport.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,[e.clientX,e.clientY]);
+};
+viewport.onlostpointercapture=e=>pointers.delete(e.pointerId);
+viewport.onpointermove=e=>{
+  const last=pointers.get(e.pointerId);
+  if(!last)return;
+  const [x,y]=last;
+  if(pointers.size===2){
+    const [a,b]=[...pointers.values()].find(v=>v!==last);
+    scale(Math.hypot(e.clientX-a,e.clientY-b)/Math.max(1,Math.hypot(x-a,y-b)));
+  }else turn((x-e.clientX)*.01,(e.clientY-y)*.009);
+  pointers.set(e.pointerId,[e.clientX,e.clientY]);
+};
+
+function description(key){
+  if(signals[key])return signals[key];
+  const match=key.match(/_(deg|m|mm|rpm|rad|mps)$/);
+  const title=key.replace(/_(deg|m|mm|rpm|rad|mps)$/,"").replaceAll("_"," ");
+  return [title[0].toUpperCase()+title.slice(1),match?({deg:"°",mps:"m/s"}[match[1]]||match[1]):"",1];
+}
+function renderSignal(frame){
+  const key=$("#signal").value,[label,unit,factor]=description(key);
+  const data=item.trace.samples[key].map(v=>v*factor);
+  const low=Math.min(...data,0),high=Math.max(...data,0),range=high-low||1;
+  const value=data[frame],decimals=range<4?3:range<15?2:1;
+  $("#readout").textContent=Number(value.toFixed(decimals)).toFixed(decimals)+(unit==="°"?"":" ")+unit;
+  $("#sample").textContent="Frame "+String(frame).padStart(3,"0");
+  const w=plot.clientWidth,h=plot.clientHeight;
+  if(!w||!h)return;
+  plot.width=w*2;plot.height=h*2;
+  const pen=plot.getContext("2d");pen.scale(2,2);
+  const X=i=>5+(w-10)*i/(data.length-1),Y=v=>h-8-(h-16)*(v-low)/range;
+  pen.strokeStyle="#365558";pen.lineWidth=1;
+  for(let i=0;i<5;i++){
+    pen.beginPath();pen.moveTo(5,Y(low+i*range/4));pen.lineTo(w-5,Y(low+i*range/4));pen.stroke();
+  }
+  pen.beginPath();
+  data.forEach((v,i)=>pen.lineTo(X(i),Y(v)));
+  pen.strokeStyle="#93e0c9";pen.lineWidth=2;pen.stroke();
+  pen.lineTo(w-5,Y(0));pen.lineTo(5,Y(0));pen.closePath();
+  pen.fillStyle="rgba(120,226,198,.12)";pen.fill();
+  pen.beginPath();pen.moveTo(X(frame),1);pen.lineTo(X(frame),h);
+  pen.strokeStyle="#ff916a";pen.lineWidth=1;pen.stroke();
+  pen.beginPath();pen.arc(X(frame),Y(value),4.5,0,2*Math.PI);pen.fillStyle="#ff916a";pen.fill();
+}
+let current=0;
+function update(frame,force=false){
+  if(!force&&current===frame)return;
+  current=frame;
+  $("#timeline").value=frame;
+  $("#position b").textContent=item.trace.time[frame].toFixed(2);
+  if(mode==="simulation")renderSignal(frame);
+}
+function seek(n){
+  film.pause();
+  const frame=clamp(Math.round(n),0,120);
+  film.currentTime=item.trace.time[frame];
+  update(frame,true);
+}
+$("#timeline").oninput=e=>seek(e.target.valueAsNumber);
+$("#signal").onchange=()=>renderSignal(current);
+function chartSeek(e){seek((e.clientX-plot.getBoundingClientRect().left-5)/(plot.clientWidth-10)*120)}
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);chartSeek(e)};
+plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))chartSeek(e)};
+film.onplay=()=>$("#play").textContent="Pause";
+film.onpause=()=>$("#play").textContent="Play";
+$("#play").onclick=async()=>{
+  if(!film.paused){film.pause();return}
+  if(current===120)seek(0);
+  try{await film.play()}catch(e){
+    if(e.name!=="AbortError")$("#explain p").textContent="This browser cannot play the embedded recording. Open the demo.mp4 file in a video player.";
+  }
+};
+$("#speed").onchange=e=>film.playbackRate=Number(e.target.value);
+function switchMode(next){
+  mode=next;
+  const video=next==="simulation";
+  film.pause();orbit(false);
+  for(const id of ["viewport","actions","appearance","stats"])$("#"+id).hidden=video;
+  for(const id of ["film","transport","chart","explain"])$("#"+id).hidden=!video;
+  pressed($("#geometry"),!video);pressed($("#simulation"),video);
+  $("#modeNote").textContent=video?"30 Hz · Loop":"Initial pose";
+  if(video)update(current,true);else draw();
+}
+$("#geometry").onclick=()=>switchMode("geometry");
+$("#simulation").onclick=()=>switchMode("simulation");
+function selectAsset(index){
+  film.pause();
+  item=captures[index];details=info[item.name];
+  const [title,type,subtitle,note,key]=details;
+  $("#index").textContent=pad(index+1)+" / 03  ·  "+type;
+  $("h1").textContent=title;$("#subtitle").textContent=subtitle;$("#explain p").textContent=note;
+  // The gallery thumbnail may show a later pose. Show the actual decoded
+  // first frame here so the paused player starts aligned to the graph.
+  film.src=item.video;film.defaultPlaybackRate=Number($("#speed").value);
+  film.playbackRate=film.defaultPlaybackRate;
+  $("#signal").replaceChildren(...Object.keys(item.trace.samples).map(k=>new Option(description(k)[0],k)));
+  $("#signal").value=key;
+  document.querySelectorAll("nav button").forEach((button,i)=>pressed(button,i===index));
+  prepare();reset();selectLayer("visual");update(0,true);switchMode(mode);
+}
+captures.forEach((asset,i)=>{
+  const button=document.createElement("button"),[name,type]=info[asset.name];
+  button.id=asset.name;
+  button.innerHTML='<img alt=""><div><span class="serial">'+pad(i+1)+' · '+type+'</span><strong>'+name+'</strong></div>'+
+    '<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M2 8h11m-5-5 5 5-5 5"/></svg>';
+  button.querySelector("img").src=asset.poster;
+  button.onclick=()=>{
+    selectAsset(i);
+    if(window.innerWidth<806)$(".stage").scrollIntoView({block:"start"});
+  };
+  $("nav").append(button);
+});
+let last=0;
+function tick(now){
+  if(mode==="simulation"&&!film.paused){
+    update(clamp(Math.floor(film.currentTime*30+.001),0,120));
+  }else if(spinning&&mode==="geometry"){
+    angle+=.00042*Math.min(100,now-last);draw();
+  }
+  last=now;
+  requestAnimationFrame(tick);
+}
+new ResizeObserver(()=>{if(mode==="simulation")renderSignal(current);else draw()}).observe($("#frame"));
+selectAsset(0);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

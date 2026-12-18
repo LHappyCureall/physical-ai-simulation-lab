@@ -1,6 +1,17 @@
 # Physical AI Simulation Lab
 
-**What can a robot learn from one push, and how long can it predict what happens next?**
+**Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
+
+## V7 · Three moving objects in Isaac Sim
+
+| [01 / Canopy](reference/assets/canopy/demo.mp4) | [02 / Turntable](reference/assets/player/demo.mp4) | [03 / Pepper plant](reference/assets/pepper/demo.mp4) |
+|:---:|:---:|:---:|
+| [![Probe lifting cloth](reference/assets/canopy/still.jpg)](reference/assets/canopy/demo.mp4) | [![Three physical joints](reference/assets/player/still.jpg)](reference/assets/player/demo.mp4) | [![Sliding pepper planter](reference/assets/pepper/still.jpg)](reference/assets/pepper/demo.mp4) |
+| 345.83 mm of cloth lift | 33.33 rpm peak speed | 142.45 mm of travel |
+
+**[Download the offline 3D viewer](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/assets/index.html)** · [Experiments and failure analysis](docs/ASSETS.md) · [Parametric USD and URDF editor](docs/CATALOG.md)
+
+Save the HTML file locally, then open it in a browser. Inspect the collision geometry, switch to the RTX recording and scrub the measured motion. Each scene is an original study based on a [Prana Labs example](https://pranalab.ai/examples). The turntable and pot use PhysX. Cloth and plant bending use separate numerical models running inside Isaac Sim.
 
 ## V5–V6 · Predicting the next collision from RGB-D
 
@@ -76,6 +87,7 @@ python -m probe_push.franka_verify reference/franka
 python -m probe_push.franka_verify reference/franka/confirm
 python -m world_lab.audit reference/world
 python -m visual_lab.audit reference/visual
+python -m asset_lab.audit reference/assets
 ```
 
 On Windows, `.\run.ps1 -Mode Verify` groups these checks. PyTorch is optional for auditing recorded data. Install [training dependencies](requirements-world.txt) to include the graph tests and regenerate model predictions. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.

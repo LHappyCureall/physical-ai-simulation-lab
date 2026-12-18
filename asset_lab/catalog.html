@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asset workbench · Physical AI Simulation Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1a3437;background:#f7f5ee;font:15px Arial,sans-serif;--teal:#146d60;--orange:#cb4d21;--line:#d2d5c9}
+main{max-width:1420px;margin:auto;padding:0 4.5vw 28px}
+header,footer,.row,.tools,.choices{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:24px 0 16px;border-bottom:1px solid #21393a;font-weight:bold}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{display:inline-block;background:var(--orange);width:9px;height:21px;transform:skew(-23deg);box-shadow:11px 0 #1a3437;margin:0 14px 0 5px}
+small,label,b,output,footer{font:12px 'Consolas',monospace;letter-spacing:.02em}small,.cap{text-transform:uppercase;letter-spacing:.09em;font-size:11px}
+h1{font:normal clamp(36px,4.5vw,69px)/1 Georgia,serif;letter-spacing:-.05em;margin:28px 0 25px}em{font-style:italic;color:var(--teal)}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,30%);gap:32px}
+figure{position:relative;background:#ecebe2;border:1px solid var(--line);margin:0;min-height:495px;overflow:hidden}
+canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}.tools,.caption{position:absolute;left:17px;right:17px}
+.tools{top:17px;align-items:flex-start}.caption{bottom:14px;pointer-events:none;text-align:center;color:#455c59}
+.tools strong{display:block;font:26px Georgia;margin-top:6px;letter-spacing:-.03em}
+.tools button{background:#f7f5ee;font-size:12px;padding:8px 12px}
+button,input{color:inherit;font:inherit;min-width:0}button{border:1px solid var(--line);background:transparent;border-radius:5px;padding:11px 10px;cursor:pointer;font-weight:600;font-size:13px}
+button:hover{border-color:var(--teal)}button:disabled{cursor:wait;opacity:.5}
+button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.choices{gap:5px}.choices button{flex:1}
+button[aria-pressed=true],.primary{color:#fff;border-color:var(--teal);background:var(--teal)}
+.primary:hover{background:#124e48}.number{color:var(--orange);margin-right:9px}
+h2{font-size:15px;margin:21px 0 13px}aside h2:first-child{margin-top:3px}
+.params{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+label{display:block}input[type=number]{width:100%;padding:10px 8px;border:1px solid var(--line);border-radius:4px;margin-top:6px;font:16px 'Consolas',monospace;background:#fffef9}
+input[type=range]{accent-color:var(--teal);width:42%;cursor:pointer}
+.reset{border:0;padding:5px;font-size:12px;text-decoration:underline}
+.stats{background:#e2ebe4;padding:12px 13px;line-height:1.6;margin:2px 0 10px;border-left:3px solid var(--teal)}
+.stats .row{margin:3px 0;font-size:12px}
+#status{min-height:22px;padding-top:4px;color:#a13109;font-size:12px}
+footer{margin-top:23px;border-top:1px solid var(--line);padding:13px 0;color:#456060;flex-wrap:wrap}
+#spec{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:825px){section{grid-template-columns:1fr;gap:24px}figure{min-height:0;height:clamp(335px,70vw,455px)}header small{display:none}}
+@media(max-width:540px){main{padding:0 4vw 18px}.tools strong{font-size:20px}.tools{top:10px;left:10px;right:10px}.tools button{font-size:11px;padding:7px}.caption small{letter-spacing:0;font-size:10px}h1{margin:21px 0}.choices button{padding:11px 4px}}
+</style>
+<main>
+<header><div class="brand"><span class="mark"></span> Physical AI Simulation Lab</div><small>Local edition &nbsp; / &nbsp; SI units</small></header>
+<h1>Asset <em>workbench</em></h1>
+<section>
+<figure>
+<canvas id="view" aria-label="Orthographic 3D preview. Drag to orbit, scroll to zoom." tabindex="0"></canvas>
+<div class="tools"><div><small id="count"></small><strong id="name">Storage crate</strong></div>
+<div><button id="wire" aria-pressed="false">Colliders</button> <button id="home">Reset view</button></div></div>
+<div class="caption"><small>Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Z up</small></div>
+</figure>
+<aside>
+<h2><b class="number">01</b>Choose a body</h2>
+<div class="choices" id="kinds">
+<button data-kind="crate" aria-pressed="true">Crate</button>
+<button data-kind="worktable" aria-pressed="false">Worktable</button>
+<button data-kind="shelving" aria-pressed="false">Shelving</button>
+</div>
+<div class="row"><h2><b class="number">02</b>Set dimensions</h2><button id="defaults" class="reset">Use defaults</button></div>
+<div class="params">
+<label>Width · m<input id="width" type="number" min=".15" max="3" step="any"></label>
+<label>Depth · m<input id="depth" type="number" min=".15" max="3" step="any"></label>
+<label>Height · m<input id="height" type="number" min=".15" max="3" step="any"></label>
+<label>Mass · kg<input id="mass" type="number" min=".1" max="500" step="any"></label>
+</div>
+<div id="status" role="alert"></div>
+<label class="row">Exploded view <input type="range" id="gap" min="0" max="100" value="0"><output id="gapLabel">0%</output></label>
+<h2><b class="number">03</b>Export assembled body</h2>
+<div class="stats">
+<div class="row">COM height · m <output id="com"></output></div>
+<div class="row">Ixx / yy / zz · kg m² <output id="inertia"></output></div>
+</div>
+<div class="choices">
+<button id="usda" class="primary" disabled>Save USD</button>
+<button id="urdf" disabled>Save URDF</button>
+<button id="json" disabled>Save recipe</button>
+</div>
+</aside>
+</section>
+<footer><output id="spec"></output><span>Uniform density · One rigid body</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), canvas=$("view"), ctx=canvas.getContext("2d");
+const names={crate:"Storage crate",worktable:"Worktable",shelving:"Shelving"};
+const fields=["width","depth","height","mass"], exportsByType=["usda","urdf","json"];
+let asset, kind="crate", yaw=.64, pitch=.47, zoom=1, wire=false, busy=false, generation=0;
+function requestDraw(){
+  if (!busy) requestAnimationFrame(()=>{busy=false; if(asset) draw()});
+  busy=true;
+}
+function reset(){
+  yaw=.64; pitch=kind==="shelving"?.26:.47; zoom=1;
+  $("gap").value=0; $("gapLabel").value="0%"; requestDraw();
+}
+$("home").onclick=reset;
+$("wire").onclick=()=>{wire=!wire; $("wire").setAttribute("aria-pressed",wire);requestDraw()};
+$("gap").oninput=()=>{$("gapLabel").value=$("gap").value+"%"; requestDraw()};
+let drag=null;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId); drag=[e.clientX,e.clientY,yaw,pitch]};
+canvas.onlostpointercapture=()=>drag=null;
+function orbit(a,b,z=1){
+  yaw=a; pitch=Math.max(-1.54,Math.min(1.54,b)); zoom=Math.max(.3,Math.min(3,zoom*z)); requestDraw();
+}
+canvas.onpointermove=e=>{if(drag) orbit(drag[2]-(e.clientX-drag[0])*.009,drag[3]+(e.clientY-drag[1])*.009)};
+canvas.onwheel=e=>{e.preventDefault();orbit(yaw,pitch,Math.exp(-.001*e.deltaY))};
+canvas.onkeydown=e=>{
+  const dir={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];
+  if(dir){e.preventDefault();orbit(yaw+dir[0],pitch+dir[1])}
+};
+new ResizeObserver(requestDraw).observe(canvas);
+
+// CPU orthographic rasterization keeps thin shelves and the inside of the crate
+// depth-correct offline, including on machines without browser GPU support.
+function draw(){
+  const ratio=Math.min(devicePixelRatio*1.5,2);
+  const W=canvas.width=Math.round(canvas.clientWidth*ratio), H=canvas.height=Math.round(canvas.clientHeight*ratio);
+  if(!W || !H) return;
+  const {width:w,depth:d,height:h}=asset, gap=Number($("gap").value)/100*.82;
+  const ca=Math.cos(yaw), sa=Math.sin(yaw), cb=Math.cos(pitch), sb=Math.sin(pitch);
+  const scale=zoom*Math.min(.80*W/Math.hypot(w,d),.65*H/(cb*h+Math.abs(sb)*Math.hypot(w,d)))/(1+gap*.69);
+  function project(x,y,z){
+    const q=x*sa-y*ca, r=z-h/2;
+    return [W/2+(x*ca+y*sa)*scale,H*.52+(q*sb-r*cb)*scale,q*cb+r*sb];
+  }
+  ctx.strokeStyle="#1e51421c";ctx.lineWidth=ratio*.7;
+  for(let i=-18;i<=18;i++){
+    for(let f of [false,true]){
+      ctx.beginPath();
+      for(let j of [-18,18]){
+        const x=i*Math.max(w,d)/8, y=j*Math.max(w,d)/8;
+        const p=f?project(y,x,0):project(x,y,0); ctx.lineTo(p[0],p[1]);
+      }
+      ctx.stroke();
+    }
+  }
+  if(!wire && pitch>0){
+    ctx.save();ctx.translate(...project(0,0,0).slice(0,2));
+    ctx.scale(1,Math.max(sb,.06));ctx.rotate(yaw);ctx.scale(w*scale,d*scale);
+    const shade=ctx.createRadialGradient(0,0,.1,0,0,.8);
+    shade.addColorStop(0,"#1a34374a");shade.addColorStop(1,"#1a343700");
+    ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  }
+  const pixels=ctx.getImageData(0,0,W,H), rgb=pixels.data;
+  const depth=new Float32Array(W*H).fill(-Infinity);
+  function quad(p,q,r,s,color,brightness){
+    // Invert the two screen-space edge vectors to get local coordinates.
+    const ux=q[0]-p[0], uy=q[1]-p[1], vx=r[0]-p[0], vy=r[1]-p[1];
+    const det=ux*vy-uy*vx;
+    if(Math.abs(det)<.01) return;
+    const a=Math.max(0,Math.floor(Math.min(p[0],q[0],r[0],s[0]))), b=Math.min(W,Math.ceil(Math.max(p[0],q[0],r[0],s[0])));
+    const c=Math.max(0,Math.floor(Math.min(p[1],q[1],r[1],s[1]))), d=Math.min(H,Math.ceil(Math.max(p[1],q[1],r[1],s[1])));
+    const [red,green,blue]=(wire?"#b6d5cb":color).slice(1).match(/../g).map(x=>parseInt(x,16)*brightness);
+    const eu=ratio*Math.hypot(vx,vy)/Math.abs(det), ev=ratio*Math.hypot(ux,uy)/Math.abs(det);
+    for(let y=c;y<d;y++)for(let x=a;x<b;x++){
+      const u=((x-p[0])*vy-(y-p[1])*vx)/det, v=(ux*(y-p[1])-uy*(x-p[0]))/det;
+      if(u<0 || v<0 || u>1 || v>1) continue;
+      const z=p[2]+(q[2]-p[2])*u+(r[2]-p[2])*v, idx=y*W+x;
+      if(z<depth[idx])continue;
+      depth[idx]=z;
+      const edge=wire && (u<eu || v<ev || 1-u<eu || 1-v<ev);
+      rgb[idx*4]=edge?13:red;rgb[idx*4+1]=edge?74:green;rgb[idx*4+2]=edge?64:blue;rgb[idx*4+3]=255;
+    }
+  }
+  for(const {center:[x,y,z],size:[u,v,t],color} of asset.boxes){
+    const verts=Array.from({length:8},(_,i)=>project(
+      x*(1+gap)+(i&1?.5:-.5)*u, y*(1+gap)+(i&2?.5:-.5)*v, z+(z-h/2)*gap+(i&4?.5:-.5)*t));
+    for(const [i,j,k,l] of [[sa>0?1:0,2,4,.72],[ca>0?0:2,1,4,.93],[sb>0?4:0,1,2,sb>0?1.15:.61]])
+      quad(verts[i],verts[i+j],verts[i+k],verts[i+j+k],color,l);
+  }
+  ctx.putImageData(pixels,0,0);
+}
+function brief(){
+  return asset.kind+" "+fields.map(k=>k+"="+asset[k]).join(" ");
+}
+async function build(useDefaults){
+  const id=++generation, query=new URLSearchParams({kind});
+  exportsByType.forEach(k=>$(k).disabled=true);
+  $("status").textContent="";
+  if(!useDefaults)fields.forEach(k=>query.set(k,$(k).value));
+  try{
+    const resp=await fetch("/build?"+query), result=await resp.json();
+    if(id!==generation)return;
+    if(!resp.ok)throw new Error(result.error);
+    asset=result;
+    if(useDefaults)fields.forEach(k=>$(k).value=asset[k]);
+    $("name").textContent=names[kind];
+    $("count").textContent=asset.boxes.length+" box colliders";
+    $("spec").value=brief();
+    $("com").value=asset.com[2].toFixed(4);
+    $("inertia").value=asset.inertia.map(x=>Number(x.toPrecision(3))).join(" / ");
+    exportsByType.forEach(k=>$(k).disabled=false);
+    requestDraw();
+  } catch(err){if(id===generation)$("status").textContent=err.message}
+}
+fields.forEach(k=>$(k).oninput=()=>build(false));
+$("defaults").onclick=()=>build(true);
+for(const btn of $("kinds").children)btn.onclick=()=>{
+  kind=btn.dataset.kind;
+  for(const b of $("kinds").children)b.setAttribute("aria-pressed",b===btn);
+  reset();build(true);
+};
+for(const ext of exportsByType)$(ext).onclick=()=>{
+  const a=document.createElement("a");
+  const text=ext==="json"?JSON.stringify({brief:brief(),units:"SI",boxes:asset.boxes,com:asset.com,inertia:asset.inertia},null,2):asset[ext];
+  a.href=URL.createObjectURL(new Blob([text],{type:"application/octet-stream"}));
+  a.download=asset.kind+"."+ext; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+build(true);
+</script>
+</html>

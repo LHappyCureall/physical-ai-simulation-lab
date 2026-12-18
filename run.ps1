@@ -29,6 +29,7 @@ try {
         Invoke-ProbeAnalysis -m probe_push.franka_verify reference/franka/confirm
         Invoke-ProbeAnalysis -m world_lab.audit reference/world
         Invoke-ProbeAnalysis -m visual_lab.audit reference/visual
+        Invoke-ProbeAnalysis -m asset_lab.audit reference/assets
         return
     }
 

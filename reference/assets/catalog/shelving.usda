@@ -1,0 +1,101 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    bool physics:rigidBodyEnabled = true
+    float physics:mass = 26
+    point3f physics:centerOfMass = (0, 0, 0.79)
+    float3 physics:diagonalInertia = (7.20598198609, 10.179251091, 3.73766910487)
+    quatf physics:principalAxes = (1, 0, 0, 0)
+
+    def Cube "panel_0" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        bool physics:collisionEnabled = true
+        double size = 1
+        color3f[] primvars:displayColor = [(0.0176419544884, 0.0466650863369, 0.0578054301911)]
+        double3 xformOp:translate = (-0.4653, 0, 0.79)
+        double3 xformOp:scale = (0.0294, 0.42, 1.58)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "panel_1" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        bool physics:collisionEnabled = true
+        double size = 1
+        color3f[] primvars:displayColor = [(0.0176419544884, 0.0466650863369, 0.0578054301911)]
+        double3 xformOp:translate = (0.4653, 0, 0.79)
+        double3 xformOp:scale = (0.0294, 0.42, 1.58)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "deck_0" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        bool physics:collisionEnabled = true
+        double size = 1
+        color3f[] primvars:displayColor = [(0.00972121732024, 0.177888415984, 0.138431615032)]
+        double3 xformOp:translate = (0, 0, 0.0147)
+        double3 xformOp:scale = (0.9012, 0.42, 0.0294)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "deck_1" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        bool physics:collisionEnabled = true
+        double size = 1
+        color3f[] primvars:displayColor = [(0.658374817279, 0.381326011433, 0.177888415984)]
+        double3 xformOp:translate = (0, 0, 0.40235)
+        double3 xformOp:scale = (0.9012, 0.42, 0.0294)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "deck_2" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        bool physics:collisionEnabled = true
+        double size = 1
+        color3f[] primvars:displayColor = [(0.658374817279, 0.381326011433, 0.177888415984)]
+        double3 xformOp:translate = (0, 0, 0.79)
+        double3 xformOp:scale = (0.9012, 0.42, 0.0294)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "deck_3" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        bool physics:collisionEnabled = true
+        double size = 1
+        color3f[] primvars:displayColor = [(0.658374817279, 0.381326011433, 0.177888415984)]
+        double3 xformOp:translate = (0, 0, 1.17765)
+        double3 xformOp:scale = (0.9012, 0.42, 0.0294)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "deck_4" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        bool physics:collisionEnabled = true
+        double size = 1
+        color3f[] primvars:displayColor = [(0.658374817279, 0.381326011433, 0.177888415984)]
+        double3 xformOp:translate = (0, 0, 1.5653)
+        double3 xformOp:scale = (0.9012, 0.42, 0.0294)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}

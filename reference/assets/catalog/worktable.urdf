@@ -1,0 +1,174 @@
+<robot name="worktable">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.745901717557" rpy="0 0 0" />
+      <mass value="32" />
+      <inertia ixx="2.67553089361" iyy="6.44786999455" izz="7.52389974555" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="surface_visual">
+      <origin xyz="0 0 0.8125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.36 0.72 0.055" />
+      </geometry>
+      <material name="surface">
+        <color rgba="0.658374817279 0.381326011433 0.177888415984 1" />
+      </material>
+    </visual>
+    <collision name="surface_collision">
+      <origin xyz="0 0 0.8125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.36 0.72 0.055" />
+      </geometry>
+    </collision>
+    <visual name="leg_00_visual">
+      <origin xyz="-0.625 -0.305 0.42" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.73" />
+      </geometry>
+      <material name="leg_00">
+        <color rgba="0.0176419544884 0.0466650863369 0.0578054301911 1" />
+      </material>
+    </visual>
+    <collision name="leg_00_collision">
+      <origin xyz="-0.625 -0.305 0.42" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.73" />
+      </geometry>
+    </collision>
+    <visual name="foot_00_visual">
+      <origin xyz="-0.625 -0.305 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.055" />
+      </geometry>
+      <material name="foot_00">
+        <color rgba="0.737910408773 0.135633329655 0.0368894504011 1" />
+      </material>
+    </visual>
+    <collision name="foot_00_collision">
+      <origin xyz="-0.625 -0.305 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.055" />
+      </geometry>
+    </collision>
+    <visual name="leg_01_visual">
+      <origin xyz="-0.625 0.305 0.42" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.73" />
+      </geometry>
+      <material name="leg_01">
+        <color rgba="0.0176419544884 0.0466650863369 0.0578054301911 1" />
+      </material>
+    </visual>
+    <collision name="leg_01_collision">
+      <origin xyz="-0.625 0.305 0.42" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.73" />
+      </geometry>
+    </collision>
+    <visual name="foot_01_visual">
+      <origin xyz="-0.625 0.305 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.055" />
+      </geometry>
+      <material name="foot_01">
+        <color rgba="0.737910408773 0.135633329655 0.0368894504011 1" />
+      </material>
+    </visual>
+    <collision name="foot_01_collision">
+      <origin xyz="-0.625 0.305 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.055" />
+      </geometry>
+    </collision>
+    <visual name="apron_0_visual">
+      <origin xyz="0 -0.305 0.73" rpy="0 0 0" />
+      <geometry>
+        <box size="1.195 0.055 0.11" />
+      </geometry>
+      <material name="apron_0">
+        <color rgba="0.00972121732024 0.177888415984 0.138431615032 1" />
+      </material>
+    </visual>
+    <collision name="apron_0_collision">
+      <origin xyz="0 -0.305 0.73" rpy="0 0 0" />
+      <geometry>
+        <box size="1.195 0.055 0.11" />
+      </geometry>
+    </collision>
+    <visual name="leg_10_visual">
+      <origin xyz="0.625 -0.305 0.42" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.73" />
+      </geometry>
+      <material name="leg_10">
+        <color rgba="0.0176419544884 0.0466650863369 0.0578054301911 1" />
+      </material>
+    </visual>
+    <collision name="leg_10_collision">
+      <origin xyz="0.625 -0.305 0.42" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.73" />
+      </geometry>
+    </collision>
+    <visual name="foot_10_visual">
+      <origin xyz="0.625 -0.305 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.055" />
+      </geometry>
+      <material name="foot_10">
+        <color rgba="0.737910408773 0.135633329655 0.0368894504011 1" />
+      </material>
+    </visual>
+    <collision name="foot_10_collision">
+      <origin xyz="0.625 -0.305 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.055" />
+      </geometry>
+    </collision>
+    <visual name="leg_11_visual">
+      <origin xyz="0.625 0.305 0.42" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.73" />
+      </geometry>
+      <material name="leg_11">
+        <color rgba="0.0176419544884 0.0466650863369 0.0578054301911 1" />
+      </material>
+    </visual>
+    <collision name="leg_11_collision">
+      <origin xyz="0.625 0.305 0.42" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.73" />
+      </geometry>
+    </collision>
+    <visual name="foot_11_visual">
+      <origin xyz="0.625 0.305 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.055" />
+      </geometry>
+      <material name="foot_11">
+        <color rgba="0.737910408773 0.135633329655 0.0368894504011 1" />
+      </material>
+    </visual>
+    <collision name="foot_11_collision">
+      <origin xyz="0.625 0.305 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.055" />
+      </geometry>
+    </collision>
+    <visual name="apron_1_visual">
+      <origin xyz="0 0.305 0.73" rpy="0 0 0" />
+      <geometry>
+        <box size="1.195 0.055 0.11" />
+      </geometry>
+      <material name="apron_1">
+        <color rgba="0.00972121732024 0.177888415984 0.138431615032 1" />
+      </material>
+    </visual>
+    <collision name="apron_1_collision">
+      <origin xyz="0 0.305 0.73" rpy="0 0 0" />
+      <geometry>
+        <box size="1.195 0.055 0.11" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

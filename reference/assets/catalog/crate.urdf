@@ -1,0 +1,114 @@
+<robot name="crate">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.128077301556" rpy="0 0 0" />
+      <mass value="3.6" />
+      <inertia ixx="0.11595920747" iyy="0.189063847348" izz="0.22413886553" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="floor_visual">
+      <origin xyz="0 0 0.0088" rpy="0 0 0" />
+      <geometry>
+        <box size="0.58 0.38 0.0176" />
+      </geometry>
+      <material name="floor">
+        <color rgba="0.0176419544884 0.0466650863369 0.0578054301911 1" />
+      </material>
+    </visual>
+    <collision name="floor_collision">
+      <origin xyz="0 0 0.0088" rpy="0 0 0" />
+      <geometry>
+        <box size="0.58 0.38 0.0176" />
+      </geometry>
+    </collision>
+    <visual name="side_a_visual">
+      <origin xyz="-0.2812 0 0.1688" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0176 0.38 0.3024" />
+      </geometry>
+      <material name="side_a">
+        <color rgba="0.00972121732024 0.177888415984 0.138431615032 1" />
+      </material>
+    </visual>
+    <collision name="side_a_collision">
+      <origin xyz="-0.2812 0 0.1688" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0176 0.38 0.3024" />
+      </geometry>
+    </collision>
+    <visual name="end_a_visual">
+      <origin xyz="0 -0.1812 0.1688" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5448 0.0176 0.3024" />
+      </geometry>
+      <material name="end_a">
+        <color rgba="0.00972121732024 0.177888415984 0.138431615032 1" />
+      </material>
+    </visual>
+    <collision name="end_a_collision">
+      <origin xyz="0 -0.1812 0.1688" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5448 0.0176 0.3024" />
+      </geometry>
+    </collision>
+    <visual name="lip_a_visual">
+      <origin xyz="0 -0.1636 0.3112" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5448 0.0176 0.0176" />
+      </geometry>
+      <material name="lip_a">
+        <color rgba="0.737910408773 0.135633329655 0.0368894504011 1" />
+      </material>
+    </visual>
+    <collision name="lip_a_collision">
+      <origin xyz="0 -0.1636 0.3112" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5448 0.0176 0.0176" />
+      </geometry>
+    </collision>
+    <visual name="side_b_visual">
+      <origin xyz="0.2812 0 0.1688" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0176 0.38 0.3024" />
+      </geometry>
+      <material name="side_b">
+        <color rgba="0.00972121732024 0.177888415984 0.138431615032 1" />
+      </material>
+    </visual>
+    <collision name="side_b_collision">
+      <origin xyz="0.2812 0 0.1688" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0176 0.38 0.3024" />
+      </geometry>
+    </collision>
+    <visual name="end_b_visual">
+      <origin xyz="0 0.1812 0.1688" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5448 0.0176 0.3024" />
+      </geometry>
+      <material name="end_b">
+        <color rgba="0.00972121732024 0.177888415984 0.138431615032 1" />
+      </material>
+    </visual>
+    <collision name="end_b_collision">
+      <origin xyz="0 0.1812 0.1688" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5448 0.0176 0.3024" />
+      </geometry>
+    </collision>
+    <visual name="lip_b_visual">
+      <origin xyz="0 0.1636 0.3112" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5448 0.0176 0.0176" />
+      </geometry>
+      <material name="lip_b">
+        <color rgba="0.737910408773 0.135633329655 0.0368894504011 1" />
+      </material>
+    </visual>
+    <collision name="lip_b_collision">
+      <origin xyz="0 0.1636 0.3112" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5448 0.0176 0.0176" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

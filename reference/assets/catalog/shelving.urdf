@@ -1,0 +1,114 @@
+<robot name="shelving">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.79" rpy="0 0 0" />
+      <mass value="26" />
+      <inertia ixx="7.20598198609" iyy="10.179251091" izz="3.73766910487" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="panel_0_visual">
+      <origin xyz="-0.4653 0 0.79" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0294 0.42 1.58" />
+      </geometry>
+      <material name="panel_0">
+        <color rgba="0.0176419544884 0.0466650863369 0.0578054301911 1" />
+      </material>
+    </visual>
+    <collision name="panel_0_collision">
+      <origin xyz="-0.4653 0 0.79" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0294 0.42 1.58" />
+      </geometry>
+    </collision>
+    <visual name="panel_1_visual">
+      <origin xyz="0.4653 0 0.79" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0294 0.42 1.58" />
+      </geometry>
+      <material name="panel_1">
+        <color rgba="0.0176419544884 0.0466650863369 0.0578054301911 1" />
+      </material>
+    </visual>
+    <collision name="panel_1_collision">
+      <origin xyz="0.4653 0 0.79" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0294 0.42 1.58" />
+      </geometry>
+    </collision>
+    <visual name="deck_0_visual">
+      <origin xyz="0 0 0.0147" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+      <material name="deck_0">
+        <color rgba="0.00972121732024 0.177888415984 0.138431615032 1" />
+      </material>
+    </visual>
+    <collision name="deck_0_collision">
+      <origin xyz="0 0 0.0147" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+    </collision>
+    <visual name="deck_1_visual">
+      <origin xyz="0 0 0.40235" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+      <material name="deck_1">
+        <color rgba="0.658374817279 0.381326011433 0.177888415984 1" />
+      </material>
+    </visual>
+    <collision name="deck_1_collision">
+      <origin xyz="0 0 0.40235" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+    </collision>
+    <visual name="deck_2_visual">
+      <origin xyz="0 0 0.79" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+      <material name="deck_2">
+        <color rgba="0.658374817279 0.381326011433 0.177888415984 1" />
+      </material>
+    </visual>
+    <collision name="deck_2_collision">
+      <origin xyz="0 0 0.79" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+    </collision>
+    <visual name="deck_3_visual">
+      <origin xyz="0 0 1.17765" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+      <material name="deck_3">
+        <color rgba="0.658374817279 0.381326011433 0.177888415984 1" />
+      </material>
+    </visual>
+    <collision name="deck_3_collision">
+      <origin xyz="0 0 1.17765" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+    </collision>
+    <visual name="deck_4_visual">
+      <origin xyz="0 0 1.5653" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+      <material name="deck_4">
+        <color rgba="0.658374817279 0.381326011433 0.177888415984 1" />
+      </material>
+    </visual>
+    <collision name="deck_4_collision">
+      <origin xyz="0 0 1.5653" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9012 0.42 0.0294" />
+      </geometry>
+    </collision>
+  </link>
+</robot>
