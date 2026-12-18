@@ -1,0 +1,110 @@
+{
+  "test": {
+    "onset_diagnostics": {
+      "isolated": {
+        "ticks": 1758,
+        "worlds": 128,
+        "median_max_body_velocity_mm_s": 0.0029897387139499187,
+        "max_body_velocity_over_50_mm_s": 0
+      },
+      "shared": {
+        "ticks": 18,
+        "worlds": 16,
+        "median_max_body_velocity_mm_s": 0.02707051858305931,
+        "max_body_velocity_over_50_mm_s": 5
+      },
+      "all_pair_onsets": 1860,
+      "mean_reference_speed_m_s": 0.5001696348190308
+    },
+    "worst_open_loop": {
+      "world": "test-084",
+      "path_mm": 379.2268464858641,
+      "at_1s_mm": 111.07296976910428,
+      "first_velocity_error_over_50_mm_s_at_state": 10,
+      "elapsed_ms": 83.33333333333333,
+      "before_pairs_1_based": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "position_mm": 0.5883995934514621
+    }
+  },
+  "rapid": {
+    "onset_diagnostics": {
+      "isolated": {
+        "ticks": 1395,
+        "worlds": 128,
+        "median_max_body_velocity_mm_s": 0.0022724636364728212,
+        "max_body_velocity_over_50_mm_s": 0
+      },
+      "shared": {
+        "ticks": 7,
+        "worlds": 6,
+        "median_max_body_velocity_mm_s": 180.94842529296875,
+        "max_body_velocity_over_50_mm_s": 4
+      },
+      "all_pair_onsets": 1472,
+      "mean_reference_speed_m_s": 0.3729320764541626
+    },
+    "worst_open_loop": {
+      "world": "rapid-127",
+      "path_mm": 374.6077131148907,
+      "at_1s_mm": 236.14290398134645,
+      "first_velocity_error_over_50_mm_s_at_state": 9,
+      "elapsed_ms": 75.0,
+      "before_pairs_1_based": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "position_mm": 1.1212887278895622
+    }
+  },
+  "crowded": {
+    "onset_diagnostics": {
+      "isolated": {
+        "ticks": 2415,
+        "worlds": 96,
+        "median_max_body_velocity_mm_s": 0.0021831600461155176,
+        "max_body_velocity_over_50_mm_s": 3
+      },
+      "shared": {
+        "ticks": 32,
+        "worlds": 28,
+        "median_max_body_velocity_mm_s": 7.308551788330078,
+        "max_body_velocity_over_50_mm_s": 12
+      },
+      "all_pair_onsets": 2770,
+      "mean_reference_speed_m_s": 0.41700848937034607
+    },
+    "worst_open_loop": {
+      "world": "crowded-041",
+      "path_mm": 360.00024579100386,
+      "at_1s_mm": 102.9113181970952,
+      "first_velocity_error_over_50_mm_s_at_state": 18,
+      "elapsed_ms": 150.0,
+      "before_pairs_1_based": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "position_mm": 0.1591314130580709
+    }
+  }
+}

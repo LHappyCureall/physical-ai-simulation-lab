@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V13 · When collisions cascade
+
+[Download the offline replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/impact/replay.html) · [Results and reproduction](docs/IMPACT.md) · [Frozen protocol](docs/IMPACT_PROTOCOL.md) · [Weights](reference/impact/models/) · [Isaac Sim recordings](reference/impact/data/) · [中文](docs/README.zh-CN.md)
+
+**How much does the timing of a push matter?** We recorded 10-second interactions at 120 Hz in Isaac Sim. A contact network learned to predict both the velocity after a collision and the distance covered during it. On 128 held-out four-sphere trials with 25 ms force reversals, keeping each command reduced mean position error from **292.83 mm to 94.77 mm** compared with averaging commands every 100 ms. Both inputs delivered the same impulse in each block.
+
+[![Ten-second errors and outcomes after collisions and force reversals](reference/impact/results.png)](docs/IMPACT.md)
+
+Combining nine forecasts and correcting overlap brought that error to **86.10 mm**. By the final instant it had grown to **231.59 mm**. With noisy state updates once a second, a separate run of the single model averaged **3.93 mm**. Open the replay at **rapid-127** to inspect how three nearby spheres send the forecast off course in the first 75 ms. V13 uses known initial states, material IDs and prescribed forces in a frictionless plane.
+
 ## V12 · One pull, eight futures
 
 [Download the offline viewer](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/joint/index.html) · [Study and reproduction](docs/JOINT.md) · [Frozen protocol](docs/JOINT_PROTOCOL.md) · [Weights and training curves](reference/joint/models/) · [中文](docs/README.zh-CN.md)
