@@ -10,7 +10,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True, help='New output directory')
     parser.add_argument('--splits', nargs='+', required=True,
-                        choices=['train', 'val', 'test', 'armtrain', 'armval', 'armtest', 'long'])
+                        choices=['train', 'val', 'test', 'armtrain', 'armval', 'armtest', 'long', 'spincheck'])
     parser.add_argument('--batch-size', type=int, default=32, help='Arenas per scene')
     parser.add_argument('--smoke', action='store_true', help='First three worlds in each split')
     args = parser.parse_args()

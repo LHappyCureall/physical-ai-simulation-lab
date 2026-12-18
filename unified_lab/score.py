@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from pose_lab.score import archive, distance, window, metrics, project
+from .inertial import stabilize
 from pose_lab.representation import STRIDE
 from pose_lab.geometry import HZ
 from . import protocol
@@ -13,7 +14,7 @@ from .model import load, forecast, push
 from .observations import observe, digest
 
 
-def refreshed(initial, force, layout, model, updates, hz):
+def refreshed(initial, force, layout, model, updates, hz, inertial=False):
     """Batch segments between reliable observations. All corrections take effect later."""
     b,steps = force.shape[:2]
     period = HZ//hz
@@ -31,7 +32,10 @@ def refreshed(initial, force, layout, model, updates, hz):
     for records in groups.values():
         s = np.stack([entry[3] for entry in records])
         f = np.stack([force[i,start:end] for i,start,end,_ in records])
-        for (i,start,end,state),seq in zip(records,forecast(s,f,layout,model)):
+        poses = forecast(s,f,layout,model)
+        if inertial:
+            poses = stabilize(s,poses,layout)
+        for (i,start,end,state),seq in zip(records,poses):
             target[i,start//STRIDE:end//STRIDE] = seq
             hold[i,start//STRIDE:end//STRIDE] = state[:,:7]
     return project(target,layout),hold
@@ -65,8 +69,10 @@ def motion(data, key, model, out=None):
     exact,_ = refreshed(s[:n,0],f[:n],layout,model,s[:n,HZ//5:-1:HZ//5],5)
     slow,_ = refreshed(s[:n,0],f[:n],layout,model,obs[:,4::5],1)
     optical,stick = refreshed(s[:n,0],f[:n],layout,model,obs,5)
-    camera = group(dict(open=pred[:n],slow=slow,optical=optical,reset=exact,hold=stick),
-                   truth[:n],pair[:n],layout)
+    methods = dict(open=pred[:n],slow=slow,optical=optical,reset=exact,hold=stick)
+    if key=='spincheck':
+        methods['stabilized'],_ = refreshed(s[:n,0],f[:n],layout,model,obs,5,inertial=True)
+    camera = group(methods,truth[:n],pair[:n],layout)
     valid = np.isfinite(samples).all(-1)
     xyz,angle = distance(samples[valid],s[:n,ticks][valid])
     ok = np.isfinite(obs).all((2,3))

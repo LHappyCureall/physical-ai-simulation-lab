@@ -3,9 +3,10 @@ import numpy as np
 from pose_lab.geometry import FLOOR, HEIGHT, HZ, MASS
 
 SPLITS = dict(train=(2304, 1440), val=(96, 1440), test=(128, 1440),
-              armtrain=(9216, 120), armval=(288, 120), armtest=(288, 120), long=(8, 2880))
+              armtrain=(9216, 120), armval=(288, 120), armtest=(288, 120), long=(8, 2880),
+              spincheck=(8,1440))
 SEED = dict(train=16100, val=16101, test=16102,
-            armtrain=16200, armval=16201, armtest=16202, long=16104)
+            armtrain=16200, armval=16201, armtest=16202, long=16104, spincheck=16105)
 from .shapes import layouts
 Z = FLOOR+HEIGHT/2
 

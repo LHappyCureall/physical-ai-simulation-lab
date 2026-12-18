@@ -54,7 +54,8 @@ LONG = (16, 1, 33)
 
 
 def cells(split):
-    ids = {'val': DEV, 'armval': DEV, 'armdev': DEV, 'test': TEST, 'armtest': TEST, 'long': LONG}[split]
+    ids = {'val': DEV, 'armval': DEV, 'armdev': DEV, 'test': TEST, 'armtest': TEST,
+           'long': LONG, 'spincheck': LONG}[split]
     return tuple(offsets(catalog()[i]) for i in ids)
 
 
