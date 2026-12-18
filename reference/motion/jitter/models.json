@@ -1,0 +1,1994 @@
+[
+ {
+  "id": "000",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.012170760479668644,
+     -0.012765466840706721
+    ],
+    "yaw": 0.07741722920387284,
+    "width": 0.42763762430865265,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.25865057671627983,
+     -0.9659709515116569
+    ],
+    "turn": 0,
+    "center": [
+     0.012170760479668644,
+     -0.012765466840706721
+    ],
+    "yaw": 0.07741722920387284,
+    "width": 0.42763762430865265,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "active": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.23045768337500633,
+     -0.9730823480946642
+    ],
+    "turn": 0,
+    "center": [
+     0.012170760479668644,
+     -0.012765466840706721
+    ],
+    "yaw": 0.07741722920387284,
+    "width": 0.42763762430865265,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "identified": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.23045768337500633,
+     -0.9730823480946642
+    ],
+    "turn": 0,
+    "center": [
+     0.012170760479668644,
+     -0.012765466840706721
+    ],
+    "yaw": 0.07741722920387284,
+    "width": 0.42763762430865265,
+    "reason": "linear motion",
+    "mass": 1.1210075994223143
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "001",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.02028073810368523,
+     -0.02289681922650337
+    ],
+    "yaw": -0.02832628350918399,
+    "width": 0.42973314165282134,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     -0.16816796064590578,
+     -0.9857583562984373
+    ],
+    "turn": 0,
+    "center": [
+     0.02028073810368523,
+     -0.02289681922650337
+    ],
+    "yaw": -0.02832628350918399,
+    "width": 0.42973314165282134,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "active": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     -0.18350680947220477,
+     -0.9830184387270321
+    ],
+    "turn": 0,
+    "center": [
+     0.02028073810368523,
+     -0.02289681922650337
+    ],
+    "yaw": -0.02832628350918399,
+    "width": 0.42973314165282134,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "identified": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     -0.18350680947220477,
+     -0.9830184387270321
+    ],
+    "turn": 0,
+    "center": [
+     0.02028073810368523,
+     -0.02289681922650337
+    ],
+    "yaw": -0.02832628350918399,
+    "width": 0.42973314165282134,
+    "reason": "linear motion",
+    "mass": 1.0556464761765658
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "002",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.018250426422626205,
+     0.0242671871146386
+    ],
+    "yaw": -0.03348340914090068,
+    "width": 0.3863623750653213,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.018250426422626205,
+     0.0242671871146386
+    ],
+    "yaw": -0.03348340914090068,
+    "width": 0.3863623750653213,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.18401341863086942,
+     0.028576251230479792
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     -0.018250426422626205,
+     0.0242671871146386
+    ],
+    "yaw": -0.03348340914090068,
+    "width": 0.3863623750653213,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.18401341863086942,
+     0.028576251230479792
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     -0.018250426422626205,
+     0.0242671871146386
+    ],
+    "yaw": -0.03348340914090068,
+    "width": 0.3863623750653213,
+    "reason": "rotation about a common pivot",
+    "mass": 1.299401690188824
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "003",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.00012923009185512706,
+     -0.013700745079709729
+    ],
+    "yaw": 0.08096032103063337,
+    "width": 0.35777361351222814,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.13582593287636613,
+     -0.0010310218212515807
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     -0.00012923009185512706,
+     -0.013700745079709729
+    ],
+    "yaw": 0.08096032103063337,
+    "width": 0.35777361351222814,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.13174741304789644,
+     -0.0007927163195504197
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     -0.00012923009185512706,
+     -0.013700745079709729
+    ],
+    "yaw": 0.08096032103063337,
+    "width": 0.35777361351222814,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.13174741304789644,
+     -0.0007927163195504197
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     -0.00012923009185512706,
+     -0.013700745079709729
+    ],
+    "yaw": 0.08096032103063337,
+    "width": 0.35777361351222814,
+    "reason": "rotation about a common pivot",
+    "mass": 0.9799492951098541
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "004",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.001980115635691691,
+     -0.006224682542468076
+    ],
+    "yaw": -0.03063122944616603,
+    "width": 0.4254733552102246,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.001980115635691691,
+     -0.006224682542468076
+    ],
+    "yaw": -0.03063122944616603,
+    "width": 0.4254733552102246,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.16179710150232618,
+     -0.011067564436727021
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     -0.001980115635691691,
+     -0.006224682542468076
+    ],
+    "yaw": -0.03063122944616603,
+    "width": 0.4254733552102246,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.16179710150232618,
+     -0.011067564436727021
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     -0.001980115635691691,
+     -0.006224682542468076
+    ],
+    "yaw": -0.03063122944616603,
+    "width": 0.4254733552102246,
+    "reason": "rotation about a common pivot",
+    "mass": 1.319441868200905
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "005",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.014648158395700309,
+     -0.0010078315546302678
+    ],
+    "yaw": 0.016675073992446183,
+    "width": 0.36806759801469796,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.14138485298249354,
+     -0.9899547077251154
+    ],
+    "turn": 0,
+    "center": [
+     0.014648158395700309,
+     -0.0010078315546302678
+    ],
+    "yaw": 0.016675073992446183,
+    "width": 0.36806759801469796,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "active": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.16185814896902959,
+     -0.9868140349692639
+    ],
+    "turn": 0,
+    "center": [
+     0.014648158395700309,
+     -0.0010078315546302678
+    ],
+    "yaw": 0.016675073992446183,
+    "width": 0.36806759801469796,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "identified": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.16185814896902959,
+     -0.9868140349692639
+    ],
+    "turn": 0,
+    "center": [
+     0.014648158395700309,
+     -0.0010078315546302678
+    ],
+    "yaw": 0.016675073992446183,
+    "width": 0.36806759801469796,
+    "reason": "linear motion",
+    "mass": 0.849241526284556
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "006",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.014229237741009914,
+     -0.002429438004277657
+    ],
+    "yaw": 0.016612203856122394,
+    "width": 0.3674448383437585,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.014229237741009914,
+     -0.002429438004277657
+    ],
+    "yaw": 0.016612203856122394,
+    "width": 0.3674448383437585,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.1399093101382126,
+     -0.0011700111911041797
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.014229237741009914,
+     -0.002429438004277657
+    ],
+    "yaw": 0.016612203856122394,
+    "width": 0.3674448383437585,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.1399093101382126,
+     -0.0011700111911041797
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.014229237741009914,
+     -0.002429438004277657
+    ],
+    "yaw": 0.016612203856122394,
+    "width": 0.3674448383437585,
+    "reason": "rotation about a common pivot",
+    "mass": 1.5049309611426294
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "007",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.019924981002403128,
+     -0.0234793840616867
+    ],
+    "yaw": -0.02841929255178794,
+    "width": 0.42974561610156703,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.019924981002403128,
+     -0.0234793840616867
+    ],
+    "yaw": -0.02841929255178794,
+    "width": 0.42974561610156703,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.17185626766328058,
+     -0.0180976811024949
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.019924981002403128,
+     -0.0234793840616867
+    ],
+    "yaw": -0.02841929255178794,
+    "width": 0.42974561610156703,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.17185626766328058,
+     -0.0180976811024949
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.019924981002403128,
+     -0.0234793840616867
+    ],
+    "yaw": -0.02841929255178794,
+    "width": 0.42974561610156703,
+    "reason": "rotation about a common pivot",
+    "mass": 1.6285123603621205
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "008",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -6.484206688114349e-05,
+     -0.012140921449853816
+    ],
+    "yaw": 0.08093828722840087,
+    "width": 0.3582110328864123,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     -0.11747571337265252,
+     -0.993075755804957
+    ],
+    "turn": 0,
+    "center": [
+     -6.484206688114349e-05,
+     -0.012140921449853816
+    ],
+    "yaw": 0.08093828722840087,
+    "width": 0.3582110328864123,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "active": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     -0.1572285808452831,
+     -0.9875622377173898
+    ],
+    "turn": 0,
+    "center": [
+     -6.484206688114349e-05,
+     -0.012140921449853816
+    ],
+    "yaw": 0.08093828722840087,
+    "width": 0.3582110328864123,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "identified": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     -0.1572285808452831,
+     -0.9875622377173898
+    ],
+    "turn": 0,
+    "center": [
+     -6.484206688114349e-05,
+     -0.012140921449853816
+    ],
+    "yaw": 0.08093828722840087,
+    "width": 0.3582110328864123,
+    "reason": "linear motion",
+    "mass": 1.6927117896538306
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "009",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.00038802627986079424,
+     -0.009974901987463381
+    ],
+    "yaw": 0.08064191642288134,
+    "width": 0.3588935389901839,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.00038802627986079424,
+     -0.009974901987463381
+    ],
+    "yaw": 0.08064191642288134,
+    "width": 0.3588935389901839,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.15654679087056006,
+     -0.02507669215912933
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     -0.00038802627986079424,
+     -0.009974901987463381
+    ],
+    "yaw": 0.08064191642288134,
+    "width": 0.3588935389901839,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.15654679087056006,
+     -0.02507669215912933
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     -0.00038802627986079424,
+     -0.009974901987463381
+    ],
+    "yaw": 0.08064191642288134,
+    "width": 0.3588935389901839,
+    "reason": "rotation about a common pivot",
+    "mass": 1.2286961123926832
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "010",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.009559102386191835,
+     0.015043239587525183
+    ],
+    "yaw": -0.03588963124919622,
+    "width": 0.3496953383053533,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.009559102386191835,
+     0.015043239587525183
+    ],
+    "yaw": -0.03588963124919622,
+    "width": 0.3496953383053533,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.14179262728695577,
+     0.0071893360485534435
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.009559102386191835,
+     0.015043239587525183
+    ],
+    "yaw": -0.03588963124919622,
+    "width": 0.3496953383053533,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.14179262728695577,
+     0.0071893360485534435
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.009559102386191835,
+     0.015043239587525183
+    ],
+    "yaw": -0.03588963124919622,
+    "width": 0.3496953383053533,
+    "reason": "rotation about a common pivot",
+    "mass": 1.557841731901161
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "011",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.01304885806234853,
+     -0.012755994715896222
+    ],
+    "yaw": 0.07732992562274855,
+    "width": 0.4282457974910228,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.01304885806234853,
+     -0.012755994715896222
+    ],
+    "yaw": 0.07732992562274855,
+    "width": 0.4282457974910228,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.15326325226249185,
+     -0.02370322080352561
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.01304885806234853,
+     -0.012755994715896222
+    ],
+    "yaw": 0.07732992562274855,
+    "width": 0.4282457974910228,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.15326325226249185,
+     -0.02370322080352561
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.01304885806234853,
+     -0.012755994715896222
+    ],
+    "yaw": 0.07732992562274855,
+    "width": 0.4282457974910228,
+    "reason": "rotation about a common pivot",
+    "mass": 1.3014441974102184
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "012",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.002229662885690071,
+     -0.007544622628730201
+    ],
+    "yaw": -0.0305468906661547,
+    "width": 0.42437356081316174,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.09613937233664353,
+     -0.9953678822861004
+    ],
+    "turn": 0,
+    "center": [
+     -0.002229662885690071,
+     -0.007544622628730201
+    ],
+    "yaw": -0.0305468906661547,
+    "width": 0.42437356081316174,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "active": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.1261657717860898,
+     -0.9920091723515566
+    ],
+    "turn": 0,
+    "center": [
+     -0.002229662885690071,
+     -0.007544622628730201
+    ],
+    "yaw": -0.0305468906661547,
+    "width": 0.42437356081316174,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "identified": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.1261657717860898,
+     -0.9920091723515566
+    ],
+    "turn": 0,
+    "center": [
+     -0.002229662885690071,
+     -0.007544622628730201
+    ],
+    "yaw": -0.0305468906661547,
+    "width": 0.42437356081316174,
+    "reason": "linear motion",
+    "mass": 1.7257334630814287
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "013",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.00922120044951133,
+     0.021758361485829974
+    ],
+    "yaw": 0.0010320713310808497,
+    "width": 0.43757670550538547,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.2642947883787394,
+     -0.9644419447721244
+    ],
+    "turn": 0,
+    "center": [
+     0.00922120044951133,
+     0.021758361485829974
+    ],
+    "yaw": 0.0010320713310808497,
+    "width": 0.43757670550538547,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "active": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.3225753347491691,
+     -0.9465437937102866
+    ],
+    "turn": 0,
+    "center": [
+     0.00922120044951133,
+     0.021758361485829974
+    ],
+    "yaw": 0.0010320713310808497,
+    "width": 0.43757670550538547,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "identified": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.3225753347491691,
+     -0.9465437937102866
+    ],
+    "turn": 0,
+    "center": [
+     0.00922120044951133,
+     0.021758361485829974
+    ],
+    "yaw": 0.0010320713310808497,
+    "width": 0.43757670550538547,
+    "reason": "linear motion",
+    "mass": 1.1792391541374976
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "014",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.01842277938232607,
+     0.022019369609479283
+    ],
+    "yaw": -0.033362119117787616,
+    "width": 0.3854794847996933,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.20507385592202365,
+     -0.9787465012030813
+    ],
+    "turn": 0,
+    "center": [
+     -0.01842277938232607,
+     0.022019369609479283
+    ],
+    "yaw": -0.033362119117787616,
+    "width": 0.3854794847996933,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "active": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.18543162355953763,
+     -0.9826571696090524
+    ],
+    "turn": 0,
+    "center": [
+     -0.01842277938232607,
+     0.022019369609479283
+    ],
+    "yaw": -0.033362119117787616,
+    "width": 0.3854794847996933,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "identified": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.18543162355953763,
+     -0.9826571696090524
+    ],
+    "turn": 0,
+    "center": [
+     -0.01842277938232607,
+     0.022019369609479283
+    ],
+    "yaw": -0.033362119117787616,
+    "width": 0.3854794847996933,
+    "reason": "linear motion",
+    "mass": 1.1003378243397939
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "015",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.0020242663850259185,
+     -0.004562346177781656
+    ],
+    "yaw": -0.030653313948912877,
+    "width": 0.42473559662319244,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.0020242663850259185,
+     -0.004562346177781656
+    ],
+    "yaw": -0.030653313948912877,
+    "width": 0.42473559662319244,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.1887276433713227,
+     -0.0006676305902318103
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     -0.0020242663850259185,
+     -0.004562346177781656
+    ],
+    "yaw": -0.030653313948912877,
+    "width": 0.42473559662319244,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.1887276433713227,
+     -0.0006676305902318103
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     -0.0020242663850259185,
+     -0.004562346177781656
+    ],
+    "yaw": -0.030653313948912877,
+    "width": 0.42473559662319244,
+    "reason": "rotation about a common pivot",
+    "mass": 1.2559841259600844
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "016",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.018462537213032152,
+     0.020962324861506024
+    ],
+    "yaw": -0.033152531818987634,
+    "width": 0.38489610132656704,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     -0.018462537213032152,
+     0.020962324861506024
+    ],
+    "yaw": -0.033152531818987634,
+    "width": 0.38489610132656704,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.17458881784798436,
+     0.017413856431856486
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     -0.018462537213032152,
+     0.020962324861506024
+    ],
+    "yaw": -0.033152531818987634,
+    "width": 0.38489610132656704,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.17458881784798436,
+     0.017413856431856486
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     -0.018462537213032152,
+     0.020962324861506024
+    ],
+    "yaw": -0.033152531818987634,
+    "width": 0.38489610132656704,
+    "reason": "rotation about a common pivot",
+    "mass": 1.5627605447056516
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "017",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.009218949221030052,
+     0.012215758522989638
+    ],
+    "yaw": -0.035549416233424815,
+    "width": 0.34789964233658116,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     -0.19704885880044276,
+     -0.9803936695253818
+    ],
+    "turn": 0,
+    "center": [
+     0.009218949221030052,
+     0.012215758522989638
+    ],
+    "yaw": -0.035549416233424815,
+    "width": 0.34789964233658116,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "active": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     -0.17623539695278076,
+     -0.984348050671558
+    ],
+    "turn": 0,
+    "center": [
+     0.009218949221030052,
+     0.012215758522989638
+    ],
+    "yaw": -0.035549416233424815,
+    "width": 0.34789964233658116,
+    "reason": "linear motion"
+   },
+   "fallback": false,
+   "reason": "linear motion"
+  },
+  "identified": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     -0.17623539695278076,
+     -0.984348050671558
+    ],
+    "turn": 0,
+    "center": [
+     0.009218949221030052,
+     0.012215758522989638
+    ],
+    "yaw": -0.035549416233424815,
+    "width": 0.34789964233658116,
+    "reason": "linear motion",
+    "mass": 1.3313462405332377
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "018",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.012635359892671364,
+     -0.012982075786567127
+    ],
+    "yaw": 0.07742239908723854,
+    "width": 0.42811877839148427,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.012635359892671364,
+     -0.012982075786567127
+    ],
+    "yaw": 0.07742239908723854,
+    "width": 0.42811877839148427,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.1707770011287329,
+     -0.0011085291287075902
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.012635359892671364,
+     -0.012982075786567127
+    ],
+    "yaw": 0.07742239908723854,
+    "width": 0.42811877839148427,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.1707770011287329,
+     -0.0011085291287075902
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.012635359892671364,
+     -0.012982075786567127
+    ],
+    "yaw": 0.07742239908723854,
+    "width": 0.42811877839148427,
+    "reason": "rotation about a common pivot",
+    "mass": 1.6050625411465167
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "019",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.009350818866967748,
+     0.02308933709154467
+    ],
+    "yaw": 0.0008134306581499601,
+    "width": 0.43780397715291625,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.009350818866967748,
+     0.02308933709154467
+    ],
+    "yaw": 0.0008134306581499601,
+    "width": 0.43780397715291625,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.1614762656466674,
+     0.02257520747576758
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.009350818866967748,
+     0.02308933709154467
+    ],
+    "yaw": 0.0008134306581499601,
+    "width": 0.43780397715291625,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.1614762656466674,
+     0.02257520747576758
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.009350818866967748,
+     0.02308933709154467
+    ],
+    "yaw": 0.0008134306581499601,
+    "width": 0.43780397715291625,
+    "reason": "rotation about a common pivot",
+    "mass": 1.2624841522246255
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "020",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.02065820440819402,
+     -0.02188142799062854
+    ],
+    "yaw": -0.028541277036269574,
+    "width": 0.42976600992799946,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.02065820440819402,
+     -0.02188142799062854
+    ],
+    "yaw": -0.028541277036269574,
+    "width": 0.42976600992799946,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.21162032111468626,
+     -0.028475985077576937
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.02065820440819402,
+     -0.02188142799062854
+    ],
+    "yaw": -0.028541277036269574,
+    "width": 0.42976600992799946,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.21162032111468626,
+     -0.028475985077576937
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.02065820440819402,
+     -0.02188142799062854
+    ],
+    "yaw": -0.028541277036269574,
+    "width": 0.42976600992799946,
+    "reason": "rotation about a common pivot",
+    "mass": 1.2876396026694334
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "021",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.014650434390956082,
+     -0.0005276823818773334
+    ],
+    "yaw": 0.016551130951637197,
+    "width": 0.3680528708268465,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.014650434390956082,
+     -0.0005276823818773334
+    ],
+    "yaw": 0.016551130951637197,
+    "width": 0.3680528708268465,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.13666348591731364,
+     -0.0030168384217072602
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.014650434390956082,
+     -0.0005276823818773334
+    ],
+    "yaw": 0.016551130951637197,
+    "width": 0.3680528708268465,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.13666348591731364,
+     -0.0030168384217072602
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.014650434390956082,
+     -0.0005276823818773334
+    ],
+    "yaw": 0.016551130951637197,
+    "width": 0.3680528708268465,
+    "reason": "rotation about a common pivot",
+    "mass": 1.3188287819774867
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "022",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.009229679150460985,
+     0.012697435405171188
+    ],
+    "yaw": -0.035642886676730795,
+    "width": 0.3481908319161081,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.009229679150460985,
+     0.012697435405171188
+    ],
+    "yaw": -0.035642886676730795,
+    "width": 0.3481908319161081,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.1551056761617197,
+     0.019240237511393393
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.009229679150460985,
+     0.012697435405171188
+    ],
+    "yaw": -0.035642886676730795,
+    "width": 0.3481908319161081,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     -0.1551056761617197,
+     0.019240237511393393
+    ],
+    "axis": null,
+    "turn": -1,
+    "center": [
+     0.009229679150460985,
+     0.012697435405171188
+    ],
+    "yaw": -0.035642886676730795,
+    "width": 0.3481908319161081,
+    "reason": "rotation about a common pivot",
+    "mass": 1.358425794477701
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ },
+ {
+  "id": "023",
+  "static": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.009046379608556896,
+     0.022133511176122805
+    ],
+    "yaw": 0.0010764685566930314,
+    "width": 0.43733438589700074,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": false
+  },
+  "short": {
+   "model": {
+    "kind": "slide",
+    "pivot": null,
+    "axis": [
+     0.0,
+     -1.0
+    ],
+    "turn": 0,
+    "center": [
+     0.009046379608556896,
+     0.022133511176122805
+    ],
+    "yaw": 0.0010764685566930314,
+    "width": 0.43733438589700074,
+    "reason": "front-facing slide prior"
+   },
+   "fallback": true,
+   "reason": "ambiguous or inconsistent motion"
+  },
+  "active": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.19217193846098082,
+     0.022534002233489503
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.009046379608556896,
+     0.022133511176122805
+    ],
+    "yaw": 0.0010764685566930314,
+    "width": 0.43733438589700074,
+    "reason": "rotation about a common pivot"
+   },
+   "fallback": false,
+   "reason": "rotation about a common pivot"
+  },
+  "identified": {
+   "model": {
+    "kind": "hinge",
+    "pivot": [
+     0.19217193846098082,
+     0.022534002233489503
+    ],
+    "axis": null,
+    "turn": 1,
+    "center": [
+     0.009046379608556896,
+     0.022133511176122805
+    ],
+    "yaw": 0.0010764685566930314,
+    "width": 0.43733438589700074,
+    "reason": "rotation about a common pivot",
+    "mass": 1.0639316563653198
+   },
+   "fallback": false,
+   "mass_prior": false
+  }
+ }
+]

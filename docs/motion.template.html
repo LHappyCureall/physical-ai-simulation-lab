@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which way will it open? · Physical AI Simulation Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f6ee;--ink:#123a37;--muted:#4b6561;--line:#c7d1c8;--rust:#a7401a;--sea:#066855;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1240px,92%);margin:auto;padding-bottom:24px}
+header,.row,.hero,.bar,.legend,.readings,.pair,.jump{display:flex;align-items:center;gap:10px}
+header,.row,.hero,.bar,.legend,.readings{justify-content:space-between}
+header{height:59px;border-bottom:1px solid var(--line)}
+header strong{font-size:18px;letter-spacing:-.045em}
+header .pair:before{content:"";width:18px;height:18px;background:repeating-linear-gradient(120deg,var(--ink) 0 4px,transparent 4px 6px);border-radius:3px}
+small,.serial,.caption,output,#force{font:600 12px/1.35 var(--mono)}
+small,.serial,.caption{letter-spacing:.08em;text-transform:uppercase}
+.serial,.index{color:var(--rust)}
+h1,h2,p{margin:0}
+.hero{padding:18px 0 20px;gap:18px}
+h1{font:normal clamp(38px,4.1vw,61px)/1.1 Georgia,serif;letter-spacing:-.045em}
+h1 em{color:var(--rust)}
+p{font-size:14px;color:var(--muted)}
+.hero p{max-width:435px}
+h2{font-weight:620;font-size:18px;letter-spacing:-.035em}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea)}
+button,select{background:transparent;border:1px solid #acbeb5;border-radius:18px;padding:5px 13px;min-height:34px;font-size:14px;font-weight:600}
+button:hover:not(:disabled),select:hover{background:#e4eae0}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #da6125;outline-offset:3px}
+.jump{gap:6px;flex-wrap:wrap}
+.round{padding:0;border-radius:50%;width:34px;height:34px;font:20px/1 Arial,sans-serif}
+select{padding:4px 14px;font:600 14px var(--mono);color:var(--rust)}
+.nav{border-top:1px solid var(--line);padding:12px 0 17px;flex-wrap:wrap}
+#verdict{font-size:13px;line-height:1.4;font-weight:600;color:var(--sea)}
+.loss,#verdict.loss{color:var(--rust)}
+.stage{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:24px}
+section{min-width:0;display:flex;flex-direction:column}
+section>.row{margin-bottom:10px;flex-wrap:wrap}
+#photo{display:block;aspect-ratio:1.5;width:100%;border-radius:15px;background:#e9e7dd;object-fit:contain}
+output,#force{white-space:nowrap;font-size:13px}
+#force{font-weight:normal;color:var(--muted)}
+.stage .pair{gap:9px}
+#probe{flex:1}
+input[type=range]{min-width:40px;height:24px;margin:0}
+.bar{padding:10px 0 12px;min-height:56px}
+.bar button{font-size:13px}
+#play{min-width:68px;background:var(--ink);color:#fff;border-color:var(--ink)}
+#play:hover{background:#25625c}
+#replay{min-width:65px;flex:1}
+#clock{width:59px;text-align:right}
+.key{display:inline-block;width:20px;height:3px;vertical-align:3px;margin-right:5px;border-top:3px solid currentColor}
+.key.static{color:#ffb375;border-top-style:dashed}
+.key.short{color:#c8b7ff;border-top-style:dotted}
+.key.active{color:#ffe56d;border-top-style:dashed}
+.key.identified{color:#52e7bf}
+.board{background:radial-gradient(ellipse at 45% 48%,#194b48,#0a2d2e);border-radius:15px;color:#f8f6ef;flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:248px}
+.legend{padding:13px 17px 0;line-height:1.4;flex-wrap:wrap;font-size:13px;gap:6px}
+.legend label{display:flex;align-items:center;cursor:pointer;padding:1px 0}
+.legend input{width:14px;height:14px;margin:0 6px 0 0;accent-color:#7fe1c6}
+.chart{position:relative;flex:1;min-height:195px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.info{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.caption{color:var(--muted);font-size:11px}
+.readings{align-items:start;gap:12px;justify-content:start}
+.readings>div{flex:1;min-width:0}
+.readings span{font-size:13px;color:var(--muted);display:block}
+.readings b{display:block;font-size:clamp(16px,1.48vw,22px);letter-spacing:-.035em}
+.readings .accent{color:var(--sea)}
+.info p{font-size:13px}
+.info p strong{font-weight:600;color:var(--ink)}
+.all{border-block:1px solid var(--line);margin:17px 0 12px;padding:13px 0}
+.all>.row{margin-bottom:11px;flex-wrap:wrap}
+#count{font-size:13px;color:var(--muted)}
+#cases{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+#cases button{padding:5px 4px;border-radius:6px;font:13px/1.2 var(--mono);position:relative}
+#cases button:hover{border-color:var(--ink)}
+#cases button.loss{background:#f6e2cf;border-color:#d08f6b}
+#cases button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);border-color:var(--ink);font-weight:bold}
+#cases span{display:inline-block;color:var(--muted);font-size:11px;margin-left:8px}
+#cases .loss span{color:var(--rust)}
+#caseNote{margin-top:8px;font-size:12px}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+footer p{font-size:13px}
+footer b{color:var(--ink)}
+@media(max-width:1050px){
+.stage{gap:16px;grid-template-columns:40fr 60fr}
+.hero p{max-width:365px}
+#cases{grid-template-columns:repeat(8,minmax(0,1fr))}
+.legend{padding:9px 13px 0;font-size:12px;gap:4px 8px}
+h2{font-size:17px}#force{font-size:12px}.bar{gap:6px}
+.readings{gap:8px}
+}
+@media(min-width:856px) and (max-width:1110px), (max-width:633px){
+.legend{display:grid;grid-template-columns:repeat(3,auto);padding:12px 16px 2px}
+}
+@media(max-width:855px){
+.hero{display:block;padding:15px 0}.hero p{max-width:none;margin-top:7px}
+.stage,.all,footer{display:block}
+.stage section{margin-bottom:22px}
+header{height:50px}header strong{font-size:16px}header small{display:none}
+#photo{max-height:390px}
+.board{min-height:clamp(290px,60vw,390px)}
+#cases{grid-template-columns:repeat(6,minmax(0,1fr))}
+footer p+p{margin-top:9px}.readings b{font-size:18px}
+}
+@media(max-width:540px){
+header strong{font-size:15px}.serial{font-size:10px}.pair{gap:6px}
+h1{font-size:clamp(30px,9.5vw,44px)}
+#cases{grid-template-columns:repeat(4,minmax(0,1fr))}
+#force{width:100%}
+.legend{grid-template-columns:1fr 1fr}
+.readings span{font-size:12px}.readings b{font-size:16px}
+.scores{display:grid;grid-template-columns:1fr 1fr}
+.bar{gap:5px}#play{min-width:51px;padding:5px}.round{width:32px;height:32px}.bar .pair{gap:4px}
+.nav{gap:7px}.jump button:not(.round){font-size:12px;padding-inline:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <strong class="pair">Physical AI Simulation Lab</strong><small>Isaac Sim · PhysX</small><span class="serial">V11 / Motion</span>
+</header>
+<div class="hero">
+ <h1>Which way will it <em>open?</em></h1>
+ <p>A closed panel can slide or pivot on either side. Track two tags during a short pull to estimate the joint and mass. Test both estimates under a different force.</p>
+</div>
+<nav class="row nav" aria-label="Case selection">
+ <div class="jump">
+  <button id="previous" class="round" aria-label="Previous case">‹</button>
+  <select id="case" aria-label="Case"></select>
+  <button id="next" class="round" aria-label="Next case">›</button>
+  <button id="worst">Largest joint + mass error</button>
+ </div>
+ <div id="verdict" role="status"></div>
+</nav>
+<div class="stage">
+ <section aria-labelledby="probeTitle">
+  <div class="row"><h2 id="probeTitle"><span class="index">01</span> · RGB-D probe</h2><output id="probeTime" for="probe"></output></div>
+  <img id="photo" alt="RGB camera view of the red and green panel tags">
+  <div class="bar">
+   <button id="rest">At rest</button>
+   <input type="range" min="0" max="4" step="1" value="4" id="probe" aria-label="Observed RGB frame">
+   <button id="pulled">Pulled</button>
+  </div>
+  <div class="info">
+   <div class="caption">Mechanism</div>
+   <div class="readings">
+    <div><span>Reference</span><b id="truth"></b></div>
+    <div><span>100 ms fit</span><b id="shortKind"></b></div>
+    <div><span>200 ms fit</span><b id="activeKind"></b></div>
+   </div>
+   <p id="mass"></p>
+  </div>
+ </section>
+ <section aria-labelledby="replayTitle">
+  <div class="row"><h2 id="replayTitle"><span class="index">02</span> · New force, top view</h2><span id="force"></span></div>
+  <div class="board">
+   <div class="legend">
+    <span><i class="key"></i>Reference</span>
+    <label><input type="checkbox" id="static" checked><i class="key static"></i>Static prior</label>
+    <label><input type="checkbox" id="short"><i class="key short"></i>100 ms fit</label>
+    <label><input type="checkbox" id="active" checked><i class="key active"></i>200 ms fit</label>
+    <label><input type="checkbox" id="identified" checked><i class="key identified"></i>Joint + mass</label>
+   </div>
+   <div class="chart"><canvas id="map" role="img" aria-label="Top view of synchronized marker paths from PhysX. Each line joins two tags."></canvas></div>
+  </div>
+  <div class="bar">
+   <div class="pair">
+    <button id="back" class="round" aria-label="Previous physics tick">−</button>
+    <button id="play">Play</button>
+    <button id="step" class="round" aria-label="Next physics tick">+</button>
+   </div>
+   <input type="range" min="0" max="72" value="72" step="1" id="replay" aria-label="Held-out replay tick">
+   <output id="clock" for="replay"></output>
+  </div>
+  <div class="info">
+   <div class="caption">Mean marker error over 600 ms</div>
+   <div class="readings scores">
+    <div><span>Static prior</span><b id="staticScore"></b></div>
+    <div><span>100 ms fit</span><b id="shortScore"></b></div>
+    <div><span>200 ms fit</span><b id="activeScore"></b></div>
+    <div><span>Joint + mass</span><b id="identifiedScore"></b></div>
+   </div>
+   <p>The first three models use 1.1 kg. <strong>Joint + mass</strong> uses the 200 ms joint and estimated mass.</p>
+  </div>
+ </section>
+</div>
+<div class="all">
+ <div class="row"><h2>All cases</h2><span id="count"></span></div>
+ <div id="cases" role="group" aria-label="Select a replay"></div>
+ <p id="caseNote">S · slider &nbsp; L · left hinge &nbsp; R · right hinge. Shading flags a wrong or missing joint at either duration, a missing mass estimate, or a joint + mass error at least as large as the 200 ms fit or the static prior.</p>
+</div>
+<footer>
+ <p><b>Probe.</b> The camera records a 3.6 N pull along −Y every 50 ms. The viewer shows RGB previews. The fits use colour and depth from the first three or all five frames. Unknown joints fall back to the static prior, a −Y slider.</p>
+ <p><b>Replay.</b> PhysX runs each USD model from rest with the same off-axis pull, reverse force and coast. Dots show the reference tags. Errors average both tags over 72 ticks after rest. Playback runs at one eighth speed.</p>
+</footer>
+</main>
+<script id="data" type="application/json">__MOTION_DATA__</script>
+<script>
+"use strict";
+const cases = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const names = {left:"Left hinge", right:"Right hinge", slide:"Slider", unknown:"Unknown"};
+const colors = ["#f8f6ea", "#ffb375", "#c8b7ff", "#ffe56d", "#52e7bf"];
+const keys = ["truth", "static", "short", "active", "identified"];
+const canvas = $("map"), ctx = canvas.getContext("2d");
+const fmt = x => x == null ? "No replay" : x.toFixed(2)+" mm";
+const massFlag = c => c.prediction !== c.truth || c.mass_prior || c.fitted_kg == null ||
+  c.identified_mm == null || c.active_mm == null || c.static_mm == null ||
+  c.identified_mm >= Math.min(c.active_mm,c.static_mm);
+const flagged = c => c.short_prediction !== c.truth || massFlag(c);
+let current = 0, tick = 72, timer = 0;
+
+function probe(n) {
+  $("probe").value = n;
+  $("probeTime").textContent = (n+1)+" / 5 · "+n*50+" ms";
+  $("probe").setAttribute("aria-valuetext", $("probeTime").textContent);
+  $("photo").src = cases[current].photos[n];
+  $("photo").alt = "Case "+cases[current].id+" after "+n*50+" ms of pull in Isaac Sim";
+}
+
+// Refit the viewport only on a resize or a change of case. Toggling tracks
+// and stepping the clock retain the same scale and origin.
+function draw() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  const ratio = Math.min(3, window.devicePixelRatio || 1);
+  if (canvas.width !== Math.round(w*ratio) || canvas.height !== Math.round(h*ratio)) {
+    canvas.width = Math.round(w*ratio);
+    canvas.height = Math.round(h*ratio);
+  }
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,w,h);
+  const tracks = cases[current].tracks;
+  const points = tracks.filter(Boolean).flat(2);
+  const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+  const xmin = Math.min(...xs), xmax = Math.max(...xs);
+  const ymin = Math.min(...ys), ymax = Math.max(...ys);
+  const scale = Math.min((w-54)/Math.max(220,xmax-xmin), (h-56)/Math.max(135,ymax-ymin));
+  const x0 = w/2 - (xmax+xmin)*scale/2, y0 = h/2 - 5 + (ymax+ymin)*scale/2;
+  const px = xy => [x0+scale*xy[0],y0-scale*xy[1]];
+  const stroke = (path, color, width, dash=[]) => {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dash);
+    path.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    ctx.stroke();
+  };
+  const dot = (p, r, color) => {
+    ctx.beginPath();
+    ctx.fillStyle = color;
+    ctx.arc(...p,r,0,2*Math.PI);
+    ctx.fill();
+  };
+  const spacing = 50*scale;
+  for (let x=x0%spacing; x<w; x+=spacing) stroke([[x,5],[x,h]],"#b2d3c918",1);
+  for (let y=y0%spacing; y<h; y+=spacing) stroke([[0,y],[w,y]],"#b2d3c918",1);
+  ctx.lineCap = "round";
+  stroke(tracks[0][0].map(px),"#ffffff65",2,[3,5]);
+  for (let i=0; i<tracks.length; i++) {
+    const trail = tracks[i];
+    if (!trail || (i && !$(keys[i]).checked)) continue;
+    const color = colors[i], past = trail.slice(0,tick+1);
+    const dash = [[],[7,5],[1,5],[14,5],[]][i];
+    for (const tag of [0,1]) {
+      stroke(past.map(sample => px(sample[tag])),color+"b0",i===0?4:1.8,dash);
+    }
+    const bar = trail[tick].map(px);
+    stroke(bar,color,[9,3,4,3,3][i],dash);
+    bar.forEach(p => dot(p,i===0?7:4,color));
+  }
+  tracks[0][tick].forEach((tag,k) => {
+    dot(px(tag),6.4,"#133e3d");
+    dot(px(tag),4.7,k?"#70e073":"#ff7964");
+  });
+  const y = h-15, x = 17, end = x+100*scale;
+  stroke([[x,y-3],[x,y+2],[x,y],[end,y],[end,y-3],[end,y+2]],"#cdeae1",1.2);
+  ctx.fillStyle = "#cdeae1";
+  ctx.font = "12px Consolas, monospace";
+  ctx.textAlign = "left";
+  ctx.fillText("10 cm",end+7,y+4);
+  ctx.textAlign = "right";
+  ctx.fillText("+X →   +Y ↑",w-15,y+4);
+}
+function setTick(value) {
+  tick = Math.min(72,Math.max(0,value));
+  $("clock").textContent = Math.round(tick*1000/120)+" ms";
+  $("force").textContent = tick === 0 ? "At rest" :
+    tick <= 30 ? "Pull · (+1.5, −4) N" : tick <= 60 ? "Reverse · (−1.5, +4) N" : "Coast · 0 N";
+  $("replay").value = tick;
+  $("replay").setAttribute("aria-valuetext", $("clock").textContent+" · "+$("force").textContent);
+  $("back").disabled = tick === 0;
+  $("step").disabled = tick === 72;
+  draw();
+}
+function pause() {
+  cancelAnimationFrame(timer);
+  timer = 0;
+  $("play").textContent = "Play";
+}
+function play() {
+  if (timer) { pause(); return; }
+  if (tick===72) setTick(0);
+  const startTime = performance.now(), offset = tick;
+  $("play").textContent = "Pause";
+  function frame(now) {
+    const t = offset+Math.floor(Math.max(0,now-startTime)*.015);
+    if (t !== tick) setTick(t);
+    if (tick===72) pause();
+    else timer = requestAnimationFrame(frame);
+  }
+  timer = requestAnimationFrame(frame);
+}
+
+function select(index) {
+  pause();
+  current = (index+cases.length)%cases.length;
+  const c = cases[current];
+  $("case").value = current;
+  [...$("cases").children].forEach((b,i) => b.setAttribute("aria-pressed",i===current));
+  $("truth").textContent = names[c.truth];
+  $("mass").textContent = "Mass · "+c.mass_kg.toFixed(3)+" kg reference · "+
+    (c.fitted_kg == null ? "Unknown mass" : c.fitted_kg.toFixed(3)+(c.mass_prior?" kg fallback":" kg estimated"));
+  for (const key of keys.slice(1)) {
+    $(key).disabled = !c.tracks[keys.indexOf(key)];
+    $(key+"Score").textContent = fmt(c[key+"_mm"]);
+    if (key==="static" || key==="identified") continue;
+    const pred = key==="short" ? c.short_prediction : c.prediction;
+    $(key+"Kind").textContent = names[pred];
+    $(key+"Kind").className = pred === c.truth ? "accent" : "loss";
+  }
+  $("identifiedScore").className = massFlag(c) ? "loss" : "accent";
+  const diff = c.active_mm - c.identified_mm;
+  let text = c.active_mm == null || c.identified_mm == null ? "Incomplete replay" :
+    diff === 0 ? "Same error with fixed and estimated mass" :
+    "Mass fit "+(diff>0?"reduced":"increased")+" error by "+fmt(Math.abs(diff));
+  if (c.mass_prior) text = "Mass fit unavailable · using 1.1 kg";
+  if (c.prediction !== c.truth) text = (c.prediction==="unknown"?"Unknown joint":"Wrong joint")+" · "+text;
+  $("verdict").textContent = text;
+  $("verdict").className = massFlag(c) ? "loss" : "";
+  probe(Number($("probe").value));
+  setTick(tick);
+}
+
+for (const [i,c] of cases.entries()) {
+  $("case").add(new Option("Case "+c.id,i));
+  const button = document.createElement("button"), tag = document.createElement("span");
+  button.textContent = c.id;
+  tag.textContent = names[c.truth][0];
+  button.appendChild(tag);
+  button.classList.toggle("loss",flagged(c));
+  button.title = "Case "+c.id+" · "+names[c.truth]+" · 100 ms "+names[c.short_prediction]+
+    " · 200 ms "+names[c.prediction]+" · Joint + mass "+fmt(c.identified_mm);
+  button.setAttribute("aria-label",button.title);
+  button.onclick = () => select(i);
+  $("cases").appendChild(button);
+}
+const misses = cases.filter(flagged).length;
+$("count").textContent = cases.length+" cases · "+misses+" flagged";
+const worst = cases.reduce((j,c,i) => c.identified_mm != null &&
+  (j===-1 || c.identified_mm>cases[j].identified_mm) ? i : j, -1);
+$("worst").disabled = worst === -1;
+$("worst").onclick = () => select(worst);
+$("previous").onclick = () => select(current-1);
+$("next").onclick = () => select(current+1);
+$("case").onchange = e => select(Number(e.target.value));
+$("probe").oninput = e => probe(Number(e.target.value));
+$("rest").onclick = () => probe(0);
+$("pulled").onclick = () => probe(4);
+$("replay").oninput = e => {pause();setTick(Number(e.target.value));};
+$("back").onclick = () => {pause();setTick(tick-1);};
+$("step").onclick = () => {pause();setTick(tick+1);};
+$("play").onclick = play;
+for (const key of keys.slice(1)) $(key).onchange = draw;
+new ResizeObserver(draw).observe(canvas);
+select(Math.max(0,cases.findIndex(c => c.short_prediction === "unknown")));
+</script>
+</body>
+</html>

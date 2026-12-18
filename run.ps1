@@ -32,6 +32,9 @@ try {
         Invoke-ProbeAnalysis -m asset_lab.audit reference/assets
         Invoke-ProbeAnalysis -m asset_lab.bay_audit reference/bay
         Invoke-ProbeAnalysis -m scene_lab.audit reference/scene
+        Invoke-ProbeAnalysis -m scene_lab.motion_score reference/motion/dev dev
+        Invoke-ProbeAnalysis -m scene_lab.motion_score reference/motion/test test
+        Invoke-ProbeAnalysis -m scene_lab.motion_jitter reference/motion/test reference/motion/jitter
         return
     }
 

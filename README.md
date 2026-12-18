@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V11 · Can a short pull reveal a hidden joint and mass?
+
+[Download the interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/motion/index.html) · [120 USD panels](reference/motion/test/panels.zip) · [Study and reproduction](docs/MOTION.md) · [Protocol](docs/MOTION_PROTOCOL.md) · [Scores](reference/motion/test/score.json)
+
+Three panels look the same when closed. One slides, one pivots on the left and one pivots on the right. We captured five RGB-D frames during a 200 ms pull, fitted each mechanism and reopened the resulting USDs in Isaac Sim. A second force sequence tested whether they moved like the originals.
+
+[![Three matched panels and their PhysX responses to a new force](reference/motion/group.png)](docs/MOTION.md)
+
+The estimator recovered the joint and side on **24/24 held-out panels**. Fitting the moving mass reduced mean marker trajectory error from **19.58 to 0.73 mm** compared with the same fitted joint at a fixed 1.1 kg. When we added a shared depth offset to each frame with 2 mm standard deviation, the joint labels stayed correct but only **16/24** panels stayed within 5 mm. The experiment uses known colour tags, a calibrated camera, direct forces and frictionless guides.
+
 ## V9–V10 · Can a reconstruction pass a physical test?
 
 [Offline 3D viewer](reference/scene/index.html) · [12 USD scenes](reference/scene/meshes.zip) · [Isaac Sim video](reference/scene/probes.mp4) · [Results and submission guide](docs/SCENES.md) · [Evaluation protocol](docs/SCENE_PROTOCOL.md)
@@ -125,6 +135,9 @@ python -m visual_lab.audit reference/visual
 python -m asset_lab.audit reference/assets
 python -m asset_lab.bay_audit reference/bay
 python -m scene_lab.audit reference/scene
+python -m scene_lab.motion_score reference/motion/dev dev
+python -m scene_lab.motion_score reference/motion/test test
+python -m scene_lab.motion_jitter reference/motion/test reference/motion/jitter
 ```
 
 On Windows, `.\run.ps1 -Mode Verify` groups these checks. PyTorch is optional for auditing recorded data. Install [training dependencies](requirements-world.txt) to include the graph tests and regenerate model predictions. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.
