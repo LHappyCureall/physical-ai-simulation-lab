@@ -31,7 +31,7 @@ def payload(root):
     w = load(root/'model/weights.npz')
     with np.load(recording, allow_pickle=False) as data:
         p = free_sensor(data['probe_state'][:8], data['probe_force'][:8])
-    identifier = load(root.resolve().parent/'spatial/model/weights.npz')
+    identifier = load(Path(__file__).resolve().parents[1]/'reference/spatial/model/weights.npz')
     replay = trajectories(src, w, identify(p, identifier, 5))
     scores = json.loads((root/'scores/vision.json').read_text(encoding='utf8'))
     if replay['sha'] != scores['source_sha256'] or replay['camera_sha'] != scores['camera_sha256']:

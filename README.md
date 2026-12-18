@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V23–V24 · What happens when solved impulses drive the next prediction?
+
+[Study and reproduction](docs/RECURSIVE.md) · [Differentiable solver](recursive_lab/engine.py) · [Franka video](reference/recursive/franka.mp4) · [Download interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/recursive/replay.html) · [Weights](reference/recursive/model/) · [Scores](reference/recursive/scores/) · [中文](docs/README.zh-CN.md)
+
+At 60 Hz, the world model carries pose, linear velocity and spatial angular momentum through a learned multipoint contact solver. In 95 windows starting just before a collision, 200 ms rotation error fell from **35.12°** with single-point contact to **26.35°** with multiple points and **22.25°** with learned contact corrections. Over 60 seconds, the same recursive model drifted more than V21.
+
+[![Local contact windows, long-horizon drift and camera feedback](reference/recursive/dynamics.png)](docs/RECURSIVE.md)
+
+In 20 fresh eight-body worlds, combining both forecasts with a decay time chosen on validation data reduced mean open-loop angular error from **91.04° to 88.63°** relative to V21. [Inspect the geometry cost](docs/RECURSIVE.md#long-horizon-follow-ups). On a separate five-body test, 5 Hz RGB-D brought second-impact error to **2.83°**. On 12 matched Franka layouts, better one-push forecasts still led to worse final placement. [See all 48 robot trials](docs/RECURSIVE.md#franka).
+
 ## V21–V22 · Does a tighter contact solve prevent rotation drift?
 
 [Study and reproduction](docs/SPATIAL.md) · [6-DOF impulse solver](spatial_lab/contact.py) · [Franka video](reference/spatial/franka.mp4) · [Download the interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/spatial/replay.html) · [Weights](reference/spatial/model/) · [Scores](reference/spatial/scores/) · [中文](docs/README.zh-CN.md)
@@ -204,7 +214,7 @@ The first study isolates the inverse problem with a known force pulse, noisy dis
 Download a linked HTML file and open it locally to inspect recordings. For a full audit, clone the repository and run the following from its root with Python 3.12. Each study has its own dataset and scoring rules.
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-world.txt
 python -m unittest discover -s tests -v
 python -m probe_push.verify reference
 python -m probe_push.franka_verify reference/franka/initial
@@ -219,8 +229,16 @@ python -m scene_lab.motion_score reference/motion/dev dev
 python -m scene_lab.motion_score reference/motion/test test
 python -m scene_lab.motion_jitter reference/motion/test reference/motion/jitter
 python -m joint_lab.audit reference/joint
+python -m impact_lab.audit reference/impact
+python -m graph_lab.audit reference/graph
+python -m pose_lab.audit reference/pose
+python -m unified_lab.audit reference/unified
+python -m object_lab.audit reference/objects
+python -m constrained_lab.audit reference/constrained
+python -m spatial_lab.audit reference/spatial
+python -m recursive_lab.audit reference/recursive
 ```
 
-On Windows, `.\run.ps1 -Mode Verify` groups these checks. PyTorch is optional for auditing recorded data. Install [training dependencies](requirements-world.txt) to include the graph tests and regenerate model predictions. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.
+On Windows, `.\run.ps1 -Mode Verify` groups these checks. The full audit uses PyTorch on CPU for V23–V24. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.
 
 This independent project was inspired by the physical response tasks in [Prana Labs’ 3DSceneBench](https://pranalabs.github.io/3DSceneBench/). All experiments use custom scenes and metrics. The numbers here are specific to this repository.

@@ -9,6 +9,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$originalPythonPath = $env:PYTHONPATH
 Push-Location -LiteralPath $PSScriptRoot
 try {
     if (-not $AnalysisPython) {
@@ -21,7 +22,18 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Python failed ($LASTEXITCODE) for $args" }
     }
 
+    if (-not $IsaacRoot) { $IsaacRoot = 'C:\omninverse' }
     if ($Mode -eq 'Verify') {
+        # V23 uses torch even for its CPU replay. Prefer the analysis
+        # environment, falling back to the local Kit bundle when available.
+        $torchFound = & $AnalysisPython -B -c "import importlib.util; print(int(importlib.util.find_spec('torch') is not None))"
+        if ($torchFound -eq '0') {
+            $bundle = Join-Path $IsaacRoot 'extsDeprecated\omni.isaac.ml_archive\pip_prebundle'
+            if (-not (Test-Path -LiteralPath (Join-Path $bundle 'torch\__init__.py'))) {
+                throw 'Install requirements-world.txt in the analysis environment for the V23 CPU audit.'
+            }
+            $env:PYTHONPATH = if ($originalPythonPath) { $originalPythonPath + [IO.Path]::PathSeparator + $bundle } else { $bundle }
+        }
         Invoke-ProbeAnalysis -m unittest discover -s tests -v
         Invoke-ProbeAnalysis -m probe_push.verify reference
         Invoke-ProbeAnalysis -m probe_push.franka_verify reference/franka/initial
@@ -47,7 +59,6 @@ try {
         return
     }
 
-    if (-not $IsaacRoot) { $IsaacRoot = 'C:\omninverse' }
     $kitPython = Join-Path $IsaacRoot 'python.bat'
     if (-not (Test-Path -LiteralPath $kitPython)) {
         throw 'Set ISAAC_SIM_ROOT to the Isaac Sim folder containing python.bat.'
@@ -84,5 +95,6 @@ try {
     Invoke-ProbeKit 'validate' 'usd_complete.txt'
     Write-Host "Run complete. Open $(Join-Path $out 'replay.html')"
 } finally {
+    $env:PYTHONPATH = $originalPythonPath
     Pop-Location
 }
