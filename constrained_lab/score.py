@@ -17,7 +17,7 @@ def dynamics(root,key):
     src = root/'data'
     w = load(root/'model/weights.npz')
     control = load(root/'control/weights.npz')
-    parent = load(root.parent/'objects/model/weights.npz')
+    parent = load(Path(__file__).resolve().parents[1]/'reference/objects/model/weights.npz')
     checked = validate(src,key)
     arm = key.startswith('arm')
     d = pack(src,key)

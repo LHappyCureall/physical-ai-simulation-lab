@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V19–V20 · Can a contact solver improve a world model?
+
+[Study and reproduction](docs/CONSTRAINED.md) · [Newton–PCG kernel](constrained_lab/contact.py) · [Franka video](reference/constrained/franka.mp4) · [Download the interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/constrained/replay.html) · [Weights](reference/constrained/model/) · [Scores](reference/constrained/scores/) · [中文](docs/README.zh-CN.md)
+
+We trained a three-hypothesis graph GRU through a batched, differentiable contact solve. At three Krylov iterations, Jacobi preconditioning reduced the median relative residual from **0.0640 to 0.0335** on 162 coupled systems. Final projection removed table crossings deeper than 5 mm. A separate geometric pass reduced deep body-pair overlaps from **7,622 to 4** across 241,920 pair-frames in the 36-second test, adding 0.17 mm to mean position error.
+
+[![Krylov residuals and penetration counts for three test populations](reference/constrained/numerics.png)](docs/CONSTRAINED.md)
+
+Across 48 simulated Franka executions, the controller that updated mass and friction estimates and checked its queued action averaged **7.62 mm** final error. The V18 controller averaged **9.67 mm** on the same 12 layouts. The paired interval still includes zero. [Inspect every layout and the regression on H05](docs/CONSTRAINED.md#paired-results).
+
 ## V17–V18 · Can one probe improve a robot's next push?
 
 [Study and reproduction](docs/OBJECT.md) · [Franka video](reference/objects/franka.mp4) · [Download the interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/objects/replay.html) · [Protocol](docs/OBJECT_PROTOCOL.md) · [Weights](reference/objects/model/) · [Recorded trials](reference/objects/robot/) · [Scores](reference/objects/scores/)
