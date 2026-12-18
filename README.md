@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V14 · One sphere, two simultaneous contacts
+
+[Franka video](reference/graph/franka.mp4) · [Download the offline player](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/graph/replay.html) · [Study and reproduction](docs/GRAPH.md) · [Frozen protocol](docs/GRAPH_PROTOCOL.md) · [Model weights](reference/graph/models/) · [中文](docs/README.zh-CN.md)
+
+What happens when two collisions change the velocity of the same object in the same physics step? We trained a graph neural network to refine a joint contact solver, then trained a second network on 12-second forecasts. On 96 six-sphere trials, the mean error over the second following the first shared contact fell from **136.75 mm** with V13's independent responses to **5.39 mm** with a joint solve and **5.19 mm** with the graph correction.
+
+[![Franka launching a sphere in Isaac Sim, six-sphere drift and the first second after shared contact](reference/graph/results.png)](docs/GRAPH.md)
+
+The largest short-term improvement came from solving simultaneous contacts together. The network's additional effect over 12 seconds was inconclusive. In a separate simulated Franka stroke, a calibrated RGB-D camera refreshed the predicted state at 10 Hz. Mean error fell from 53.75 to 0.38 mm over 5.93 seconds. The arm followed a fixed stroke after aiming. [Explore the recordings and scores](docs/GRAPH.md#what-the-camera-changed).
+
 ## V13 · When collisions cascade
 
 [Download the offline replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/impact/replay.html) · [Results and reproduction](docs/IMPACT.md) · [Frozen protocol](docs/IMPACT_PROTOCOL.md) · [Weights](reference/impact/models/) · [Isaac Sim recordings](reference/impact/data/) · [中文](docs/README.zh-CN.md)

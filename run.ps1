@@ -37,6 +37,7 @@ try {
         Invoke-ProbeAnalysis -m scene_lab.motion_jitter reference/motion/test reference/motion/jitter
         Invoke-ProbeAnalysis -m joint_lab.audit reference/joint
         Invoke-ProbeAnalysis -m impact_lab.audit reference/impact
+        Invoke-ProbeAnalysis -m graph_lab.audit reference/graph
         return
     }
 
