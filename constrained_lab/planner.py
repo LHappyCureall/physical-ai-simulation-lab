@@ -61,7 +61,7 @@ def information(obs,post,w):
 
 
 def actions(observed,goal,remaining,w,layout,z,post,mode,probing,incumbent=None,
-            *,predictor=None,branch_cost=None):
+            *,predictor=None,branch_cost=None,rerank=None):
     start = observed[0,:2]
     if np.linalg.norm(start-goal)<.007 or goal[0]<start[0]+.008:
         return dict(commands=[],reason='within tolerance or below minimum forward stroke')
@@ -114,6 +114,11 @@ def actions(observed,goal,remaining,w,layout,z,post,mode,probing,incumbent=None,
             info['retained'] = bool(retain)
             if retain:
                 chosen = np.array([len(c)-1])
+        if rerank is not None and not probing and step == remaining-1:
+            # Let later experiments rescore complete candidate queues with a second
+            # model. The original V20/V22 search and guard are unchanged by default.
+            chosen, c, detail = rerank(chosen, c, parent, queue, poses, cmd, nxt, rms, info)
+            info.update(detail)
         q = parent[chosen]
         queue = np.concatenate((queue[q],cmd[chosen,None]),1)
         poses = np.concatenate((poses[q],nxt[chosen,None]),1)

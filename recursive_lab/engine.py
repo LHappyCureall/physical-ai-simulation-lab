@@ -79,7 +79,7 @@ class Engine:
         self.eye = torch.eye(3,device=device,dtype=dtype)
         self.n = n
 
-    def step(self,state,force,shape,net=None,single=False,tool=None,diagnostics=False):
+    def step(self,state,force,shape,net=None,single=False,tool=None,diagnostics=False,settle=False):
         p,R,v,L = state
         cells,valid,mass,mu,inertia,inv = shape
         world = transform(R,inv)
@@ -169,6 +169,14 @@ class Engine:
         flat = R[...,2,:].abs().amax(-1,keepdim=True)>.9998
         other = (self.left+self.right)@(load*(self.pair|self.paddle))
         quiet = base & flat & (dot(v,v)<.0025) & (dot(w,w)<2.25) & (other<.0001) & (dot(force,force)<1.e-6)
+        if settle:
+            # A body already resting on a face can receive an artificial
+            # downward speed from an incomplete support solve. Check the
+            # pre-gravity twist as well. A shove or a collision releases it.
+            old_v = state[2]
+            asleep = (dot(old_v,old_v)<.025**2) & (dot(spin,spin)<.70**2)
+            face = R[...,2,:].abs().amax(-1,keepdim=True)>.998
+            quiet = quiet | (base & face & asleep & (other<.0001) & (dot(force,force)<1.e-6))
         R1 = torch.where(quiet[...,None],R,R1)
         v = torch.where(quiet,0.,v)
         L = torch.where(quiet,0.,L)

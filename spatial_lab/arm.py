@@ -14,11 +14,12 @@ from probe_push.franka_scene import HZ
 from .robot import V20_WEIGHTS, arm_layout, robot
 
 
-def episode(bench, out, split, case, mode, initial, goal, props, models):
-    from .planner import plan
+def episode(bench, out, split, case, mode, initial, goal, props, models, *, plan=None, studio='orient'):
+    if plan is None:
+        from .planner import plan
     name = f'{mode}-{case:03d}'
     measured = bench.configure(initial, goal, props)
-    trace = Trace(bench, bench.side is not None and mode == 'orient' and case == 0)
+    trace = Trace(bench, bench.side is not None and mode == studio and case == 0)
     observed = trace.measure()
     if case == 0:
         Image.fromarray(trace.frames['rgb'][0]).save(out/f'{name}-initial.png')
@@ -54,30 +55,33 @@ def episode(bench, out, split, case, mode, initial, goal, props, models):
     return name
 
 
-def run(args):
-    from .planner import load_models
-    selected = list(robot(args.split))[:args.count]
+def run(args, *, controller=None, layouts=robot, shapes=arm_layout, studio='orient',
+        baseline=V20_WEIGHTS, digest_key='v20_sha256'):
+    if controller is None:
+        from . import planner as controller
+    selected = list(layouts(args.split))[:args.count]
     if not selected:
         raise ValueError('Empty set of Panda layouts')
     model_sha = hashlib.sha256(args.model.read_bytes()).hexdigest()
-    v20_sha = hashlib.sha256(V20_WEIGHTS.read_bytes()).hexdigest()
-    models = load_models(args.model)
+    prior_sha = hashlib.sha256(baseline.read_bytes()).hexdigest()
+    models = controller.load_models(args.model)
     initial_scan = np.zeros((3, 7))
     initial_scan[:, 0] = [.385, .52, .655]
     initial_scan[:, 2] = FLOOR+HEIGHT/2+.0001
     initial_scan[:, 6] = 1.
-    bench = PropertyBench(args.out, args.renders, initial_scan, arm_layout(args.split),
+    bench = PropertyBench(args.out, args.renders, initial_scan, shapes(args.split),
                           np.asarray(selected[0][2]), args.studio)
     scan_sha = bench.calibrate(initial_scan)
     recordings = []
     for i, (initial, goal, props) in enumerate(selected):
         for mode in args.modes:
             recordings.append(episode(bench, args.out, args.split, i, mode, np.asarray(initial),
-                                      np.asarray(goal), np.asarray(props), models))
+                                      np.asarray(goal), np.asarray(props), models,
+                                      plan=controller.plan, studio=studio))
     report = dict(isaac=(Path(os.environ['ISAAC_PATH'])/'VERSION').read_text().strip(),
                   split=args.split, modes=args.modes, recordings=recordings,
                   scan_sha256=scan_sha, scan_frame="Separated pieces, zero yaw, upright",
-                  model_sha256=model_sha, v20_sha256=v20_sha,
+                  model_sha256=model_sha, **{digest_key: prior_sha},
                   base_mass_kg=bench.nominal_mass.ravel()[bench.order_bodies].tolist(),
                   base_inertia_kg_m2=bench.nominal_inertia[bench.order_bodies].tolist(),
                   feedback='After each stroke, RGB-D poses and a scalar hand impulse summed over the stroke',

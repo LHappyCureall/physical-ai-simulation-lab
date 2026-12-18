@@ -1,0 +1,167 @@
+{
+  "split": "r23five",
+  "source_sha256": "31b3fe414e5d639a6a8bae6d583a17c92824fe231c7cfa4ec9a00956a25f9fa4",
+  "model_sha256": "580c738eb57a7210b8830405a302ba00b83dd4fcdbfb032df1dff2b5ab2660ea",
+  "encoder_sha256": "ea49b1cc34a142a1ea85915f0a719c40fd7a7405b802c2e97b6b140d3ce5578a",
+  "worlds": 48,
+  "windows": 95,
+  "first": 48,
+  "second": 47,
+  "selection": "First two scene pair impulses >0.001 N s separated by 12 quiet ticks.",
+  "initialization": "Measured position, rotation, linear and angular velocity at t-2 only. Properties estimated from a separate one-second probe.",
+  "timing": "12 steps at 60 Hz. Step 1 is t before recorded impact, step 12 is t+22 at 120 Hz.",
+  "balance": "Impulse stage only, subtracting floor support moments before rest or wall clamps.",
+  "load_threshold_Ns": 1e-07,
+  "methods": {
+    "single": {
+      "step_1": {
+        "xyz_mm": 2.2330251805829375,
+        "angle_deg": 4.128723655453293
+      },
+      "step_12": {
+        "xyz_mm": 23.5029369077862,
+        "angle_deg": 35.121847997614324
+      },
+      "pair_steps": 3306,
+      "loaded_windows": 95,
+      "multipoint_pair_steps": 0,
+      "multipoint_floor_steps": 0,
+      "max_balance_error_linear_Ns": 2.2247786310271853e-16,
+      "max_balance_error_angular_Nms": 1.4152887951938213e-17,
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 3.008183801356866,
+            "angle_deg": 6.167675815026522
+          },
+          "step_12": {
+            "xyz_mm": 35.64580190791968,
+            "angle_deg": 54.50545102534382
+          },
+          "pair_steps": 2805,
+          "loaded_windows": 48,
+          "multipoint_pair_steps": 0,
+          "multipoint_floor_steps": 0,
+          "max_balance_error_linear_Ns": 2.2247786310271853e-16,
+          "max_balance_error_angular_Nms": 1.4152887951938213e-17
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 1.441373823196797,
+            "angle_deg": 2.046389535038081
+          },
+          "step_12": {
+            "xyz_mm": 11.101713077862632,
+            "angle_deg": 15.325827884188469
+          },
+          "pair_steps": 501,
+          "loaded_windows": 47,
+          "multipoint_pair_steps": 0,
+          "multipoint_floor_steps": 0,
+          "max_balance_error_linear_Ns": 2.809234570782673e-17,
+          "max_balance_error_angular_Nms": 3.885015761172427e-18
+        }
+      }
+    },
+    "multi": {
+      "step_1": {
+        "xyz_mm": 1.49539826166733,
+        "angle_deg": 2.728933212079276
+      },
+      "step_12": {
+        "xyz_mm": 19.979922566722394,
+        "angle_deg": 26.354987452720852
+      },
+      "pair_steps": 3768,
+      "loaded_windows": 94,
+      "multipoint_pair_steps": 2797,
+      "multipoint_floor_steps": 3713,
+      "max_balance_error_linear_Ns": 1.6653345369377348e-16,
+      "max_balance_error_angular_Nms": 8.62605311872416e-18,
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 2.47050890430185,
+            "angle_deg": 4.731292073425008
+          },
+          "step_12": {
+            "xyz_mm": 31.2020917316548,
+            "angle_deg": 42.884153442746864
+          },
+          "pair_steps": 3238,
+          "loaded_windows": 48,
+          "multipoint_pair_steps": 2510,
+          "multipoint_floor_steps": 1450,
+          "max_balance_error_linear_Ns": 1.6653345369377348e-16,
+          "max_balance_error_angular_Nms": 8.62605311872416e-18
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 0.49954058408313934,
+            "angle_deg": 0.683970970704912
+          },
+          "step_12": {
+            "xyz_mm": 8.518983845089297,
+            "angle_deg": 9.474137079928328
+          },
+          "pair_steps": 530,
+          "loaded_windows": 46,
+          "multipoint_pair_steps": 287,
+          "multipoint_floor_steps": 2263,
+          "max_balance_error_linear_Ns": 5.594315114139762e-17,
+          "max_balance_error_angular_Nms": 7.165583942981724e-18
+        }
+      }
+    },
+    "residual": {
+      "step_1": {
+        "xyz_mm": 1.22650229817468,
+        "angle_deg": 2.0910998600305644
+      },
+      "step_12": {
+        "xyz_mm": 16.47038976595621,
+        "angle_deg": 22.254436720635006
+      },
+      "pair_steps": 3492,
+      "loaded_windows": 94,
+      "multipoint_pair_steps": 2412,
+      "multipoint_floor_steps": 3841,
+      "max_balance_error_linear_Ns": 1.2178944879307e-16,
+      "max_balance_error_angular_Nms": 1.0551910960100405e-17,
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 2.0112677354263675,
+            "angle_deg": 3.603474597579577
+          },
+          "step_12": {
+            "xyz_mm": 26.433994519607282,
+            "angle_deg": 35.584601721277096
+          },
+          "pair_steps": 2956,
+          "loaded_windows": 48,
+          "multipoint_pair_steps": 2132,
+          "multipoint_floor_steps": 1584,
+          "max_balance_error_linear_Ns": 1.2178944879307e-16,
+          "max_balance_error_angular_Nms": 1.0551910960100405e-17
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 0.4250397239601906,
+            "angle_deg": 0.5465469365762533
+          },
+          "step_12": {
+            "xyz_mm": 6.294793421801925,
+            "angle_deg": 8.640651188064352
+          },
+          "pair_steps": 536,
+          "loaded_windows": 46,
+          "multipoint_pair_steps": 280,
+          "multipoint_floor_steps": 2257,
+          "max_balance_error_linear_Ns": 5.553824967135427e-17,
+          "max_balance_error_angular_Nms": 1.0409611327743006e-17
+        }
+      }
+    }
+  }
+}

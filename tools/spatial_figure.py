@@ -49,11 +49,12 @@ def _outline(ax, cells, predicted, K, T):
         ax.add_collection(LineCollection(edges, colors=color, linewidths=lw, capstyle='round'))
 
 
-def _sequence(fig, root, row):
+def _sequence(fig, root, row, *, mode='orient', label='Orient', pose_key='predicted_target_pose',
+              caption='The outline shows the predicted pose of the yellow piece. The cross marks the goal.'):
     """Show L00 unconditionally. Preserve early stops and missing forecasts."""
-    trial = row['orient']
+    trial = row[mode]
     folder = root/'robot/low'
-    with np.load(folder/'orient-000.npz', allow_pickle=False) as z:
+    with np.load(folder/f'{mode}-000.npz', allow_pickle=False) as z:
         frames = z['rgb']
         K, T = z['K'], z['T']
         actual = z['state'][z['ticks'], 0, :7]
@@ -69,9 +70,8 @@ def _sequence(fig, root, row):
             or not (8 <= xy[0] < 468 and 39 <= xy[1] < 321)):
         raise ValueError('Unexpected L00 camera sequence or goal position')
 
-    _label(fig, LEFT, .868, 'Orient   /   Layout L00   /   Overhead RGB-D camera', 14.5, bold=True)
-    _label(fig, RIGHT, .868, 'The outline shows the predicted pose of the yellow piece. The cross marks the goal.',
-           12, SOFT, align='right')
+    _label(fig, LEFT, .868, f'{label}   /   Layout L00   /   Overhead RGB-D camera', 14.5, bold=True)
+    _label(fig, RIGHT, .868, caption, 12, SOFT, align='right')
     gap = .012
     width = (RIGHT-LEFT-3*gap)/4
     height = width*fig.get_figwidth()/fig.get_figheight()*282/460
@@ -84,12 +84,13 @@ def _sequence(fig, root, row):
         if k:
             sensor = trial['sensors'][k-1]
             np.testing.assert_allclose(sensor['measured_target_pose'], actual[k], atol=1.e-6)
-            _outline(ax, cells, np.array(sensor['predicted_target_pose']), K, T)
+            if pose_key in sensor:
+                _outline(ax, cells, np.array(sensor[pose_key]), K, T)
         for color, size, weight in [(INK, 14, 4), ('white', 12, 2)]:
             ax.plot(*xy, marker='+', ms=size, mew=weight, mec=color)
         ax.axis('off')
-        label = 'Start' if not k else f'After push {k}'
-        _label(fig, left, .622, label, 13, bold=True)
+        step = 'Start' if not k else f'After push {k}'
+        _label(fig, left, .622, step, 13, bold=True)
         _label(fig, left+width, .622, f'{distances[k]:.2f} mm to goal', 12.8, GREEN, True, 'right')
 
 

@@ -25,9 +25,11 @@ def _planner(*args):
     return plan(*args)
 
 
-def _replay(rgb, depth, K, T, goal, mode, models, inferred, impulses):
+def _replay(rgb, depth, K, T, goal, mode, models, inferred, impulses, *, modes=MODES, planner=None):
     """A planner receives no future pixels, contact labels, hidden properties or simulator poses."""
-    if mode not in MODES:
+    if planner is None:
+        planner = _planner
+    if mode not in modes:
         raise ValueError(mode)
     observed, decisions, actions, history = [], [], [], []
     status = 'budget'
@@ -45,7 +47,7 @@ def _replay(rgb, depth, K, T, goal, mode, models, inferred, impulses):
         if not np.isfinite(pose).all():
             status = 'lost pose'
             break
-        decision = _planner(pose.copy(), goal.copy(), BUDGET-k, models, inferred, mode, list(history))
+        decision = planner(pose.copy(), goal.copy(), BUDGET-k, models, inferred, mode, list(history))
         decisions.append(decision)
         if not decision['commands']:
             status = 'planner stop'
@@ -99,7 +101,8 @@ def _stroke(sensor, decision, z, k):
         sigma_mm=decision.get('sigma_mm'), **_contact(z['state'][lo:hi], z['contact'][lo:hi]))
 
 
-def _trial(src, split, i, mode, initial, goal, model, K, T, inferred, props, meta):
+def _trial(src, split, i, mode, initial, goal, model, K, T, inferred, props, meta, *,
+           replay=_replay, check_plan=_check_plan, stroke=_stroke):
     stem = src/f'{mode}-{i:03d}'
     log = _load(stem.with_suffix('.json'))
     if (log['split'], log['case'], log['mode']) != (split, i, mode):
@@ -112,7 +115,7 @@ def _trial(src, split, i, mode, initial, goal, model, K, T, inferred, props, met
     np.testing.assert_allclose(z['goal'], goal, atol=1.e-7)
     impulses = _hand_impulses(z['ticks'], z['paddle'])
     np.testing.assert_allclose(impulses, log['hand_impulse_Ns'], atol=1.e-9, rtol=0.)
-    observed, decisions, actions, status = _replay(
+    observed, decisions, actions, status = replay(
         z['rgb'], z['depth'], K, T, goal, mode, model, inferred, impulses)
     if (status != log['status'] or len(z['rgb']) != len(observed) or len(z['depth']) != len(observed)
             or len(decisions) != len(log['plans']) or actions.shape != z['actions'].shape):
@@ -121,7 +124,7 @@ def _trial(src, split, i, mode, initial, goal, model, K, T, inferred, props, met
     np.testing.assert_allclose(actions, z['actions'], atol=COMMAND_TOL, rtol=0.)
     np.testing.assert_array_equal(z['ticks'][:len(decisions)], log['planner_ticks'])
     for recorded, decision in zip(log['plans'], decisions):
-        _check_plan(recorded, decision)
+        check_plan(recorded, decision)
 
     # Only now use hidden physical properties, simulator poses and object-level sensor data.
     _physical_readback(meta, log['properties'], props)
@@ -132,7 +135,7 @@ def _trial(src, split, i, mode, initial, goal, model, K, T, inferred, props, met
     first_queue = _commands(log['plans'][0]['commands']) if decisions else _commands([])
     initial_changes = sum(not _match(x, y) for x, y in zip(z['actions'][1:], first_queue[1:]))
     for k, sensor in enumerate(sensors):
-        _stroke(sensor, log['plans'][k], z, k)
+        stroke(sensor, log['plans'][k], z, k)
     angles = [_turn(actual[0, 0], pose) for pose in actual[:, 0]]
     result = dict(distance_mm=distance.tolist(), final_mm=float(distance[-1]), strokes=len(actions),
                   status=status, planner_calls=len(decisions), valid_poses=len(errors),
@@ -191,31 +194,34 @@ def _contrast(records, a, b):
     return result
 
 
-def _summarize(split, digest, scan_sha, scan_stats, records, vision):
-    scores = {m: _mode_summary([r[m] for r in records]) for m in MODES}
-    paired = {f'{a}_vs_{b}': _contrast(records, a, b) for a, b in COMPARISONS}
+def _summarize(split, digest, scan_sha, scan_stats, records, vision, *, modes=MODES, summary=_mode_summary):
+    scores = {m: summary([r[m] for r in records]) for m in modes}
+    paired = {f'{a}_vs_{b}': _contrast(records, a, b) for a, b in combinations(modes, 2)}
     return dict(split=split, model_sha256=digest, scan_sha256=scan_sha, layouts=len(records),
                 stroke_budget=BUDGET, **scores, paired=paired, scan=scan_stats, vision=vision, cases=records)
 
 
-def evaluate(src, weights_path, split):
+def evaluate(src, weights_path, split, *, modes=MODES, layout_source=robot, shapes=arm_layout,
+             baseline=V20_WEIGHTS, digest_key='v20_sha256', load_models=None,
+             trial=_trial, summarize=_summarize):
     """Retain all layouts, including early planner stops and any lost observations."""
     src, weights_path = Path(src), Path(weights_path)
     meta = _load(src/'manifest.json')
     digest = hashlib.sha256(weights_path.read_bytes()).hexdigest()
     if digest != meta['model_sha256']:
         raise ValueError('World model differs from the checkpoint used in simulation')
-    prior_sha = hashlib.sha256(V20_WEIGHTS.read_bytes()).hexdigest()
-    if meta['v20_sha256'] != prior_sha:
-        raise ValueError('The V20 reference model differs from its recorded checkpoint')
-    layouts = list(robot(split))
-    names = sorted(f'{mode}-{i:03d}' for i in range(len(layouts)) for mode in MODES)
-    if (meta['split'] != split or sorted(meta['modes']) != sorted(MODES)
+    prior_sha = hashlib.sha256(baseline.read_bytes()).hexdigest()
+    if meta[digest_key] != prior_sha:
+        raise ValueError('The reference model differs from its recorded checkpoint')
+    layouts = list(layout_source(split))
+    names = sorted(f'{mode}-{i:03d}' for i in range(len(layouts)) for mode in modes)
+    if (meta['split'] != split or sorted(meta['modes']) != sorted(modes)
             or sorted(meta['recordings']) != names or meta['stroke_budget'] != BUDGET
             or meta['hz'] != HZ):
         raise ValueError('Expected complete matched trials for this split')
     np.testing.assert_allclose(meta['base_mass_kg'], np.asarray(layouts[0][2])[:, 0], rtol=1.e-5)
-    from .planner import load_models
+    if load_models is None:
+        from .planner import load_models
     model = load_models(weights_path)
     K, T, inferred = _scan(src/'scan.npz', meta['scan_sha256'])
     records, residuals, total = [], [], 0
@@ -223,12 +229,12 @@ def evaluate(src, weights_path, split):
         results, commands = {}, {}
         initial, goal, props = map(np.asarray, (initial, goal, props))
         np.testing.assert_allclose(props[:, 1], np.asarray(layouts[0][2])[:, 1], rtol=0., atol=1.e-7)
-        for mode in MODES:
-            results[mode], commands[mode], error = _trial(
+        for mode in modes:
+            results[mode], commands[mode], error = trial(
                 src, split, i, mode, initial, goal, model, K, T, inferred, props, meta)
             residuals.append(error)
             total += 3*(len(commands[mode])+1)
-        pairs = {f'{a}_vs_{b}': _pair(a, b, results, commands) for a, b in COMPARISONS}
+        pairs = {f'{a}_vs_{b}': _pair(a, b, results, commands) for a, b in combinations(modes, 2)}
         records.append(dict(case=i, split=split, source_case=i, goal_xy_m=goal.tolist(),
                             target_mass_kg=float(props[0, 0]),
                             target_friction=float(props[0, 1]), **results, paired=pairs))
@@ -237,24 +243,24 @@ def evaluate(src, weights_path, split):
     peak = errors.max(0).tolist() if len(errors) else [None, None]
     vision = dict(valid=len(errors), total=total, mean_xyz_mm=mean[0], max_xyz_mm=peak[0],
                   mean_angle_deg=mean[1], max_angle_deg=peak[1])
-    result = _summarize(split, digest, meta['scan_sha256'], _scan_errors(inferred, arm_layout(split)),
-                        records, vision)
-    result['v20_sha256'] = prior_sha
+    result = summarize(split, digest, meta['scan_sha256'], _scan_errors(inferred, shapes(split)),
+                       records, vision)
+    result[digest_key] = prior_sha
     return result
 
 
-def _combine(cohorts):
+def _combine(cohorts, *, summarize=_summarize, digest_key='v20_sha256', splits=SPLITS):
     """Pool trials and bootstrap their paired differences. Keep the two cohorts separately."""
     records = []
     for key in ('low', 'high'):
         group = cohorts[key]
-        if group['split'] != key or len(group['cases']) != SPLITS[key][1]:
+        if group['split'] != key or len(group['cases']) != splits[key][1]:
             raise ValueError('Missing cohort or incomplete paired layouts')
         for row in group['cases']:
             records.append(dict(row, split=key, source_case=row['case'], case=len(records)))
     digest = cohorts['low']['model_sha256']
     if (digest != cohorts['high']['model_sha256']
-            or cohorts['low']['v20_sha256'] != cohorts['high']['v20_sha256']):
+            or cohorts['low'][digest_key] != cohorts['high'][digest_key]):
         raise ValueError('Expected the same weights for both test cohorts')
     vision = {k: sum(c['vision'][k] for c in cohorts.values()) for k in ('valid', 'total')}
     valid = [c['vision'] for c in cohorts.values() if c['vision']['valid']]
@@ -264,8 +270,8 @@ def _combine(cohorts):
         vision[peak] = max((v[peak] for v in valid), default=None)
     scans = {key: c['scan'] for key, c in cohorts.items()}
     sha = {key: c['scan_sha256'] for key, c in cohorts.items()}
-    pooled = _summarize('both', digest, sha, scans, records, vision)
-    pooled['v20_sha256'] = cohorts['low']['v20_sha256']
+    pooled = summarize('both', digest, sha, scans, records, vision)
+    pooled[digest_key] = cohorts['low'][digest_key]
     pooled['cohorts'] = {key: {k: v for k, v in c.items() if k != 'cases'} for key, c in cohorts.items()}
     return pooled
 

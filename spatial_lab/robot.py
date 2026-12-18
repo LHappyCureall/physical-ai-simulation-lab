@@ -22,9 +22,9 @@ def arm_layout(split):
     return tuple(offsets(catalog()[index]) for index in SPLITS[split][3])
 
 
-def robot(split):
+def robot(split, *, splits=SPLITS):
     """The target's goal is XY only. Preserve identical resets across controllers."""
-    seed, count, friction, _ = SPLITS[split]
+    seed, count, friction, _ = splits[split]
     rng = np.random.default_rng(seed)
     masses = rng.permutation(np.linspace(.132, .318, count))
     rows = []

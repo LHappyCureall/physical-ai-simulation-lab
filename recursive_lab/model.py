@@ -37,19 +37,19 @@ def poses(positions,rotations):
 
 @torch.no_grad()
 def forecast(s,f,layout,w,z,mode='residual',*,stats=False):
-    if mode not in ('residual','single','multi','no_spin'):
+    if mode not in ('residual','single','multi','no_spin','settle'):
         raise ValueError(mode)
     if f.shape[1]%12 or f.shape[0]!=len(s) or f.shape[2:]!=(len(layout),3):
         raise ValueError('Expected complete 100 ms force bins at 120 Hz')
     state,shape = inputs(s,layout,z)
     engine = Engine(len(layout),'cpu',torch.float64)
-    net = network(w) if mode in ('residual','no_spin') else None
+    net = network(w) if mode in ('residual','no_spin','settle') else None
     averaged = .5*(f[:,::2]+f[:,1::2])
     force = torch.tensor(averaged,dtype=torch.float64).transpose(0,1)
     positions,rotations,twists = [],[],[]
     counts = torch.zeros(4,dtype=torch.long)
     for tick,u in enumerate(force):
-        step = engine.step(state,u,shape,net,single=mode=='single',diagnostics=stats)
+        step = engine.step(state,u,shape,net,single=mode=='single',diagnostics=stats,settle=mode=='settle')
         if stats:
             state,d = step
             loaded = (d['load'].reshape(len(s),-1,4)>1.e-7).sum(-1)
