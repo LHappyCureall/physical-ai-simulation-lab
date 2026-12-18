@@ -3,9 +3,9 @@ import numpy as np
 from .geometry import FLOOR, HEIGHT, HZ, MASS
 
 SPLITS = dict(train=(2112, 720), val=(128, 720), test=(128, 720), tilt=(128, 720),
-              armtrain=(6144, 120), armval=(192, 120), armtest=(192, 120))
+              armtrain=(6144, 120), armval=(192, 120), armtest=(192, 120), endurance=(8, 2880))
 SEED = dict(train=15100, val=15101, test=15102, tilt=15103,
-            armtrain=15200, armval=15201, armtest=15202)
+            armtrain=15200, armval=15201, armtest=15202, endurance=15104)
 Z = FLOOR+HEIGHT/2
 
 

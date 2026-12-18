@@ -27,10 +27,8 @@ CROP = np.array([(j*SIDE, i*SIDE) for i in range(ROWS) for j in range(COLS)])
 K_TILES = np.tile(K, (N, 1, 1))
 K_TILES[:, :2, 2] -= CROP
 CENTER = (CROP+SIDE/2-np.array([WIDTH, HEIGHT])/2)*[PITCH/SIDE, -PITCH/SIDE]
-TICKS = (HZ*np.arange(1, 6)[:, None]-np.array([2, 1, 0])).ravel()
 MARKER_Z, CAL_Z = FLOOR+.003, FLOOR+.0005
 MAX_DEPTH = T[2, 3]-(FLOOR+.0045)
-MARKER_X = np.linspace(-1.6, 1.6, len(TICKS))
 CAL_X, CAL_Y = .045*(np.arange(65)-32), .94
 
 
@@ -119,19 +117,19 @@ def studio(stage):
     return pieces, stamp
 
 
-def pose(pieces, stamp, k, states):
+def pose(pieces, stamp, marker_x, states):
     positions = states[..., :3].copy()
     positions[..., :2] += CENTER[:, None, :]
     with Sdf.ChangeBlock():
-        stamp.Set(Gf.Vec3d(float(MARKER_X[k]), 0., MARKER_Z-.001))
+        stamp.Set(Gf.Vec3d(float(marker_x), 0., MARKER_Z-.001))
         for (move, turn), p, q in zip(pieces, positions.reshape(-1, 3), states[..., 3:7].reshape(-1, 4)):
             move.Set(Gf.Vec3d(*map(float, p)))
             turn.Set(Gf.Quatd(float(q[3]), Gf.Vec3d(*map(float, q[:3]))))
 
 
-def synchronized(image, depth, k):
+def synchronized(image, depth, marker_x):
     distance = T[2, 3]-MARKER_Z
-    u = round(K[0, 2]+FOCAL*MARKER_X[k]/distance)
+    u = round(K[0, 2]+FOCAL*marker_x/distance)
     v = round(K[1, 2])
     idx = np.s_[v-2:v+3, u-2:u+3]
     r, g, b = image[idx].astype(float).transpose(2, 0, 1)
@@ -162,10 +160,14 @@ def read(path, ticks):
 
 
 def render(data, out, splits, smoke, passes):
-    ticks = TICKS[:6] if smoke else TICKS
+    seconds = 24 if splits[0] == 'endurance' else 6
+    ticks = (HZ*np.arange(1, seconds)[:, None]-np.array([2, 1, 0])).ravel()
+    markers = np.linspace(-1.6, 1.6, len(ticks))
+    if smoke:
+        ticks = ticks[:6]
     world = World(stage_units_in_meters=1., device='cpu', backend='numpy')
     pieces, stamp = studio(omni.usd.get_context().get_stage())
-    pose(pieces, stamp, 0, read(data/f'{splits[0]}.npz', ticks)[:, 0])
+    pose(pieces, stamp, markers[0], read(data/f'{splits[0]}.npz', ticks)[:, 0])
     world.reset()
     camera = CameraSensor('/World/Top', resolution=(HEIGHT, WIDTH),
                           annotators=['rgb', 'distance_to_image_plane'])
@@ -188,13 +190,13 @@ def render(data, out, splits, smoke, passes):
         lut = np.empty((len(ticks), len(CAL_X), 3), np.uint8)
         extras = []
         for k, t in enumerate(ticks):
-            pose(pieces, stamp, k, states[:, k])
+            pose(pieces, stamp, markers[k], states[:, k])
             for _ in range(passes+(2 if k == 0 else 0)):
                 world.render()
             for extra in range(25):
                 image = camera.get_data('rgb')[0].numpy()[:, :, :3].copy()
                 d = camera.get_data('distance_to_image_plane')[0].numpy().reshape(HEIGHT, WIDTH).copy()
-                if synchronized(image, d, k):
+                if synchronized(image, d, markers[k]):
                     extras.append(extra)
                     break
                 world.render()

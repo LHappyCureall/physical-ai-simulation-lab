@@ -1,0 +1,5 @@
+# V15 · Supplementary fourfold horizon test
+
+This additional check follows the six-second and robot results. Use the exact same three frozen checkpoints, state representation, arena, and standard force distribution. Simulate eight new worlds (seed 15104) for 2,880 consecutive ticks each, with no physics restart. Apply 26 two-body force bursts per world. Do not update any parameters or choose among worlds.
+
+Score the six-second predictor out to 24 seconds with and without state updates. Compare open forecasts, tagged RGB-D and exact simulator state on all eight worlds using the [original metrics](POSE_PROTOCOL.md). Attempt one state update at each interior second, after scoring. Keep missed observations as open forecasts until the next successful update. Report error in four consecutive six-second intervals, the final frame and the second-impact window. The first interval is within the trained horizon. The remaining intervals test extrapolation for open forecasts and repeated state estimation for the other branches.

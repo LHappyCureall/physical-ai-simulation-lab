@@ -52,13 +52,14 @@ def camera_states(archive):
     with np.load(archive) as z:
         rgb, depth, lut = z['rgb'], z['depth'], z['lut']
         ticks, centers, intrinsics, T = z['ticks'], z['center'], z['K_tiles'], z['T']
-        np.testing.assert_array_equal(ticks, (HZ*np.arange(1, 6)[:, None]-[2, 1, 0]).ravel())
+        bursts = len(ticks)//3
+        np.testing.assert_array_equal(ticks, (HZ*np.arange(1, bursts+1)[:, None]-[2, 1, 0]).ravel())
     sensed = np.array([[estimate(im, dep, K, T, center, calibration)
                         for im, dep, calibration in zip(images, depths, lut)]
                        for images, depths, K, center in zip(rgb, depth, intrinsics, centers)])
-    updates = np.full((len(sensed), 5, 3, 13), np.nan)
+    updates = np.full((len(sensed), bursts, 3, 13), np.nan)
     for i, sequence in enumerate(sensed):
-        for j, burst in enumerate(sequence.reshape(5, 3, 3, 7)):
+        for j, burst in enumerate(sequence.reshape(bursts, 3, 3, 7)):
             if not np.isfinite(burst[-2:]).all():
                 continue
             for obj in range(3):

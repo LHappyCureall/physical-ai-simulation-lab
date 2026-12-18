@@ -10,10 +10,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', required=True, type=Path, help='Directory with unmodified PhysX recordings')
     parser.add_argument('--out', required=True, type=Path, help='New output directory')
-    parser.add_argument('--splits', required=True, nargs='+', choices=('val', 'test', 'tilt'))
+    parser.add_argument('--splits', required=True, nargs='+', choices=('val', 'test', 'tilt', 'endurance'))
     parser.add_argument('--renders', type=int, default=8, choices=range(2, 9))
     parser.add_argument('--smoke', action='store_true', help='Only the first two one-second update bursts')
     args = parser.parse_args()
+    if 'endurance' in args.splits and len(args.splits) != 1:
+        parser.error('Capture the 24-second split separately')
     if len(set(args.splits)) != len(args.splits):
         parser.error('Choose each split only once')
     data, out = args.data.resolve(), args.out.resolve()
