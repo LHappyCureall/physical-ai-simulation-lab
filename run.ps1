@@ -42,6 +42,7 @@ try {
         Invoke-ProbeAnalysis -m unified_lab.audit reference/unified
         Invoke-ProbeAnalysis -m object_lab.audit reference/objects
         Invoke-ProbeAnalysis -m constrained_lab.audit reference/constrained
+        Invoke-ProbeAnalysis -m spatial_lab.audit reference/spatial
         return
     }
 

@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V21–V22 · Does a tighter contact solve prevent rotation drift?
+
+[Study and reproduction](docs/SPATIAL.md) · [6-DOF impulse solver](spatial_lab/contact.py) · [Franka video](reference/spatial/franka.mp4) · [Download the interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/spatial/replay.html) · [Weights](reference/spatial/model/) · [Scores](reference/spatial/scores/) · [中文](docs/README.zh-CN.md)
+
+We trained an object-centric graph GRU through a differentiable Newton–Krylov contact solve with angular impulses, compound inertia and Coulomb friction. On 20 eight-body scenes over 48 seconds, increasing the Newton budget from two to eight steps cut the contact residual **45-fold**. Rotation error stayed near **96°**. Replaying the same forces in PhysX with probe-estimated properties still gave **82.96°** mean error.
+
+[![Contact convergence, 48-second open-loop forecasts and second-impact RGB-D results](reference/spatial/dynamics.png)](docs/SPATIAL.md)
+
+In eight separate five-body scenes, 5 Hz RGB-D and a short angular momentum prior reduced second-impact rotation error from **79.49° to 2.94°**. Across 48 simulated Franka runs, adding a turn penalty brought mean goal error to **8.93 mm**. The same weights with impulses disabled reached **8.63 mm**. [See every layout and two failures](docs/SPATIAL.md#franka-closed-loop-results).
+
 ## V19–V20 · Can a contact solver improve a world model?
 
 [Study and reproduction](docs/CONSTRAINED.md) · [Newton–PCG kernel](constrained_lab/contact.py) · [Franka video](reference/constrained/franka.mp4) · [Download the interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/constrained/replay.html) · [Weights](reference/constrained/model/) · [Scores](reference/constrained/scores/) · [中文](docs/README.zh-CN.md)
