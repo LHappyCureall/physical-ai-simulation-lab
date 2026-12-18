@@ -71,3 +71,26 @@ class RecursiveDynamics(unittest.TestCase):
         self.assertGreater(end[0,0,0],.02)
         self.assertTrue(np.isfinite(end).all())
         np.testing.assert_allclose(np.linalg.norm(end[...,3:],axis=-1),1.,atol=1.e-7)
+
+    def test_readout_decays_on_the_shorter_arc(self):
+        from recursive_lab.blend import blend
+        from scipy.spatial.transform import Rotation
+        old = np.repeat(self.s[:,None,:,:7],10,axis=1)
+        rec = old.copy()
+        rec[...,0] += .1
+        rec[...,3:7] = -Rotation.from_euler('z',.5).as_quat()
+        out = blend(old,rec,'1','1')
+        np.testing.assert_allclose(out[:,-1,:,0]-old[:,-1,:,0],.1*np.exp(-1.))
+        self.assertAlmostEqual(Rotation.from_quat(out[0,-1,0,3:]).magnitude(),.5*np.exp(-1.))
+        np.testing.assert_allclose(blend(old,rec,'0','0'),old)
+
+    def test_settled_body_releases_on_new_command(self):
+        self.s[...,2] = FLOOR+HEIGHT/2
+        self.s[...,7:] = 0.
+        state,shape = inputs(self.s,self.layout,self.z)
+        rest = self.engine.step(state,self.u,shape,settle=True)
+        torch.testing.assert_close(rest[0],state[0])
+        torch.testing.assert_close(rest[3],state[3])
+        self.u[0,0,0] = 4.
+        moved = self.engine.step(rest,self.u,shape,settle=True)
+        self.assertGreater(float(moved[0][0,0,0]-state[0][0,0,0]),1.e-4)

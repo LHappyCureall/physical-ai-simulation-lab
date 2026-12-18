@@ -26,6 +26,8 @@ SPLITS = {
     'r23train':(240,4,48,23104), 'r23val':(24,4,48,23204),
     'r23five':(48,5,18,23305), 'r23eight':(16,8,60,23308),
     'arm24test':(288,3,1,24301),
+    'r24check':(16,6,48,24406),  # independent post-training support stabilization check
+    'r24blend':(20,8,60,24508),  # fresh confirmation for validation-calibrated readout
 }
 
 
