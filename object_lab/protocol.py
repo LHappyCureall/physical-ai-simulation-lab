@@ -22,6 +22,10 @@ SPLITS = {
     's21train':(384,4,36,21104), 's21val':(48,4,36,21204),
     's21five':(64,5,18,21305), 's21eight':(20,8,48,21308),
     'arm22test':(384,3,1,22301),
+    # V23 recursive state integration. Reuse held-out shapes, change every scene seed.
+    'r23train':(240,4,48,23104), 'r23val':(24,4,48,23204),
+    'r23five':(48,5,18,23305), 'r23eight':(16,8,60,23308),
+    'arm24test':(288,3,1,24301),
 }
 
 

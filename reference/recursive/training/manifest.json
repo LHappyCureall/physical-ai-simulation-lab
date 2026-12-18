@@ -1,0 +1,65 @@
+{
+  "hz": 60,
+  "raw_hz": 120,
+  "encoder_sha256": "ea49b1cc34a142a1ea85915f0a719c40fd7a7405b802c2e97b6b140d3ce5578a",
+  "state": "World-frame XYZ, XYZW, linear velocity and angular velocity, including t=0.",
+  "force": "Average of two adjacent 120 Hz command samples in N.",
+  "pair": "Any object pair above 0.001 N s in either 120 Hz tick.",
+  "z": "Eight-dimensional frozen V21 free_id output from the one-second probe only.",
+  "splits": {
+    "r23train": {
+      "source_sha256": "f38e82a5cdb992d98b241e9a74d02b0fbcac56036cdbad33aeafea0a00520eef",
+      "worlds": 240,
+      "shards": [
+        {
+          "file": "r23train-000.npz",
+          "start": 0,
+          "stop": 48,
+          "sha256": "d2e5d521da192cb38c2222c87719777080bb13f4d2f836f7e5c63684c62cd32e",
+          "bytes": 20985502
+        },
+        {
+          "file": "r23train-001.npz",
+          "start": 48,
+          "stop": 96,
+          "sha256": "63f1d355fdce16aaccdf9b4ee4a46d93aa10c509dc03daf6b666919cf98f0e30",
+          "bytes": 21073843
+        },
+        {
+          "file": "r23train-002.npz",
+          "start": 96,
+          "stop": 144,
+          "sha256": "a86302a19598f0eb7d194f504f634fd78434960d0dadd057c9dee2415b96b7b0",
+          "bytes": 20985290
+        },
+        {
+          "file": "r23train-003.npz",
+          "start": 144,
+          "stop": 192,
+          "sha256": "3cd076f856d03f272035a2d7cc996f152357477a1963d9cc2a1bc888918696c9",
+          "bytes": 21026772
+        },
+        {
+          "file": "r23train-004.npz",
+          "start": 192,
+          "stop": 240,
+          "sha256": "2423ea7ad7fc1c13d42e5558c74cb6de8996fac37905d56233ec7694c7873049",
+          "bytes": 21070904
+        }
+      ]
+    },
+    "r23val": {
+      "source_sha256": "778336042de2c673ab6e214f2d079eee70b16ab2068eff5d735f4c7250cd9962",
+      "worlds": 24,
+      "shards": [
+        {
+          "file": "r23val-000.npz",
+          "start": 0,
+          "stop": 24,
+          "sha256": "6eb24e41489c7469eeb3fd0f01c176f02540e5332b4cd8ed2018baa65ac244b0",
+          "bytes": 10652744
+        }
+      ]
+    }
+  }
+}
