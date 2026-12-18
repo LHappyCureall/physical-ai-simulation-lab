@@ -8,13 +8,13 @@ import traceback
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("task", choices=["capture", "physics", "mesh"])
+    ap.add_argument("task", choices=["capture", "physics", "mesh", "pull", "replay"])
     ap.add_argument("split", choices=["dev", "test"])
     ap.add_argument("--out", type=Path, required=True, help="New run directory")
-    ap.add_argument("--predictions", type=Path, help="Directory from scene_lab.evaluate")
+    ap.add_argument("--predictions", type=Path, help="Reconstruction or V11 prediction directory")
     ap.add_argument("--film", action="store_true", help="Record the first set of probes")
     args = ap.parse_args()
-    if args.task != "capture" and not args.predictions:
+    if args.task not in {"capture", "pull"} and not args.predictions:
         ap.error("Run reconstruction first and supply --predictions")
     dest = args.out.resolve()
     dest.mkdir(parents=True, exist_ok=False)
@@ -23,7 +23,7 @@ def main():
     os.environ["OPENBLAS_NUM_THREADS"] = "1"
     from isaacsim import SimulationApp
     app = SimulationApp(dict(headless=True, multi_gpu=False, width=512, height=320,
-        renderer="RayTracedLighting", anti_aliasing=0 if args.task == "capture" else 3,
+        renderer="RayTracedLighting", anti_aliasing=0 if args.task in {"capture", "pull"} else 3,
         extra_args=[
             "--/exts/isaacsim.physics.newton/auto_switch_on_startup=false",
             "--/exts/isaacsim.core.simulation_manager/default_engine=physx",
@@ -40,7 +40,11 @@ def main():
                       device="cpu", backend="numpy")
         stage = omni.usd.get_context().get_stage()
         setup(stage)
-        if args.task == "capture":
+        if args.task in {"pull", "replay"}:
+            from scene_lab.motion_sim import run
+            run(world, stage, args.split, dest,
+                args.predictions.resolve() if args.task == "replay" else None)
+        elif args.task == "capture":
             from scene_lab.capture import run
             run(world, stage, args.split, dest)
         elif args.task == "mesh":
