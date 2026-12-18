@@ -1,0 +1,108 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "split": "high",
+  "modes": [
+    "v22",
+    "single",
+    "multi",
+    "residual"
+  ],
+  "recordings": [
+    "v22-000",
+    "single-000",
+    "multi-000",
+    "residual-000",
+    "v22-001",
+    "single-001",
+    "multi-001",
+    "residual-001",
+    "v22-002",
+    "single-002",
+    "multi-002",
+    "residual-002",
+    "v22-003",
+    "single-003",
+    "multi-003",
+    "residual-003",
+    "v22-004",
+    "single-004",
+    "multi-004",
+    "residual-004",
+    "v22-005",
+    "single-005",
+    "multi-005",
+    "residual-005"
+  ],
+  "scan_sha256": "20b038a294658e99b686ef5a1b242f6044f1eb8cce0520af0058389bdfc2f78a",
+  "scan_frame": "Separated pieces, zero yaw, upright",
+  "model_sha256": "580c738eb57a7210b8830405a302ba00b83dd4fcdbfb032df1dff2b5ab2660ea",
+  "v22_sha256": "ea49b1cc34a142a1ea85915f0a719c40fd7a7405b802c2e97b6b140d3ce5578a",
+  "base_mass_kg": [
+    0.13199999928474426,
+    0.22099998593330383,
+    0.25600001215934753
+  ],
+  "base_inertia_kg_m2": [
+    [
+      0.00011703730706358328,
+      -2.367379238421563e-05,
+      0.0,
+      -2.367379238421563e-05,
+      6.240547372726724e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.00015691477165091783
+    ],
+    [
+      0.0001898510381579399,
+      -7.317356357816607e-05,
+      0.0,
+      -7.317356357816607e-05,
+      0.00010448189277667552,
+      0.0,
+      0.0,
+      0.0,
+      0.0002566155744716525
+    ],
+    [
+      0.00010548907448537648,
+      -3.461119922576472e-05,
+      0.0,
+      -3.4611206501722336e-05,
+      0.00013317805132828653,
+      0.0,
+      0.0,
+      0.0,
+      0.0001949764264281839
+    ]
+  ],
+  "feedback": "After each stroke, RGB-D poses and a scalar hand impulse summed over the stroke",
+  "hz": 240,
+  "renders": 6,
+  "studio_fps": null,
+  "phases": [
+    "approach",
+    "descend",
+    "push",
+    "lift",
+    "park",
+    "settle"
+  ],
+  "joints": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "stroke_budget": 3,
+  "state": "World XYZ, XYZW quaternion, linear XYZ m/s and angular XYZ rad/s",
+  "actions": "Pusher XY start, XY end (world metres), duration (seconds)",
+  "depth": "Camera-axis distance in metres, T maps camera to world",
+  "impulses": "Magnitudes of pair and hand normal impulses (N s), t advances state t to t+1"
+}
