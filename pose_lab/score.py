@@ -13,20 +13,20 @@ from .predict import forecast, refresh, camera_states, STRIDE
 from .arm_score import evaluate as score_robot
 
 
-def archive(root, key):
+def archive(root, key, *, experiment=None):
     source = root/f'{key}.npz'
     meta = json.loads((root/'manifest.json').read_text())
     with source.open('rb') as file:
         digest = hashlib.file_digest(file, 'sha256').hexdigest()
     if meta['smoke'] or meta['files'][source.name]['sha256'] != digest or meta['physics_hz'] != HZ:
         raise ValueError('Incomplete or altered physics capture')
-    initial, paddle = sample(key)
-    w, t = SPLITS[key]
+    initial, paddle = (sample if experiment is None else experiment.sample)(key)
+    w, t = (SPLITS if experiment is None else experiment.SPLITS)[key]
     with np.load(source) as data:
         s, f, pair, push = (data[k] for k in ('state', 'force', 'pair', 'push'))
         np.testing.assert_allclose(data['tcp'], paddle, atol=1.e-5)
         np.testing.assert_allclose(data['paddle'], paddle, atol=1.e-6)
-    np.testing.assert_allclose(f, forces(key), atol=1.e-6)
+    np.testing.assert_allclose(f, (forces if experiment is None else experiment.forces)(key), atol=1.e-6)
     np.testing.assert_allclose(s[:, 0], initial, atol=3.e-6)
     np.testing.assert_allclose(np.linalg.norm(s[..., 3:7], axis=-1), 1., atol=1.e-4)
     if s.shape != (w, t+1, 3, 13) or not np.isfinite(s).all():
@@ -43,19 +43,19 @@ def distance(poses, reference):
     return offset, np.rad2deg(angle.reshape(offset.shape))
 
 
-def penetration(poses):
+def penetration(poses, layout=CELLS):
     """Depth of the lowest compound-box corner below the table."""
     r = orient(poses)
-    offsets = np.stack([(r[..., k, 2, :2]@cells.T).min(-1) for k, cells in enumerate(CELLS)], -1)
+    offsets = np.stack([(r[..., k, 2, :2]@cells.T).min(-1) for k, cells in enumerate(layout)], -1)
     support = abs(r[..., 2, :]) @ np.array([CELL, CELL, HEIGHT])*.5
     depth = np.maximum(FLOOR-poses[..., 2]+support-offsets, 0.)
     return dict(fraction_over_5mm=float((depth > .005).mean()), peak_mm=float(depth.max()*1000))
 
 
-def project(poses):
+def project(poses, layout=CELLS):
     """Translate the oriented compound into the arena. Preserve the predicted rotation."""
     r = orient(poses)
-    offsets = [r[..., k, :, :2] @ cells.T for k, cells in enumerate(CELLS)]
+    offsets = [r[..., k, :, :2] @ cells.T for k, cells in enumerate(layout)]
     low = np.stack([o.min(-1) for o in offsets], -2)
     high = np.stack([o.max(-1) for o in offsets], -2)
     radius = abs(r) @ np.array([CELL, CELL, HEIGHT])*.5
@@ -65,8 +65,8 @@ def project(poses):
     return out
 
 
-def metrics(poses, truth, after, repeated):
-    result = dict(floor=penetration(poses))
+def metrics(poses, truth, after, repeated, layout=CELLS):
+    result = dict(floor=penetration(poses, layout))
     for key, d in zip(('xyz_mm', 'angle_deg'), distance(poses, truth)):
         curve = d.mean((0, 2))
         w, t = after
