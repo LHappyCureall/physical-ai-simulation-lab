@@ -4,6 +4,42 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+## V25–V26 · 隐式接触、长时预测不确定性与风险约束控制
+
+[完整实验与复现命令](IMPLICIT.md) · [隐式求解器](../implicit_lab/solver.py) · [接触动力学](../implicit_lab/engine.py) · [风险约束 MPC](../implicit_lab/planner.py) · [八份评分](../reference/implicit/scores/) · [下载离线交互回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/implicit/replay.html)
+
+**短时碰撞预测更准，连续碰撞后的长时旋转漂移仍然明显。** 在 48 个五物体场景中，从前两次碰撞各自发生前两个物理时刻开始预测，共得到 96 个窗口。从初始化算起 200 毫秒后，V25 的位置误差从 V23 的 15.38 mm 降至 10.17 mm，角误差从 23.48° 降至 19.16°。两版训练数据和模型也有变化。
+
+[![短时接触、长期开环、视觉更新和区间覆盖率](../reference/implicit/summary.png)](IMPLICIT.md)
+
+### V25 如何联合训练接触求解器和神经网络
+
+本机 Isaac Sim 以 120 Hz 采集物理轨迹。每个世界建立一个 6N 阶接触系统，GPU 批量求解多个世界。前向采用半光滑 Newton 法和 Jacobi 预条件共轭梯度法，反向在近似驻点上求解伴随方程。网络学习摩擦、恢复、柔顺性和切向滑移修正。固定接触分支下的有限差分检验已通过，接触切换和迭代残差仍会影响梯度。
+
+在 96 个相同初始系统上，Jacobi 预条件把未达到 1% 相对残差目标的数量从 23 个降到 18 个。自适应策略根据平移、转动和外力把部分 60 Hz 区间细分成两个 120 Hz 步。1,152 个区间中细分了 747 个，累计接受 1,899 步，其中 398 步未达到该残差目标。批量运行仍会计算掩码分支，步数节省不能直接换算为 GPU 提速。
+
+RTX 4090 上训练三个随机种子，每组 2,400 次更新。192 条四物体训练序列各连续推进 60 秒，每 0.1 秒截断梯度。24 条验证序列用于选择权重，20 条六物体序列用于校准不确定性。测试使用新轨迹，沿用前期留出的异形物体。六物体校准集与测试集共享部分形状。
+
+| 独立评测 | 对照 | 新方法 |
+|---|---:|---:|
+| 五物体 18 秒平均角误差 | V24 融合 80.21° | 三模型融合 76.40° |
+| 八物体 72 秒平均位置误差 | V24 融合 102.33 mm | 三模型融合 97.09 mm |
+| 八物体 72 秒平均角误差 | V24 融合 100.70° | 三模型融合 98.84° |
+| 八物体第二次碰撞后 1 秒 | V24 融合 74.63° | 三模型融合 68.37° |
+| 五物体 5 Hz RGB-D 第二次碰撞后 1 秒 | V24 反馈 5.96° | V25 直接更新 4.17° |
+
+三模型先平均位置、融合四元数，再沿用 V24 的 24 秒时间权重与 V21 融合。八物体全程平均角误差改善 1.86°，配对 95% 区间为 0.36° 至 3.39°。第二次碰撞后改善 6.26°，区间为 −2.51° 至 14.90°。第十二次碰撞后只改善 0.09°。关闭接触网络的自适应组全程角误差为 97.31°，优于融合组。单模型自适应步长在两组长时测试中都落后于固定步长。
+
+### V26 的视觉、风险与闭环退步
+
+不确定性实验按每个场景每 6 秒的平均误差校准单侧上界。三模型分歧给出的 90% 名义角误差上界在五物体上的实际覆盖率为 81.25%，在八物体上为 96.88%，对应平均上界为 110.50° 和 134.93°。物体数变化后无法保证覆盖率。八个视觉场景共接受 686/712 次 RGB-D 更新，5 Hz 直接更新的全程误差为 1.67 mm、2.79°，优于按历史偏差加权融合的 2.01 mm、3.36°。
+
+机械臂另用冻结的 V21 图模型预测推送结果。每次试推后根据 RGB-D 位姿和手端冲量更新 49 个质量与摩擦假设，按概率最差的 20% 计算邻物位移 CVaR，上限设为 20 mm。V25 隐式核用于自由物体和视觉预测。长时误差上界与机械臂的材料风险分别估计。
+
+* [首轮 48 次执行](../reference/implicit/scores/robot.json)中，风险 MPC 相比期望代价控制把邻物最大端点位移均值从 47.05 mm 降到 43.10 mm，落点误差却从 8.63 mm 增至 13.52 mm，12 个布局全部越界。[查看仿真视频](../reference/implicit/franka.mp4)。
+* [后续 36 次执行](../reference/implicit/scores/guard.json)换用 12 个布局。加入几何检查后，12 次缩短推程，9 次提前停止。越界降为 0/12，但平均落点误差升至 81.23 mm，目标达成也是 0/12。[查看保护策略视频](../reference/implicit/guard.mp4)。
+* [事后几何检查](../reference/implicit/scores/geometry.json)在每个布局采样 4,500 种终点姿态。邻物固定时，第二轮没有布局找到无重叠的候选。把近邻假设向外平移 10 mm 后，有 7 个布局出现候选。下一步值得测试的是在位移预算内协同规划目标物和邻物的运动。静态采样无法证明动作可达。
+
 ## V23–V24 · 把接触求解后的状态传给下一步
 
 [完整实验报告](RECURSIVE.md) · [多点接触几何](../recursive_lab/manifold.py) · [可微物理引擎](../recursive_lab/engine.py) · [联合训练代码](../recursive_lab/train.py) · [权重](../reference/recursive/model/) · [八份评分](../reference/recursive/scores/) · [Franka 视频](../reference/recursive/franka.mp4) · [下载离线交互回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/recursive/replay.html)
@@ -497,9 +533,10 @@ $env:PROBE_PYTHON = (Get-Command python).Source
 .\run.ps1 -Mode Verify
 ```
 
-V23 和 V24 的 CPU 复算需要 PyTorch。单独验证本阶段或复算早期世界模型时，可分别使用以下命令。
+V23 至 V26 的 CPU 复算需要 PyTorch。可按阶段单独验证，也可复算早期世界模型。
 
 ```powershell
+python -m implicit_lab.audit reference/implicit
 python -m recursive_lab.audit reference/recursive
 python -m world_lab.evaluate reference/world/data reference/world reference/world --check
 ```

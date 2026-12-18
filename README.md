@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V25–V26 · Implicit contact forecasts and risk-constrained Franka control
+
+[Study and reproduction](docs/IMPLICIT.md) · [Implicit Newton–PCG](implicit_lab/solver.py) · [Risk-constrained MPC](implicit_lab/planner.py) · [Scores](reference/implicit/scores/) · [Franka video](reference/implicit/franka.mp4) · [Guarded trial](reference/implicit/guard.mp4) · [Download interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/implicit/replay.html)
+
+After 7,200 optimizer updates across three training runs, the adaptive implicit solver reduced 200 ms rotation error from **23.48° to 19.16°** against V23. On 16 eight-body scenes over 72 seconds, the hybrid ensemble improved on V24 by **1.86°**. The final six seconds still averaged 114.31°. With 5 Hz RGB-D on eight five-body scenes, directly restarting V25 reduced rotation error after the second impact to **4.17°**.
+
+[![Measured impact error, 72-second drift, vision feedback and uncertainty coverage](reference/implicit/summary.png)](docs/IMPLICIT.md)
+
+We also ran [84 simulated Franka trials](docs/IMPLICIT.md#franka). The online controller used a frozen graph model with 49 material hypotheses. It underestimated neighbor motion and worsened final placement. A shorter-stroke intervention avoided all 12 breaches on fresh layouts, but stopped early nine times and missed every goal. The study separates motion limits from task completion and includes the failed executions.
+
 ## V23–V24 · What happens when solved impulses drive the next prediction?
 
 [Study and reproduction](docs/RECURSIVE.md) · [Differentiable solver](recursive_lab/engine.py) · [Franka video](reference/recursive/franka.mp4) · [Download interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/recursive/replay.html) · [Weights](reference/recursive/model/) · [Scores](reference/recursive/scores/) · [中文](docs/README.zh-CN.md)
@@ -237,8 +247,9 @@ python -m object_lab.audit reference/objects
 python -m constrained_lab.audit reference/constrained
 python -m spatial_lab.audit reference/spatial
 python -m recursive_lab.audit reference/recursive
+python -m implicit_lab.audit reference/implicit
 ```
 
-On Windows, `.\run.ps1 -Mode Verify` groups these checks. The full audit uses PyTorch on CPU for V23–V24. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.
+On Windows, `.\run.ps1 -Mode Verify` groups these checks. The full audit uses PyTorch on CPU for V23–V26. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.
 
 This independent project was inspired by the physical response tasks in [Prana Labs’ 3DSceneBench](https://pranalabs.github.io/3DSceneBench/). All experiments use custom scenes and metrics. The numbers here are specific to this repository.
