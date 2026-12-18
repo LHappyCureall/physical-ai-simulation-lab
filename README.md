@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V16 · When should the robot keep its plan?
+
+[Franka video](reference/unified/franka.mp4) · [Download the 3D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/unified/replay.html) · [Study and reproduction](docs/UNIFIED.md) · [Frozen protocol](docs/UNIFIED_PROTOCOL.md) · [Shared weights](reference/unified/model/) · [中文](docs/README.zh-CN.md)
+
+One recurrent model predicts three tumbling bodies and evaluates candidate pushes for a simulated Franka. A single RGB-D scan reconstructs the unfamiliar footprints from solid-color pieces. On twelve paired layouts, asking whether a new plan would survive small pose errors reduced regressions larger than 5 mm from **four to two** compared with always replanning. The worst loss grew to 10.78 mm. [See when the guard failed](docs/UNIFIED.md#robot-decisions).
+
+[![Three Franka planning policies and matched 12- and 24-second forecasts on unseen shapes](reference/unified/results.png)](docs/UNIFIED.md)
+
+During the second impact window in eight 24-second trials, increasing markerless updates from 1 Hz to 5 Hz cut mean angular error from **49.78° to 22.52°**. Holding the latest angle was still a strong baseline. A [separate eight-trial follow-up](docs/UNIFIED.md#a-follow-up-on-rotation) tested whether measured angular velocity could do better.
+
 ## V15 · Can a Franka correct its next push?
 
 [Franka video](reference/pose/franka.mp4) · [Download the 3D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/pose/replay.html) · [Results and reproduction](docs/POSE.md) · [Frozen protocol](docs/POSE_PROTOCOL.md) · [Weights](reference/pose/models/) · [中文](docs/README.zh-CN.md)
