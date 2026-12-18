@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V15 · Can a Franka correct its next push?
+
+[Franka video](reference/pose/franka.mp4) · [Download the 3D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/pose/replay.html) · [Results and reproduction](docs/POSE.md) · [Frozen protocol](docs/POSE_PROTOCOL.md) · [Weights](reference/pose/models/) · [中文](docs/README.zh-CN.md)
+
+The simulated Franka looks down at three irregular pieces, predicts the effect of candidate strokes and pushes the yellow L toward a target. Replanning from RGB-D after each stroke cut mean final error from **15.18 to 8.98 mm** across twelve paired layouts. It helped in seven and hurt in five. [Inspect a successful correction and a regression](docs/POSE.md#from-a-depth-image-to-the-next-push).
+
+[![Franka pushing an L, all twelve paired results and SE(3) forecasts with visual feedback](reference/pose/results.png)](docs/POSE.md)
+
+In a separate experiment, the same shapes tumble and collide in 3D. Over eight 24-second runs, a six-second model averaged **113.64 mm and 103.21°** of error in open loop. One tagged RGB-D update per second brought that to **24.90 mm and 17.52°**. The arm uses a separate stroke predictor and solid-color pieces. [Explore the limits after repeated impacts](docs/POSE.md#what-survives-for-24-seconds).
+
 ## V14 · One sphere, two simultaneous contacts
 
 [Franka video](reference/graph/franka.mp4) · [Download the offline player](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/graph/replay.html) · [Study and reproduction](docs/GRAPH.md) · [Frozen protocol](docs/GRAPH_PROTOCOL.md) · [Model weights](reference/graph/models/) · [中文](docs/README.zh-CN.md)

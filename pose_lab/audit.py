@@ -91,11 +91,12 @@ def checkpoints(root):
 def audit(root):
     camera_files(root/'training', ['val'])
     camera_files(root/'data', ['test', 'tilt'])
+    camera_files(root/'endurance', ['endurance'])
     checkpoints(root)
-    for key, result in evaluate(root, root/'data', root/'robot').items():
+    for key, result in evaluate(root, root/'data', root/'robot', endurance=root/'endurance').items():
         compare(result, read(root/f'scores/{key}.json'), key)
     print('V15 verified. Three checkpoints, 256 forecasts, 16 camera sequences, '
-          '192 paddle strokes and 24 Panda executions.')
+          '192 paddle strokes, 24 Panda executions and eight 24-second rollouts.')
 
 
 if __name__ == '__main__':

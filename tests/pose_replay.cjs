@@ -19,7 +19,8 @@ const {pathToFileURL}=require("node:url");
     await page.goto(pathToFileURL(path.resolve("reference/pose/replay.html")).href);
     assert.equal(await page.getAttribute("[data-mode][aria-pressed=true]","data-mode"),"optical");
     const labels=await page.locator("#scene option").allTextContents();
-    assert.equal(labels.length,22);
+    assert.equal(labels.length,30);
+    assert.equal(labels.filter(x=>x.includes("endurance")).length,8);
     let tagged=0;
     assert.equal(new Set(labels).size,labels.length);
     for(let i=0;i<labels.length;i++){
@@ -99,7 +100,7 @@ const {pathToFileURL}=require("node:url");
       assert.deepEqual(check.failures,[]);
       tagged+=Number(check.tagged);
     }
-    assert.equal(tagged,16);
+    assert.equal(tagged,24);
     await page.click("#next");
     assert.equal(await page.inputValue("#scene"),"0");
     await page.click("#prev");

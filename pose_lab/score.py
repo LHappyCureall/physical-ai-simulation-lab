@@ -111,7 +111,7 @@ def tumble(root, key, models, out=None, camera=True):
     ranking = np.argsort(score['methods']['forecast']['xyz_mm']['per_world'])
     ids = ranking[[0, len(s)//2, -1]]
     score['examples'] = ids.tolist()
-    if out is not None:
+    if out is not None and key != 'endurance':
         for i in ids:
             values = dict(truth=s[i, ::STRIDE, :, :7],
                           events=np.r_[False, (pair[i]>.001).reshape(len(truth[i]), -1).any(-1)])
@@ -145,6 +145,11 @@ def tumble(root, key, models, out=None, camera=True):
             angle_deg=float(error[1].mean()),
             methods={k: metrics(p, truth[:n], window(pair[:n]), window(pair[:n], True)) for k, p in
                      [('open', pred['forecast'][:n]), ('optical', opt), ('reset', pred['reset'][:n])]})
+    if key == 'endurance' and camera:
+        for method in score['camera']['methods'].values():
+            for label in ('xyz_mm', 'angle_deg'):
+                curve = np.asarray(method[label]['curve'])
+                method[label]['six_second_blocks'] = curve.reshape(4, 60).mean(1).tolist()
     print(key, [(k, round(m['xyz_mm']['mean'], 2), round(m['angle_deg']['mean'], 2))
                  for k, m in score['methods'].items()], flush=True)
     return score
@@ -167,7 +172,7 @@ def paddle(root, key, model):
     return score
 
 
-def evaluate(root, data, robot, out=None):
+def evaluate(root, data, robot, out=None, endurance=None):
     models = {k: load(root/f'models/{k}/weights.npz') for k in ('spin', 'motion', 'push')}
     examples = out/'examples' if out else None
     if out:
@@ -175,6 +180,8 @@ def evaluate(root, data, robot, out=None):
     values = {key: tumble(data, key, models, examples) for key in ('test', 'tilt')}
     values['paddle'] = paddle(data, 'armtest', models['push'])
     values['robot'] = score_robot(robot, root/'models/push/weights.npz', 'test')
+    if endurance is not None:
+        values['endurance'] = tumble(endurance, 'endurance', models, examples)
     if out:
         for key, result in values.items():
             (out/f'{key}.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n',
@@ -186,5 +193,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('root', 'data', 'robot', 'out'):
         parser.add_argument(arg, type=Path)
+    parser.add_argument('--endurance', type=Path, help='Supplementary 24-second capture directory')
     args = parser.parse_args()
-    evaluate(args.root, args.data, args.robot, args.out)
+    evaluate(args.root, args.data, args.robot, args.out, args.endurance)

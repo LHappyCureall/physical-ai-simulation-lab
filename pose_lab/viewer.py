@@ -43,7 +43,7 @@ def build_viewer(src, out):
     cases = [_example(p) for p in sorted(Path(src).glob('*.npz'))]
     if not cases:
         raise ValueError('Expected at least one pose example')
-    cases.sort(key=lambda case: 'optical' not in case)
+    cases.sort(key=lambda case: ('optical' not in case, len(case['events'])))
     data = dict(cases=cases, fps=FPS, cell=CELL, height=HEIGHT, floor=FLOOR, half=HALF,
                 cells=[x.tolist() for x in CELLS], colors=COLORS.tolist())
     payload = json.dumps(data, separators=(',', ':'), allow_nan=False).replace('<', r'\u003c')
@@ -524,7 +524,7 @@ function chart(id,index){
   let svg='<g font-family="Consolas,monospace" font-size="11" fill="#50655f">'+
     '<text x="0" y="11">'+cap+(index?"°":" mm")+"</text>";
   for(let i=0;i<5;i++)svg+=svgLine(0,18+i*19,300,18+i*19,"#ccd3ca",.8);
-  for(let i=0;i<=last;i+=fps){
+  for(let i=0;i<=last;i+=fps*Math.ceil(last/(6*fps))){
     const anchor=i===0?"start":i===last?"end":"middle";
     svg+='<text x="'+(300*i/last)+'" y="112" text-anchor="'+anchor+'">'+i/fps+'s</text>';
   }
@@ -570,7 +570,7 @@ function buildEvents(){
     el("events").append(button,svg);
   }
   el("ticks").replaceChildren();
-  for(let i=0;i<=last;i+=fps)el("ticks").appendChild(document.createElement("span")).textContent=i/fps+"s";
+  for(let i=0;i<=last;i+=fps*Math.ceil(last/(6*fps)))el("ticks").appendChild(document.createElement("span")).textContent=i/fps+"s";
 }
 function render(t){
   frame=clamp(t,0,last);
