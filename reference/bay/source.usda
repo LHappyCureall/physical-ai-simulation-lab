@@ -1,0 +1,31 @@
+#usda 1.0
+(
+    defaultPrim = "Bay"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Bay"
+{
+    def Xform "crate" (
+        prepend references = @./source_crate.usda@
+    )
+    {
+        double3 xformOp:translate = (-0.22, -0.18, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "worktable" (
+        prepend references = @./source_worktable.usda@
+    )
+    {
+        double3 xformOp:translate = (1.06, 0.14, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "shelving" (
+        prepend references = @./source_shelving.usda@
+    )
+    {
+        double3 xformOp:translate = (-1.33, 0.18, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}

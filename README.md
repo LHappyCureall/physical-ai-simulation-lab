@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V8 · Can a reconstructed crate hold a ball?
+
+Two calibrated views of a workshop bay give us a shelf, a crate and a table. We fit three known templates using depth, export the assembly to USD, then drop a ball and push the crate in Isaac Sim. In a control run we fill the same crate with an invisible collider.
+
+[![RGB-D inputs, held-out view and ball height with and without a hidden collider](reference/bay/study.png)](docs/WORKSHOP.md)
+
+Both versions have **0.9979 foreground IoU** against the reference from the withheld view. Only the hollow one catches and retains the ball. The reconstruction achieves **0.42 mm** mean absolute size error over nine dimensions in this single synthetic, axis-aligned setup. We use our own measures. No official 3DSceneBench score has been computed.
+
+[Reconstruction experiment](docs/WORKSHOP.md) · [USD and paired traces](reference/bay/) · [Depth fitter](asset_lab/recover.py) · [与 3DSceneBench 的区别](docs/README.zh-CN.md)
+
 ## V7 · Three moving objects in Isaac Sim
 
 | [01 / Canopy](reference/assets/canopy/demo.mp4) | [02 / Turntable](reference/assets/player/demo.mp4) | [03 / Pepper plant](reference/assets/pepper/demo.mp4) |
@@ -88,6 +98,7 @@ python -m probe_push.franka_verify reference/franka/confirm
 python -m world_lab.audit reference/world
 python -m visual_lab.audit reference/visual
 python -m asset_lab.audit reference/assets
+python -m asset_lab.bay_audit reference/bay
 ```
 
 On Windows, `.\run.ps1 -Mode Verify` groups these checks. PyTorch is optional for auditing recorded data. Install [training dependencies](requirements-world.txt) to include the graph tests and regenerate model predictions. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.

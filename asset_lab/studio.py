@@ -48,6 +48,10 @@ def run(name, out, passes):
                   device="cpu", backend="numpy")
     stage = omni.usd.get_context().get_stage()
     setup(stage)
+    if name == "bay":
+        from .bay import run_bay
+        run_bay(world, stage, out)
+        return
     if name == "catalog":
         from . import drop
         print(drop.run(world, stage, out))

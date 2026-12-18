@@ -30,6 +30,7 @@ try {
         Invoke-ProbeAnalysis -m world_lab.audit reference/world
         Invoke-ProbeAnalysis -m visual_lab.audit reference/visual
         Invoke-ProbeAnalysis -m asset_lab.audit reference/assets
+        Invoke-ProbeAnalysis -m asset_lab.bay_audit reference/bay
         return
     }
 
