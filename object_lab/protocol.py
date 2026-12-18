@@ -28,6 +28,10 @@ SPLITS = {
     'arm24test':(288,3,1,24301),
     'r24check':(16,6,48,24406),  # independent post-training support stabilization check
     'r24blend':(20,8,60,24508),  # fresh confirmation for validation-calibrated readout
+    # Implicit integration and uncertainty calibration on fresh worlds.
+    'i25train':(192,4,60,25104), 'i25val':(24,4,60,25204),
+    'i25cal':(20,6,60,25206), 'i25five':(48,5,18,25305),
+    'i25eight':(16,8,72,25308),
 }
 
 

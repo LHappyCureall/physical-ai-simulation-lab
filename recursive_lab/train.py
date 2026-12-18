@@ -35,16 +35,18 @@ def dataset(src,key,device):
             (*shape,*prop),pairs)
 
 
-def train(src,out,device,steps,horizon=6,reset=False):
-    init(device,23024)
+def train(src,out,device,steps,horizon=6,reset=False,*,engine_type=Engine,
+          prefix='r23',seed=23024,long_n=40,rand_n=96):
+    init(device,seed)
     if device=='cuda':
         torch.cuda.set_per_process_memory_fraction(.34)
     net = Residual().to(device)
-    engine = Engine(4,device)
-    data,body,events = dataset(src,'r23train',device)
-    val,dev,contacts = dataset(src,'r23val',device)
-    # Every 480 optimizer updates complete one end-to-end 48 s pass per stream.
-    long_n,rand_n = 40,96
+    engine = engine_type(4,device)
+    data,body,events = dataset(src,prefix+'train',device)
+    val,dev,contacts = dataset(src,prefix+'val',device)
+    worlds,ticks = data[4].shape[:2]
+    if ticks%horizon or val[4].shape[1]!=ticks or len(val[0])!=24:
+        raise ValueError('Invalid training duration or validation split')
     clock = torch.zeros((),device=device,dtype=torch.long)
     streams = torch.arange(long_n,device=device)
     carry = tuple(torch.zeros_like(t[:long_n,0]) for t in data[:4])
@@ -54,13 +56,13 @@ def train(src,out,device,steps,horizon=6,reset=False):
         return p,r,v,mv(transform(r,shapes[-2]),omega)
 
     def loss():
-        w = (clock//(2880//horizon)*long_n+streams)%240
-        t = (clock*horizon)%2880
+        w = (clock//(ticks//horizon)*long_n+streams)%worlds
+        t = (clock*horizon)%ticks
         draw = lambda n,k:torch.randint(n,(k,),device=device)
         hot = events[draw(len(events),rand_n//2)]
-        rows = torch.cat((w,hot[:,0],draw(240,rand_n//2)))
-        start = torch.cat((t.expand(long_n),(hot[:,1]-draw(horizon,len(hot))).clamp(0,2880-horizon),
-                           draw(2881-horizon,rand_n//2)))
+        rows = torch.cat((w,hot[:,0],draw(worlds,rand_n//2)))
+        start = torch.cat((t.expand(long_n),(hot[:,1]-draw(horizon,len(hot))).clamp(0,ticks-horizon),
+                           draw(ticks+1-horizon,rand_n//2)))
         shape = tuple(x[rows] for x in body)
         initial = begin(data,shape,rows,start)
         state = initial if reset else tuple(
@@ -87,11 +89,11 @@ def train(src,out,device,steps,horizon=6,reset=False):
 
     rows = torch.cat((torch.arange(24,device=device),contacts[:240,0]))
     start = torch.cat((torch.zeros(24,dtype=torch.long,device=device),
-                       (contacts[:240,1]-2).clamp(0,2868)))
+                       (contacts[:240,1]-2).clamp(0,ticks-12)))
     # Spread validation contacts evenly across the scene list.
     idx = torch.linspace(0,len(contacts)-1,240,device=device).long()
     rows[24:] = contacts[idx,0]
-    start[24:] = (contacts[idx,1]-2).clamp(0,2868)
+    start[24:] = (contacts[idx,1]-2).clamp(0,ticks-12)
     geom = tuple(x[rows] for x in dev)
     @torch.no_grad()
     def validate():
@@ -104,8 +106,8 @@ def train(src,out,device,steps,horizon=6,reset=False):
         deg = torch.rad2deg(torch.acos(((tr-1)*.5).clamp(-1.,1.))).mean()
         spin = (mv(transform(r,geom[-1]),L)-val[3][rows,start+12]).norm(dim=-1).mean()
         return dict(score=(mm+deg+spin).item(),mm=mm.item(),deg=deg.item(),spin=spin.item())
-    meta = dict(seed=23024,dt=1/60,horizon=horizon,streams=long_n,crops=rand_n,reset=reset,
-                train_worlds=240,seconds=48,selection='200 ms validation mm + degrees + rad/s')
+    meta = dict(seed=seed,dt=1/60,horizon=horizon,streams=long_n,crops=rand_n,reset=reset,
+                train_worlds=worlds,seconds=ticks//60,selection='200 ms validation mm + degrees + rad/s')
     print('Before',validate(),flush=True)
     optimize(out,net,loss,validate,meta,device,steps,.0015)
     print('Stream steps',int(clock.item()),flush=True)

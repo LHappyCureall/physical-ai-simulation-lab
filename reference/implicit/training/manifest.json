@@ -1,0 +1,58 @@
+{
+  "hz": 60,
+  "raw_hz": 120,
+  "encoder_sha256": "ea49b1cc34a142a1ea85915f0a719c40fd7a7405b802c2e97b6b140d3ce5578a",
+  "state": "World-frame XYZ, XYZW, linear velocity and angular velocity, including t=0.",
+  "force": "Average of two adjacent 120 Hz command samples in N.",
+  "pair": "Any object pair above 0.001 N s in either 120 Hz tick.",
+  "z": "Eight-dimensional frozen V21 free_id output from the one-second probe only.",
+  "splits": {
+    "i25train": {
+      "source_sha256": "a1b7f6bdca02b0170c20153e9a667c3256566b1a4ccfd5e55af7e0e2bb08e84e",
+      "worlds": 192,
+      "shards": [
+        {
+          "file": "i25train-000.npz",
+          "start": 0,
+          "stop": 48,
+          "sha256": "dd8b4209636d7dd87935635bbf974ffc5bb075d2da4435286b9444dda16b8f80",
+          "bytes": 26064534
+        },
+        {
+          "file": "i25train-001.npz",
+          "start": 48,
+          "stop": 96,
+          "sha256": "37574802407d3bb06614017e2a1260f1bf85fd508d78e011610903eb3111b6f5",
+          "bytes": 26276883
+        },
+        {
+          "file": "i25train-002.npz",
+          "start": 96,
+          "stop": 144,
+          "sha256": "5de06c238c4cabda55240dee85423c42272aef3c13920d9d5bf5720cac842f19",
+          "bytes": 26453826
+        },
+        {
+          "file": "i25train-003.npz",
+          "start": 144,
+          "stop": 192,
+          "sha256": "c1a810815e66d8f40f85963e933a194e0f083f345d5baa1b2f66670cf789fd95",
+          "bytes": 26269095
+        }
+      ]
+    },
+    "i25val": {
+      "source_sha256": "3424620f785ec8a9482ac65864f466a8b8686a7db3f23e2a6ee09326a4514518",
+      "worlds": 24,
+      "shards": [
+        {
+          "file": "i25val-000.npz",
+          "start": 0,
+          "stop": 24,
+          "sha256": "25608ad464280ea34f8762b5370f3553546f7a4280507ece465d853ed431e72b",
+          "bytes": 13345996
+        }
+      ]
+    }
+  }
+}

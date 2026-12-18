@@ -1,4 +1,4 @@
-"""Prepare 60 Hz V23 training sequences and frozen, probe-only identification codes."""
+"""Prepare 60 Hz V23 or V25 training sequences and frozen, probe-only identification codes."""
 from argparse import ArgumentParser
 import hashlib
 import json
@@ -14,6 +14,7 @@ from spatial_lab.model import load as load_weights
 
 WEIGHTS = Path(__file__).resolve().parents[1]/'reference/spatial/model/weights.npz'
 KEYS = ('r23train', 'r23val')
+SUPPORTED = KEYS+('i25train', 'i25val')
 SHARD = 48
 MAX_BYTES = 40_000_000
 
@@ -47,7 +48,10 @@ def _source(src, key, weights):
     return dict(state=state, force=force, pair=pair, ids=ids, z=z.astype('f'))
 
 
-def pack(src, dest):
+def pack(src, dest, keys=KEYS):
+    keys = tuple(keys)
+    if not keys or len(set(keys)) != len(keys) or not set(keys) <= set(SUPPORTED):
+        raise ValueError('Expected distinct training/validation split names')
     src, dest = Path(src), Path(dest)
     dest.mkdir(exist_ok=True, parents=True)
     weights = load_weights(WEIGHTS)
@@ -57,7 +61,7 @@ def pack(src, dest):
                 pair='Any object pair above 0.001 N s in either 120 Hz tick.',
                 z='Eight-dimensional frozen V21 free_id output from the one-second probe only.',
                 splits={})
-    for key in KEYS:
+    for key in keys:
         checked = validate(src, key)
         data = _source(src, key, weights)
         shards = []
@@ -77,7 +81,7 @@ def pack(src, dest):
 
 def load(src, key):
     """Read in protocol order. No SDK, GPU or raw recordings are needed."""
-    if key not in KEYS:
+    if key not in SUPPORTED:
         raise ValueError(key)
     src = Path(src)
     meta = json.loads((src/'manifest.json').read_text(encoding='utf8'))
@@ -118,5 +122,7 @@ if __name__ == '__main__':
     cli = ArgumentParser(description=__doc__)
     cli.add_argument('src', type=Path)
     cli.add_argument('dest', type=Path)
+    cli.add_argument('--keys', nargs='+', choices=SUPPORTED, default=KEYS,
+                     help='Splits to package (default r23train r23val)')
     args = cli.parse_args()
-    pack(args.src, args.dest)
+    pack(args.src, args.dest, args.keys)
