@@ -36,6 +36,8 @@ SPLITS = {
     'i27train':(192,4,72,27104), 'i27val':(24,4,72,27204),
     'i27five':(48,5,24,27305), 'i27eight':(16,8,84,27308),
     'arm28test':(96,3,1,28303),
+    # V27 follow-up, frozen equal and 24-second decaying two-model readouts.
+    'i27confirm':(16,8,84,27408),
 }
 
 

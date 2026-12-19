@@ -57,6 +57,7 @@ try {
         Invoke-ProbeAnalysis -m spatial_lab.audit reference/spatial
         Invoke-ProbeAnalysis -m recursive_lab.audit reference/recursive
         Invoke-ProbeAnalysis -m implicit_lab.audit reference/implicit
+        Invoke-ProbeAnalysis -m coupled_lab.audit reference/coupled
         return
     }
 

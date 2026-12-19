@@ -14,6 +14,7 @@ from spatial_lab.model import load
 from .model import rollout,V25
 
 KEYS = ('i27five','i27eight')
+CONFIRM = 'i27confirm'
 METHODS = ('v25','analytic','scalar','block','adaptive','control')
 
 
@@ -25,14 +26,18 @@ def checkpoint(root,name):
     return root/('control' if name=='control' else 'model')/'weights.npz'
 
 
+def source(root,key):
+    return root/'confirm' if key==CONFIRM else root
+
+
 def hashes(root,key,name):
     weights = checkpoint(root,name)
-    return dict(source=digest(root/f'data/{key}.npz'),encoder=digest(WEIGHTS),
+    return dict(source=digest(source(root,key)/f'data/{key}.npz'),encoder=digest(WEIGHTS),
                 weights=None if weights is None else digest(weights))
 
 
 def run(root,key,name,device,short=False):
-    s,f,layout,_,z = inputs(root,key)
+    s,f,layout,_,z = inputs(source(root,key),key)
     weights = checkpoint(root,name)
     w = None if weights is None else load(weights)
     pred,info = rollout(s,f[:,:12] if short else f,layout,w,z,
@@ -72,7 +77,7 @@ if __name__=='__main__':
     cli = ArgumentParser(description=__doc__)
     cli.add_argument('root',type=Path)
     cli.add_argument('--device',choices=('cuda','cpu'),default='cuda')
-    cli.add_argument('--keys',choices=KEYS,nargs='+',default=KEYS)
+    cli.add_argument('--keys',choices=(*KEYS,CONFIRM),nargs='+',default=KEYS)
     cli.add_argument('--methods',choices=METHODS,nargs='+',default=METHODS)
     args = cli.parse_args()
     for key in args.keys:
