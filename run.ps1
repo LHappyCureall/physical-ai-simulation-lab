@@ -59,6 +59,7 @@ try {
         Invoke-ProbeAnalysis -m implicit_lab.audit reference/implicit
         Invoke-ProbeAnalysis -m coupled_lab.audit reference/coupled
         Invoke-ProbeAnalysis -m adjoint_lab.audit reference/adjoint
+        Invoke-ProbeAnalysis -m shooting_lab.audit reference/shooting
         return
     }
 
