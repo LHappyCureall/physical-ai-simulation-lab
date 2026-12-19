@@ -41,6 +41,8 @@ SPLITS = {
     # V29 and V30 share training with V27, but use new test trajectories.
     'a29five':(48,5,24,29305), 'a29eight':(16,8,84,29308),
     'arm30test':(96,3,1,30303),
+    # Replication after evaluating a29eight. Same frozen checkpoints and fusion.
+    'a29confirm':(16,8,84,29408),
 }
 
 
