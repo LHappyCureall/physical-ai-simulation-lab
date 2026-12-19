@@ -4,7 +4,20 @@ from recursive_lab.engine import Engine as Patch, dot, mv, rotation, transform, 
 from recursive_lab.manifold import build
 from pose_lab.geometry import FLOOR
 from pose_lab.physx import HALF
-from .solver import solve, residual
+from .solver import solve, residual, cone
+
+
+def spin_moment(head, feat, j, normal, shared, rate):
+    """Bound the shared contact-point shift and the torsional impulse radius."""
+    features = torch.cat((feat, 10.*j, .1*rate), -1)
+    a, b, c = head(features.clamp(-4., 4.)).split(1, -1)
+    along = dot(shared, normal)
+    tangent = shared-along*normal
+    shift = (.002*a*normal*torch.tanh(50.*along)
+             +.003*b*tangent/(dot(tangent,tangent)+.0004).sqrt())
+    twist = dot(rate, normal)
+    torsion = .0015*c*dot(j, normal)*normal*twist/(1.+twist.square()).sqrt()
+    return torch.linalg.cross(shift, j)+torsion
 
 
 def skew(r):
@@ -96,6 +109,14 @@ class Engine(Patch):
         vel = v0+delta[...,:3]*torch.rsqrt(mass)
         # Map the normalized rotational increment back into world momentum.
         momentum = L0+mv(transform(R,inertia),mv(A,delta[...,3:]))
+        if getattr(net,'spin',None) is not None:
+            # One correction per contact. Opposite torques on internal pairs
+            # preserve scene angular momentum and do not alter linear impulses.
+            j = compliance_inv*cone(-u-(B@x).reshape_as(u),normal,friction)
+            shared = torch.where(self.pair,.5*(ra+rb),ra)
+            rate = left(spin)-self.pair*right(spin)
+            moment = spin_moment(net.spin,feat,j,normal,shared,rate)
+            momentum = momentum+(self.left-self.right)@moment
         omega = mv(transform(R,inv),momentum)
         half = rotation(.5*dt*omega)@R
         Omega = mv(transform(half,inv),momentum)

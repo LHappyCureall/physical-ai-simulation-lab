@@ -43,6 +43,9 @@ SPLITS = {
     'arm30test':(96,3,1,30303),
     # Replication after evaluating a29eight. Same frozen checkpoints and fusion.
     'a29confirm':(16,8,84,29408),
+    's31five':(48,5,24,31305), 's31eight':(16,8,84,31308),
+    'arm32test':(192,3,1,32303),
+    's31confirm':(16,8,84,31408),
 }
 
 

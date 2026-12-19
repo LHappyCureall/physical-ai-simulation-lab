@@ -5,8 +5,31 @@ from scipy.spatial.transform import Rotation
 from .engine import Engine, Residual, material, transform, mv
 
 
+class SpinResidual(torch.nn.Module):
+    """Optional V31 angular correction, initially identical to the base law."""
+    def __init__(self):
+        super().__init__()
+        nn = torch.nn
+        self.contact = Residual()
+        self.spin = nn.Sequential(nn.Linear(22, 24), nn.SiLU(), nn.Linear(24, 16), nn.SiLU(),
+                                  nn.Linear(16, 3), nn.Tanh())
+        nn.init.zeros_(self.spin[4].weight)
+        nn.init.zeros_(self.spin[4].bias)
+
+    def forward(self, features):
+        return self.contact(features)
+
+
+def without_spin(weights):
+    """Keep the fine-tuned contact network while disabling angular corrections."""
+    if not any(k.startswith('spin.') for k in weights):
+        raise ValueError('Expected a checkpoint with a spin branch')
+    return {k.removeprefix('contact.'): v for k, v in weights.items() if k.startswith('contact.')}
+
+
 def network(weights):
-    net = Residual().double()
+    cls = SpinResidual if any(k.startswith('spin.') for k in weights) else Residual
+    net = cls().double()
     net.load_state_dict({k:torch.from_numpy(v) for k,v in weights.items()})
     return net.eval()
 
