@@ -14,7 +14,7 @@ from spatial_lab.model import load as load_weights
 
 WEIGHTS = Path(__file__).resolve().parents[1]/'reference/spatial/model/weights.npz'
 KEYS = ('r23train', 'r23val')
-SUPPORTED = KEYS+('i25train', 'i25val')
+SUPPORTED = KEYS+('i25train', 'i25val', 'i27train', 'i27val')
 SHARD = 48
 MAX_BYTES = 40_000_000
 

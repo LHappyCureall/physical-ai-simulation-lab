@@ -24,7 +24,12 @@ def factors(inv):
 
 
 class Engine(Patch):
-    def step(self,state,force,shape,net,dt=1/60,mode='fixed',diagnostics=False):
+    def contact(self,args,mode,diagnostics):
+        x = solve(*args,newton=7 if mode=='tight' else 3,krylov=10 if mode=='tight' else 5,
+                  scaled=mode!='unscaled')
+        return x,{}
+
+    def step(self,state,force,shape,net,dt=1/60,mode='fixed',diagnostics=False,tool=None):
         p,R,v,L = state
         cells,valid,mass,mu,inertia,inv = shape
         v0 = (1-.05*dt)*v+dt*(force/mass-9.81*self.up)
@@ -32,9 +37,18 @@ class Engine(Patch):
         A = R@factors(inv)
         spin = mv(A,mv(A.transpose(-1,-2),L0))
         floor,pairs,axes,gaps = build(p,R,cells,valid,self.i,self.j)
-        point = torch.cat((floor,pairs),1).flatten(1,2)
-        normal = torch.cat((self.up.expand_as(floor),axes),1).flatten(1,2)
-        gap = torch.cat((floor[...,2]-FLOOR,gaps),1).reshape(len(p),-1,1)
+        pts = [floor,pairs]
+        normals = [self.up.expand_as(floor),axes]
+        distances = [floor[...,2]-FLOOR,gaps]
+        if self.hand:
+            from recursive_lab.paddle import tool_patch
+            tip,axis,sep = tool_patch(p,R,cells,valid,tool[0],False)
+            pts.append(tip)
+            normals.append(axis)
+            distances.append(sep)
+        point = torch.cat(pts,1).flatten(1,2)
+        normal = torch.cat(normals,1).flatten(1,2)
+        gap = torch.cat(distances,1).reshape(len(p),-1,1)
         left = lambda x:x.index_select(1,self.a)
         right = lambda x:x.index_select(1,self.b)
         ra,rb = point-left(p),point-right(p)
@@ -43,6 +57,9 @@ class Engine(Patch):
         coef = .5*(left(mu)+torch.where(self.pair,right(mu),.32))
         relative = left(v0)+torch.linalg.cross(left(spin),ra)
         relative = relative-self.pair*(right(v0)+torch.linalg.cross(right(spin),rb))
+        if self.hand:
+            relative = relative-self.paddle*tool[1][:,None,:]
+            coef = torch.where(self.paddle,.5*left(mu),coef)
         vn = dot(relative,normal)
         vt = relative-vn*normal
         slip = (dot(vt,vt)+1.e-10).sqrt()
@@ -59,19 +76,22 @@ class Engine(Patch):
         eff = ((normal.unsqueeze(-2)@ba).square().sum(-1)+
                self.pair*(normal.unsqueeze(-2)@bb).square().sum(-1))
         feat = torch.cat((vn,slip,gap*100,coef,invmass*.1,eff*.05,degree*.25,
-                          self.pair.expand_as(gap),gap*0.,ra*20,self.pair*rb*20,
+                          self.pair.expand_as(gap),self.paddle.expand_as(gap),ra*20,self.pair*rb*20,
                           dot(left(spin),normal)*.1),-1)
         a = net(feat.clamp(-4.,4.)) if net is not None else torch.zeros_like(feat[...,:4])
         friction = coef*(1+.5*a[...,0:1])
         bounce = torch.where(self.pair,.22,.135)*(1+.8*a[...,1:2])
         compliance_inv = active*(2.8+1.9*a[...,2:3])/invmass
+        if self.hand:
+            # The kinematic tool carries no body DOFs and never rebounds.
+            bounce = bounce*(~self.paddle)
+            compliance_inv = torch.where(self.paddle,active*9./invmass,compliance_inv)
         # Lag the dilatancy correction at the free tangential speed.
         bias = gap.clamp_min(0.)/dt+.2*gap.clamp(-.01,0.)/dt
         bias = bias+bounce*(vn+.16).clamp_max(0.)+friction*slip*(.8+.4*a[...,3:4])
         u = relative+normal*bias
         args = (B,u,normal,friction,compliance_inv)
-        x = solve(*args,newton=7 if mode=='tight' else 3,krylov=10 if mode=='tight' else 5,
-                  scaled=mode!='unscaled')
+        x,counts = self.contact(args,mode,diagnostics)
         delta = x.reshape(len(p),self.n,6)
         vel = v0+delta[...,:3]*torch.rsqrt(mass)
         # Map the normalized rotational increment back into world momentum.
@@ -83,7 +103,7 @@ class Engine(Patch):
         next_R = .5*next_R@(3*self.eye-next_R.transpose(-1,-2)@next_R)
         base = (floor[...,2].amin(-1,keepdim=True)-FLOOR)<.0004
         flat = R[...,2,:].abs().amax(-1,keepdim=True)>.9998
-        pair_contact = (self.left+self.right)@(active & self.pair).to(p.dtype)
+        pair_contact = (self.left+self.right)@(active & (self.pair|self.paddle)).to(p.dtype)
         rest = (base & flat & (dot(v,v)<.0004) & (dot(spin,spin)<.36) &
                 (pair_contact==0) & (dot(force,force)<1.e-8))
         next_R = torch.where(rest[...,None],R,next_R)
@@ -94,6 +114,8 @@ class Engine(Patch):
         xy = target[...,:2]
         clipped = torch.maximum(-HALF-lo[...,:2],torch.minimum(xy,HALF-hi[...,:2]))
         vx = torch.where((xy-clipped)*vel[...,:2]>0,-.26*vel[...,:2],vel[...,:2])
+        if self.hand:
+            clipped,vx = xy,vel[...,:2]
         z = FLOOR-lo[...,2:]
         vz = torch.where(target[...,2:]<z,vel[...,2:].clamp_min(0.),vel[...,2:])
         result = (torch.cat((clipped,torch.maximum(target[...,2:],z)),-1),next_R,
@@ -103,6 +125,6 @@ class Engine(Patch):
         F,j = residual(x,*args)
         start,_ = residual(x*0,*args)
         norm = lambda q:q.square().sum((1,2)).sqrt()
-        pair = (dot(normal,j).reshape(len(p),-1,4)[:,self.n:]>1.e-7)
-        return result,dict(initial=norm(start),residual=norm(F),pair_points=pair.sum((1,2)),
+        pair = (dot(normal,j).reshape(len(p),-1,4)[:,self.n:self.n+len(self.i)]>1.e-7)
+        return result,dict(**counts,initial=norm(start),residual=norm(F),pair_points=pair.sum((1,2)),
                            multi_pairs=(pair.sum(-1)>1).sum(1))

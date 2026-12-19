@@ -36,7 +36,7 @@ def dataset(src,key,device):
 
 
 def train(src,out,device,steps,horizon=6,reset=False,*,engine_type=Engine,
-          prefix='r23',seed=23024,long_n=40,rand_n=96):
+          prefix='r23',seed=23024,long_n=40,rand_n=96,rotation_weight=1.,spin_weight=.004):
     init(device,seed)
     if device=='cuda':
         torch.cuda.set_per_process_memory_fraction(.34)
@@ -50,7 +50,7 @@ def train(src,out,device,steps,horizon=6,reset=False,*,engine_type=Engine,
     clock = torch.zeros((),device=device,dtype=torch.long)
     streams = torch.arange(long_n,device=device)
     carry = tuple(torch.zeros_like(t[:long_n,0]) for t in data[:4])
-    scale = (1.,1.,.10,.004)
+    scale = (1.,rotation_weight,.10,spin_weight)
     def begin(values,shapes,rows,t):
         p,r,v,omega = (x[rows,t] for x in values[:4])
         return p,r,v,mv(transform(r,shapes[-2]),omega)
@@ -108,6 +108,8 @@ def train(src,out,device,steps,horizon=6,reset=False,*,engine_type=Engine,
         return dict(score=(mm+deg+spin).item(),mm=mm.item(),deg=deg.item(),spin=spin.item())
     meta = dict(seed=seed,dt=1/60,horizon=horizon,streams=long_n,crops=rand_n,reset=reset,
                 train_worlds=worlds,seconds=ticks//60,selection='200 ms validation mm + degrees + rad/s')
+    if prefix=='i27':
+        meta.update(rotation_weight=rotation_weight,spin_weight=spin_weight)
     print('Before',validate(),flush=True)
     optimize(out,net,loss,validate,meta,device,steps,.0015)
     print('Stream steps',int(clock.item()),flush=True)
