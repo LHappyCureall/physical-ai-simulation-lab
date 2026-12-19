@@ -1,0 +1,255 @@
+{
+  "train_sha256": "820af361cd047432168373dbbb22ceeb1cbaa364adbc01ddc8ed84e02979bd1c",
+  "inputs": {
+    "groups": [
+      "robot/low/5",
+      "robot/high/4",
+      "followup/low/5",
+      "followup/high/4",
+      "refit/low/5",
+      "refit/high/4"
+    ],
+    "episodes": 16,
+    "sources": {
+      "encoder": "ea49b1cc34a142a1ea85915f0a719c40fd7a7405b802c2e97b6b140d3ce5578a",
+      "native": "7f796f8b0598d8a7c2501c05a753e9a48c2c9293ce094f68a8023f73e05d3c53",
+      "robot/low/scan.npz": "c1808773140b4ad98ae32e54d8516ad4b1472a716af0952139d847cb317d9a6f",
+      "robot/low/fast-005.npz": "a77078f219bad9339be1f53b572a5b907e4c33e8395956411e327bb630921213",
+      "robot/low/fixed-005.npz": "3794888d8fd37c5716ef2c5437bb2c31e1c45c8a3cacb7f6b68b1dd5fdc83a9e",
+      "robot/low/adaptive-005.npz": "c42019c73a87e73a3072dc23447baa85ac78fe21cd629ae432631b1f41e75e27",
+      "robot/low/full-005.npz": "599ec6ee28792564884a52617c927667521b0cd720a9ef4917218e66d2503ba1",
+      "robot/high/scan.npz": "e85b3562df38380c3123bceff1bdcab11b20f44a66ac2498316f3bcec7fc488b",
+      "robot/high/fast-004.npz": "aebb1716e47f56b6d1c7a7c07b54344ad2a58eadb0db11ba090732d42e6ea5db",
+      "robot/high/fixed-004.npz": "b202990908c683cd6246548a16f9ba5fb938d83ef2109e3de0696248275df483",
+      "robot/high/adaptive-004.npz": "35cda88cdbcf8724d3493f5cb3f28bd4a6c6ac9fb95551f85ba8f64cc511e3d2",
+      "robot/high/full-004.npz": "e1060801ca192bf4dc84d92cd8322356e3d4b5af118d4f86e95c693e9458e255",
+      "followup/low/scan.npz": "3de1a5802a6bcc0adbe9da96218a714b76d4b8218a135b0a5d700d0eef98283b",
+      "followup/low/full-005.npz": "a8dbff21f2aaaff25e5fc94a206d03543c21c7925f2e16c14bd638c3108be137",
+      "followup/low/wide-005.npz": "1ff7c4e00d4b215cb0e4715cc92adff2f6ddce202f1cbf12e9c191672bd35569",
+      "followup/high/scan.npz": "fa0ad573bf5ab16a39e18540c988d779798f0f02e180b19e2f0eafbad6702eca",
+      "followup/high/full-004.npz": "fdbdc6e3836821b79d51a6dd9bdbd69377fca2d9a75b36ab556c5fa9b974eda2",
+      "followup/high/wide-004.npz": "4c98b5e1dfa1acf601b26ac464455dced74978c65fb17c65010c345656b6b3e0",
+      "refit/low/scan.npz": "89cb3ca5bea9f0e227288582efa6209af2c372d07b081dcacd7bfb5e8a1d9f31",
+      "refit/low/full-005.npz": "3c97051c71c9cab09ea0e60d41ed2dc1cb4e3aac88731cf46046fab0eac236a1",
+      "refit/low/refit-005.npz": "7ffe5d85d1cc24b5d66f88257f5da967cdc35d18efbe4c2c91b9742fb3f992a4",
+      "refit/high/scan.npz": "20b038a294658e99b686ef5a1b242f6044f1eb8cce0520af0058389bdfc2f78a",
+      "refit/high/full-004.npz": "4ed3da4213392c88bd811eaa326e2377a0195b00bc53971d6113c1ff97b15f80",
+      "refit/high/refit-004.npz": "0d4e3ee25649086fa12f97be51a621c0860ea255265dd30f6096b5f9e8e0f7eb"
+    },
+    "ticks": 2880,
+    "unconverged": 0,
+    "peak_residual": 2.4513189955358285e-06
+  },
+  "labels": "PhysX endpoints for testing. Training and selection use RGB-D labels.",
+  "single": "Mean of two individual post-probe pushes with pose and posterior refreshed.",
+  "recursive": "Endpoint of both recorded pushes simulated from the probe endpoint. No future observation or impulse. Both executed commands held fixed.",
+  "metrics": "Mean Euclidean XY error in mm and absolute wrapped yaw error in degrees. Neighbor averages the two non-target bodies. Drift is maximum neighbor displacement from the observed RGB-D reset at the specified endpoint.",
+  "bootstrap": "10,000 layout-cluster resamples with all controllers kept together. Episode-weighted means. Descriptive intervals from only six layouts.",
+  "scores": {
+    "native": {
+      "single": {
+        "target_mm": 4.624643491771815,
+        "neighbor_mm": 1.7782772963695965,
+        "target_deg": 5.714116000626654,
+        "neighbor_deg": 1.1711057089554067,
+        "drift_mae_mm": 2.571477356089394
+      },
+      "recursive": {
+        "target_mm": 6.200622608123543,
+        "neighbor_mm": 3.1151467879391137,
+        "target_deg": 8.81666930109079,
+        "neighbor_deg": 1.8794500280476545,
+        "drift_mae_mm": 4.1993509108340525
+      },
+      "score": 12.885044231221833
+    },
+    "rollout": {
+      "single": {
+        "target_mm": 3.889046140113807,
+        "neighbor_mm": 1.6998061175589545,
+        "target_deg": 5.762400863695855,
+        "neighbor_deg": 1.0796941013239227,
+        "drift_mae_mm": 2.2917348454475968
+      },
+      "recursive": {
+        "target_mm": 6.465385016386892,
+        "neighbor_mm": 3.1196088187118,
+        "target_deg": 8.332574708198266,
+        "neighbor_deg": 1.9252142190412826,
+        "drift_mae_mm": 4.1706747333152485
+      },
+      "score": 12.509729541099171
+    },
+    "control": {
+      "single": {
+        "target_mm": 3.79429741725971,
+        "neighbor_mm": 1.5957521787179767,
+        "target_deg": 5.836120211242411,
+        "neighbor_deg": 1.0703220266540776,
+        "drift_mae_mm": 2.257121919487987
+      },
+      "recursive": {
+        "target_mm": 5.983838209988925,
+        "neighbor_mm": 2.9828190480330776,
+        "target_deg": 8.84715197133824,
+        "neighbor_deg": 1.8438262646472994,
+        "drift_mae_mm": 4.1450727578849405
+      },
+      "score": 12.031585136023297
+    }
+  },
+  "paired": {
+    "native_minus_rollout": {
+      "single": {
+        "target_mm": {
+          "mean": 0.7355973516580089,
+          "ci95": [
+            -0.3485967524465437,
+            1.4197793242876025
+          ]
+        },
+        "neighbor_mm": {
+          "mean": 0.07847117881064228,
+          "ci95": [
+            -0.34111114279875115,
+            0.4868520994763556
+          ]
+        },
+        "target_deg": {
+          "mean": -0.048284863069201406,
+          "ci95": [
+            -0.9331205656881212,
+            0.7055034825081871
+          ]
+        },
+        "neighbor_deg": {
+          "mean": 0.09141160763148387,
+          "ci95": [
+            -0.16414863503717983,
+            0.4187132639573036
+          ]
+        },
+        "drift_mae_mm": {
+          "mean": 0.27974251064179745,
+          "ci95": [
+            -0.41617298402140285,
+            1.2003500171079677
+          ]
+        }
+      },
+      "recursive": {
+        "target_mm": {
+          "mean": -0.2647624082633507,
+          "ci95": [
+            -1.9139563611981354,
+            0.7533987220222363
+          ]
+        },
+        "neighbor_mm": {
+          "mean": -0.0044620307726864206,
+          "ci95": [
+            -0.39546209766869944,
+            0.4871308535739469
+          ]
+        },
+        "target_deg": {
+          "mean": 0.48409459289252776,
+          "ci95": [
+            -0.5235677143342543,
+            1.5175640892809423
+          ]
+        },
+        "neighbor_deg": {
+          "mean": -0.045764190993628245,
+          "ci95": [
+            -0.30474113568033967,
+            0.3460965713318469
+          ]
+        },
+        "drift_mae_mm": {
+          "mean": 0.028676177518803414,
+          "ci95": [
+            -1.042660615949217,
+            1.5347666561122828
+          ]
+        }
+      }
+    },
+    "control_minus_rollout": {
+      "single": {
+        "target_mm": {
+          "mean": -0.09474872285409605,
+          "ci95": [
+            -0.8333131405123266,
+            0.3821730921388592
+          ]
+        },
+        "neighbor_mm": {
+          "mean": -0.10405393884097819,
+          "ci95": [
+            -0.43206660885972886,
+            0.2146467805446767
+          ]
+        },
+        "target_deg": {
+          "mean": 0.0737193475465554,
+          "ci95": [
+            -0.23579876409508493,
+            0.37043709166377414
+          ]
+        },
+        "neighbor_deg": {
+          "mean": -0.00937207466984518,
+          "ci95": [
+            -0.17908495512384834,
+            0.20085093436975784
+          ]
+        },
+        "drift_mae_mm": {
+          "mean": -0.0346129259596096,
+          "ci95": [
+            -0.5349566713783367,
+            0.48754473776617085
+          ]
+        }
+      },
+      "recursive": {
+        "target_mm": {
+          "mean": -0.48154680639796804,
+          "ci95": [
+            -1.7865977061476275,
+            0.30256284460551874
+          ]
+        },
+        "neighbor_mm": {
+          "mean": -0.13678977067872294,
+          "ci95": [
+            -0.5224497721092557,
+            0.35641616562189693
+          ]
+        },
+        "target_deg": {
+          "mean": 0.5145772631399778,
+          "ci95": [
+            -0.4056157013639083,
+            1.4499208459527029
+          ]
+        },
+        "neighbor_deg": {
+          "mean": -0.08138795439398336,
+          "ci95": [
+            -0.3449543200476196,
+            0.1974655465306008
+          ]
+        },
+        "drift_mae_mm": {
+          "mean": -0.025601975430308455,
+          "ci95": [
+            -0.7258491022554825,
+            0.8541389200077834
+          ]
+        }
+      }
+    }
+  }
+}
