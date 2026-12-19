@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V39–V40 · Can Franka finish a push without disturbing its neighbors?
+
+[Closed-loop study](docs/HORIZON.md) · [Learning from execution](docs/HORIZON_LEARNING.md) · [Long-horizon rotation](docs/HORIZON_LONG.md) · [Scores](reference/horizon/scores/)
+
+Franka uses RGB-D after each push, searches up to four moves ahead and checks how far both neighbors move throughout each predicted stroke. The controller passed **38 of 108 new layouts**. All 362 searches finished within 200 ms on the test machine, with a 109.68 ms p95. On the 12 layouts shared with V38, V40 reduced displacement violations from five to three but also cut joint successes from six to four.
+
+[![Isaac Sim capture of Franka moving a neighbor to clear the target, with measured displacement and planner telemetry](reference/horizon/demo.png)](reference/horizon/make-room.mp4)
+
+**Watch the two scored runs** · [Making room, 4.02 mm final error](reference/horizon/make-room.mp4) · [Detour, 13.82 mm final error](reference/horizon/detour.mp4)
+
 ## V37–V38 · Making room before the next push
 
 [Franka experiment](docs/SEQUENCE.md) · [Offline reachability](docs/SEQUENCE_OFFLINE.md) · [84 s prediction tests](docs/SEQUENCE_LONG.md) · [Download interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/sequence/replay.html)

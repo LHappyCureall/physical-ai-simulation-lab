@@ -4,6 +4,18 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+## V39–V40 · 让开一条路之后，能把目标推到位吗？
+
+[闭环评测](HORIZON.md) · [成功与失败轨迹学习](HORIZON_LEARNING.md) · [长时旋转预测](HORIZON_LONG.md) · [原始结果](../reference/horizon/scores/)
+
+我们将 42 条成功轨迹和 126 条失败轨迹按布局划分，用真实执行记录和世界模型生成的动作训练价值网络。模拟 Franka 每次推动后用 RGB-D 重新定位三个物体，最多向前搜索四步，联合考虑它们的平移与转动。验收要求目标最终误差不超过 10 毫米，两个邻物在整个过程中的最大位移均不超过 20 毫米。
+
+**108 个新布局中有 38 个通过，联合成功率为 35.2%。** 362 次在线搜索全部用时低于 200 毫秒，第 95 百分位为 109.68 毫秒。计时不含相机处理和机械臂运动。12 个配对布局中，V40 比 V38 少了两次邻物越界，也少了两次联合成功。70 次失败里有 48 次仅因目标没到位。另用 12 个新布局测试预留位移余量的策略，成功数从 8 次降到 6 次，单独列入补充实验。
+
+[![Franka 通过移动邻物让出空间，右侧显示规划和实测位移](../reference/horizon/demo.png)](../reference/horizon/make-room.mp4)
+
+**两段 Isaac Sim 实验录像** · [挪开邻物后到位，误差 4.02 毫米](../reference/horizon/make-room.mp4) · [绕行后横向偏离，误差 13.82 毫米](../reference/horizon/detour.mp4)
+
 ## V37–V38 · 先挪障碍物，还是绕过去？
 
 [完整评测](SEQUENCE.md) · [高预算离线搜索](SEQUENCE_OFFLINE.md) · [长时训练与消融](SEQUENCE_LONG.md) · [下载交互回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/sequence/replay.html)
