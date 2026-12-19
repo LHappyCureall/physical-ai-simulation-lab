@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 
 from fidelity_lab.native import Verifier
-from fidelity_lab.planner import innovation, shortlist
+from fidelity_lab.planner import innovation, shortlist, refit
 from pose_lab.geometry import CELLS
 
 
@@ -77,6 +77,21 @@ class VerifierTests(unittest.TestCase):
 
 
 class PolicyTests(unittest.TestCase):
+    def test_refit_uses_nominal_endpoint_and_respects_workspace(self):
+        s, q, _ = inputs()
+        q = np.repeat(q[:1, :1], 6, axis=0)
+        q[:, 0, 0] = .31
+        q[:, 0, 1] = .111
+        raw = np.tile(s, (6, 5, 1, 1, 1))
+        raw[:, 1:, 0, 0, 0] += .2
+        bias = np.zeros((3, 2))
+        bias[0, 0] = .004
+        extra = refit(q, raw, s[0, :2]+[.01, .02], bias)
+        self.assertEqual(extra.shape, (18, 1, 5))
+        np.testing.assert_allclose(extra[:, 0, 2], .406)
+        self.assertLessEqual(np.abs(extra[..., [1, 3]]).max(), .115)
+        self.assertLessEqual(np.abs(extra[..., 1]-extra[..., 3]).max(), .030000001)
+
     def test_clipped_previous_innovation(self):
         s, _, _ = inputs()
         np.testing.assert_array_equal(innovation(s, None), 0.)
@@ -96,3 +111,8 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(ids[:2], [3, 6])
         self.assertEqual(len(set(ids)), 6)
         self.assertEqual(ids, shortlist(proposal))
+        wide = shortlist(proposal, 'wide')
+        self.assertEqual(wide[:6], ids)
+        self.assertEqual(len(set(wide)), 24)
+        proposal['coupled']['queues'] = np.repeat(q, 2, axis=1)
+        self.assertEqual(len(set(shortlist(proposal, 'wide'))), 12)

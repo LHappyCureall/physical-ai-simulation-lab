@@ -15,9 +15,13 @@ from spatial_lab.arm import episode
 from .robot import V22_WEIGHTS, V23_WEIGHTS, V29_WEIGHTS, V32_WEIGHTS, SPLITS, arm_layout, robot
 
 
-def run(args):
+def run(args, *, followup=False):
     from . import planner
-    layouts = robot(args.split)[:args.count]
+    from .robot import FOLLOWUP, REFIT, followup_robot, refit_robot
+    splits, source = (FOLLOWUP, followup_robot) if followup else (SPLITS, robot)
+    if followup == 'refit':
+        splits, source = REFIT, refit_robot
+    layouts = source(args.split)[:args.count]
     if not layouts:
         raise ValueError('Empty set of Panda layouts')
     digests = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in
@@ -51,7 +55,7 @@ def run(args):
                                       models, plan=timed_plan, studio='full'))
     report = dict(
         isaac=(Path(os.environ['ISAAC_PATH'])/'VERSION').read_text().strip(),
-        split=args.split, seed=SPLITS[args.split][0], modes=args.modes, recordings=recordings, **digests,
+        split=args.split, seed=splits[args.split][0], modes=args.modes, recordings=recordings, **digests,
         scan_sha256=scan_sha, scan_frame='Separated pieces, zero yaw, upright',
         model_load_ms=loading_ms, warmup_ms=warmup_ms, setup_ms=setup,
         timing='Planner wall time per decision in ms, including synchronization, excluding sensing and control',

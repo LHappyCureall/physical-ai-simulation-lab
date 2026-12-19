@@ -5,7 +5,7 @@ import numpy as np
 
 from coupled_lab import planner as beam
 from shooting_lab import planner as fast
-from .robot import MODES, V32_WEIGHTS
+from .robot import FINAL, MODES, MORE, V32_WEIGHTS
 
 
 def load_models(path):
@@ -30,7 +30,7 @@ def warmup(models, inferred):
     return dict(shooting_ms=(ready-start)*1000., verifier_ms=(perf_counter()-ready)*1000.)
 
 
-def shortlist(proposal):
+def shortlist(proposal, mode='full'):
     """Include both objective leaders and diversify first-stroke geometry."""
     log = proposal['coupled']
     queues = np.asarray(log['queues'])
@@ -42,7 +42,12 @@ def shortlist(proposal):
     # than a different prefix since we re-observe before the second stroke.
     u = queues*np.array([.2, 1., 1., 1., .06])
     u[:, 1:] *= .25
-    while len(ids) < 6:
+    # In the follow-up keep the verification effort at 120 material strokes
+    # per decision, with a wider selection for the last single-stroke search.
+    size = (24//queues.shape[1]) if mode == 'wide' else 6
+    if len(queues) < size:
+        raise ValueError('Insufficient GPU proposals')
+    while len(ids) < size:
         d2 = ((u[:, None]-u[ids])**2).sum(axis=(2, 3)).min(axis=1)
         score = objectives-.72*np.sqrt(d2)
         score[ids] = np.inf
@@ -62,12 +67,46 @@ def innovation(observed, previous):
     return np.where(length <= .040, delta*gain, 0.)
 
 
+def refit(queues, raw, goal, bias):
+    """Try a local inverse of the terminal push, plus two changes of approach.
+
+    The approximate identity map from paddle endpoint to object endpoint is
+    deliberately used only to generate proposals. All get new contact solves.
+    """
+    error = goal-raw[:6, 0, 0, 0, :2]-bias[0]
+    shift = np.clip(error, [-.020, -.020], [.028, .020])
+    q = np.repeat(queues, 3, axis=0)[:, 0]
+    q[:, 2:4] += np.repeat(shift, 3, axis=0)
+    q[:, 1] += np.tile([0., -.012, .012], 6)
+    q[:, 2] = np.clip(q[:, 2], q[:, 0]+.035, .643)
+    q[:, 1] = np.clip(q[:, 1], -.115, .115)
+    q[:, 3] = np.clip(q[:, 3], q[:, 1]-.030, q[:, 1]+.030).clip(-.115, .115)
+    return q[:, None]
+
+
+def _extra_fast(extra, observed, inferred, log):
+    # Record the planar counterfactual for the generated strokes, which
+    # were not among the original CUDA proposals. Charge it to the timer.
+    from shooting_lab.paddle import _stroke
+    n = len(extra)
+    points = np.zeros((n, len(beam.PROB), 3, 8))
+    points[:, :, 0, :2] = log['points']
+    with np.load(V32_WEIGHTS, allow_pickle=False) as weights:
+        result, _, _ = _stroke(np.repeat(observed[None], n, axis=0), extra[:, 0],
+                               inferred, points, dict(weights))
+    return result.tolist()
+
+
 def rerank(proposal, observed, goal, history, inferred, mode, previous, raw, solver):
-    ids = shortlist(proposal)
+    ids = shortlist(proposal, mode)
     log = proposal['coupled']
     queues = np.asarray(log['queues'])[ids]
     paths = raw.copy()
-    bias = innovation(observed, previous) if mode == 'full' else np.zeros((3, 2))
+    bias = innovation(observed, previous) if mode in MORE+FINAL else np.zeros((3, 2))
+    terminal = mode == 'refit' and queues.shape[1] == 1
+    if terminal:
+        extra = refit(queues, raw, goal, bias)
+        queues = np.concatenate((queues, extra))
     paths[..., :2] += bias
     costs = beam._costs(paths, history[0][0], goal, inferred)
     # Continuous joint success proxy near the evaluation tolerances. Retain
@@ -84,6 +123,8 @@ def rerank(proposal, observed, goal, history, inferred, mode, previous, raw, sol
                    selected_paths=paths[pick].tolist(), objective_m=objective.tolist(),
                    **{k: value.tolist() for k, value in costs.items()})
     review = dict(proposal=proposal, ids=ids, raw=raw.tolist(), solver=solver, bias_mm=(1000*bias).tolist())
+    if terminal:
+        review['extra_fast'] = _extra_fast(extra, observed, inferred, log)
     props = {k: proposal[k] for k in ('estimated_mass', 'estimated_friction', 'hypotheses')}
     return dict(commands=queues[pick].tolist(), predicted=paths[pick, 0].tolist(), coupled=coupled,
                 cost_m=float(objective[pick]), evaluated=int(np.prod(paths.shape[:3])),
@@ -91,7 +132,7 @@ def rerank(proposal, observed, goal, history, inferred, mode, previous, raw, sol
 
 
 def plan(observed, goal, remaining, models, inferred, mode, history):
-    if mode not in MODES:
+    if mode not in MODES+MORE+FINAL:
         raise ValueError(mode)
     cache = models[2]
     if not history:
@@ -101,11 +142,16 @@ def plan(observed, goal, remaining, models, inferred, mode, history):
     proposal = fast.plan(observed, goal, remaining, models, inferred, 'full', history)
     if mode == 'fast' or 'coupled' not in proposal:
         return proposal
-    ids = shortlist(proposal)
+    ids = shortlist(proposal, mode)
     queues = np.asarray(proposal['coupled']['queues'])[ids]
     z, posterior = beam.update(history, inferred, models[0][0][0])
     points = beam._points(z, posterior)
     raw, solver = cache['engine'].predict(observed, queues, inferred, points, adaptive=mode != 'fixed')
+    if mode == 'refit' and remaining == 1:
+        extra = refit(queues, raw, goal, innovation(observed, cache['previous']))
+        more, stats = cache['engine'].predict(observed, extra, inferred, points)
+        raw = np.concatenate((raw, more))
+        solver = {k: max(v, stats[k]) if k == 'peak_residual' else v+stats[k] for k, v in solver.items()}
     result = rerank(proposal, observed, goal, history, inferred, mode, cache['previous'], raw, solver)
     cache['previous'] = result
     # The GPU warm start must follow the executed branch after reranking.
