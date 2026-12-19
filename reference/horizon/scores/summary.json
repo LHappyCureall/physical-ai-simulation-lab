@@ -1,0 +1,255 @@
+{
+  "full": {
+    "trials": 108,
+    "strokes": 468,
+    "physics_ticks": 293682,
+    "outcomes": {
+      "budget": 66,
+      "planner stop": 42
+    },
+    "stop_reasons": {
+      "within goal tolerance": 27,
+      "observed neighbor beyond drift limit": 12,
+      "no admissible contact": 1,
+      "no verified trajectory within drift limit": 2
+    },
+    "valid_poses": 1728,
+    "expected_poses": 1728,
+    "search": {
+      "decisions": 362,
+      "within_200_ms": 362,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 72.31433729230149,
+      "median_ms": 70.25245000841096,
+      "p95_ms": 109.67800501093733,
+      "max_ms": 155.01310001127422,
+      "over_200_ms": 0
+    },
+    "search_stops": 2,
+    "post_probe": {
+      "decisions": 402,
+      "within_200_ms": 402,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 65.12760621885333,
+      "median_ms": 67.76715000160038,
+      "p95_ms": 108.57888500322586,
+      "max_ms": 155.01310001127422,
+      "over_200_ms": 0
+    },
+    "all_calls": {
+      "decisions": 510,
+      "within_200_ms": 510,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 58.38565568556078,
+      "median_ms": 62.10944999475032,
+      "p95_ms": 105.62734999984964,
+      "max_ms": 155.01310001127422,
+      "over_200_ms": 0
+    },
+    "solver": {
+      "ticks": 3645900,
+      "newton": 14239181,
+      "pcg": 41483857,
+      "blocks": 11829923,
+      "diagonal": 2409258,
+      "fallback": 3,
+      "unconverged": 3,
+      "peak_residual": 0.006215450462175211
+    },
+    "successes": 38,
+    "wilson_ci95": [
+      0.2682900183528797,
+      0.4455906808312854
+    ],
+    "endpoint_successes": 38,
+    "within_10_mm": 42,
+    "transverse_over_10_mm": 49,
+    "breaches": 22,
+    "endpoint_breaches": 22,
+    "missed_by_endpoints": 0,
+    "mean_final_mm": 22.59834181349076,
+    "mean_peak_mm": 17.274946227405113,
+    "mean_drift_mm": 17.27395193328924,
+    "routes": {
+      "detour": 81,
+      "direct": 246,
+      "move": 33
+    },
+    "horizons": {
+      "4": 40,
+      "3": 88,
+      "2": 130,
+      "1": 104
+    },
+    "selected_lengths": {
+      "3": 40,
+      "2": 109,
+      "1": 203,
+      "4": 8
+    },
+    "verification": {
+      "reviewed": 2129,
+      "allowed": 1773,
+      "applied": 360,
+      "applied_breaches": 22,
+      "first_peak_mae_mm": 1.9119878229381717
+    },
+    "moves": {
+      "commands": 33,
+      "trials": 33,
+      "successes": 9,
+      "contacts": 33,
+      "mean_displacement_mm": 12.919168385592373,
+      "mean_turn_deg": 7.9330341779529
+    },
+    "events": {
+      "pair_strokes": 325,
+      "target_pair_strokes": 325,
+      "simultaneous_strokes": 29,
+      "mean_turn_deg": 11.648296041566343,
+      "contact_onsets": 1694
+    },
+    "forecast": {
+      "n": 360,
+      "target_error_mm": 3.6156583997682725,
+      "neighbor_error_mm": 1.4952721929265358,
+      "target_xyz_mm": 3.6167602848199287,
+      "neighbor_xyz_mm": 1.4983211483651346,
+      "target_error_deg": 4.779196962959832,
+      "neighbor_error_deg": 1.6417376295955812
+    },
+    "on_contact": {
+      "n": 305,
+      "target_error_mm": 3.833194835020199,
+      "neighbor_error_mm": 1.6741614662229864,
+      "target_xyz_mm": 3.834185673837665,
+      "neighbor_xyz_mm": 1.6768174605649382,
+      "target_error_deg": 4.9132286145766075,
+      "neighbor_error_deg": 1.767122928605064
+    },
+    "consecutive": {
+      "n": 198,
+      "target_error_mm": 3.319738622775524,
+      "neighbor_error_mm": 1.2892292284855011,
+      "target_xyz_mm": 3.3209417612191694,
+      "neighbor_xyz_mm": 1.2925436840864737,
+      "target_error_deg": 3.491139241648411,
+      "neighbor_error_deg": 1.2298500205342693
+    },
+    "risk": {
+      "n": 360,
+      "breaches": 22,
+      "mean_probability": 0.11981252508978313,
+      "brier": 0.07109864736032652,
+      "ece": 0.058701413978672,
+      "bins": [
+        {
+          "bin": 0,
+          "n": 192,
+          "mean": 0.05127949893825701,
+          "rate": 0.036458333333333336
+        },
+        {
+          "bin": 1,
+          "n": 129,
+          "mean": 0.1438383494363007,
+          "rate": 0.07751937984496124
+        },
+        {
+          "bin": 2,
+          "n": 19,
+          "mean": 0.2295597804364139,
+          "rate": 0.15789473684210525
+        },
+        {
+          "bin": 3,
+          "n": 4,
+          "mean": 0.3324761062500386,
+          "rate": 0.25
+        },
+        {
+          "bin": 4,
+          "n": 4,
+          "mean": 0.4472391119988162,
+          "rate": 0.25
+        },
+        {
+          "bin": 5,
+          "n": 6,
+          "mean": 0.5497910716085072,
+          "rate": 0.0
+        },
+        {
+          "bin": 6,
+          "n": 4,
+          "mean": 0.634907637563483,
+          "rate": 0.0
+        },
+        {
+          "bin": 7,
+          "n": 2,
+          "mean": 0.7064122388507643,
+          "rate": 0.0
+        }
+      ]
+    }
+  },
+  "all_runs": {
+    "trials": 144,
+    "strokes": 618,
+    "physics_ticks": 387860,
+    "outcomes": {
+      "budget": 89,
+      "planner stop": 55
+    },
+    "stop_reasons": {
+      "no verified trajectory within drift limit": 6,
+      "observed neighbor beyond drift limit": 15,
+      "within goal tolerance": 33,
+      "no admissible contact": 1
+    },
+    "valid_poses": 2286,
+    "expected_poses": 2286,
+    "search": {
+      "decisions": 480,
+      "within_200_ms": 480,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 73.65146937481768,
+      "median_ms": 71.66119999601506,
+      "p95_ms": 110.19912498595659,
+      "max_ms": 155.01310001127422,
+      "over_200_ms": 0
+    },
+    "search_stops": 6,
+    "post_probe": {
+      "decisions": 529,
+      "within_200_ms": 529,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 66.83623780705922,
+      "median_ms": 68.9901999430731,
+      "p95_ms": 109.3266400042921,
+      "max_ms": 155.01310001127422,
+      "over_200_ms": 0
+    },
+    "all_calls": {
+      "decisions": 673,
+      "within_200_ms": 673,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 59.62021010346644,
+      "median_ms": 62.8228000132367,
+      "p95_ms": 106.36363999219611,
+      "max_ms": 155.01310001127422,
+      "over_200_ms": 0
+    },
+    "solver": {
+      "ticks": 5059560,
+      "newton": 19850391,
+      "pcg": 58049244,
+      "blocks": 16506553,
+      "diagonal": 3343838,
+      "fallback": 3,
+      "unconverged": 4,
+      "peak_residual": 0.010874956620533963
+    }
+  }
+}
