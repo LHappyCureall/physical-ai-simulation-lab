@@ -4,6 +4,38 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+## V27–V28 · 用隐式多点接触模型为 Franka 在线规划
+
+[完整报告与复现](COUPLED.md) · [分块预条件求解器](../coupled_lab/solver.py) · [联合规划](../coupled_lab/planner.py) · [八份评分](../reference/coupled/scores/) · [Franka 视频](../reference/coupled/franka.mp4) · [下载 RGB-D 交互回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/coupled/replay.html)
+
+**V28 将隐式接触计算直接用于下一次推送的动作选择。** 在本机 Isaac Sim 中，Franka 先试推，再根据 RGB-D 位姿和手端冲量更新目标物的质量与摩擦估计。两个新控制器都用 V27 模拟候选动作。目标物、两个邻物、桌面和移动推杆的接触冲量在同一个系统里求解。每次执行第一条动作后重新观测和规划。
+
+[![Franka 推送、预测轮廓和 48 次闭环执行对比](../reference/coupled/franka.png)](COUPLED.md#franka-closed-loop)
+
+联合规划为每个邻物选择向外移动 0、10 或 18 mm 的期望位置，综合目标误差、邻物偏差、几何间隙和最差 20% 情况下的位移风险。20 mm 预算允许付出代价后超出，24 次试推后决策中有 16 次使用了松弛量。
+
+| 12 个相同布局上的控制策略 | 目标误差 | 邻物峰值位移均值 | 提前停止 | 越过 20 mm | 两项目标同时达成 |
+|---|---:|---:|---:|---:|---:|
+| V26 风险规划 | 12.01 mm | 38.94 mm | 0 | 9 | 2 |
+| V26 几何保护 | 78.84 mm | 1.30 mm | 11 | 0 | 0 |
+| V28 仅优化目标落点 | 6.04 mm | 45.47 mm | 0 | 11 | 1 |
+| V28 联合规划 | 18.08 mm | 31.98 mm | 0 | 9 | 2 |
+
+两项目标要求落点误差不超过 10 mm，且每次推送结束时邻物位移均不超过 20 mm。另以 240 Hz 统计整条轨迹的峰值。联合规划完成了所有推送，试推后规划耗时中位数为 6.84 秒。相比 V26 风险规划，联合成功数持平，邻物平均峰值位移更小，目标误差更大。
+
+### V27 分块 Newton–Krylov 与长时递推
+
+每个刚体用一个 6×6 对角块保留平移和旋转的耦合，批量 Cholesky 分解后用于预条件共轭梯度法。每次物理积分步长为 1/60 秒，按每个世界的非线性残差决定 Newton 和 CG 的有效迭代次数。反向使用隐式伴随法，接触切换和未收敛的步仍存在梯度近似。
+
+两组训练使用同一随机种子、192 条四物体 72 秒轨迹，每组完成 2,880 次更新。实验组把姿态损失系数从 1 提高到 2，角速度损失系数从 0.004 提高到 0.012。两组验证集都选中第 288 步。状态连续传递 72 秒，梯度每 0.1 秒截断。
+
+[![数值残差、200 毫秒碰撞预测、84 秒开环和 RGB-D 反馈](../reference/coupled/summary.png)](COUPLED.md#ablations)
+
+* 96 个相同碰撞初态中，相对残差超过 1% 的次数依次为标量预条件 45 次、固定分块 30 次、自适应分块 7 次。200 毫秒窗口末端角误差从 V25 的 18.83° 降至 V27 的 18.34°。
+* 首批 16 个八物体场景中，84 秒平均角误差从 V25 的 95.51° 升至 V27 的 105.09°。三种预测取平均能改善位置，但深度超过 5 mm 的重叠比例升至 3.69%。
+* 补充 16 个全新八物体场景后，V25 与 V27 的平均角误差分别为 100.20° 和 97.07°。等权融合两者再修正位置重叠后为 96.80°。两个批次中的相对表现反转，长时旋转误差尚未稳定改善。
+* 在八个五物体视觉场景中，V28 以 5 Hz 接受 907/952 次更新，平均误差为 2.17 mm、2.46°。第二次碰撞后的一秒内角误差为 2.18°，高于 V27 直接更新的 1.98° 和 V25 的 1.67°。
+
 ## V25–V26 · 隐式接触、长时预测不确定性与风险约束控制
 
 [完整实验与复现命令](IMPLICIT.md) · [隐式求解器](../implicit_lab/solver.py) · [接触动力学](../implicit_lab/engine.py) · [风险约束 MPC](../implicit_lab/planner.py) · [八份评分](../reference/implicit/scores/) · [下载离线交互回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/implicit/replay.html)
@@ -533,9 +565,10 @@ $env:PROBE_PYTHON = (Get-Command python).Source
 .\run.ps1 -Mode Verify
 ```
 
-V23 至 V26 的 CPU 复算需要 PyTorch。可按阶段单独验证，也可复算早期世界模型。
+V23 至 V28 的 CPU 复算需要 PyTorch。可按阶段单独验证，也可复算早期世界模型。
 
 ```powershell
+python -m coupled_lab.audit reference/coupled
 python -m implicit_lab.audit reference/implicit
 python -m recursive_lab.audit reference/recursive
 python -m world_lab.evaluate reference/world/data reference/world reference/world --check

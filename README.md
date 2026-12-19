@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V27–V28 · Franka plans with an implicit contact solver
+
+[Report and reproduction](docs/COUPLED.md) · [Block Newton–PCG](coupled_lab/solver.py) · [Joint MPC](coupled_lab/planner.py) · [Franka video](reference/coupled/franka.mp4) · [Download RGB-D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/coupled/replay.html) · [Eight evaluations](reference/coupled/scores/)
+
+After a shared probe, Franka simulates candidate pushes with a learned 6-DOF contact model and plans how far to move neighboring pieces. In 12 matched layouts the joint controller eliminated 11 early stops compared with the conservative V26 screen. It met both the 10 mm placement and 20 mm neighbor-motion limits in **2/12**, tying V26 Risk. Median planning time was 6.84 s.
+
+[![Predicted poses, executed Franka pushes and measured drift in 48 trials](reference/coupled/franka.png)](docs/COUPLED.md#franka-closed-loop)
+
+At 96 matched impacts, adaptive block Newton–PCG reduced the number of relative residuals above 1% from **45 to 7** compared with scalar preconditioning. Mean angular error at 200 ms improved, but the V27 model regressed over 84 seconds. [See both independent 84 s cohorts, the loss ablation and the RGB-D comparison](docs/COUPLED.md#ablations).
+
 ## V25–V26 · Implicit contact forecasts and risk-constrained Franka control
 
 [Study and reproduction](docs/IMPLICIT.md) · [Implicit Newton–PCG](implicit_lab/solver.py) · [Risk-constrained MPC](implicit_lab/planner.py) · [Scores](reference/implicit/scores/) · [Franka video](reference/implicit/franka.mp4) · [Guarded trial](reference/implicit/guard.mp4) · [Download interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/implicit/replay.html)
@@ -248,8 +258,9 @@ python -m constrained_lab.audit reference/constrained
 python -m spatial_lab.audit reference/spatial
 python -m recursive_lab.audit reference/recursive
 python -m implicit_lab.audit reference/implicit
+python -m coupled_lab.audit reference/coupled
 ```
 
-On Windows, `.\run.ps1 -Mode Verify` groups these checks. The full audit uses PyTorch on CPU for V23–V26. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.
+On Windows, `.\run.ps1 -Mode Verify` groups these checks. The full audit uses PyTorch on CPU for V23–V28. Fresh simulations use the separate Isaac Sim Python launcher. See the linked protocols for commands. Robot meshes and generated robot USDs stay local.
 
 This independent project was inspired by the physical response tasks in [Prana Labs’ 3DSceneBench](https://pranalabs.github.io/3DSceneBench/). All experiments use custom scenes and metrics. The numbers here are specific to this repository.
