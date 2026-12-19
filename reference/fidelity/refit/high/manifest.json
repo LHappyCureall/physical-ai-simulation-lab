@@ -1,0 +1,105 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "split": "high",
+  "seed": 34083,
+  "modes": [
+    "full",
+    "refit"
+  ],
+  "recordings": [
+    "full-000",
+    "refit-000",
+    "full-001",
+    "refit-001",
+    "full-002",
+    "refit-002",
+    "full-003",
+    "refit-003",
+    "full-004",
+    "refit-004",
+    "full-005",
+    "refit-005"
+  ],
+  "model_sha256": "7f796f8b0598d8a7c2501c05a753e9a48c2c9293ce094f68a8023f73e05d3c53",
+  "v22_sha256": "ea49b1cc34a142a1ea85915f0a719c40fd7a7405b802c2e97b6b140d3ce5578a",
+  "v23_sha256": "580c738eb57a7210b8830405a302ba00b83dd4fcdbfb032df1dff2b5ab2660ea",
+  "v29_sha256": "67ded591ffc1dde9c24ea4a52d5e04877925c64ee247bcf9025f6946ee0e6654",
+  "v32_sha256": "baefbe7e24c5fb91fe874cd2ad458b51407e191a410e36dab2cb7458bbadbc1e",
+  "scan_sha256": "20b038a294658e99b686ef5a1b242f6044f1eb8cce0520af0058389bdfc2f78a",
+  "scan_frame": "Separated pieces, zero yaw, upright",
+  "model_load_ms": 9.50429996009916,
+  "warmup_ms": 720.2238999889232,
+  "setup_ms": {
+    "shooting_ms": 669.2287999903783,
+    "verifier_ms": 31.722199986688793
+  },
+  "timing": "Planner wall time per decision in ms, including synchronization, excluding sensing and control",
+  "base_mass_kg": [
+    0.16920000314712524,
+    0.22099998593330383,
+    0.25600001215934753
+  ],
+  "base_inertia_kg_m2": [
+    [
+      0.00015002053987700492,
+      -3.0345501727424562e-05,
+      0.0,
+      -3.0345501727424562e-05,
+      7.999246736289933e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.00020113620848860592
+    ],
+    [
+      0.0001898510381579399,
+      -7.317356357816607e-05,
+      0.0,
+      -7.317356357816607e-05,
+      0.00010448189277667552,
+      0.0,
+      0.0,
+      0.0,
+      0.0002566155744716525
+    ],
+    [
+      0.00010548907448537648,
+      -3.461119922576472e-05,
+      0.0,
+      -3.4611206501722336e-05,
+      0.00013317805132828653,
+      0.0,
+      0.0,
+      0.0,
+      0.0001949764264281839
+    ]
+  ],
+  "feedback": "After each stroke, RGB-D poses and a scalar hand impulse summed over the stroke",
+  "hz": 240,
+  "renders": 6,
+  "studio_fps": null,
+  "phases": [
+    "approach",
+    "descend",
+    "push",
+    "lift",
+    "park",
+    "settle"
+  ],
+  "joints": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "stroke_budget": 3,
+  "state": "World XYZ, XYZW quaternion, linear XYZ m/s and angular XYZ rad/s",
+  "actions": "Pusher XY start, XY end (world metres), duration (seconds)",
+  "depth": "Camera-axis distance in metres, T maps camera to world",
+  "impulses": "Magnitudes of pair and hand normal impulses (N s), t advances state t to t+1"
+}
