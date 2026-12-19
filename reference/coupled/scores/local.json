@@ -1,0 +1,636 @@
+{
+  "split": "i27five",
+  "source_sha256": "167a935fb1916e8b9f3ad487c372597bd74d41ebd40201f22506d0eae73aaba4",
+  "model_sha256": "3075993b0f532f290abd583f9811e9179205e1361a48d044cb2159b391568610",
+  "control_sha256": "8fe580d6c3a0dbbdc06ff78132d1a896b411732e2dd05fee0375874b750feed5",
+  "v25_sha256": "7f14d8a854b45100b7e0ea7671ad4569dc5c866d666a34ac45e7bc69cc2dcc0b",
+  "encoder_sha256": "ea49b1cc34a142a1ea85915f0a719c40fd7a7405b802c2e97b6b140d3ce5578a",
+  "worlds": 48,
+  "windows": 96,
+  "first": 48,
+  "second": 48,
+  "selection": "First two scene pair impulses >0.001 N s separated by 12 quiet ticks.",
+  "initialization": "Measured pose and twist at t-2 only. V21 probe estimates for properties.",
+  "timing": "Steps 1, 2 and 12 end at t, t+2 and t+22 in 120 Hz source ticks.",
+  "matched": "Independent one-step starts at recorded t-2 and t, ending at t and t+2.",
+  "residual": "Stationarity in sqrt(J). Final/max(initial,1e-6) > 0.01 is unconverged, > 0.001 is loose.",
+  "counts": "Logical Newton and total CG iterations across accepted physical substeps.",
+  "load_threshold_Ns": 1e-07,
+  "methods": {
+    "v25": {
+      "step_1": {
+        "xyz_mm": 1.1332670625532841,
+        "angle_deg": 1.8391436243369033
+      },
+      "step_2": {
+        "xyz_mm": 2.655939467760574,
+        "angle_deg": 4.7654706000228675
+      },
+      "step_12": {
+        "xyz_mm": 10.986997650349833,
+        "angle_deg": 18.83181028552201
+      },
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 1.9507759436816055,
+            "angle_deg": 3.4080881533091136
+          },
+          "step_2": {
+            "xyz_mm": 4.478408827033913,
+            "angle_deg": 8.520378377101558
+          },
+          "step_12": {
+            "xyz_mm": 18.11351242562714,
+            "angle_deg": 31.500183954326538
+          }
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 0.3157581814249628,
+            "angle_deg": 0.27019909536469316
+          },
+          "step_2": {
+            "xyz_mm": 0.8334701084872346,
+            "angle_deg": 1.0105628229441783
+          },
+          "step_12": {
+            "xyz_mm": 3.8604828750725293,
+            "angle_deg": 6.1634366167174806
+          }
+        }
+      },
+      "solver": {
+        "steps": 1152,
+        "refined": 0,
+        "solves": 1152,
+        "unconverged": 324,
+        "pair_points": 3772,
+        "multi_pairs": 964,
+        "residual_mean": 0.049887088582895485,
+        "initial_mean": 4.107314557492056,
+        "loose": 743,
+        "outer": 3456,
+        "inner": 17280
+      }
+    },
+    "scalar": {
+      "step_1": {
+        "xyz_mm": 1.2288066810081277,
+        "angle_deg": 2.051930076797079
+      },
+      "step_2": {
+        "xyz_mm": 2.5951770034792303,
+        "angle_deg": 4.777626422296928
+      },
+      "step_12": {
+        "xyz_mm": 10.898294657946755,
+        "angle_deg": 18.895330420616936
+      },
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 2.118261058389092,
+            "angle_deg": 3.771833171132414
+          },
+          "step_2": {
+            "xyz_mm": 4.379555306728073,
+            "angle_deg": 8.552624345989852
+          },
+          "step_12": {
+            "xyz_mm": 18.044574414324053,
+            "angle_deg": 31.2226204132655
+          }
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 0.3393523036271637,
+            "angle_deg": 0.3320269824617437
+          },
+          "step_2": {
+            "xyz_mm": 0.8107987002303884,
+            "angle_deg": 1.0026284986040028
+          },
+          "step_12": {
+            "xyz_mm": 3.7520149015694537,
+            "angle_deg": 6.568040427968373
+          }
+        }
+      },
+      "solver": {
+        "steps": 1152,
+        "refined": 0,
+        "solves": 1152,
+        "unconverged": 408,
+        "pair_points": 3962,
+        "multi_pairs": 1040,
+        "residual_mean": 0.05256709958056219,
+        "initial_mean": 4.304756533788147,
+        "loose": 841,
+        "outer": 3456,
+        "inner": 17280
+      }
+    },
+    "block": {
+      "step_1": {
+        "xyz_mm": 1.2160337115058153,
+        "angle_deg": 2.053563204126253
+      },
+      "step_2": {
+        "xyz_mm": 2.6032187492898675,
+        "angle_deg": 4.705262603856444
+      },
+      "step_12": {
+        "xyz_mm": 10.918096439832556,
+        "angle_deg": 18.62696574604537
+      },
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 2.0888527905513317,
+            "angle_deg": 3.7635510398450718
+          },
+          "step_2": {
+            "xyz_mm": 4.403152825728233,
+            "angle_deg": 8.386710590907064
+          },
+          "step_12": {
+            "xyz_mm": 18.109332716452695,
+            "angle_deg": 30.961304144889375
+          }
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 0.34321463246029865,
+            "angle_deg": 0.34357536840743325
+          },
+          "step_2": {
+            "xyz_mm": 0.8032846728515032,
+            "angle_deg": 1.0238146168058235
+          },
+          "step_12": {
+            "xyz_mm": 3.726860163212416,
+            "angle_deg": 6.292627347201373
+          }
+        }
+      },
+      "solver": {
+        "steps": 1152,
+        "refined": 0,
+        "solves": 1152,
+        "unconverged": 200,
+        "pair_points": 3769,
+        "multi_pairs": 985,
+        "residual_mean": 0.0315461091292574,
+        "initial_mean": 4.330260854637135,
+        "loose": 540,
+        "outer": 3456,
+        "inner": 17280
+      }
+    },
+    "adaptive": {
+      "step_1": {
+        "xyz_mm": 1.1758307708975273,
+        "angle_deg": 1.9818248382320507
+      },
+      "step_2": {
+        "xyz_mm": 2.5346594075671325,
+        "angle_deg": 4.670224345755716
+      },
+      "step_12": {
+        "xyz_mm": 10.795424022091602,
+        "angle_deg": 18.34224500848705
+      },
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 2.0061232621473826,
+            "angle_deg": 3.6169368602670873
+          },
+          "step_2": {
+            "xyz_mm": 4.2686655388768635,
+            "angle_deg": 8.30005590203117
+          },
+          "step_12": {
+            "xyz_mm": 17.793976066580775,
+            "angle_deg": 30.414229717024902
+          }
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 0.3455382796476724,
+            "angle_deg": 0.3467128161970146
+          },
+          "step_2": {
+            "xyz_mm": 0.8006532762574022,
+            "angle_deg": 1.0403927894802598
+          },
+          "step_12": {
+            "xyz_mm": 3.796871977602433,
+            "angle_deg": 6.270260299949201
+          }
+        }
+      },
+      "solver": {
+        "steps": 1152,
+        "refined": 0,
+        "solves": 1152,
+        "unconverged": 45,
+        "pair_points": 3808,
+        "multi_pairs": 1028,
+        "residual_mean": 0.01013078067555881,
+        "initial_mean": 4.359798862034294,
+        "loose": 122,
+        "outer": 4210,
+        "inner": 15544
+      }
+    },
+    "tight": {
+      "step_1": {
+        "xyz_mm": 1.165741652304015,
+        "angle_deg": 1.9526701014436205
+      },
+      "step_2": {
+        "xyz_mm": 2.5178807608818143,
+        "angle_deg": 4.611742485643988
+      },
+      "step_12": {
+        "xyz_mm": 10.763186277874592,
+        "angle_deg": 18.51819867151586
+      },
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 1.9870658492930582,
+            "angle_deg": 3.5601071132417843
+          },
+          "step_2": {
+            "xyz_mm": 4.23758482121482,
+            "angle_deg": 8.19465556648967
+          },
+          "step_12": {
+            "xyz_mm": 17.75559624893556,
+            "angle_deg": 30.698344655660488
+          }
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 0.344417455314972,
+            "angle_deg": 0.3452330896454567
+          },
+          "step_2": {
+            "xyz_mm": 0.7981767005488093,
+            "angle_deg": 1.0288294047983049
+          },
+          "step_12": {
+            "xyz_mm": 3.770776306813627,
+            "angle_deg": 6.338052687371241
+          }
+        }
+      },
+      "solver": {
+        "steps": 1152,
+        "refined": 0,
+        "solves": 1152,
+        "unconverged": 15,
+        "pair_points": 3779,
+        "multi_pairs": 1014,
+        "residual_mean": 0.0016611787345786394,
+        "initial_mean": 4.360347699977561,
+        "loose": 18,
+        "outer": 8064,
+        "inner": 80640
+      }
+    },
+    "analytic": {
+      "step_1": {
+        "xyz_mm": 1.4104121267901348,
+        "angle_deg": 2.4407867444034066
+      },
+      "step_2": {
+        "xyz_mm": 2.6020957345556552,
+        "angle_deg": 4.9564098757977755
+      },
+      "step_12": {
+        "xyz_mm": 10.823083676930802,
+        "angle_deg": 18.432118174375585
+      },
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 2.4321156371367723,
+            "angle_deg": 4.470598057625705
+          },
+          "step_2": {
+            "xyz_mm": 4.364294927588227,
+            "angle_deg": 8.85895709226009
+          },
+          "step_12": {
+            "xyz_mm": 17.67848175375976,
+            "angle_deg": 30.01077389476199
+          }
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 0.38870861644349797,
+            "angle_deg": 0.4109754311811089
+          },
+          "step_2": {
+            "xyz_mm": 0.8398965415230841,
+            "angle_deg": 1.0538626593354603
+          },
+          "step_12": {
+            "xyz_mm": 3.967685600101844,
+            "angle_deg": 6.853462453989177
+          }
+        }
+      },
+      "solver": {
+        "steps": 1152,
+        "refined": 0,
+        "solves": 1152,
+        "unconverged": 12,
+        "pair_points": 4218,
+        "multi_pairs": 1133,
+        "residual_mean": 0.001730526691607522,
+        "initial_mean": 2.770091483680357,
+        "loose": 48,
+        "outer": 3961,
+        "inner": 14075
+      }
+    },
+    "control": {
+      "step_1": {
+        "xyz_mm": 1.169903928810714,
+        "angle_deg": 1.9683017940351626
+      },
+      "step_2": {
+        "xyz_mm": 2.515867644301662,
+        "angle_deg": 4.689338786198105
+      },
+      "step_12": {
+        "xyz_mm": 10.673459086665746,
+        "angle_deg": 18.45545206607579
+      },
+      "impacts": {
+        "1": {
+          "step_1": {
+            "xyz_mm": 1.9961335873625918,
+            "angle_deg": 3.595947677822319
+          },
+          "step_2": {
+            "xyz_mm": 4.213358077126247,
+            "angle_deg": 8.332859628432336
+          },
+          "step_12": {
+            "xyz_mm": 17.66654265726679,
+            "angle_deg": 30.44107019758434
+          }
+        },
+        "2": {
+          "step_1": {
+            "xyz_mm": 0.3436742702588364,
+            "angle_deg": 0.3406559102480062
+          },
+          "step_2": {
+            "xyz_mm": 0.8183772114770757,
+            "angle_deg": 1.0458179439638728
+          },
+          "step_12": {
+            "xyz_mm": 3.6803755160646987,
+            "angle_deg": 6.469833934567231
+          }
+        }
+      },
+      "solver": {
+        "steps": 1152,
+        "refined": 0,
+        "solves": 1152,
+        "unconverged": 58,
+        "pair_points": 3869,
+        "multi_pairs": 1048,
+        "residual_mean": 0.009772191097700854,
+        "initial_mean": 4.2917966738361635,
+        "loose": 146,
+        "outer": 4278,
+        "inner": 15861
+      }
+    }
+  },
+  "first_step_solver": {
+    "v25": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 23,
+      "pair_points": 100,
+      "multi_pairs": 15,
+      "residual_mean": 0.13301106675263888,
+      "initial_mean": 7.09597933208374,
+      "loose": 49,
+      "outer": 288,
+      "inner": 1440
+    },
+    "scalar": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 23,
+      "pair_points": 109,
+      "multi_pairs": 18,
+      "residual_mean": 0.11721287681974796,
+      "initial_mean": 7.178534776893205,
+      "loose": 59,
+      "outer": 288,
+      "inner": 1440
+    },
+    "block": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 13,
+      "pair_points": 106,
+      "multi_pairs": 19,
+      "residual_mean": 0.09546839864133101,
+      "initial_mean": 7.178534776893205,
+      "loose": 32,
+      "outer": 288,
+      "inner": 1440
+    },
+    "adaptive": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 5,
+      "pair_points": 108,
+      "multi_pairs": 18,
+      "residual_mean": 0.036043996729611616,
+      "initial_mean": 7.178534776893205,
+      "loose": 12,
+      "outer": 317,
+      "inner": 763
+    },
+    "tight": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 2,
+      "pair_points": 106,
+      "multi_pairs": 17,
+      "residual_mean": 0.0072526841459782205,
+      "initial_mean": 7.178534776893205,
+      "loose": 2,
+      "outer": 672,
+      "inner": 6720
+    },
+    "analytic": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 1,
+      "pair_points": 123,
+      "multi_pairs": 28,
+      "residual_mean": 0.0032852572078792275,
+      "initial_mean": 5.022399116924668,
+      "loose": 4,
+      "outer": 301,
+      "inner": 787
+    },
+    "control": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 6,
+      "pair_points": 105,
+      "multi_pairs": 18,
+      "residual_mean": 0.023567118596264078,
+      "initial_mean": 7.169356118782178,
+      "loose": 8,
+      "outer": 317,
+      "inner": 762
+    }
+  },
+  "impact_step_solver": {
+    "v25": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 41,
+      "pair_points": 264,
+      "multi_pairs": 70,
+      "residual_mean": 0.14215327911158615,
+      "initial_mean": 8.621804582296589,
+      "loose": 76,
+      "outer": 288,
+      "inner": 1440
+    },
+    "scalar": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 45,
+      "pair_points": 284,
+      "multi_pairs": 80,
+      "residual_mean": 0.1465227314783909,
+      "initial_mean": 8.808726904138608,
+      "loose": 77,
+      "outer": 288,
+      "inner": 1440
+    },
+    "block": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 30,
+      "pair_points": 282,
+      "multi_pairs": 80,
+      "residual_mean": 0.10145027930414047,
+      "initial_mean": 8.808726904138608,
+      "loose": 65,
+      "outer": 288,
+      "inner": 1440
+    },
+    "adaptive": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 7,
+      "pair_points": 283,
+      "multi_pairs": 82,
+      "residual_mean": 0.024007649077308305,
+      "initial_mean": 8.808726904138608,
+      "loose": 13,
+      "outer": 398,
+      "inner": 1592
+    },
+    "tight": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 0,
+      "pair_points": 278,
+      "multi_pairs": 80,
+      "residual_mean": 0.0008034212968530892,
+      "initial_mean": 8.808726904138608,
+      "loose": 1,
+      "outer": 672,
+      "inner": 6720
+    },
+    "analytic": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 1,
+      "pair_points": 309,
+      "multi_pairs": 92,
+      "residual_mean": 0.0028281218932933194,
+      "initial_mean": 5.941353069854077,
+      "loose": 3,
+      "outer": 373,
+      "inner": 1434
+    },
+    "control": {
+      "steps": 96,
+      "refined": 0,
+      "solves": 96,
+      "unconverged": 5,
+      "pair_points": 278,
+      "multi_pairs": 79,
+      "residual_mean": 0.01679873017348017,
+      "initial_mean": 8.819067786809956,
+      "loose": 13,
+      "outer": 400,
+      "inner": 1608
+    }
+  },
+  "impact_step_error": {
+    "v25": {
+      "xyz_mm": 1.8365725860911968,
+      "angle_deg": 3.0193118847483853
+    },
+    "scalar": {
+      "xyz_mm": 1.855935433756351,
+      "angle_deg": 3.2186393003581655
+    },
+    "block": {
+      "xyz_mm": 1.8652053662348602,
+      "angle_deg": 3.1377613852602044
+    },
+    "adaptive": {
+      "xyz_mm": 1.802179200479616,
+      "angle_deg": 3.030393261949316
+    },
+    "tight": {
+      "xyz_mm": 1.7964309606489373,
+      "angle_deg": 3.0145421102872043
+    },
+    "analytic": {
+      "xyz_mm": 1.9127296268862835,
+      "angle_deg": 3.3071988335682367
+    },
+    "control": {
+      "xyz_mm": 1.8033859158016388,
+      "angle_deg": 3.0318301570339363
+    }
+  }
+}
