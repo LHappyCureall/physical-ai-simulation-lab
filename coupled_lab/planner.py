@@ -122,7 +122,9 @@ def _parents(state, goal, first, origin, layout):
     return list(dict.fromkeys(ranked))[:4]
 
 
-def _search(state, goal, remaining, origin, layout, points, weights, *, predictor=_predict):
+def _search(state, goal, remaining, origin, layout, points, weights, *, predictor=None):
+    if predictor is None:
+        predictor = _predict
     commands = _commands(state, goal, remaining)
     if not len(commands):
         return None

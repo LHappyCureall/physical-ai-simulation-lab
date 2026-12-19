@@ -58,6 +58,7 @@ try {
         Invoke-ProbeAnalysis -m recursive_lab.audit reference/recursive
         Invoke-ProbeAnalysis -m implicit_lab.audit reference/implicit
         Invoke-ProbeAnalysis -m coupled_lab.audit reference/coupled
+        Invoke-ProbeAnalysis -m adjoint_lab.audit reference/adjoint
         return
     }
 
