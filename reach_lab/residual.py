@@ -79,14 +79,15 @@ def apply(raw, delta):
     return result
 
 
-def correct(weights, observed, origin, goal, queues, raw):
+def correct(weights, observed, origin, goal, queues, raw, *, extended=False):
     """Correct K queues under M hypotheses, without observing the next stroke.
 
     Origin and goal are accepted for the controller API. Conditioning on the
     goal could leak policy-specific correlations and is deliberately omitted.
     """
     s, u, r = (np.asarray(x, dtype=float) for x in (observed, queues, raw))
-    if (s.shape != (3, 7) or u.ndim != 3 or u.shape[-1] != 5 or u.shape[1] not in (1, 2)
+    if (s.shape != (3, 7) or u.ndim != 3 or u.shape[-1] != 5
+            or u.shape[1] not in ((1, 2, 3, 4) if extended else (1, 2))
             or r.ndim != 5 or not r.shape[0] or not r.shape[1]
             or r.shape[0] != len(u) or r.shape[2:] != (u.shape[1], 3, 7)
             or not all(np.isfinite(x).all() for x in (s, u, r)) or (u[..., 4] <= 0.).any()):

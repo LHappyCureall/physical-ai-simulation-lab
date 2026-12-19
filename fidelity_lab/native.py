@@ -43,6 +43,9 @@ def _load():
     fn = dll.verify
     fn.restype = None
     fn.argtypes = [ct.c_int]*3+[ct.c_void_p]*8
+    fn.peak = dll.verify_peak
+    fn.peak.restype = None
+    fn.peak.argtypes = fn.argtypes+[ct.c_void_p]*2
     return fn
 
 
@@ -68,12 +71,13 @@ class Verifier:
     def close(self):
         self.pool.shutdown()
 
-    def predict(self, s, queues, layout, points, adaptive=True):
+    def predict(self, s, queues, layout, points, adaptive=True, *, reset_xy=None):
         s, queues, points = (np.asarray(x, dtype=np.float64) for x in (s, queues, points))
         if (s.shape != (3, 7) or len(layout) != 3 or queues.ndim != 3 or queues.shape[2] != 5
-                or queues.shape[1] not in (1, 2) or not len(queues) or (queues[..., 4] <= 0).any()
+                or queues.shape[1] not in ((1, 2) if reset_xy is None else (1, 2, 3, 4))
+                or not len(queues) or (queues[..., 4] <= 0).any()
                 or points.ndim != 3 or points.shape[1:] != (3, 8) or not len(points)):
-            raise ValueError('Expected three poses, one or two strokes and at least one material point')
+            raise ValueError('Invalid poses, stroke horizon or material points')
         cells = np.zeros((3, 7, 2))
         sizes = np.array(list(map(len, layout)), np.int32)
         for i, part in enumerate(layout):
@@ -89,12 +93,34 @@ class Verifier:
         n, h = queues.shape[:2]
         out = np.empty((n, len(points), h, 3, 12))
         stats = np.zeros((n, len(STATS)))
+        if reset_xy is not None:
+            reset_xy = np.ascontiguousarray(reset_xy, dtype=np.float64)
+            if reset_xy.shape != (3, 2) or not np.isfinite(reset_xy).all():
+                raise ValueError('Expected three reset centers')
+            peaks = np.empty((n, len(points), h))
 
         def task(i):
             arrays = (state, props, cells, sizes, curves[i], self.weights, out[i], stats[i])
-            self.worker(len(points), h, int(adaptive), *(a.ctypes.data for a in arrays))
+            fn = self.worker
+            if reset_xy is not None:
+                fn = fn.peak
+                arrays += (reset_xy, peaks[i])
+            fn(len(points), h, int(adaptive), *(a.ctypes.data for a in arrays))
 
-        list(self.pool.map(task, range(n)))
+        if reset_xy is not None and n < 6 and len(points) > 1:
+            # A deep beam can have just one finalist. Split the material
+            # lanes across the same worker pool, with private counters.
+            stats = np.zeros((n*len(points), len(STATS)))
+
+            def scenario(k):
+                i, j = divmod(k, len(points))
+                arrays = (state, props[j], cells, sizes, curves[i], self.weights,
+                          out[i, j], stats[k], reset_xy, peaks[i, j:])
+                self.worker.peak(1, h, int(adaptive), *(a.ctypes.data for a in arrays))
+
+            list(self.pool.map(scenario, range(len(stats))))
+        else:
+            list(self.pool.map(task, range(n)))
         if not np.isfinite(out).all() or not np.isfinite(stats).all():
             raise RuntimeError('Diverged in native verifier')
         result = np.empty((*out.shape[:-1], 7))
@@ -102,4 +128,9 @@ class Verifier:
         R = out[..., 3:].reshape(-1, 3, 3).transpose(0, 2, 1)
         result[..., 3:] = Rotation.from_matrix(R).as_quat().reshape(*out.shape[:-1], 4)
         totals = dict(zip(STATS[:-1], map(int, stats.sum(0)[:-1])))
-        return result, dict(totals, peak_residual=float(stats[:, -1].max()))
+        answer = result, dict(totals, peak_residual=float(stats[:, -1].max()))
+        if reset_xy is None:
+            return answer
+        if not np.isfinite(peaks).all():
+            raise RuntimeError('Nonfinite displacement trace')
+        return (*answer, peaks)

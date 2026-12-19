@@ -420,19 +420,34 @@ void tick(Scene& scene,const double* curve,const double* net,bool adaptive,doubl
 #else
 #define EXPORT
 #endif
-extern "C" EXPORT void verify(int points,int horizon,int adaptive,const double* state,
+extern "C" EXPORT void verify_peak(int points,int horizon,int adaptive,const double* state,
         const double* props,const double* cells,const int* counts,const double* curves,
-        const double* net,double* out,double* stats){
+        const double* net,double* out,double* stats,const double* reset,double* peaks){
     for(int lane=0;lane<points;lane++){
         Scene scene;
         for(int j=0;j<3;j++)scene.bodies[j].init(state+j*12,props+lane*6+j*2,cells+j*K*2,counts[j]);
         for(int h=0;h<horizon;h++){
             for(auto& body:scene.bodies){body.v={};body.L={};}
-            for(int t=0;t<60;t++)tick(scene,curves+(61*h+t)*3,net,adaptive,stats);
+            double peak2=0;
+            for(int t=0;t<60;t++){
+                tick(scene,curves+(61*h+t)*3,net,adaptive,stats);
+                if(peaks)for(int j=1;j<3;j++){
+                    V p=scene.bodies[j].p;
+                    double x=p.x-reset[2*j],y=p.y-reset[2*j+1];
+                    peak2=std::max(peak2,x*x+y*y);
+                }
+            }
+            if(peaks)*peaks++=std::sqrt(peak2);
             for(auto& body:scene.bodies){
                 write(out,body.p);write(out+3,body.R.x);write(out+6,body.R.y);write(out+9,body.R.z);
                 out+=12;
             }
         }
     }
+}
+
+extern "C" EXPORT void verify(int points,int horizon,int adaptive,const double* state,
+        const double* props,const double* cells,const int* counts,const double* curves,
+        const double* net,double* out,double* stats){
+    verify_peak(points,horizon,adaptive,state,props,cells,counts,curves,net,out,stats,nullptr,nullptr);
 }

@@ -1,0 +1,317 @@
+{
+  "cache": {
+    "inputs": {
+      "manifest": "314a01a095f4983a8e7ec028c26d99c74a40ecafdd31a15a9ecb728c9d566772",
+      "v31": "075c8ef84b4a99ab4aeadada568dabb5e0a1f3cfa1db2c4759270a12676ddf42",
+      "full": "7f796f8b0598d8a7c2501c05a753e9a48c2c9293ce094f68a8023f73e05d3c53"
+    },
+    "device": "cuda",
+    "torch": "2.11.0+cu128",
+    "hz": 10,
+    "experts": {
+      "v31": {
+        "sha256": "e2997afb9c511a89c07b3130549848de53627e5f9bc449446c0292c419b1f3f2",
+        "solver": {
+          "ticks": 933120,
+          "initial_mean": 2.967883675484217,
+          "residual_mean": 0.001195541410470964,
+          "unconverged": 9358,
+          "loose": 12134,
+          "pair_points": 222120,
+          "multi_pairs": 56323,
+          "newton": 1295701,
+          "pcg": 2177915
+        }
+      },
+      "full": {
+        "sha256": "03173f98f1d52c6311c352f41cc6d486b563ddb925726a6adf0b1d80060d0d8c",
+        "solver": {
+          "ticks": 933120,
+          "initial_mean": 2.9781662212216378,
+          "residual_mean": 0.0013100514580859266,
+          "unconverged": 10507,
+          "loose": 13419,
+          "pair_points": 222454,
+          "multi_pairs": 55070,
+          "newton": 1303993,
+          "pcg": 2196258
+        }
+      }
+    }
+  },
+  "device": "cpu",
+  "torch": "2.11.0+cu128",
+  "worlds": 192,
+  "validation_worlds": 24,
+  "seconds": 72,
+  "hz": 10,
+  "epochs": 8,
+  "batch": 64,
+  "unroll": 24,
+  "relative_weight": 0.1,
+  "steps": 2880,
+  "validation_period": 120,
+  "models": {
+    "local": {
+      "seed": 40038,
+      "edges": false,
+      "baseline_deg": 96.47193145751953,
+      "history": [
+        {
+          "step": 120,
+          "loss": 1.8514095236857733,
+          "validation_deg": 97.77049255371094
+        },
+        {
+          "step": 240,
+          "loss": 1.7912133802970251,
+          "validation_deg": 96.47824096679688
+        },
+        {
+          "step": 360,
+          "loss": 1.7122182096044223,
+          "validation_deg": 96.60581970214844
+        },
+        {
+          "step": 480,
+          "loss": 1.7727072228988012,
+          "validation_deg": 96.96163940429688
+        },
+        {
+          "step": 600,
+          "loss": 1.7930986791849137,
+          "validation_deg": 96.8291015625
+        },
+        {
+          "step": 720,
+          "loss": 1.778582400083542,
+          "validation_deg": 96.72960662841797
+        },
+        {
+          "step": 840,
+          "loss": 1.7939155737559,
+          "validation_deg": 97.8390884399414
+        },
+        {
+          "step": 960,
+          "loss": 1.7571623931328455,
+          "validation_deg": 96.26744842529297
+        },
+        {
+          "step": 1080,
+          "loss": 1.7820614844560623,
+          "validation_deg": 96.23868560791016
+        },
+        {
+          "step": 1200,
+          "loss": 1.7473388075828553,
+          "validation_deg": 96.4439697265625
+        },
+        {
+          "step": 1320,
+          "loss": 1.7515761827429135,
+          "validation_deg": 96.40839385986328
+        },
+        {
+          "step": 1440,
+          "loss": 1.8243792623281478,
+          "validation_deg": 97.4270248413086
+        },
+        {
+          "step": 1560,
+          "loss": 1.7851854468385377,
+          "validation_deg": 96.49742126464844
+        },
+        {
+          "step": 1680,
+          "loss": 1.7172904680172603,
+          "validation_deg": 97.43548583984375
+        },
+        {
+          "step": 1800,
+          "loss": 1.809271042048931,
+          "validation_deg": 97.8136978149414
+        },
+        {
+          "step": 1920,
+          "loss": 1.8085501889387767,
+          "validation_deg": 97.16087341308594
+        },
+        {
+          "step": 2040,
+          "loss": 1.7123762602607409,
+          "validation_deg": 97.65489196777344
+        },
+        {
+          "step": 2160,
+          "loss": 1.775873325765133,
+          "validation_deg": 96.37281036376953
+        },
+        {
+          "step": 2280,
+          "loss": 1.762581725915273,
+          "validation_deg": 97.98490905761719
+        },
+        {
+          "step": 2400,
+          "loss": 1.7447844018538794,
+          "validation_deg": 98.35609436035156
+        },
+        {
+          "step": 2520,
+          "loss": 1.774800118803978,
+          "validation_deg": 96.76790618896484
+        },
+        {
+          "step": 2640,
+          "loss": 1.7243416756391525,
+          "validation_deg": 95.92719268798828
+        },
+        {
+          "step": 2760,
+          "loss": 1.7650854339202244,
+          "validation_deg": 96.56092071533203
+        },
+        {
+          "step": 2880,
+          "loss": 1.7727475434541702,
+          "validation_deg": 98.11457061767578
+        }
+      ],
+      "params": 7299,
+      "selected": 2640,
+      "sha256": "5bdd4bd87a53cbed93bd0bd32cb66871650ca5404b1087b2d97464bb474f941e"
+    },
+    "graph": {
+      "seed": 40038,
+      "edges": true,
+      "baseline_deg": 96.47193145751953,
+      "history": [
+        {
+          "step": 120,
+          "loss": 1.8515017757813135,
+          "validation_deg": 97.83744812011719
+        },
+        {
+          "step": 240,
+          "loss": 1.7897788415352502,
+          "validation_deg": 96.42481231689453
+        },
+        {
+          "step": 360,
+          "loss": 1.7116374492645263,
+          "validation_deg": 96.58243560791016
+        },
+        {
+          "step": 480,
+          "loss": 1.7752120658755302,
+          "validation_deg": 96.90966033935547
+        },
+        {
+          "step": 600,
+          "loss": 1.7942765628298123,
+          "validation_deg": 96.73983001708984
+        },
+        {
+          "step": 720,
+          "loss": 1.7765974799791973,
+          "validation_deg": 96.87562561035156
+        },
+        {
+          "step": 840,
+          "loss": 1.7924353614449502,
+          "validation_deg": 98.04865264892578
+        },
+        {
+          "step": 960,
+          "loss": 1.7576080858707428,
+          "validation_deg": 96.37516021728516
+        },
+        {
+          "step": 1080,
+          "loss": 1.7798097203175227,
+          "validation_deg": 96.60088348388672
+        },
+        {
+          "step": 1200,
+          "loss": 1.7485931098461152,
+          "validation_deg": 96.64009857177734
+        },
+        {
+          "step": 1320,
+          "loss": 1.749728661775589,
+          "validation_deg": 96.45056915283203
+        },
+        {
+          "step": 1440,
+          "loss": 1.8221622327963511,
+          "validation_deg": 97.61907958984375
+        },
+        {
+          "step": 1560,
+          "loss": 1.78410767664512,
+          "validation_deg": 96.47872924804688
+        },
+        {
+          "step": 1680,
+          "loss": 1.7157845040162405,
+          "validation_deg": 97.45265197753906
+        },
+        {
+          "step": 1800,
+          "loss": 1.8096952800949415,
+          "validation_deg": 97.78478240966797
+        },
+        {
+          "step": 1920,
+          "loss": 1.812201299269994,
+          "validation_deg": 97.28627014160156
+        },
+        {
+          "step": 2040,
+          "loss": 1.7084062154094377,
+          "validation_deg": 97.85198211669922
+        },
+        {
+          "step": 2160,
+          "loss": 1.7785957713921865,
+          "validation_deg": 96.19200897216797
+        },
+        {
+          "step": 2280,
+          "loss": 1.7640703171491623,
+          "validation_deg": 97.81758880615234
+        },
+        {
+          "step": 2400,
+          "loss": 1.7311366935571035,
+          "validation_deg": 98.34233856201172
+        },
+        {
+          "step": 2520,
+          "loss": 1.7822305540243784,
+          "validation_deg": 96.74492645263672
+        },
+        {
+          "step": 2640,
+          "loss": 1.7176033943891524,
+          "validation_deg": 96.24977111816406
+        },
+        {
+          "step": 2760,
+          "loss": 1.7630388905604681,
+          "validation_deg": 96.46670532226562
+        },
+        {
+          "step": 2880,
+          "loss": 1.7761528104543687,
+          "validation_deg": 97.49304962158203
+        }
+      ],
+      "params": 7299,
+      "selected": 2160,
+      "sha256": "56f56ccb47500bb36d51e0be313abfdfbd0f4995f3e137fca0c7f830f9ee2340"
+    }
+  },
+  "selection": "Lowest mean smoothed SO(3) degrees over all validation frames among trained checkpoints"
+}

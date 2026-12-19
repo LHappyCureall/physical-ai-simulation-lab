@@ -50,6 +50,8 @@ SPLITS = {
     'arm34test':(192,3,1,34303), 'f33confirm':(16,8,84,33408),
     # V38 post-training replication with locked readouts and unseen forces.
     's38blind':(8,8,84,38408),
+    # V40 locked eight-body collision and force sequence replication.
+    'h40blind':(8,8,84,40408),
 }
 
 

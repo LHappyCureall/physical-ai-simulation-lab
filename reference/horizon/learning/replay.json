@@ -1,0 +1,1028 @@
+{
+  "manifests": {
+    "reach/sources.json": "3d0008f88ca53be6d2035cfec7e50653ba0a974083168fe17f49acab748d61d3",
+    "sequence/scores/sources.json": "0bdbc29ea04c5dbae820882127f4a73a9789d415b7ad28663e0550955572d73d"
+  },
+  "seed": 39006,
+  "solver": {
+    "ticks": 607560,
+    "newton": 2478480,
+    "pcg": 7478170,
+    "blocks": 2049241,
+    "diagonal": 429239,
+    "fallback": 0,
+    "unconverged": 1,
+    "peak_residual": 0.011142979574007686
+  },
+  "episodes": [
+    {
+      "case": 0,
+      "source": "reach/robot/low/reach-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 1,
+      "source": "reach/robot/low/value-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 2,
+      "source": "reach/robot/low/full-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 3,
+      "source": "reach/robot/low/reach-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 4,
+      "source": "reach/robot/low/value-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 5,
+      "source": "reach/robot/low/full-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 6,
+      "source": "reach/robot/low/reach-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 7,
+      "source": "reach/robot/low/value-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 8,
+      "source": "reach/robot/low/full-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 9,
+      "source": "reach/robot/low/reach-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 10,
+      "source": "reach/robot/low/value-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 11,
+      "source": "reach/robot/low/full-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 12,
+      "source": "reach/robot/low/reach-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 13,
+      "source": "reach/robot/low/value-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 14,
+      "source": "reach/robot/low/full-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 15,
+      "source": "reach/robot/low/reach-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 16,
+      "source": "reach/robot/low/value-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 17,
+      "source": "reach/robot/low/full-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 18,
+      "source": "reach/robot/high/reach-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 19,
+      "source": "reach/robot/high/value-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 20,
+      "source": "reach/robot/high/full-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 21,
+      "source": "reach/robot/high/reach-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 22,
+      "source": "reach/robot/high/value-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 23,
+      "source": "reach/robot/high/full-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 24,
+      "source": "reach/robot/high/reach-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 25,
+      "source": "reach/robot/high/value-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 26,
+      "source": "reach/robot/high/full-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 27,
+      "source": "reach/robot/high/reach-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 28,
+      "source": "reach/robot/high/value-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 29,
+      "source": "reach/robot/high/full-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 30,
+      "source": "reach/robot/high/reach-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 31,
+      "source": "reach/robot/high/value-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 32,
+      "source": "reach/robot/high/full-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 33,
+      "source": "reach/robot/high/reach-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 34,
+      "source": "reach/robot/high/value-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 35,
+      "source": "reach/robot/high/full-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 36,
+      "source": "reach/confirm/low/full-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 37,
+      "source": "reach/confirm/low/full-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 38,
+      "source": "reach/confirm/low/full-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 39,
+      "source": "reach/confirm/low/full-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 40,
+      "source": "reach/confirm/low/full-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 41,
+      "source": "reach/confirm/low/full-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 42,
+      "source": "reach/confirm/high/full-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 43,
+      "source": "reach/confirm/high/full-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 44,
+      "source": "reach/confirm/high/full-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 45,
+      "source": "reach/confirm/high/full-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 46,
+      "source": "reach/confirm/high/full-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 47,
+      "source": "reach/confirm/high/full-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 48,
+      "source": "reach/lateral/low/reach-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 49,
+      "source": "reach/lateral/low/full-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 50,
+      "source": "reach/lateral/low/reach-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 51,
+      "source": "reach/lateral/low/full-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 52,
+      "source": "reach/lateral/low/reach-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 53,
+      "source": "reach/lateral/low/full-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 54,
+      "source": "reach/lateral/low/reach-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 55,
+      "source": "reach/lateral/low/full-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 56,
+      "source": "reach/lateral/low/reach-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 57,
+      "source": "reach/lateral/low/full-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 58,
+      "source": "reach/lateral/low/reach-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 59,
+      "source": "reach/lateral/low/full-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 60,
+      "source": "reach/lateral/high/reach-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 61,
+      "source": "reach/lateral/high/full-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 62,
+      "source": "reach/lateral/high/reach-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 63,
+      "source": "reach/lateral/high/full-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 64,
+      "source": "reach/lateral/high/reach-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 65,
+      "source": "reach/lateral/high/full-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 66,
+      "source": "reach/lateral/high/reach-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 67,
+      "source": "reach/lateral/high/full-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 68,
+      "source": "reach/lateral/high/reach-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 69,
+      "source": "reach/lateral/high/full-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 70,
+      "source": "reach/lateral/high/reach-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 71,
+      "source": "reach/lateral/high/full-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 72,
+      "source": "sequence/robot/low/v36-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 73,
+      "source": "sequence/robot/low/greedy-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 74,
+      "source": "sequence/robot/low/target-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 75,
+      "source": "sequence/robot/low/sequence-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 76,
+      "source": "sequence/robot/low/v36-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 77,
+      "source": "sequence/robot/low/greedy-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 78,
+      "source": "sequence/robot/low/target-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 79,
+      "source": "sequence/robot/low/sequence-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 80,
+      "source": "sequence/robot/low/v36-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 81,
+      "source": "sequence/robot/low/greedy-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 82,
+      "source": "sequence/robot/low/target-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 83,
+      "source": "sequence/robot/low/sequence-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 84,
+      "source": "sequence/robot/low/v36-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 85,
+      "source": "sequence/robot/low/greedy-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 86,
+      "source": "sequence/robot/low/target-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 87,
+      "source": "sequence/robot/low/sequence-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 88,
+      "source": "sequence/robot/low/v36-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 89,
+      "source": "sequence/robot/low/greedy-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 90,
+      "source": "sequence/robot/low/target-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 91,
+      "source": "sequence/robot/low/sequence-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 92,
+      "source": "sequence/robot/low/v36-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 93,
+      "source": "sequence/robot/low/greedy-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 94,
+      "source": "sequence/robot/low/target-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 95,
+      "source": "sequence/robot/low/sequence-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 96,
+      "source": "sequence/robot/high/v36-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 97,
+      "source": "sequence/robot/high/greedy-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 98,
+      "source": "sequence/robot/high/target-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 99,
+      "source": "sequence/robot/high/sequence-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 100,
+      "source": "sequence/robot/high/v36-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 101,
+      "source": "sequence/robot/high/greedy-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 102,
+      "source": "sequence/robot/high/target-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 103,
+      "source": "sequence/robot/high/sequence-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 104,
+      "source": "sequence/robot/high/v36-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 105,
+      "source": "sequence/robot/high/greedy-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 106,
+      "source": "sequence/robot/high/target-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 107,
+      "source": "sequence/robot/high/sequence-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 108,
+      "source": "sequence/robot/high/v36-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 109,
+      "source": "sequence/robot/high/greedy-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 110,
+      "source": "sequence/robot/high/target-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 111,
+      "source": "sequence/robot/high/sequence-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 112,
+      "source": "sequence/robot/high/v36-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 113,
+      "source": "sequence/robot/high/greedy-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 114,
+      "source": "sequence/robot/high/target-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 115,
+      "source": "sequence/robot/high/sequence-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 116,
+      "source": "sequence/robot/high/v36-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 117,
+      "source": "sequence/robot/high/greedy-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 118,
+      "source": "sequence/robot/high/target-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 119,
+      "source": "sequence/robot/high/sequence-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 120,
+      "source": "sequence/confirm/low/v36-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 121,
+      "source": "sequence/confirm/low/sequence-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 122,
+      "source": "sequence/confirm/low/v36-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 123,
+      "source": "sequence/confirm/low/sequence-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 124,
+      "source": "sequence/confirm/low/v36-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 125,
+      "source": "sequence/confirm/low/sequence-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 126,
+      "source": "sequence/confirm/low/v36-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 127,
+      "source": "sequence/confirm/low/sequence-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 128,
+      "source": "sequence/confirm/low/v36-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 129,
+      "source": "sequence/confirm/low/sequence-004",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 130,
+      "source": "sequence/confirm/low/v36-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 131,
+      "source": "sequence/confirm/low/sequence-005",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 132,
+      "source": "sequence/confirm/high/v36-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 133,
+      "source": "sequence/confirm/high/sequence-000",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 134,
+      "source": "sequence/confirm/high/v36-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 135,
+      "source": "sequence/confirm/high/sequence-001",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 136,
+      "source": "sequence/confirm/high/v36-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 137,
+      "source": "sequence/confirm/high/sequence-002",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 138,
+      "source": "sequence/confirm/high/v36-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 139,
+      "source": "sequence/confirm/high/sequence-003",
+      "split": "train",
+      "budget": 3
+    },
+    {
+      "case": 140,
+      "source": "sequence/confirm/high/v36-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 141,
+      "source": "sequence/confirm/high/sequence-004",
+      "split": "test",
+      "budget": 3
+    },
+    {
+      "case": 142,
+      "source": "sequence/confirm/high/v36-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 143,
+      "source": "sequence/confirm/high/sequence-005",
+      "split": "validation",
+      "budget": 3
+    },
+    {
+      "case": 144,
+      "source": "sequence/extended/low/target-000",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 145,
+      "source": "sequence/extended/low/sequence-000",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 146,
+      "source": "sequence/extended/low/target-001",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 147,
+      "source": "sequence/extended/low/sequence-001",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 148,
+      "source": "sequence/extended/low/target-002",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 149,
+      "source": "sequence/extended/low/sequence-002",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 150,
+      "source": "sequence/extended/low/target-003",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 151,
+      "source": "sequence/extended/low/sequence-003",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 152,
+      "source": "sequence/extended/low/target-004",
+      "split": "validation",
+      "budget": 5
+    },
+    {
+      "case": 153,
+      "source": "sequence/extended/low/sequence-004",
+      "split": "validation",
+      "budget": 5
+    },
+    {
+      "case": 154,
+      "source": "sequence/extended/low/target-005",
+      "split": "test",
+      "budget": 5
+    },
+    {
+      "case": 155,
+      "source": "sequence/extended/low/sequence-005",
+      "split": "test",
+      "budget": 5
+    },
+    {
+      "case": 156,
+      "source": "sequence/extended/high/target-000",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 157,
+      "source": "sequence/extended/high/sequence-000",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 158,
+      "source": "sequence/extended/high/target-001",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 159,
+      "source": "sequence/extended/high/sequence-001",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 160,
+      "source": "sequence/extended/high/target-002",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 161,
+      "source": "sequence/extended/high/sequence-002",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 162,
+      "source": "sequence/extended/high/target-003",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 163,
+      "source": "sequence/extended/high/sequence-003",
+      "split": "train",
+      "budget": 5
+    },
+    {
+      "case": 164,
+      "source": "sequence/extended/high/target-004",
+      "split": "test",
+      "budget": 5
+    },
+    {
+      "case": 165,
+      "source": "sequence/extended/high/sequence-004",
+      "split": "test",
+      "budget": 5
+    },
+    {
+      "case": 166,
+      "source": "sequence/extended/high/target-005",
+      "split": "validation",
+      "budget": 5
+    },
+    {
+      "case": 167,
+      "source": "sequence/extended/high/sequence-005",
+      "split": "validation",
+      "budget": 5
+    }
+  ],
+  "sha256": "2a62f94dc2085473f83ed86eb3b4f36710fdaed018ecb439f837602d0a287537"
+}

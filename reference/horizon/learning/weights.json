@@ -1,0 +1,540 @@
+{
+  "events": true,
+  "seed": 39084,
+  "steps": 4800,
+  "warmup": 400,
+  "period": 100,
+  "gamma": 0.96,
+  "selected": 600,
+  "history": [
+    {
+      "step": 200,
+      "losses": [
+        0.06161923767998814,
+        0.33781855389475823,
+        0.27000701615586875
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.20140012217286443,
+        "risk_brier": 0.07559418794959134,
+        "risk_mean": 0.25880474027354233,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.1599743645867176
+      },
+      "score": 0.2769943101224558
+    },
+    {
+      "step": 400,
+      "losses": [
+        0.03691727304831147,
+        0.22227449230849744,
+        0.08165748924948275
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.20507963663632317,
+        "risk_brier": 0.08975054660664468,
+        "risk_mean": 0.27703918666245386,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.17819483058690325
+      },
+      "score": 0.29483018324296784
+    },
+    {
+      "step": 600,
+      "losses": [
+        0.042963731829077006,
+        0.150662122387439,
+        0.24300030399113892
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.20883363601751626,
+        "risk_brier": 0.0934760532767358,
+        "risk_mean": 0.2685600280590916,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.08630331377985921
+      },
+      "score": 0.30230968929425206
+    },
+    {
+      "step": 800,
+      "losses": [
+        0.039624081766232847,
+        0.14920086400583388,
+        0.1394025846198201
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.2192315247375518,
+        "risk_brier": 0.0981429169660935,
+        "risk_mean": 0.26962680742623835,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.08333755433243555
+      },
+      "score": 0.3173744417036453
+    },
+    {
+      "step": 1000,
+      "losses": [
+        0.0355936289858073,
+        0.14304540202021598,
+        0.07884397693909705
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.21212365687824786,
+        "risk_brier": 0.0988579927679243,
+        "risk_mean": 0.26823223339031443,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.08044928708181702
+      },
+      "score": 0.31098164964617214
+    },
+    {
+      "step": 1200,
+      "losses": [
+        0.03170790725387633,
+        0.1462307694554329,
+        0.04626660035923123
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.20462646704566265,
+        "risk_brier": 0.09855625176688992,
+        "risk_mean": 0.27079972162561505,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07176988075901018
+      },
+      "score": 0.30318271881255254
+    },
+    {
+      "step": 1400,
+      "losses": [
+        0.02995765211060643,
+        0.14918800929561257,
+        0.028410808695480228
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.2122408704765673,
+        "risk_brier": 0.09842283129733519,
+        "risk_mean": 0.27145171461858,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07189279779788864
+      },
+      "score": 0.3106637017739025
+    },
+    {
+      "step": 1600,
+      "losses": [
+        0.02788222477771342,
+        0.1430672888830304,
+        0.018563489667139946
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.21145141387491354,
+        "risk_brier": 0.0990537108469124,
+        "risk_mean": 0.27031922494895666,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07312163204933184
+      },
+      "score": 0.31050512472182595
+    },
+    {
+      "step": 1800,
+      "losses": [
+        0.026509855054318906,
+        0.13837873969227077,
+        0.013107546167448162
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.2281974473901625,
+        "risk_brier": 0.09934020711632413,
+        "risk_mean": 0.27018834468308595,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07189606365872699
+      },
+      "score": 0.32753765450648664
+    },
+    {
+      "step": 2000,
+      "losses": [
+        0.02506157064810395,
+        0.1374404916539788,
+        0.009679203471168876
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.22590257436968386,
+        "risk_brier": 0.0987045392089482,
+        "risk_mean": 0.2670045424160332,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07260529767866822
+      },
+      "score": 0.32460711357863203
+    },
+    {
+      "step": 2200,
+      "losses": [
+        0.02424980978947133,
+        0.1399557685852051,
+        0.007632505092769862
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.23987377192159848,
+        "risk_brier": 0.09888478675229592,
+        "risk_mean": 0.2651704277943634,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07071654187297066
+      },
+      "score": 0.33875855867389437
+    },
+    {
+      "step": 2400,
+      "losses": [
+        0.02366008061915636,
+        0.136698578055948,
+        0.006886813088785857
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.2425152209387826,
+        "risk_brier": 0.09921721607996954,
+        "risk_mean": 0.26798964116417495,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.0720695744891646
+      },
+      "score": 0.34173243701875217
+    },
+    {
+      "step": 2600,
+      "losses": [
+        0.021771286525763572,
+        0.13388342497870326,
+        0.005741278396453708
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.24606255305531835,
+        "risk_brier": 0.09827961804297078,
+        "risk_mean": 0.26746906015376987,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07411115747886837
+      },
+      "score": 0.34434217109828913
+    },
+    {
+      "step": 2800,
+      "losses": [
+        0.02204833013471216,
+        0.12788982070982458,
+        0.005061717556673102
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.26144035609572064,
+        "risk_brier": 0.0986920354816025,
+        "risk_mean": 0.26754761497955515,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07618842618783203
+      },
+      "score": 0.36013239157732313
+    },
+    {
+      "step": 3000,
+      "losses": [
+        0.021918895323760807,
+        0.14306438250467182,
+        0.004532817778526805
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.25235839477474137,
+        "risk_brier": 0.09846612082289054,
+        "risk_mean": 0.2647838341412905,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07478026894969783
+      },
+      "score": 0.3508245155976319
+    },
+    {
+      "step": 3200,
+      "losses": [
+        0.02104458543471992,
+        0.13423026906326413,
+        0.004073032883461565
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.263619735537629,
+        "risk_brier": 0.09839793320760427,
+        "risk_mean": 0.2653176090303329,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07690540745588034
+      },
+      "score": 0.3620176687452333
+    },
+    {
+      "step": 3400,
+      "losses": [
+        0.02025995269883424,
+        0.13354398094117642,
+        0.003936371116433293
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.2700659246516547,
+        "risk_brier": 0.09777593156783529,
+        "risk_mean": 0.26427319423380335,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07472135654058942
+      },
+      "score": 0.36784185621948995
+    },
+    {
+      "step": 3600,
+      "losses": [
+        0.02059107425622642,
+        0.14550423357635736,
+        0.0033506707224296405
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.26909192674793303,
+        "risk_brier": 0.09788501881487839,
+        "risk_mean": 0.26498986234649374,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07510206265441374
+      },
+      "score": 0.3669769455628114
+    },
+    {
+      "step": 3800,
+      "losses": [
+        0.020598424398340285,
+        0.1353138215094805,
+        0.0034788529231445865
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.27112859124982996,
+        "risk_brier": 0.09804532456419669,
+        "risk_mean": 0.26125365459506517,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07628539375752327
+      },
+      "score": 0.36917391581402664
+    },
+    {
+      "step": 4000,
+      "losses": [
+        0.020885665910318495,
+        0.13877665724605323,
+        0.003294418435980333
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.2758414764955108,
+        "risk_brier": 0.09754911562885202,
+        "risk_mean": 0.26103657997194657,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.0770770974911158
+      },
+      "score": 0.37339059212436276
+    },
+    {
+      "step": 4200,
+      "losses": [
+        0.020357548533938827,
+        0.14620761098340154,
+        0.0030692022491712124
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.27458332675243063,
+        "risk_brier": 0.09730007898406952,
+        "risk_mean": 0.2624507323685288,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07533734328743429
+      },
+      "score": 0.37188340573650014
+    },
+    {
+      "step": 4400,
+      "losses": [
+        0.02034803447779268,
+        0.13806125475093722,
+        0.003141229421889875
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.27716658620296847,
+        "risk_brier": 0.09720227661468221,
+        "risk_mean": 0.2624734245846316,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07567227436858473
+      },
+      "score": 0.3743688628176507
+    },
+    {
+      "step": 4600,
+      "losses": [
+        0.02064927889034152,
+        0.14276609109714627,
+        0.0029045708291232587
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.2799657939467579,
+        "risk_brier": 0.09747511632370334,
+        "risk_mean": 0.2618563595065968,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07568154435895057
+      },
+      "score": 0.3774409102704612
+    },
+    {
+      "step": 4800,
+      "losses": [
+        0.019591052681207657,
+        0.1379615531116724,
+        0.002808348033577204
+      ],
+      "validation": {
+        "decisions": 64,
+        "episodes": 28,
+        "successes": 9,
+        "breaches": 17,
+        "pair_contacts": 53,
+        "utility_mae": 0.2742719826887229,
+        "risk_brier": 0.09720103171162928,
+        "risk_mean": 0.26244485181744887,
+        "prior_brier": 0.07464323937892914,
+        "nominal_brier": 0.078125,
+        "event_brier": 0.07511936794378236
+      },
+      "score": 0.3714730144003522
+    }
+  ],
+  "sha256": "3172d8b365353bc29ea7876259a2eb66f3c4a15c3b27c1eb72615f5a627a1001"
+}
