@@ -4,6 +4,25 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+## V29–V30 · GPU 并行规划与可微轨迹优化
+
+[完整报告与复现](ADJOINT.md) · [多时间尺度训练](../adjoint_lab/train.py) · [CUDA 伴随梯度](../adjoint_lab/gpu.py) · [在线 MPC](../adjoint_lab/planner.py) · [Franka 视频](../reference/adjoint/franka.mp4) · [原始评分](../reference/adjoint/scores/) · [下载 RGB-D 回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/adjoint/replay.html)
+
+**V30 在 Isaac Sim 中完成了 12 个布局、4 种策略、48 次 Franka 闭环实验。** 机械臂先试推，再用 RGB-D 位姿和手端冲量更新质量与摩擦估计。GPU 同时模拟最多 20 个候选动作和 5 组物性假设。联合规划要求目标误差不超过 10 毫米，每次推送结束时两个邻物的位移都不超过 20 毫米。
+
+| 策略 | 搜索中位耗时 | 平均落点误差 | 邻物越界 | 同时达标 |
+|---|---:|---:|---:|---:|
+| CPU 联合规划 | 4.70 秒 | 18.84 毫米 | 8/12 | 2/12 |
+| GPU 仅优化目标 | 0.72 秒 | 9.84 毫米 | 10/12 | 2/12 |
+| GPU 联合规划 | 0.79 秒 | 17.58 毫米 | 6/12 | 3/12 |
+| GPU 联合规划加伴随优化 | 2.48 秒 | 19.58 毫米 | 8/12 | 3/12 |
+
+GPU 联合规划有 17/24 次搜索在 1 秒内完成，尚不能保证每次都按时返回。伴随优化通过隐式接触方程反传梯度，再用原始目标函数复算候选轨迹。23 次搜索中有 21 次预测代价下降，实际达标数持平。推送结果的不确定性仍被低估。
+
+[![Franka 推送、预测轮廓和 48 次闭环执行结果](../reference/adjoint/franka.png)](ADJOINT.md#franka-results)
+
+**V29 通过 1、3、6、12 步的运动变化训练世界模型。** 加入角冲量一致性和能量耗散惩罚后，96 个碰撞窗口的每步能量收支误差从 28.39 降到 25.47 毫焦，累计角冲量误差没有改善。两批独立的 84 秒八物体场景中，V27 与 V29 等权融合相对 V27 分别减少 11.33 和 10.67 毫米的位置误差，旋转误差仍超过 100°。另在 8 个五物体场景里，5 Hz RGB-D 反馈将第二次碰撞后 1 秒内的平均角误差从开环的 59.00° 降到 3.02°。
+
 ## V27–V28 · 用隐式多点接触模型为 Franka 在线规划
 
 [完整报告与复现](COUPLED.md) · [分块预条件求解器](../coupled_lab/solver.py) · [联合规划](../coupled_lab/planner.py) · [八份评分](../reference/coupled/scores/) · [Franka 视频](../reference/coupled/franka.mp4) · [下载 RGB-D 交互回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/coupled/replay.html)

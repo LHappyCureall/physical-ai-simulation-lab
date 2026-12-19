@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V29–V30 · GPU planning and differentiable Franka pushes
+
+[Results and reproduction](docs/ADJOINT.md) · [CUDA contact adjoint](adjoint_lab/gpu.py) · [Planner](adjoint_lab/planner.py) · [Franka video](reference/adjoint/franka.mp4) · [Scores](reference/adjoint/scores/) · [Download RGB-D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/adjoint/replay.html)
+
+Across 12 matched Isaac Sim layouts, GPU Joint cut median search time from **4.70 s to 0.79 s**. It completed 17 of 24 searches within one second. Differentiating the implicit solver improved the predicted cost in 21 of 23 searches, yet the refined controller took 2.48 s per search at the median and tied GPU Joint at **3/12** successes. Both target accuracy and neighbor motion count.
+
+[![Franka pushes and task outcomes in 48 trials](reference/adjoint/franka.png)](docs/ADJOINT.md#franka-results)
+
+V29 trains on changes in motion at four time scales, including angular impulse and an energy penalty. On two independent 84 s cohorts, averaging V27 and V29 reduced mean position error by 11.33 and 10.67 mm versus V27. Long-run rotation still drifted. In eight shorter scenes, 5 Hz RGB-D feedback brought rotation error after the second impact to **3.02°**. [Compare the open-loop and camera results](docs/ADJOINT.md#long-open-loop).
+
 ## V27–V28 · Franka plans with an implicit contact solver
 
 [Report and reproduction](docs/COUPLED.md) · [Block Newton–PCG](coupled_lab/solver.py) · [Joint MPC](coupled_lab/planner.py) · [Franka video](reference/coupled/franka.mp4) · [Download RGB-D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/coupled/replay.html) · [Eight evaluations](reference/coupled/scores/)
