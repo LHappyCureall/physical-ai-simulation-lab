@@ -4,6 +4,26 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+## V31–V32 · 碰撞事件训练与 GPU 并行多重射击
+
+[完整实验报告与复现](SHOOTING.md) · [旋转残差训练](../shooting_lab/train.py) · [并行轨迹优化](../shooting_lab/shoot.py) · [Franka 视频](../reference/shooting/franka.mp4) · [评分文件](../reference/shooting/scores/) · [下载 RGB-D 回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/shooting/replay.html)
+
+**V32 两批独立实验共完成 96 次 Franka 闭环执行。** 完整策略的 48 次试推后搜索都在 200 毫秒内完成。主实验的中位耗时为 9.57 毫秒，P95 为 14.84 毫秒。计时包含物性更新、候选生成、轨迹优化、GPU 同步和风险排序，另计相机处理与机械臂执行耗时。
+
+| 主实验策略 | 搜索中位数 | 平均落点误差 | 邻物越界 | 同时达标 |
+|---|---:|---:|---:|---:|
+| V30 联合规划复测 | 466.20 毫秒 | 23.47 毫米 | 6/12 | 2/12 |
+| V32 冷启动 | 10.43 毫秒 | 13.85 毫米 | 10/12 | 1/12 |
+| 加在线热启动 | 9.28 毫秒 | 19.24 毫米 | 10/12 | 0/12 |
+| 再加伴随梯度预条件 | 10.36 毫秒 | 11.97 毫米 | 10/12 | 1/12 |
+| 再加不确定性惩罚 | 9.57 毫秒 | 16.56 毫米 | 10/12 | 1/12 |
+
+达标要求目标误差不超过 10 毫米，且每次推送结束时两个邻物相对初始位置的位移都不超过 20 毫米。在线加速依赖独立训练的平面推物模型。同一批已执行动作中，轻量模型对邻物最大位移的预测误差为 14.29 毫米，V31 六自由度模型为 4.05 毫米。追加实验加强邻物惩罚后，越界从 8/12 降到 4/12，平均落点误差却从 13.83 毫米升到 29.62 毫米。
+
+[![V32 实际推送、邻物位移与搜索耗时](../reference/shooting/franka.png)](SHOOTING.md#primary-closed-loop-experiment)
+
+**V31 增加碰撞事件加权、旋转动力学残差和多假设误差校准。** 在两组各 16 个八物体场景的 84 秒开环测试中，启用旋转残差后，平均角误差分别减少 6.63° 和 0.52°。第二组统计区间跨过零。独立视觉实验中，5 Hz RGB-D 反馈将第二次碰撞后一秒内的平均角误差从 72.78° 降至 1.55°。标称 90% 的角误差范围覆盖了 89.5% 的观测样本。
+
 ## V29–V30 · GPU 并行规划与可微轨迹优化
 
 [完整报告与复现](ADJOINT.md) · [多时间尺度训练](../adjoint_lab/train.py) · [CUDA 伴随梯度](../adjoint_lab/gpu.py) · [在线 MPC](../adjoint_lab/planner.py) · [Franka 视频](../reference/adjoint/franka.mp4) · [原始评分](../reference/adjoint/scores/) · [下载 RGB-D 回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/adjoint/replay.html)

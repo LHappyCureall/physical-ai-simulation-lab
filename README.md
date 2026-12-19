@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V31–V32 · Contact events and fast GPU multiple shooting
+
+[Experiment and reproduction](docs/SHOOTING.md) · [Spin correction](shooting_lab/train.py) · [Parallel solver](shooting_lab/shoot.py) · [Franka video](reference/shooting/franka.mp4) · [Scores](reference/shooting/scores/) · [Download RGB-D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/shooting/replay.html)
+
+**All 48 searches by the full V32 policy finished within 200 ms** across two Isaac Sim experiments. Its median was 9.57 ms in the primary test and 9.81 ms on fresh layouts. The speed comes from differentiating a learned planar push model. On identical executed commands, maximum neighbor displacement error rose from 4.05 mm for V31's 6-DOF solver to 14.29 mm for the fast model. In the primary test V32 met both placement and neighbor limits in just 1/12 layouts. [See the 60 primary executions and 36 follow-up trials](docs/SHOOTING.md#primary-closed-loop-experiment).
+
+[![V32 Franka pushes and per-layout results](reference/shooting/franka.png)](docs/SHOOTING.md#primary-closed-loop-experiment)
+
+V31 adds an angular impulse correction and weights repeated impacts during training. Its spin head reduced mean rotation error by 6.63° in the first 84 s test but only 0.52° in replication. The independent 5 Hz camera experiment reached 1.55° after the second impact. [Compare the three open-loop cohorts, ablations and visual intervals](docs/SHOOTING.md#independent-open-loop).
+
 ## V29–V30 · GPU planning and differentiable Franka pushes
 
 [Results and reproduction](docs/ADJOINT.md) · [CUDA contact adjoint](adjoint_lab/gpu.py) · [Planner](adjoint_lab/planner.py) · [Franka video](reference/adjoint/franka.mp4) · [Scores](reference/adjoint/scores/) · [Download RGB-D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/adjoint/replay.html)
