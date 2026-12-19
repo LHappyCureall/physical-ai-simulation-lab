@@ -1,0 +1,267 @@
+{
+  "ordinary": {
+    "layouts": 24,
+    "gained": 2,
+    "lost": 0,
+    "both": 1,
+    "neither": 21,
+    "exact_mcnemar_p": 0.5,
+    "v34": {
+      "successes": 1,
+      "mean_final_mm": 21.354975722913405,
+      "mean_drift_mm": 22.185589558134478,
+      "breaches": 13,
+      "timing": {
+        "decisions": 48,
+        "within_200_ms": 48,
+        "fraction_200_ms": 1.0,
+        "mean_ms": 27.665631248964928,
+        "median_ms": 27.40004996303469,
+        "p95_ms": 39.673419974860735,
+        "max_ms": 50.15359999379143
+      }
+    },
+    "full": {
+      "successes": 3,
+      "mean_final_mm": 18.206570479996614,
+      "mean_drift_mm": 21.018603950738907,
+      "breaches": 9,
+      "timing": {
+        "decisions": 48,
+        "within_200_ms": 48,
+        "fraction_200_ms": 1.0,
+        "mean_ms": 66.97215000288755,
+        "median_ms": 67.17975001083687,
+        "p95_ms": 87.45642997673713,
+        "max_ms": 90.28859995305538
+      }
+    }
+  },
+  "trials": 108,
+  "search": {
+    "decisions": 214,
+    "within_200_ms": 214,
+    "fraction_200_ms": 1.0,
+    "mean_ms": 51.89315560621984,
+    "median_ms": 56.005299993557855,
+    "p95_ms": 83.76236503245309,
+    "max_ms": 100.95220000948757
+  },
+  "all_calls": {
+    "decisions": 324,
+    "within_200_ms": 324,
+    "fraction_200_ms": 1.0,
+    "mean_ms": 45.50283394892625,
+    "median_ms": 36.94719998748042,
+    "p95_ms": 81.30108498153277,
+    "max_ms": 100.95220000948757
+  },
+  "post_probe": {
+    "decisions": 216,
+    "within_200_ms": 216,
+    "fraction_200_ms": 1.0,
+    "mean_ms": 51.42442731367838,
+    "median_ms": 55.96909997984767,
+    "p95_ms": 83.73677503550425,
+    "max_ms": 100.95220000948757
+  },
+  "solver_ticks": 1794960,
+  "unconverged": 3,
+  "outcomes": {
+    "robot": {
+      "v34": {
+        "counts": {
+          "prior_breach": 2,
+          "no_reviewed_hit": 9,
+          "execution_miss": 1
+        },
+        "by_case": [
+          "prior_breach",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "execution_miss",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "prior_breach"
+        ]
+      },
+      "reach": {
+        "counts": {
+          "no_reviewed_hit": 9,
+          "success": 2,
+          "execution_miss": 1
+        },
+        "by_case": [
+          "no_reviewed_hit",
+          "success",
+          "no_reviewed_hit",
+          "success",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "execution_miss",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit"
+        ]
+      },
+      "value": {
+        "counts": {
+          "no_reviewed_hit": 9,
+          "execution_miss": 2,
+          "prior_breach": 1
+        },
+        "by_case": [
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "execution_miss",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "execution_miss",
+          "prior_breach",
+          "no_reviewed_hit",
+          "no_reviewed_hit"
+        ]
+      },
+      "full": {
+        "counts": {
+          "no_reviewed_hit": 8,
+          "execution_miss": 3,
+          "prior_breach": 1
+        },
+        "by_case": [
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "execution_miss",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "execution_miss",
+          "execution_miss",
+          "prior_breach",
+          "no_reviewed_hit",
+          "no_reviewed_hit"
+        ]
+      }
+    },
+    "confirm": {
+      "v34": {
+        "counts": {
+          "no_reviewed_hit": 11,
+          "success": 1
+        },
+        "by_case": [
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "success",
+          "no_reviewed_hit"
+        ]
+      },
+      "full": {
+        "counts": {
+          "no_reviewed_hit": 8,
+          "success": 3,
+          "execution_miss": 1
+        },
+        "by_case": [
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "success",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "success",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "success",
+          "execution_miss"
+        ]
+      }
+    },
+    "lateral": {
+      "v34": {
+        "counts": {
+          "no_reviewed_hit": 10,
+          "early_end": 2
+        },
+        "by_case": [
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "early_end",
+          "no_reviewed_hit",
+          "early_end",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "no_reviewed_hit"
+        ]
+      },
+      "reach": {
+        "counts": {
+          "no_reviewed_hit": 5,
+          "execution_miss": 4,
+          "prior_breach": 1,
+          "success": 2
+        },
+        "by_case": [
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "execution_miss",
+          "execution_miss",
+          "execution_miss",
+          "no_reviewed_hit",
+          "prior_breach",
+          "no_reviewed_hit",
+          "execution_miss",
+          "success",
+          "no_reviewed_hit",
+          "success"
+        ]
+      },
+      "full": {
+        "counts": {
+          "no_reviewed_hit": 5,
+          "execution_miss": 5,
+          "success": 2
+        },
+        "by_case": [
+          "no_reviewed_hit",
+          "no_reviewed_hit",
+          "execution_miss",
+          "execution_miss",
+          "execution_miss",
+          "no_reviewed_hit",
+          "execution_miss",
+          "no_reviewed_hit",
+          "execution_miss",
+          "success",
+          "no_reviewed_hit",
+          "success"
+        ]
+      }
+    }
+  },
+  "definition": "Terminal central forecasts for the last action. Filtering uses single-point nominal hits only for V35 and V36. Unexecuted alternatives have no labels."
+}
