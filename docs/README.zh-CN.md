@@ -4,6 +4,18 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+## V33–V34 · 多保真世界模型与 Franka 在线 MPC
+
+[完整实验与复现](FIDELITY.md) · [训练代码](../fidelity_lab/train.py) · [规划器](../fidelity_lab/planner.py) · [六自由度求解器](../fidelity_lab/contact.cpp) · [Franka 视频](../reference/fidelity/franka.mp4) · [评分文件](../reference/fidelity/scores/) · [下载 RGB-D 回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/fidelity/replay.html)
+
+**三批实验共完成 96 次 Isaac Sim 闭环执行，试推后的 192 次规划全部在 200 毫秒内完成，最慢 94.28 毫秒。** 主实验中，GPU 并行评估 32 条动作序列，CPU 对其中 6 条做六自由度隐式接触复核。完整策略的规划中位耗时为 33.44 毫秒，P95 为 47.48 毫秒。计时包括 GPU 同步、复核和排序，模型加载、预热、相机处理与动作执行另计。
+
+[![Franka 推物过程、目标误差与规划耗时](../reference/fidelity/franka.png)](FIDELITY.md#paired-closed-loop-test)
+
+对同样的 24 次推行动作，邻物最大位移的平均绝对预测误差从 8.19 毫米降到 2.54 毫米，加入在线纠偏后为 2.37 毫米。主实验四种策略均只有 1/12 的布局同时满足目标误差不超过 10 毫米、每次推完邻物离初始位置不超过 20 毫米。完整策略有 10 个布局在最后一推时找不到预测达标的候选。两批新布局分别测试扩大复核范围和调整推杆终点，均未提高联合成功率。[逐布局失败分析](../reference/fidelity/scores/diagnosis.json)
+
+**V33 将梯度回传窗口延长到 400 毫秒。** 两组各训练 1,440 步。八物体 84 秒开环首测的旋转误差由 V31 的 105.09° 降至 103.51°，复测从 97.96° 升至 101.24°。独立五物体视觉实验中，5 Hz RGB-D 反馈与在线修正将平均误差控制在 1.33 毫米和 1.46°。这些结果依赖持续观测，长时开环姿态漂移仍待解决。[训练消融和长时曲线](../reference/fidelity/dynamics.png)
+
 ## V31–V32 · 碰撞事件训练与 GPU 并行多重射击
 
 [完整实验报告与复现](SHOOTING.md) · [旋转残差训练](../shooting_lab/train.py) · [并行轨迹优化](../shooting_lab/shoot.py) · [Franka 视频](../reference/shooting/franka.mp4) · [评分文件](../reference/shooting/scores/) · [下载 RGB-D 回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/shooting/replay.html)

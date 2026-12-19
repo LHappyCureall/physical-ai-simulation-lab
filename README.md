@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V33–V34 · Multi-fidelity prediction and closed-loop Franka MPC
+
+[Experiment and reproduction](docs/FIDELITY.md) · [Training](fidelity_lab/train.py) · [Planner](fidelity_lab/planner.py) · [6-DOF solver](fidelity_lab/contact.cpp) · [Franka video](reference/fidelity/franka.mp4) · [Scores](reference/fidelity/scores/) · [Download RGB-D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/fidelity/replay.html)
+
+**All 192 post-probe searches finished within 200 ms** across 96 simulated Franka executions. In the main experiment, the full controller screened 32 action queues on CUDA and verified six with parallel CPU contact solves. Median search time was 33.44 ms. On the same 24 executed pushes, maximum neighbor displacement MAE fell from 8.19 to 2.37 mm. Only **1/12** layouts met both placement and neighbor limits. [Two independent follow-ups](docs/FIDELITY.md#independent-follow-ups) show why a wider shortlist and terminal corrections still missed the joint goal.
+
+[![V34 Franka execution and measurements](reference/fidelity/franka.png)](docs/FIDELITY.md#paired-closed-loop-test)
+
+V33 doubled the training gradient window to 400 ms. Rotation gains reversed in the second 84 s cohort. On separate five-body camera trials, 5 Hz RGB-D updates with online correction achieved 1.33 mm and 1.46° mean error. [Compare open-loop forecasts, visual feedback and ablations](docs/FIDELITY.md#v33-training-and-long-horizon-evaluation).
+
 ## V31–V32 · Contact events and fast GPU multiple shooting
 
 [Experiment and reproduction](docs/SHOOTING.md) · [Spin correction](shooting_lab/train.py) · [Parallel solver](shooting_lab/shoot.py) · [Franka video](reference/shooting/franka.mp4) · [Scores](reference/shooting/scores/) · [Download RGB-D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/shooting/replay.html)
