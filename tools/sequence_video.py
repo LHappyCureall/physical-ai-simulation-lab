@@ -31,7 +31,7 @@ def font(size, style):
     raise RuntimeError('Install Segoe UI + Consolas or DejaVu fonts')
 
 
-def panel(z, plans, tick, case, replay, finished):
+def panel(z, plans, tick, case, replay, finished, study):
     """Draw a diagnostic panel. No simulator state is read by the policy here."""
     frame = Image.new('RGB', (WIDTH, HEIGHT), BG)
     d = ImageDraw.Draw(frame)
@@ -55,7 +55,7 @@ def panel(z, plans, tick, case, replay, finished):
                  else 'Target outside tolerance')
     label(24, 24, 'PHYSICAL AI SIMULATION LAB    /    V38', 16, MINT, 1)
     label(24, 67, 'Franka   /   Planning around a movable obstacle', 32, style=1)
-    label(1320, 29, f'ISAAC SIM     /     LOW FRICTION     /     TRIAL {case:03d}', 17, SUB, 2, 'rm')
+    label(1320, 29, f'ISAAC SIM    /    {study}    /    LOW FRICTION    /    TRIAL {case:03d}', 17, SUB, 2, 'rm')
     label(1320, 67, 'Recorded actions replayed in simulation' if replay else 'Closed-loop simulation',
           19, INK, 0, 'rm')
     d.rectangle([1000, 100, 1320, 639], fill='#121f30')
@@ -116,6 +116,7 @@ def panel(z, plans, tick, case, replay, finished):
 
 def render(folder, records, case, output, replay):
     stem = records/f'sequence-{case:03d}'
+    study = 'EXTENDED' if records.parent.name == 'extended' else 'PRIMARY'
     plans = read(stem.with_suffix('.json'))['plans']
     with np.load(folder/'film.npz' if replay else stem.with_suffix('.npz')) as f:
         z = dict(f)
@@ -130,7 +131,7 @@ def render(folder, records, case, output, replay):
         for i in range(len(ticks)+2*FPS):
             done = i >= len(ticks)
             tick = int(z['ticks'][-1] if done else ticks[i])
-            screen = panel(z, plans, tick, case, replay, done)
+            screen = panel(z, plans, tick, case, replay, done, study)
             screen.save(Path(directory)/f'{i:05d}.png', compress_level=1)
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-framerate', str(FPS),
                         '-i', str(Path(directory)/'%05d.png'), '-framerate', str(FPS),
@@ -145,7 +146,10 @@ if __name__ == '__main__':
     cli.add_argument('root', type=Path)
     cli.add_argument('live', type=Path, help='Primary low cohort containing frames/')
     cli.add_argument('film', type=Path, help='Studio replay of primary low case 004')
+    cli.add_argument('--extended', type=Path, help='Low-friction five-push capture with frames/')
     args = cli.parse_args()
     records = args.root/'robot/low'
     render(args.film, records, 4, args.root/'make-room.mp4', True)
     render(args.live, records, 0, args.root/'detour.mp4', False)
+    if args.extended:
+        render(args.extended, args.root/'extended/low', 0, args.root/'five-push.mp4', False)

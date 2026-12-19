@@ -1,0 +1,284 @@
+{
+  "ordinary": {
+    "layouts": 24,
+    "v36": {
+      "trials": 24,
+      "strokes": 72,
+      "outcomes": {
+        "budget": 24
+      },
+      "successes": 7,
+      "peak_successes": 7,
+      "within_10_mm": 11,
+      "breaches": 10,
+      "mean_final_mm": 12.967840863240264,
+      "mean_drift_mm": 22.300900132399807,
+      "valid_poses": 288,
+      "expected_poses": 288,
+      "routes": {
+        "detour": 13,
+        "direct": 35
+      },
+      "measured_detours": 13,
+      "planned_detours_realized": 12,
+      "target_error_mm": 4.122890690436211,
+      "neighbor_error_mm": 2.172126718588635,
+      "horizons": {
+        "2": 24,
+        "1": 24
+      },
+      "moves": {
+        "commands": 0,
+        "trials": 0,
+        "successes": 0,
+        "with_option": 0,
+        "with_finalist": 0,
+        "contacts": 0,
+        "mean_displacement_mm": null,
+        "mean_turn_deg": null
+      },
+      "search": {
+        "decisions": 48,
+        "within_200_ms": 48,
+        "fraction_200_ms": 1.0,
+        "mean_ms": 77.2898458308191,
+        "median_ms": 73.95954997627996,
+        "p95_ms": 105.64070999680553,
+        "max_ms": 111.58640001667663,
+        "over_200_ms": 0
+      },
+      "post_probe": {
+        "decisions": 48,
+        "within_200_ms": 48,
+        "fraction_200_ms": 1.0,
+        "mean_ms": 77.2898458308191,
+        "median_ms": 73.95954997627996,
+        "p95_ms": 105.64070999680553,
+        "max_ms": 111.58640001667663,
+        "over_200_ms": 0
+      },
+      "all_calls": {
+        "decisions": 72,
+        "within_200_ms": 72,
+        "fraction_200_ms": 1.0,
+        "mean_ms": 63.85633194036523,
+        "median_ms": 67.51044999691658,
+        "p95_ms": 100.72609501949047,
+        "max_ms": 111.58640001667663,
+        "over_200_ms": 0
+      },
+      "solver": {
+        "ticks": 553860,
+        "newton": 2255038,
+        "pcg": 6811795,
+        "blocks": 1867875,
+        "diagonal": 387163,
+        "fallback": 0,
+        "unconverged": 0,
+        "peak_residual": 3.9061166845650274e-06
+      }
+    },
+    "sequence": {
+      "trials": 24,
+      "strokes": 72,
+      "outcomes": {
+        "budget": 24
+      },
+      "successes": 9,
+      "peak_successes": 9,
+      "within_10_mm": 11,
+      "breaches": 7,
+      "mean_final_mm": 13.678694975934512,
+      "mean_drift_mm": 20.47761235835348,
+      "valid_poses": 288,
+      "expected_poses": 288,
+      "routes": {
+        "detour": 8,
+        "direct": 32,
+        "move": 8
+      },
+      "measured_detours": 9,
+      "planned_detours_realized": 8,
+      "target_error_mm": 4.431611793477832,
+      "neighbor_error_mm": 2.118807080463157,
+      "horizons": {
+        "2": 24,
+        "1": 24
+      },
+      "moves": {
+        "commands": 8,
+        "trials": 8,
+        "successes": 3,
+        "with_option": 24,
+        "with_finalist": 17,
+        "contacts": 8,
+        "mean_displacement_mm": 14.476287961006165,
+        "mean_turn_deg": 10.689902002182581
+      },
+      "search": {
+        "decisions": 48,
+        "within_200_ms": 48,
+        "fraction_200_ms": 1.0,
+        "mean_ms": 86.69756458645377,
+        "median_ms": 89.54619997530244,
+        "p95_ms": 113.78783499530982,
+        "max_ms": 129.3264999985695,
+        "over_200_ms": 0
+      },
+      "post_probe": {
+        "decisions": 48,
+        "within_200_ms": 48,
+        "fraction_200_ms": 1.0,
+        "mean_ms": 86.69756458645377,
+        "median_ms": 89.54619997530244,
+        "p95_ms": 113.78783499530982,
+        "max_ms": 129.3264999985695,
+        "over_200_ms": 0
+      },
+      "all_calls": {
+        "decisions": 72,
+        "within_200_ms": 72,
+        "fraction_200_ms": 1.0,
+        "mean_ms": 69.26680278087991,
+        "median_ms": 77.00809999369085,
+        "p95_ms": 111.74448001547717,
+        "max_ms": 129.3264999985695,
+        "over_200_ms": 0
+      },
+      "solver": {
+        "ticks": 684420,
+        "newton": 2596733,
+        "pcg": 7656498,
+        "blocks": 2159320,
+        "diagonal": 437413,
+        "fallback": 0,
+        "unconverged": 2,
+        "peak_residual": 0.0067426392757107
+      }
+    },
+    "paired": {
+      "v36_vs_sequence": {
+        "layouts": 24,
+        "gained": 4,
+        "lost": 2,
+        "both": 5,
+        "neither": 13,
+        "exact_mcnemar_p": 0.6875,
+        "final_mm": {
+          "mean_reduction": -0.7108541126942498,
+          "ci95": [
+            -3.7585750746636766,
+            2.2711241895081056
+          ]
+        },
+        "max_endpoint_mm": {
+          "mean_reduction": 1.8232877740463254,
+          "ci95": [
+            -1.9418645276957933,
+            5.264310308322827
+          ]
+        }
+      }
+    }
+  },
+  "all_runs": {
+    "trials": 96,
+    "strokes": 328,
+    "outcomes": {
+      "budget": 90,
+      "planner stop": 6
+    },
+    "valid_poses": 1272,
+    "expected_poses": 1272,
+    "search": {
+      "decisions": 232,
+      "within_200_ms": 232,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 86.34202327586284,
+      "median_ms": 88.10459999949671,
+      "p95_ms": 120.27782998920878,
+      "max_ms": 171.43099999520928,
+      "over_200_ms": 0
+    },
+    "post_probe": {
+      "decisions": 238,
+      "within_200_ms": 238,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 84.19619453801899,
+      "median_ms": 87.4881999916397,
+      "p95_ms": 118.89920998655715,
+      "max_ms": 171.43099999520928,
+      "over_200_ms": 0
+    },
+    "all_calls": {
+      "decisions": 334,
+      "within_200_ms": 334,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 70.0087035920061,
+      "median_ms": 72.74115001200698,
+      "p95_ms": 116.33162498765154,
+      "max_ms": 171.43099999520928,
+      "over_200_ms": 0
+    },
+    "solver": {
+      "ticks": 3143400,
+      "newton": 12425406,
+      "pcg": 36839818,
+      "blocks": 10257130,
+      "diagonal": 2168276,
+      "fallback": 0,
+      "unconverged": 2,
+      "peak_residual": 0.0067426392757107
+    }
+  },
+  "sequence_runs": {
+    "trials": 36,
+    "strokes": 130,
+    "outcomes": {
+      "budget": 35,
+      "planner stop": 1
+    },
+    "valid_poses": 498,
+    "expected_poses": 498,
+    "search": {
+      "decisions": 94,
+      "within_200_ms": 94,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 88.26634149188473,
+      "median_ms": 91.9195999740623,
+      "p95_ms": 119.91656998288815,
+      "max_ms": 153.1161000020802,
+      "over_200_ms": 0
+    },
+    "post_probe": {
+      "decisions": 95,
+      "within_200_ms": 95,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 87.35243158145367,
+      "median_ms": 91.84169996296987,
+      "p95_ms": 119.67275998322292,
+      "max_ms": 153.1161000020802,
+      "over_200_ms": 0
+    },
+    "all_calls": {
+      "decisions": 131,
+      "within_200_ms": 131,
+      "fraction_200_ms": 1.0,
+      "mean_ms": 72.63095649039259,
+      "median_ms": 80.34539996879175,
+      "p95_ms": 116.09779999707825,
+      "max_ms": 153.1161000020802,
+      "over_200_ms": 0
+    },
+    "solver": {
+      "ticks": 1372800,
+      "newton": 5157509,
+      "pcg": 15067406,
+      "blocks": 4267232,
+      "diagonal": 890277,
+      "fallback": 0,
+      "unconverged": 2,
+      "peak_residual": 0.0067426392757107
+    }
+  }
+}

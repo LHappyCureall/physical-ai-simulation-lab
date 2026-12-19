@@ -2,6 +2,18 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V37–V38 · Making room before the next push
+
+[Franka experiment](docs/SEQUENCE.md) · [Offline reachability](docs/SEQUENCE_OFFLINE.md) · [84 s prediction tests](docs/SEQUENCE_LONG.md) · [Download interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/sequence/replay.html)
+
+**Can moving an obstacle help without pushing it too far?** Franka may move the nearest neighbor once, take a detour or push directly. After each stroke it measures all three pieces with RGB-D and replans. In 24 paired three-push layouts the new controller passed **9/24**, compared with **7/24** for V36. Both hit the target 11 times. The new controller reduced neighbor violations from 10 to seven. The paired difference in success remains uncertain.
+
+[![Franka making room for the target, with a synchronized top view and displacement limits](reference/sequence/franka.png)](reference/sequence/make-room.mp4)
+
+[Move the obstacle · filmed replay](reference/sequence/make-room.mp4) · [A detour that failed](reference/sequence/detour.mp4) · [Five-push closed loop](reference/sequence/five-push.mp4)
+
+A separate five-push experiment passed **7/12** with obstacle access and **3/12** with target-only contacts. Checking drift at every physics tick reduces the first count to 6/12. All 94 V38 Sequence searches stayed within 200 ms, with p95 **119.92 ms**. The [full results](reference/sequence/scores/) retain all 96 Isaac Sim executions. In a separate long-horizon test, fixed averaging beat the recurrent fusion model on the eight new worlds.
+
 ## V35–V36 · Reachable contacts and offline reinforcement learning
 
 [Experiment and reproduction](docs/REACH.md) · [Planner](reach_lab/planner.py) · [Double Q training](reach_lab/learn.py) · [Franka video](reference/reach/franka.mp4) · [Lateral pushes](reference/reach/lateral.mp4) · [Scores](reference/reach/scores/) · [Download interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/reach/replay.html)
