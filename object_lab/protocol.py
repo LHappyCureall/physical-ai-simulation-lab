@@ -38,6 +38,9 @@ SPLITS = {
     'arm28test':(96,3,1,28303),
     # V27 follow-up, frozen equal and 24-second decaying two-model readouts.
     'i27confirm':(16,8,84,27408),
+    # V29 and V30 share training with V27, but use new test trajectories.
+    'a29five':(48,5,24,29305), 'a29eight':(16,8,84,29308),
+    'arm30test':(96,3,1,30303),
 }
 
 
