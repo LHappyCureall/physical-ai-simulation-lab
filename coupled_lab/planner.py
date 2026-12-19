@@ -122,12 +122,12 @@ def _parents(state, goal, first, origin, layout):
     return list(dict.fromkeys(ranked))[:4]
 
 
-def _search(state, goal, remaining, origin, layout, points, weights):
+def _search(state, goal, remaining, origin, layout, points, weights, *, predictor=_predict):
     commands = _commands(state, goal, remaining)
     if not len(commands):
         return None
     initial = np.broadcast_to(state, (len(commands), len(points), *state.shape))
-    first = _predict(initial, commands, layout, points, weights)
+    first = predictor(initial, commands, layout, points, weights)
     total = len(first)
     if remaining == 2:
         ids, follow = [], []
@@ -139,7 +139,7 @@ def _search(state, goal, remaining, origin, layout, points, weights):
             follow.extend(options)
         if ids:
             follow = np.asarray(follow)
-            second = _predict(first[ids], follow, layout, points, weights)
+            second = predictor(first[ids], follow, layout, points, weights)
             paths = np.stack((first[ids], second), axis=2)
             return np.stack((commands[ids], follow), axis=1), paths, total+len(second)
     return commands[:, None], first[:, :, None], total

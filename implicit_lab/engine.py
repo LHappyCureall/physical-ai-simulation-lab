@@ -42,7 +42,7 @@ class Engine(Patch):
         distances = [floor[...,2]-FLOOR,gaps]
         if self.hand:
             from recursive_lab.paddle import tool_patch
-            tip,axis,sep = tool_patch(p,R,cells,valid,tool[0],False)
+            tip,axis,sep = tool_patch(p,R,cells,valid,tool[0],False,getattr(self,'tool_size',None))
             pts.append(tip)
             normals.append(axis)
             distances.append(sep)

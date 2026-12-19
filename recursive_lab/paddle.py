@@ -7,7 +7,7 @@ from .engine import DT, Engine
 from .model import inputs, network, poses
 
 
-def tool_patch(p,R,cells,valid,tool,single):
+def tool_patch(p,R,cells,valid,tool,single,size=None):
     # Axis-aligned moving paddle vs oriented body tiles. Use the six face
     # axes here, reserving all fifteen axes for body-body interactions.
     center = p.unsqueeze(-2)+cells[...,0:1]*R[...,None,:,0]+cells[...,1:2]*R[...,None,:,1]
@@ -16,7 +16,8 @@ def tool_patch(p,R,cells,valid,tool,single):
     axes = torch.cat((basis,torch.eye(3,dtype=p.dtype,device=p.device).expand_as(R)),-2)
     projections = (axes@basis.transpose(-1,-2)).abs()
     tile = .5*(CELL*projections.sum(-1)+(HEIGHT-CELL)*projections[...,2])
-    size = p.new_tensor(PADDLE)*.5
+    if size is None:
+        size = p.new_tensor(PADDLE)*.5
     reach = tile+(axes.abs()*size).sum(-1)
     signed = delta@axes.transpose(-1,-2)
     gaps,direction = (signed.abs()-reach.unsqueeze(-2)).max(-1)
