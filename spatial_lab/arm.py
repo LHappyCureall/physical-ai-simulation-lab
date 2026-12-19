@@ -14,7 +14,8 @@ from probe_push.franka_scene import HZ
 from .robot import V20_WEIGHTS, arm_layout, robot
 
 
-def episode(bench, out, split, case, mode, initial, goal, props, models, *, plan=None, studio='orient'):
+def episode(bench, out, split, case, mode, initial, goal, props, models, *, plan=None, studio='orient',
+            budget=LIMIT):
     if plan is None:
         from .planner import plan
     name = f'{mode}-{case:03d}'
@@ -24,11 +25,11 @@ def episode(bench, out, split, case, mode, initial, goal, props, models, *, plan
     if case == 0:
         Image.fromarray(trace.frames['rgb'][0]).save(out/f'{name}-initial.png')
     logs, planner_ticks, history, status = [], [], [], 'budget'
-    for k in range(LIMIT):
+    for k in range(budget):
         if not np.isfinite(observed).all():
             status = 'lost pose'
             break
-        decision = plan(observed.copy(), goal.copy(), LIMIT-k, models, bench.inferred, mode, list(history))
+        decision = plan(observed.copy(), goal.copy(), budget-k, models, bench.inferred, mode, list(history))
         logs.append(decision)
         start = trace.frames['ticks'][-1]
         planner_ticks.append(start)
