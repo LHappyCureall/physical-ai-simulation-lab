@@ -19,8 +19,8 @@ STEPS = 4
 def precondition(g, v, moment):
     """Inverse diagonal plus rank-one block on each four-coordinate stroke.
 
-    D approximates RMS sensitivity and the outer product penalizes repeatedly
-    moving in the same high-curvature direction. Apply via Sherman-Morrison.
+    D approximates RMS sensitivity and the outer product damps repeated moves
+    along the running mean gradient. Apply via Sherman-Morrison.
     """
     diag = (v+.000002**2).sqrt()+.00025
     d, b = g/diag, moment/diag
