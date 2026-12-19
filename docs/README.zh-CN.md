@@ -4,6 +4,26 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+## V35–V36 · 接触可达性、多阶段规划与离线强化学习
+
+[完整报告与复现](REACH.md) · [接触可达性分析](../reach_lab/contact.py) · [在线规划器](../reach_lab/planner.py) · [强化学习训练](../reach_lab/learn.py) · [常规场景视频](../reference/reach/franka.mp4) · [侧推视频](../reference/reach/lateral.mp4) · [下载交互回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/reach/replay.html)
+
+**任务要求在三次推动内让目标物离指定位置不超过 10 毫米，同时每次推完后，两件邻物各自离初始位置都不超过 20 毫米。** V35 从 RGB-D 扫描轮廓判断推杆能否落下、会先接触哪个物体，再预测第一推后能否从新的方向继续接近。V36 加入动作价值网络与邻物越界风险预测。Franka 每次只执行当前计划的第一推，重新观察后再规划。
+
+[![Franka 接触规划与联合达标情况](../reference/reach/franka.png)](REACH.md#primary-comparison)
+
+| 配对实验 | V34 | V35 可达性规划 | V36 仅加动作价值 | V36 完整策略 |
+|---|---:|---:|---:|---:|
+| 主实验 | 0/12 | 2/12 | 0/12 | 0/12 |
+| 独立复测 | 1/12 | 未测 | 未测 | 3/12 |
+| 旋转 52° 的新布局 | 0/12 | 2/12 | 未测 | 2/12 |
+
+合并前两批常规布局，V36 完整策略比 V34 多成功两次。配对检验的 p 值为 0.50，尚不能确认稳定提升。V36 的 21 次失败中，有 16 次没有在最后复核的候选中找到预测达标的动作。旋转场景单独统计，V36 实际执行 13 次侧推和 2 次反向推，目标平均误差由 101.29 毫米降到 12.53 毫米，但邻物仍有 8 次越界。[逐布局结果](../reference/reach/scores/summary.json)
+
+**三批共完成 108 次闭环执行，214 次试推后的实际搜索全部在 200 毫秒内完成。** 中位耗时 56.01 毫秒，P95 为 83.76 毫秒，最慢 100.95 毫秒。计时包括候选生成、物理复核、网络推断和排序，另计预热、图像处理和机械臂执行。交互回放下载后可离线打开，逐帧对照指令、预测落点、实际位置和越界风险。
+
+世界模型残差网络与消融组各训练 2,400 步，离线强化学习与执行记录对照组各训练 6,400 步。旧数据按布局分组，只有 64 个训练回合进入拟合。另有 10,752 条模型生成的决策样本和 832 条重新指定目标的终局样本。留出集上的终局价值预测误差减小，但越界概率的校准变差。新增训练覆盖试推后的两步动作，长期自由滚动仍参考 V33 的 84 秒评测。[训练与消融结果](REACH.md#v36-offline-reinforcement-learning)
+
 ## V33–V34 · 多保真世界模型与 Franka 在线 MPC
 
 [完整实验与复现](FIDELITY.md) · [训练代码](../fidelity_lab/train.py) · [规划器](../fidelity_lab/planner.py) · [六自由度求解器](../fidelity_lab/contact.cpp) · [Franka 视频](../reference/fidelity/franka.mp4) · [评分文件](../reference/fidelity/scores/) · [下载 RGB-D 回放](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/fidelity/replay.html)

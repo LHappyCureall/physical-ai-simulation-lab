@@ -2,6 +2,16 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V35–V36 · Reachable contacts and offline reinforcement learning
+
+[Experiment and reproduction](docs/REACH.md) · [Planner](reach_lab/planner.py) · [Double Q training](reach_lab/learn.py) · [Franka video](reference/reach/franka.mp4) · [Lateral pushes](reference/reach/lateral.mp4) · [Scores](reference/reach/scores/) · [Download interactive replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/reach/replay.html)
+
+**Can Franka place a target within 10 mm while keeping both neighbors within 20 mm of reset?** V35 checks where the paddle can make first contact and simulates alternate approaches. V36 learns action values and displacement risk from previous executions and simulated branches. Across 24 paired layouts V36 passed 3 and V34 passed 1. The difference remains uncertain. The strongest primary result was V35 without the learned ranking terms, with 2 successes in 12 trials.
+
+[![Franka contact decisions and joint outcomes](reference/reach/franka.png)](docs/REACH.md#primary-comparison)
+
+Across 108 Isaac Sim episodes, **214/214 searches took less than 200 ms**, including contact verification. The maximum was 100.95 ms. A separate [rotated task](docs/REACH.md#rotated-layouts) recorded 13 side pushes and two reverse pushes by V36. Mean placement error fell from 101.29 to 12.53 mm, but only two layouts met both limits. The replay lets you inspect the commanded pushes, forecast centers and measured drift on every layout.
+
 ## V33–V34 · Multi-fidelity prediction and closed-loop Franka MPC
 
 [Experiment and reproduction](docs/FIDELITY.md) · [Training](fidelity_lab/train.py) · [Planner](fidelity_lab/planner.py) · [6-DOF solver](fidelity_lab/contact.cpp) · [Franka video](reference/fidelity/franka.mp4) · [Scores](reference/fidelity/scores/) · [Download RGB-D replay](https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/reference/fidelity/replay.html)
