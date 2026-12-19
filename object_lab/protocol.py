@@ -48,6 +48,8 @@ SPLITS = {
     's31confirm':(16,8,84,31408),
     'f33five':(48,5,24,33305), 'f33eight':(16,8,84,33308),
     'arm34test':(192,3,1,34303), 'f33confirm':(16,8,84,33408),
+    # V38 post-training replication with locked readouts and unseen forces.
+    's38blind':(8,8,84,38408),
 }
 
 
