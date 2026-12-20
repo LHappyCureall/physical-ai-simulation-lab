@@ -6,6 +6,16 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V53–V56 · 第四推能否为第五推留出空间？
+
+**[观看实测和逐推对照](https://lhappycureall.github.io/physical-ai-simulation-lab/#terminal)** · [主测与消融](TERMINAL_RESULTS.md) · [训练与晋升](TERMINAL_LEARNING.md) · [复现方法](TERMINAL_REPRODUCE.md) · [下载离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v56-review.zip)
+
+机械臂在两轮探索中收集了 59 条可用于训练的目标推送。V56 根据 RGB-D 观测，从目标区反推最后一次接触需要的进场空间。起碰分类器参与候选动作排序，每次只执行选定序列的第一推，再根据新观测重算。
+
+108 个新布局中，V56 联合成功 **58/108（53.70%）**，距 55% 目标还差两局，搜索 P95 为 **112.48 毫秒**。V46 成功 63 局。第四推结束时两边各通过 43 局，第五推分别补回 15 和 20 局。独立晋升测试保留了 V46。两组新场景同时改变物体形状与目标摩擦，另有 [16 个固定布局的摩擦交换对照](TERMINAL_TRANSFER.md)。
+
+[低摩擦成功实录](../reference/terminal/low-pair.mp4) · [高摩擦失败实录](../reference/terminal/high-pair.mp4) · [V56 改善案例](../reference/terminal/action-pair.mp4) · [V56 退步案例](../reference/terminal/regression-pair.mp4)
+
 ## V50–V52 · 世界模型参与 Franka 闭环规划
 
 **[观看实测对照，逐个查看 108 个布局](https://lhappycureall.github.io/physical-ai-simulation-lab/#results)** · [V52 结果](CONTINUAL_RESULTS.md) · [训练与回滚](CONTINUAL_LEARNING.md) · [自主探索](CONTINUAL_EXPLORE.md) · [长时旋转](CONTINUAL_LONG.md)

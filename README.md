@@ -4,6 +4,23 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V53–V56 · Can the fourth push set up the fifth?
+
+**[Watch both outcomes and step through 108 paired layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/#terminal)** · [Results](docs/TERMINAL_RESULTS.md) · [Reproduce](docs/TERMINAL_REPRODUCE.md) · [Run the offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v56-review.zip)
+
+Franka learned from two rounds of [active exploration](docs/TERMINAL_EXPLORE.md). A [contact classifier](docs/TERMINAL_ONSET.md) scores each proposed target push. The controller works backward from the goal and verifies two-push sequences against five material hypotheses. Two new scene families changed object footprints and target friction together. A [separate friction exchange](docs/TERMINAL_TRANSFER.md) holds each layout fixed.
+
+| Policy | Passes by push 4 | Recovered on push 5 | Final passes | Peak drift breaches | Search p95 |
+|---|---:|---:|---:|---:|---:|
+| V46 | 43 | 20 | 63/108 | 12 | 108.36 ms |
+| V56 | 43 | 15 | 58/108 | 15 | 112.48 ms |
+
+**V56 met the timing budget and missed the 55% target by two layouts.** It gained six passes and lost eleven relative to V46. The [automatic gate](docs/TERMINAL_LEARNING.md) retained V46 before this test. The [ranking audit](docs/TERMINAL_CONTRIBUTION.md) identifies when contact scores changed the first command.
+
+[![V56 fourth push, observed RGB-D frame and measured drift](reference/terminal/low-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/#terminal)
+
+[Live camera · Low 000](reference/terminal/low-pair.mp4) · [Live camera · High 000](reference/terminal/high-pair.mp4) · [V56 wins · Low 013](reference/terminal/action-pair.mp4) · [V46 wins · High 012](reference/terminal/regression-pair.mp4) · [Film notes](docs/TERMINAL_VIDEO.md)
+
 ## V50–V52 · Does learning from contact improve a robot's next push?
 
 **[Watch the comparison and inspect 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/#results)** · [V52 results](docs/CONTINUAL_RESULTS.md) · [Replay and rollback](docs/CONTINUAL_LEARNING.md) · [Exploration](docs/CONTINUAL_EXPLORE.md) · [Long rollouts](docs/CONTINUAL_LONG.md)

@@ -4,9 +4,15 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
-## Evidence
+## V56 evidence
 
-The two silent clips are the V48 studio camera from the first held-out layout in each friction group. See [V48](RETURN.md) for the corresponding annotated films. The source sequence runs at 15 frames per simulated second. After a fresh capture, use the matching `frames/00072.jpg` as the poster. Encode each numbered JPEG sequence with the following settings in the capture directory, substituting the group name for the output.
+The two silent hero films are the original V56 side camera from Low 000 and High 000. The comparison section links the annotated versions and two recorded-state replays selected by outcome. See the [film notes](TERMINAL_VIDEO.md) and [reproduction guide](TERMINAL_REPRODUCE.md). Rebuild the raw clips with `python -m tools.terminal_site --studio` on the capture host. Run `python -m tools.terminal_site` after auditing all 256 main and ablation trials. The script checks final metrics, exports checkpoint geometry to `web/scenes.js`, packages the review ZIP, and copies the two comparative films.
+
+Check Low 000 at pushes four and five. The target error for V56 should change from 10.89 to 3.82 mm. Selecting a film also selects its layout. On High 012 the challenger misses the goal. The V52 viewer retains its original `#results` permalink and V56 uses `#terminal`.
+
+## Earlier evidence
+
+The older `low.mp4` and `high.mp4` clips are from the V48 studio camera on the first held-out layout in each friction group. See [V48](RETURN.md) for the corresponding annotated films. The source sequence runs at 15 frames per simulated second. After a fresh capture, use the matching `frames/00072.jpg` as the poster. Encode each numbered JPEG sequence with the following settings in the capture directory, substituting the group name for the output.
 
 ```sh
 ffmpeg -framerate 15 -i frames/%05d.jpg -an -vcodec libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart high.mp4
