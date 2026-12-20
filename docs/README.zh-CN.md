@@ -1,6 +1,6 @@
 # Physical AI Simulation Lab · 物理仿真实验室
 
-[英文展示站](../web/index.html) · [项目主页](../README.md) · [实验索引](EXPERIMENTS.md) · [贡献指南](../CONTRIBUTING.md) · [引用文件](../CITATION.cff) · [MIT 许可](../LICENSE) · [数据和模型的使用范围](REUSE.md)
+[英文展示站](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [项目主页](../README.md) · [实验索引](EXPERIMENTS.md) · [贡献指南](../CONTRIBUTING.md) · [引用文件](../CITATION.cff) · [MIT 许可](../LICENSE) · [数据和模型的使用范围](REUSE.md)
 
 机器人能否从一次试推估计物体有多重、多难推动？这套实验把 Newton–Krylov 接触求解、可微刚体动力学和机器人世界模型连起来，在 Isaac Sim 里由 Franka 执行并检验预测。
 

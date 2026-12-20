@@ -2,7 +2,7 @@
 
 **What can a robot learn from a push?** This lab connects Newton–Krylov contact solvers, differentiable rigid-body dynamics and robot world models. The experiments follow the same question from a single contact impulse to closed-loop Franka control in Isaac Sim.
 
-[English project site](web/index.html) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
+[English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
 ## Learn the methods in seven labs
 
