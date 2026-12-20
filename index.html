@@ -7,7 +7,7 @@
 <meta name="description" content="Learn Newton–Krylov contact dynamics in seven Python labs. Explore 108 paired Franka layouts and watch a learned contact model choose a different push.">
 <meta property="og:title" content="Physical AI Simulation Lab">
 <meta property="og:description" content="From a contact impulse to a closed-loop Franka push. Seven Python labs, robot recordings and paired results.">
-<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/high.jpg">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v56-low-pair.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="site.css">
@@ -15,12 +15,14 @@
 <script defer src="site.js"></script>
 <script defer src="paired.js"></script>
 <script defer src="control.js"></script>
+<script defer src="scenes.js"></script>
+<script defer src="terminal.js"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
 <header class="wrap">
 <a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
-<nav aria-label="Main"><a href="#research">Research</a><a href="#labs">Labs</a><a href="#results">Results</a><a href="#cite">Cite</a></nav>
+<nav aria-label="Main"><a href="#research">Research</a><a href="#labs">Labs</a><a href="#terminal">Results</a><a href="#cite">Cite</a></nav>
 <a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
 </header>
 <main id="main">
@@ -29,20 +31,64 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="#results">Watch V52 <span>↓</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="#terminal">Watch V56 <span>↓</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
-<div class="feed"><video id="recording" aria-label="Franka moving an obstacle and pushing the target in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="high.jpg" src="high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V48 &nbsp;/&nbsp; ISAAC SIM</div></div>
+<div class="feed"><video id="recording" aria-label="Franka completing a fifth push in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v56-low.jpg" src="v56-low.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V56 &nbsp;/&nbsp; ISAAC SIM</div></div>
 <figcaption>
-<div class="switch" aria-label="Recorded trial" role="group"><button data-clip="high" aria-pressed="true">High friction</button><button data-clip="low" aria-pressed="false">Low friction</button></div>
-<a id="annotated" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/return/high-pair.mp4">Annotated film ↗</a>
+<div class="switch" aria-label="Recorded trial" role="group"><button data-clip="low" aria-pressed="true">Low friction</button><button data-clip="high" aria-pressed="false">High friction</button></div>
+<a id="annotated" href="v56-low-pair.mp4">Annotated film ↗</a>
 </figcaption>
-<p id="caption" aria-live="polite">High 000 · The arm clears a path. The target finishes 3.93 mm from its goal.</p>
+<p id="caption" aria-live="polite">Low 000 · The fourth push stops 10.89 mm from the goal. The fifth brings the error down to 3.82 mm.</p>
 </figure>
 </section>
+<section id="terminal" class="wrap panel">
+<div class="sect"><p class="tag">V53–V56 &nbsp; / &nbsp; Cross-scene control</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/TERMINAL_RESULTS.md">Results and protocol ↗</a></div>
+<h2>Can the fourth push set up the fifth?</h2>
+<p class="intro">Franka works backward from the goal to find room for a final push. It tests two-push sequences, scores likely contact and replans from RGB-D. We changed the shapes and friction together across two tabletop scenes.</p>
+<div class="watch">
+<figure>
+<div class="feed"><video id="trialFilm" controls muted playsinline preload="metadata" width="1600" height="900" src="v56-low-pair.mp4" poster="v56-low-pair.png" aria-label="Low 000, Isaac Sim camera and contact trace"></video></div>
+<figcaption><div class="switch" role="group" aria-label="V56 films">
+<button data-movie="low" aria-pressed="true">Low 000</button>
+<button data-movie="high" aria-pressed="false">High 000</button>
+<button data-movie="action" aria-pressed="false">V56 wins</button>
+<button data-movie="regression" aria-pressed="false">V46 wins</button>
+</div><a id="trialDownload" href="v56-low-pair.mp4" download>MP4 ↓</a></figcaption>
+<p id="trialCaption" aria-live="polite">Original camera · Low 000. Both policies pass. V56 uses one more push and limits peak drift to 10.94 mm.</p>
+</figure>
+<div class="overview">
+<h3>108 matched layouts</h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>Search p95</th></tr></thead><tbody id="terminalStats"></tbody></table>
+<p id="outcome56"><strong>58 passes. Two short of the 55% target.</strong> Both policies had 43 passes after four pushes. V46 rescued 20 more on the last push and V56 rescued 15. Search p95 stayed below 120 ms, excluding sensing and arm motion.</p>
+<p>The automatic check retained V46 after it passed four of eight separate qualification layouts. V56 passed two. Both policies drove the robot in the main study.</p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v56-review.zip">Audit all 256 runs offline ↓</a>
+<code>python v56-review.zip</code>
+</div>
+</div>
+<div class="bench56">
+<div class="sect"><h3>Step through a recorded layout</h3>
+<div class="stepper"><button id="pairBack" aria-label="Previous V56 pair">←</button><select id="pairPick" aria-label="Choose a paired layout"></select><button id="pairNext" aria-label="Next V56 pair">→</button></div>
+</div>
+<div id="trace56">
+<div class="view56"><h4>V46 <span>Baseline</span></h4><svg role="img" aria-label="V46 top view" viewBox="0 0 370 306" id="map46"></svg><div id="read46"></div></div>
+<div class="view56"><h4>V56 <span>Challenger</span></h4><svg role="img" aria-label="V56 top view" viewBox="0 0 370 306" id="map56"></svg><div id="read56"></div></div>
+<div id="walk56">
+<p>Yellow is the target. Dashed rings mark the 10 mm goal and each neighbor’s 20 mm limit. Lines join the measured poses after each push. Peak drift includes all 240 Hz samples.</p>
+<label for="stroke56">Push <output id="at56" for="stroke56">5 / 5</output></label>
+<input type="range" id="stroke56" min="0" max="5" step="1" value="5">
+<div class="sect"><button id="fourth56">After push 4</button><button id="end56">Final positions</button></div>
+<p aria-live="polite" id="notes56"></p>
+<a id="decisions56" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/terminal/paired/low/full-000.json">V56 decision log ↗</a>
+</div>
+</div>
+</div>
+<div class="actions"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/TERMINAL_CONTRIBUTION.md">What changed each push? ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/TERMINAL_EXPLORE.md">Exploration ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/TERMINAL_LEARNING.md">Policy selection ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/TERMINAL_TRANSFER.md">Friction exchange ↗</a><a href="#results">Earlier V52 study ↓</a></div>
+</section>
+
 <section id="results" class="paper">
 <div class="wrap">
-<div class="sect"><p class="tag">V50–V52 &nbsp; / &nbsp; New study</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CONTINUAL_RESULTS.md">Results and protocol ↗</a></div>
+<div class="sect"><p class="tag">V50–V52 &nbsp; / &nbsp; Earlier study</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CONTINUAL_RESULTS.md">Results and protocol ↗</a></div>
 <h2>Can a better forecast change a push?</h2>
 <p class="intro">Franka predicts contact, adjusts its forecast of position and yaw, then chooses a push from a set of physically checked actions. V46 and V52 faced the same 108 new layouts, with up to five pushes each.</p>
 <div class="watch">
