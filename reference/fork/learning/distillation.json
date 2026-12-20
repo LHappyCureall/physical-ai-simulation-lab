@@ -1,0 +1,138 @@
+{
+  "round1": {
+    "warm_start": "b9381427a73acd487f45901f45e36fa3a5379c0816b5bd25101364e60a2b1d0e",
+    "replay": 1342,
+    "fresh": 40,
+    "training_sha256": "658579300c97d86ab143f418c333d5e9b9d1358aa68ff8be7b12ea23da11de0f",
+    "retained_objective": {
+      "held": {
+        "rows": 269,
+        "rmse": 0.581250489857625,
+        "mae": 0.4060635853294918,
+        "mean_return": 0.1381497765519192,
+        "policy_nll": 0.9377772720847717,
+        "selected_score": 0.11031884977161774,
+        "joint_rate": 0.39776951672862454,
+        "predicted_rate": 0.40816871185806447,
+        "brier": 0.1421062243762906,
+        "reach_nll": 0.4417126969234522,
+        "late_rows": 103,
+        "late_brier": 0.09928463482246398
+      },
+      "fitting": {
+        "rows": 40,
+        "rmse": 0.6094803011995142,
+        "mae": 0.46269557567895864,
+        "mean_return": -0.07796652652425505,
+        "policy_nll": 1.0114481077217485,
+        "selected_score": 0.0799961946464152,
+        "joint_rate": 0.35,
+        "predicted_rate": 0.4025701873147966,
+        "brier": 0.10145009646239408,
+        "reach_nll": 0.3234278452030276,
+        "late_rows": 12,
+        "late_brier": 0.09027563454734507
+      },
+      "rollback": []
+    },
+    "without_distillation": {
+      "held": {
+        "rows": 269,
+        "rmse": 0.5839045705769418,
+        "mae": 0.4124269084926916,
+        "mean_return": 0.1381497765519192,
+        "policy_nll": 0.9357926762563932,
+        "selected_score": 0.08305861809283975,
+        "joint_rate": 0.39776951672862454,
+        "predicted_rate": 0.3839699730434003,
+        "brier": 0.14359373325547148,
+        "reach_nll": 0.4430049845916242,
+        "late_rows": 103,
+        "late_brier": 0.10304883960056806
+      },
+      "fitting": {
+        "rows": 40,
+        "rmse": 0.6009460604445656,
+        "mae": 0.4613178703374274,
+        "mean_return": -0.07796652652425505,
+        "policy_nll": 1.0190304589659736,
+        "selected_score": 0.051975961850076156,
+        "joint_rate": 0.35,
+        "predicted_rate": 0.378904125039335,
+        "brier": 0.09451617701198475,
+        "reach_nll": 0.3127985982826774,
+        "late_rows": 12,
+        "late_brier": 0.0839939415398046
+      },
+      "rollback": []
+    }
+  },
+  "round2": {
+    "warm_start": "108c1b53e1dd8eaa146760e3ea0cddb8af5f1d85fab08c414744574b9edfc826",
+    "replay": 1382,
+    "fresh": 38,
+    "training_sha256": "4b07affa76806d0d2031cf4d975c2ed6276b70da966acbbbd5b7ae7df46ba0f7",
+    "retained_objective": {
+      "held": {
+        "rows": 269,
+        "rmse": 0.5752582345223054,
+        "mae": 0.39677041621673226,
+        "mean_return": 0.1381497765519192,
+        "policy_nll": 0.9425668169840656,
+        "selected_score": 0.15341536937464034,
+        "joint_rate": 0.39776951672862454,
+        "predicted_rate": 0.4244040647792686,
+        "brier": 0.1403319583026048,
+        "reach_nll": 0.437238830831042,
+        "late_rows": 103,
+        "late_brier": 0.09654086157389821
+      },
+      "fitting": {
+        "rows": 38,
+        "rmse": 0.6638626331971639,
+        "mae": 0.4439145870543321,
+        "mean_return": 0.3434634970814109,
+        "policy_nll": 0.9262632881763267,
+        "selected_score": 0.3628663275957902,
+        "joint_rate": 0.5789473684210527,
+        "predicted_rate": 0.5572662146867192,
+        "brier": 0.13884464993711493,
+        "reach_nll": 0.4610226805081585,
+        "late_rows": 10,
+        "late_brier": 0.025259379535816372
+      },
+      "rollback": []
+    },
+    "without_distillation": {
+      "held": {
+        "rows": 269,
+        "rmse": 0.5748156237695887,
+        "mae": 0.3956319092088933,
+        "mean_return": 0.1381497765519192,
+        "policy_nll": 0.9454333327117123,
+        "selected_score": 0.16955202130732439,
+        "joint_rate": 0.39776951672862454,
+        "predicted_rate": 0.4318630222723012,
+        "brier": 0.14046374500678144,
+        "reach_nll": 0.438716641668072,
+        "late_rows": 103,
+        "late_brier": 0.09595961424400253
+      },
+      "fitting": {
+        "rows": 38,
+        "rmse": 0.6623000268165581,
+        "mae": 0.4417431535639654,
+        "mean_return": 0.3434634970814109,
+        "policy_nll": 0.9311137998099082,
+        "selected_score": 0.37560829245106214,
+        "joint_rate": 0.5789473684210527,
+        "predicted_rate": 0.5626144750761042,
+        "brier": 0.13817391576745897,
+        "reach_nll": 0.45827795589539694,
+        "late_rows": 10,
+        "late_brier": 0.02364355510752168
+      },
+      "rollback": []
+    }
+  }
+}
