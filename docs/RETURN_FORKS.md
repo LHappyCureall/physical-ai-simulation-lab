@@ -37,6 +37,23 @@ A pair is comparable only if both interventions completed, neither prefix violat
 
 The model's one-step position and rotation errors compare the archived first forecast to the freshly measured settled pose. Predicted gains come from the two nominal forecasts. Physical gains use the two new executions. Passing the joint criterion at this stopping point is a single-step measurement. The original failure classification instead uses the end of the full historical episode.
 
+## Physical results
+
+All [16 replays](../reference/return/forks) finished. **Four of eight pairs passed the comparability checks** against each other and the original recording. Two of those four alternatives improved the next settled target error by at least 3 mm without breaching the neighbor limit. None of the four comparably replayed alternatives produced a clear regression. Mean error reduction among these four was 8.30 mm. This small, selected set cannot establish a population effect.
+
+| V46 layout | Push | Pair gap mm | Pair gap ° | Comparable | Raw gain mm |
+|---|---:|---:|---:|---|---:|
+| low 046 | 3 | 10.28 | 13.25 | No | 2.73 |
+| low 005 | 3 | 0.36 | 0.84 | Yes | 19.51 |
+| low 003 | 4 | 77.18 | 1.68 | No | -86.34 |
+| low 028 | 4 | 0.48 | 0.64 | Yes | -0.53 |
+| high 016 | 3 | 2.32 | 2.16 | No | -2.58 |
+| high 003 | 3 | 1.19 | 1.65 | Yes | 0.05 |
+| high 000 | 4 | 0.48 | 0.31 | Yes | 14.20 |
+| high 011 | 4 | 8.50 | 14.67 | No | 11.62 |
+
+Pair gaps are maxima over the three bodies immediately before the action. The [full audit](../reference/return/forks/scores.json) also checks both resets against the archive. The same earlier commands can lead to different contact outcomes. Low 003 had a 77.18 mm gap before intervention, so its raw loss cannot be attributed to the alternative. All eight cases remain in the report. These pilots ended at the branch and were excluded from V48 training and primary scoring.
+
 ## Reproduction
 
 Inspect the selection and run the tests from the repository root with the project Python environment. These two commands read only historical training records and do not start Isaac Sim.

@@ -1,0 +1,83 @@
+{
+  "split": "high",
+  "protocol": "V47-forks",
+  "renders": 6,
+  "hz": 240,
+  "specs": [
+    {
+      "split": "high",
+      "case": 16,
+      "push": 3,
+      "undershoot": true,
+      "order": [
+        "alternative",
+        "original"
+      ],
+      "finalist": 1,
+      "original_finalist": 0,
+      "predicted_cost_mm": 3.091803257445595,
+      "command_difference_mm": 32.74639873302638,
+      "hz": 15.0
+    },
+    {
+      "split": "high",
+      "case": 3,
+      "push": 3,
+      "undershoot": false,
+      "order": [
+        "original",
+        "alternative"
+      ],
+      "finalist": 3,
+      "original_finalist": 2,
+      "predicted_cost_mm": -0.7278512478218584,
+      "command_difference_mm": 21.176591450355136,
+      "hz": 15.0
+    },
+    {
+      "split": "high",
+      "case": 0,
+      "push": 4,
+      "undershoot": true,
+      "order": [
+        "alternative",
+        "original"
+      ],
+      "finalist": 0,
+      "original_finalist": 2,
+      "predicted_cost_mm": 4.406873637067555,
+      "command_difference_mm": 38.42261713854769,
+      "hz": 15.0
+    },
+    {
+      "split": "high",
+      "case": 11,
+      "push": 4,
+      "undershoot": false,
+      "order": [
+        "original",
+        "alternative"
+      ],
+      "finalist": 1,
+      "original_finalist": 0,
+      "predicted_cost_mm": 4.082455843230014,
+      "command_difference_mm": 42.26001633488527,
+      "hz": 15.0
+    }
+  ],
+  "recordings": [
+    "alternative-016",
+    "original-016",
+    "original-003",
+    "alternative-003",
+    "alternative-000",
+    "original-000",
+    "original-011",
+    "alternative-011"
+  ],
+  "training": {
+    "weights.npz": "e4c269221f5b579da25c4b252448da669d43494ef80a77ebdb589e3a2fc16ebb",
+    "records.json": "df93ae1496c9ea9641fe5aa00ecb67647450974e34f4a047ddd6a7290cc916b4",
+    "samples.npz": "196271c01dd335ebdd820d4b608249b001fd5e5d2bd79cf654dcf4daf58585db"
+  }
+}

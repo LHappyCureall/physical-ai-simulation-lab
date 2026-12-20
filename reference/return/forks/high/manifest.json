@@ -1,0 +1,151 @@
+{
+  "split": "high",
+  "protocol": "V47-forks",
+  "renders": 6,
+  "hz": 240,
+  "specs": [
+    {
+      "split": "high",
+      "case": 16,
+      "push": 3,
+      "undershoot": true,
+      "order": [
+        "alternative",
+        "original"
+      ],
+      "finalist": 1,
+      "original_finalist": 0,
+      "predicted_cost_mm": 3.091803257445595,
+      "command_difference_mm": 32.74639873302638,
+      "hz": 15.0
+    },
+    {
+      "split": "high",
+      "case": 3,
+      "push": 3,
+      "undershoot": false,
+      "order": [
+        "original",
+        "alternative"
+      ],
+      "finalist": 3,
+      "original_finalist": 2,
+      "predicted_cost_mm": -0.7278512478218584,
+      "command_difference_mm": 21.176591450355136,
+      "hz": 15.0
+    },
+    {
+      "split": "high",
+      "case": 0,
+      "push": 4,
+      "undershoot": true,
+      "order": [
+        "alternative",
+        "original"
+      ],
+      "finalist": 0,
+      "original_finalist": 2,
+      "predicted_cost_mm": 4.406873637067555,
+      "command_difference_mm": 38.42261713854769,
+      "hz": 15.0
+    },
+    {
+      "split": "high",
+      "case": 11,
+      "push": 4,
+      "undershoot": false,
+      "order": [
+        "original",
+        "alternative"
+      ],
+      "finalist": 1,
+      "original_finalist": 0,
+      "predicted_cost_mm": 4.082455843230014,
+      "command_difference_mm": 42.26001633488527,
+      "hz": 15.0
+    }
+  ],
+  "recordings": [
+    "alternative-016",
+    "original-016",
+    "original-003",
+    "alternative-003",
+    "alternative-000",
+    "original-000",
+    "original-011",
+    "alternative-011"
+  ],
+  "training": {
+    "weights.npz": "e4c269221f5b579da25c4b252448da669d43494ef80a77ebdb589e3a2fc16ebb",
+    "records.json": "df93ae1496c9ea9641fe5aa00ecb67647450974e34f4a047ddd6a7290cc916b4",
+    "samples.npz": "196271c01dd335ebdd820d4b608249b001fd5e5d2bd79cf654dcf4daf58585db"
+  },
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "scan_sha256": "20b038a294658e99b686ef5a1b242f6044f1eb8cce0520af0058389bdfc2f78a",
+  "phases": [
+    "approach",
+    "descend",
+    "push",
+    "lift",
+    "park",
+    "settle"
+  ],
+  "joints": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "base_mass_kg": [
+    0.20494118332862854,
+    0.22099998593330383,
+    0.25600001215934753
+  ],
+  "base_inertia_kg_m2": [
+    [
+      0.00018171033298131078,
+      -3.6755576729774475e-05,
+      0.0,
+      -3.675558036775328e-05,
+      9.688977297628298e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.00024362346448469907
+    ],
+    [
+      0.0001898510381579399,
+      -7.317356357816607e-05,
+      0.0,
+      -7.317356357816607e-05,
+      0.00010448189277667552,
+      0.0,
+      0.0,
+      0.0,
+      0.0002566155744716525
+    ],
+    [
+      0.00010548907448537648,
+      -3.461119922576472e-05,
+      0.0,
+      -3.4611206501722336e-05,
+      0.00013317805132828653,
+      0.0,
+      0.0,
+      0.0,
+      0.0001949764264281839
+    ]
+  ],
+  "control": "Replayed commands and forecasts. Fresh RGB-D with V46 in-stroke feedback.",
+  "state": "World XYZ, XYZW, linear XYZ m/s and angular XYZ rad/s",
+  "actions": "Paddle XY start and end in world metres, duration in seconds",
+  "depth": "Camera-axis depth in metres, T maps camera to world",
+  "impulses": "Magnitude in N s for the interval between states t and t+1",
+  "servo": "Tick before next command, XY offset in metres with the V42 ramp",
+  "stop": "Budget equals intervention push number, no subsequent planning."
+}

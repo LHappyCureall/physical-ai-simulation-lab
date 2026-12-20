@@ -2,6 +2,30 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+**[Start with the offline experiment](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip)** · [Walkthrough](examples/franka/README.md) · [Find any version, V1–V48](docs/EXPERIMENTS.md) · [Franka video](reference/return/high-pair.mp4)
+
+## Reproduce a result with Python
+
+Download the 1.6 MB ZIP above and run this command from the download folder. It uses the Python standard library. The package includes measured XY positions at 240 Hz and original search timings for 208 Isaac Sim trials.
+
+```sh
+python franka-starter.zip
+```
+
+Expect **V46 46/104** and **V48 33/104**. Unzip it and open `inspect.html` to step through any pair. Start with Low 000. Why did the robot miss the joint criterion after reaching its goal? Run `python franka-starter.zip --drift-mm 21` to see what changes when the limit moves by 1 mm.
+
+For a first contribution, [report a reproduction](https://github.com/LHappyCureall/physical-ai-simulation-lab/issues) with your Python version, command, result and any layout where the outcome surprised you. The [full study](docs/RETURN.md) includes policy replay and fresh simulation instructions.
+
+## V47–V48 · Faster planning, fewer successful placements
+
+[Franka results](docs/RETURN.md) · [V47 training](docs/RETURN_LEARNING.md) · [Physical alternatives](docs/RETURN_FORKS.md) · [Rotation memory](docs/RETURN_LONG.md) · [Scoring protocol](docs/RETURN_PROTOCOL.md)
+
+Planning backward from the goal reduced search p95 from 114.36 to **103.36 ms** on the same 104 new layouts. Joint success dropped from 44.2% to **31.7%**, below the 55% target. V48 was closer along the goal axis after three pushes but finished more than 10 mm short on 47 layouts, compared with 36 for V46. The late approach is the main unresolved problem.
+
+[![Isaac Sim overhead and studio recordings with predicted and measured trajectories during obstacle clearance](reference/return/high-pair.png)](reference/return/high-pair.mp4)
+
+[High friction · Successful obstacle move](reference/return/high-pair.mp4) · [Low friction · A 0.20 mm breach](reference/return/low-pair.mp4) · [All matched trials](reference/return/inspect.html)
+
 ## V45–V46 · Can Franka leave room for the last push?
 
 [Paired study](docs/PASSAGE.md) · [Failure-based training](docs/PASSAGE_LEARNING.md) · [84-second rotation tests](docs/PASSAGE_LONG.md) · [Protocol](docs/PASSAGE_PROTOCOL.md) · [Offline replay](reference/passage/inspect.html)
@@ -323,11 +347,15 @@ The first study isolates the inverse problem with a known force pulse, noisy dis
 
 ## Verify without a simulator
 
-Download a linked HTML file and open it locally to inspect recordings. For a full audit, clone the repository and run the following from its root with Python 3.12. Each study has its own dataset and scoring rules.
+For a complete checkout, allow several GB of disk space. Use Python 3.12 and put a C++17-capable g++ on PATH for the native verifier. The video tools also need FFmpeg. For dependency-free scoring use the [starter](examples/franka/README.md). The full checks below use each study's own dataset and scoring rules.
 
 ```powershell
 python -m pip install -r requirements-world.txt
 python -m unittest discover -s tests -v
+python -m return_lab.score reference/return
+python -m return_lab.fork_score reference/return/forks
+python -m passage_lab.score reference/passage
+python -m steer_lab.audit reference/steer
 python -m probe_push.verify reference
 python -m probe_push.franka_verify reference/franka/initial
 python -m probe_push.franka_verify reference/franka

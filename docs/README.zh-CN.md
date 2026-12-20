@@ -4,6 +4,40 @@
 
 这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
 
+**[下载 1.6 MB 复算包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip)** · [V1–V48 版本索引](EXPERIMENTS.md) · [V43 权重](../reference/steer/learning/weights.npz) · [V44 配对结果](../reference/steer/scores/pilot.json)
+
+## 第一次复现
+
+将压缩包下载到本地，在下载目录执行下面的命令。只需要普通 Python，无需克隆仓库或安装 Isaac Sim。
+
+```sh
+python franka-starter.zip
+```
+
+脚本根据 208 次操作的 240 Hz 物体中心记录和原始规划计时重新评分。预期输出为 V46 通过 46/104，V48 通过 33/104。解压后打开 `inspect.html`，选择低摩擦布局 000，看看目标已经到位时，哪一项约束导致失败。再尝试运行 `python franka-starter.zip --drift-mm 21`，观察放宽 1 毫米后通过数如何变化。
+
+如发现结果不一致，可以在 [GitHub Issues](https://github.com/LHappyCureall/physical-ai-simulation-lab/issues) 提供操作系统、Python 版本、命令、输出和布局编号。
+
+## V47–V48 · 反向可达性与失败轨迹反事实训练
+
+[实验报告](RETURN.md) · [训练集和模型](RETURN_LEARNING.md) · [实际分支复演](RETURN_FORKS.md) · [长时旋转实验](RETURN_LONG.md) · [评测协议](RETURN_PROTOCOL.md)
+
+V47 从旧轨迹中提取实测动作和模型预测的替代分支。V48 从目标区域倒推可行接近方向，用估计摩擦调整推进距离。另在 8 个历史失败布局上用 Franka 复演原动作与替代动作。只有 4 组满足起点一致性要求，其中 2 组出现明确的单步改善。
+
+| 104 个新布局 | V46 | V48 |
+|---|---:|---:|
+| 联合成功 | 46（44.2%） | 33（31.7%） |
+| 第三推后平均欠推量 | 36.67 毫米 | 29.43 毫米 |
+| 最终欠推超过 10 毫米 | 36 | 47 |
+| 邻物越界 | 17 | 18 |
+| 在线规划 P95 | 114.36 毫秒 | 103.36 毫秒 |
+
+**耗时达标，成功率退步。** 第四推后仍需补救且尚未越界的布局中，V46 最终成功 14/50，V48 只成功 2/49。两组剩余布局并不完全相同。建议保留 V46 作为闭环基线，重点检查最后一推的可选接触方向。规划耗时不含视觉采集与动作执行。
+
+[![Franka 高摩擦布局的移障实测与预测对照](../reference/return/high-pair.png)](../reference/return/high-pair.mp4)
+
+[高摩擦移障成功](../reference/return/high-pair.mp4) · [低摩擦到位但越界](../reference/return/low-pair.mp4) · [104 个配对布局回放](../reference/return/inspect.html)
+
 ## V45–V46 · 提前绕行，能否给最后一推留出空间？
 
 [完整实验](PASSAGE.md) · [失败轨迹训练](PASSAGE_LEARNING.md) · [长时旋转测试](PASSAGE_LONG.md) · [评测协议](PASSAGE_PROTOCOL.md) · [下载后离线回放](../reference/passage/inspect.html)

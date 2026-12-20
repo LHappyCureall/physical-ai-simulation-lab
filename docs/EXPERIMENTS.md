@@ -1,0 +1,57 @@
+# Experiment index · 实验索引
+
+[Home](../README.md) · [中文主页](README.zh-CN.md) · [V43 weights](../reference/steer/learning/weights.npz) · [V44 pilot records](../reference/steer/pilot/)
+
+A version can introduce a model, a controller or an evaluation. Two versions often share a report and a directory. Each score link below points to a primary result. Open the archive for additional controls, model files, videos and manifests. The first experiment stores its files at the root of `reference`.
+
+版本号表示实验阶段。相邻版本经常共用实验报告和数据目录。点击版本号读报告，点击 Scores 看结果，点击目录名查看该阶段保存的数据、权重和演示。部分阶段使用解析模型或复用旧权重，没有独立训练文件。
+
+| Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
+|---|---|---|---|
+| [V48](RETURN.md) | Backward reachability and friction adaptation | [Scores](../reference/return/scores/summary.json) | [return](../reference/return/) |
+| [V47](RETURN_LEARNING.md) | Counterfactual alternatives | [Scores](../reference/return/learning/scores.json) | [return](../reference/return/) |
+| [V45–46](PASSAGE.md) | Failure ranking and shared contact solves | [Scores](../reference/passage/scores/summary.json) | [passage](../reference/passage/) |
+| [V44](STEER.md) | Adaptive visual feedback | [Scores](../reference/steer/scores/pilot.json) | [steer](../reference/steer/) |
+| [V43](STEER_LEARNING.md) | Learned continuation values | [Scores](../reference/steer/learning/scores.json) | [steer](../reference/steer/) |
+| [V41–42](REFINE.md) | Failure replay and visual servoing | [Scores](../reference/refine/scores/summary.json) | [refine](../reference/refine/) |
+| [V39–40](HORIZON.md) | Experience replay and long plans | [Scores](../reference/horizon/scores/summary.json) | [horizon](../reference/horizon/) |
+| [V37–38](SEQUENCE.md) | Obstacle moves and route search | [Scores](../reference/sequence/scores/summary.json) | [sequence](../reference/sequence/) |
+| [V35–36](REACH.md) | Contact reachability and values | [Scores](../reference/reach/scores/summary.json) | [reach](../reference/reach/) |
+| [V33–34](FIDELITY.md) | Multi-fidelity control | [Scores](../reference/fidelity/scores/robot.json) | [fidelity](../reference/fidelity/) |
+| [V31–32](SHOOTING.md) | Multiple shooting and warm starts | [Scores](../reference/shooting/scores/arm32test.json) | [shooting](../reference/shooting/) |
+| [V29–30](ADJOINT.md) | Adjoint trajectory optimization | [Scores](../reference/adjoint/scores/arm30test.json) | [adjoint](../reference/adjoint/) |
+| [V27–28](COUPLED.md) | Preconditioning and online control | [Scores](../reference/coupled/scores/arm28test.json) | [coupled](../reference/coupled/) |
+| [V25–26](IMPLICIT.md) | Implicit contact and risk constraints | [Scores](../reference/implicit/scores/robot.json) | [implicit](../reference/implicit/) |
+| [V23–24](RECURSIVE.md) | Recurrent physics and residuals | [Scores](../reference/recursive/scores/arm24test.json) | [recursive](../reference/recursive/) |
+| [V21–22](SPATIAL.md) | Six-degree-of-freedom contact | [Scores](../reference/spatial/scores/arm22test.json) | [spatial](../reference/spatial/) |
+| [V19–20](CONSTRAINED.md) | Physics-constrained prediction | [Scores](../reference/constrained/scores/arm20test.json) | [constrained](../reference/constrained/) |
+| [V17–18](OBJECT.md) | Object-centric identification | [Scores](../reference/objects/scores/robot.json) | [objects](../reference/objects/) |
+| [V16](UNIFIED.md) | Markerless visual feedback | [Scores](../reference/unified/scores/test.json) | [unified](../reference/unified/) |
+| [V15](POSE.md) | SE(3) forecasts | [Scores](../reference/pose/scores/test.json) | [pose](../reference/pose/) |
+| [V14](GRAPH.md) | Contact graphs | [Scores](../reference/graph/scores/test.json) | [graph](../reference/graph/) |
+| [V13](IMPACT.md) | Cascaded collisions | [Scores](../reference/impact/test/scores.json) | [impact](../reference/impact/) |
+| [V12](JOINT.md) | Articulated trajectories | [Scores](../reference/joint/test/scores.json) | [joint](../reference/joint/) |
+| [V11](MOTION.md) | Hidden joint and mass estimation | [Scores](../reference/motion/test/score.json) | [motion](../reference/motion/) |
+| [V9–10](SCENES.md) | Multi-view reconstruction and function tests | [Scores](../reference/scene/test/summary.json) | [scene](../reference/scene/) |
+| [V8](WORKSHOP.md) | Container function tests | [Scores](../reference/bay/metrics.json) | [bay](../reference/bay/) |
+| [V7](ASSETS.md) | Interactive object collection | [Scores](../reference/assets/catalog/metrics.json) | [assets](../reference/assets/) |
+| [V5–6](VISUAL.md) | RGB-D collision prediction | [Scores](../reference/visual/confirm/comparison.json) | [visual](../reference/visual/) |
+| [V4](WORLD_MODEL.md) | Multi-object dynamics | [Scores](../reference/world/summary.json) | [world](../reference/world/) |
+| [V2–3](FRANKA.md) | Active probing and Franka control | [Scores](../reference/franka/summary.json) | [franka](../reference/franka/) |
+| [V1](PROTOCOL.md) | Contact identification | [Scores](../reference/summary.json) | [reference](../reference/) |
+
+## V43 and V44
+
+Both stages were published together in [f6689e0](https://github.com/LHappyCureall/physical-ai-simulation-lab/commit/f6689e0). The [continuation score](../reference/steer/learning/scores.json) uses historical actions. The [pilot](../reference/steer/scores/pilot.json) has 48 executions on 12 layouts. The [camera study](../reference/steer/long/evaluation.json) uses 24 recorded worlds. The two pilot manifests record no studio camera, so this stage has no studio MP4.
+
+## Archive check
+
+To check V44 from a full checkout with the project dependencies and C++17 g++ installed, run `python -m steer_lab.audit reference/steer`. The verified replay contains 225 planning decisions and 469 visual updates across both splits. The full V44 controller passed 4/12 trials.
+
+At [7aa84be](https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/7aa84be/reference) the V1–V46 reference tree contained 4,554 files, including 30 MP4s and 115 files under `steer`. To check the release from a full clone, run the following with Python 3.
+
+```sh
+python -c "import subprocess; p=subprocess.check_output(['git','ls-tree','-r','--name-only','7aa84be','--','reference']).decode().splitlines(); p=[s for s in p if not s.startswith('reference/return/')]; print(len(p),sum(s.endswith('.mp4') for s in p),sum(s.startswith('reference/steer/') for s in p))"
+```
+
+The archive contains the published evidence. Local smoke tests, superseded captures, renderer caches and some original training collections stay in the ignored `runs/` directory. The individual reports list input requirements for retraining. Some studies provide a frozen model and evaluation data without bundling the full training capture.
