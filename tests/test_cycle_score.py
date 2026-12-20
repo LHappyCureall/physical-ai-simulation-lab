@@ -81,6 +81,28 @@ class TestCycleScore(unittest.TestCase):
                     verify_cases(record, block)
 
 
+    def test_high_probe_impulse_removes_matched_pair_only_in_sensitivity(self):
+        from cycle_lab.score_protocol import BASELINE, impulse_review
+
+        def arm(hand, early, success):
+            probe = dict(executed=True, hand_ns=hand, target_ns=.2, early_ns=.1 if early else 0.,
+                         any_early=early, descent=early)
+            return dict(probe=probe, success=success)
+
+        rows = [dict(split='east', case=0, v46=arm(5., True, True), full=arm(.3, False, False)),
+                dict(split='east', case=1, v46=arm(5.1, True, False), full=arm(.4, False, True)),
+                dict(split='west', case=0, v46=arm(6., False, True), full=arm(7., True, False))]
+        x = impulse_review(rows, BASELINE)
+        self.assertEqual(x['retained'], 1)
+        self.assertEqual(len(x['flagged']), 2)
+        self.assertEqual(x['by_mode']['v46']['above_cutoff'], 2)
+        self.assertEqual(x['by_mode']['v46']['above_with_early'], 1)
+        self.assertEqual(x['by_mode']['v46']['retained_successes'], 1)
+        self.assertEqual(x['by_mode']['full']['retained_successes'], 0)
+        rows[0]['full']['probe']['early_ns'] = 1.
+        with self.assertRaises(ValueError):
+            impulse_review(rows, BASELINE)
+
     def test_inclusive_timing(self):
         row = dict(strokes=[{}, {}], planning_ms=[8., 75., 100.], status='planner stop',
                    searches=[dict(stroke=1, queue_length=2, planning_ms=75.)])
@@ -150,7 +172,10 @@ class TestCycleScore(unittest.TestCase):
         row['path'][0][0][0] = .011
         with self.assertRaises(ValueError):
             score.original(row, 'full')
-        row['path'][0][0][0] = .005
+        row['path'][0][0][0] = -.005
+        with self.assertRaises(ValueError):
+            score.original(row, 'full')
+        row['path'][0][0][0] = .008
         row['world_cost_m'] = .02501
         with self.assertRaises(ValueError):
             score.original(row, 'full')
@@ -167,12 +192,16 @@ class TestCycleScore(unittest.TestCase):
         f['yaw_delta'][0] = .04
         with self.assertRaises(AssertionError):
             score.original(f, 'full')
+        f = forecast([0.])
+        f['path'][0][0][3:] = Rotation.from_euler('x', .05).as_quat().tolist()
+        with self.assertRaises(ValueError):
+            score.original(f, 'full')
 
     def test_generated_candidates_have_to_be_screened(self):
-        h = dict(gpu=True, generated=18, screened=32, kept=13, fork=False, rotation=True,
+        h = dict(gpu=True, generated=8, screened=32, kept=13, fork=False, rotation=True,
                  tested_children=0, learning=dict(mode='full'), finalists=[forecast([.01])])
         score.legacy([dict(horizon=h)], 'full')
-        for updated in [dict(generated=33), dict(kept=-1), dict(kept=33), dict(fork=True), dict(gpu=1)]:
+        for updated in [dict(generated=9), dict(kept=-1), dict(kept=33), dict(fork=True), dict(gpu=1)]:
             with self.assertRaises(ValueError):
                 score.legacy([dict(horizon=dict(h, **updated))], 'full')
         h['learning']['mode'] = 'nogen'

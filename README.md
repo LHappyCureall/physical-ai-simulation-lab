@@ -4,6 +4,27 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V69–V72 · A faster planner that misses more final pushes
+
+**[Explore 108 matched layouts and 16 physical interventions](https://lhappycureall.github.io/physical-ai-simulation-lab/#cycle)** · [Full results](docs/CYCLE_RESULTS.md) · [Reproduce](docs/CYCLE_REPRODUCE.md) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v72-review.zip)
+
+Can a Franka arm use a learned contact correction to anticipate the next four pushes? We trained a [recurrent model](docs/CYCLE_WORLD.md) through an unrolled planar friction solver around a frozen 6-DoF guide. [Real Isaac Sim action branches](docs/CYCLE_BRANCH.md) supplied new contacts and [paired rewards](docs/CYCLE_LEARNING.md). The [controller](docs/CYCLE_CONTROL.md) screens candidates on CUDA, checks contact sequences on CPU and replans from RGB-D observations.
+
+| Same 108 layouts, four unseen shapes | Pass after ≤4 pushes | Joint pass | Early contact | Neighbor breach | All calls P95 |
+|---|---:|---:|---:|---:|---:|
+| V46 | 50 | **68/108** | 13 | 18 | 109.40 ms |
+| V72 | 49 | 57/108 | **0** | **15** | **77.25 ms** |
+
+**V72 passed 52.78%.** The target must finish within 10 mm while neither neighbor may exceed 20 mm of drift at any physics tick. Nine pairs changed to passes and 20 to failures. The last push recovered 8 layouts for V72 and 18 for V46. V46 remains the default after a separate qualification test. Timing spans all 488 V72 planner calls, including probes and stops. Two calls exceeded 100 ms. Camera acquisition and arm motion are excluded.
+
+[![Two Franka continuations for the same West 014 layout](reference/cycle/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#cycle)
+
+[High 000 camera](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=high#cycle) · [West 014 gain](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#cycle) · [West 000 loss](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#cycle) · [Video selection](docs/CYCLE_VIDEO.md)
+
+**Four-step rotation fell short of the 10° goal.** On the 37 executions with four post-probe commands, mean SO(3) error rose from 11.67° to 12.31°. Median error was 7.64°. The [rollout audit](reference/cycle/rollout.json) uses a single initial observation and the actual command sequence. The [fifth-push study](docs/CYCLE_FINISH.md) tests how often a wider search can recover a predicted contact.
+
+To recount 216 primary and 60 ablation runs, download the ZIP above and run `python v72-review.zip`. Extract it to open the offline trajectory viewer.
+
 ## V65–V68 · What should Franka leave for the last push?
 
 **[Compare 108 layouts and replay 13 physical branches](https://lhappycureall.github.io/physical-ai-simulation-lab/#fork)** · [Results and ablations](docs/FORK_RESULTS.md) · [Controller](docs/FORK_CONTROL.md) · [Reproduce](docs/FORK_REPRODUCE.md) · [Offline review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v68-review.zip)

@@ -1,6 +1,7 @@
 """Independent V72 test roster and definitions shared by the standard-library review."""
 
 from math import isfinite
+from statistics import median
 
 from fork_lab.score_protocol import finish, fifth, targets as previous_targets
 
@@ -51,6 +52,39 @@ def orientation_targets(four):
 
 
 CALLS = ('probe', 'accepted', 'rejected', 'early_stop')
+IMPULSE_NS = 5.
+
+
+def impulse_review(cases, modes):
+    """Post hoc check. Exclude the entire matched layout if any arm exceeds the cutoff."""
+    flagged, retained = [], []
+    for case in cases:
+        outliers = []
+        for mode in modes:
+            p = case[mode]['probe']
+            if not p['executed']:
+                continue
+            total, early = p['hand_ns'], p['early_ns']
+            if (not isfinite(total) or not 0. <= early <= total+1.e-9 or p['target_ns'] > total+1.e-9
+                    or (p['any_early'] and early <= 1.e-7)):
+                raise ValueError('Inconsistent opening impulse')
+            if total > IMPULSE_NS:
+                outliers.append(mode)
+        if outliers:
+            flagged.append(dict(split=case['split'], case=case['case'], modes=outliers))
+        else:
+            retained.append(case)
+    groups = {}
+    for mode in modes:
+        probes = [c[mode]['probe'] for c in cases if c[mode]['probe']['executed']]
+        values = [p['hand_ns'] for p in probes]
+        high = [p for p in probes if p['hand_ns'] > IMPULSE_NS]
+        groups[mode] = dict(probes=len(probes), median_ns=median(values) if values else None,
+            max_ns=max(values, default=None), above_cutoff=len(high),
+            above_with_early=sum(p['any_early'] for p in high),
+            above_with_target_descent=sum(p['descent'] for p in high),
+            retained_successes=sum(c[mode]['success'] for c in retained))
+    return dict(cutoff_ns=IMPULSE_NS, flagged=flagged, retained=len(retained), by_mode=groups)
 
 
 def call_types(row):

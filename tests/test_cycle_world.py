@@ -51,6 +51,21 @@ class WorldTests(unittest.TestCase):
         self.assertLessEqual(np.abs(np.diff(np.vstack(([0.,0.],shift)),axis=0)).max(),.010)
         self.assertLessEqual(abs(a[1]).max(),.55)
 
+    def test_footprint_mask_and_reflection(self):
+        from cycle_lab.footprint import aim
+        def vec(data):
+            return torch.tensor(data,dtype=torch.double)
+        tiles = vec([[[-.02,.009],[.0,-.004],[np.nan,np.nan]]])
+        heading = vec([.13]).requires_grad_()
+        args = (vec([[1.,0.]]),vec([[0.,1.]]))
+        pos = aim(tiles,heading,*args,vec([.008]))
+        neg = aim(tiles*vec([1.,-1.]),-heading,*args,vec([-.008]))
+        torch.testing.assert_close(pos[0],-neg[0])
+        for a,b in zip(pos[1:],neg[1:]):
+            torch.testing.assert_close(a,b)
+        pos[0].sum().backward()
+        self.assertGreater(abs(heading.grad.item()),1.e-6)
+
     def test_friction_screen(self):
         from cycle_lab.search import screen
         goal = self.path[-1,0,:2]

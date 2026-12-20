@@ -6,6 +6,25 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V69–V72 · 规划更快，为什么第五推反而更难成功？
+
+[108 组配对与 16 组分支交互回放](https://lhappycureall.github.io/physical-ai-simulation-lab/#cycle) · [完整结果](CYCLE_RESULTS.md) · [复现实验](CYCLE_REPRODUCE.md) · [离线复核包](../examples/v72-review.zip)
+
+V69–V70 让接触冲量、神经残差和姿态修正参与多步反向传播。可微部分是[平面摩擦接触层](CYCLE_WORLD.md)，原六自由度求解器提供冻结的预测轨迹。V71 从真实仿真分支生成动作并学习长期回报，两轮更新中首次回滚，第二次保留。V72 用 GPU 并行筛选，再由 CPU 接触求解器复核，执行下一推后用 RGB-D 重新规划。
+
+| 四种未见目标形状，108 个新布局 | 第四推结束时通过 | 最终联合成功 | 提前接触 | 邻物越界 | 全部调用 P95 |
+|---|---:|---:|---:|---:|---:|
+| V46 | 50 | **68/108** | 13 | 18 | 109.40 毫秒 |
+| V72 | 49 | 57/108 | **0** | **15** | **77.25 毫秒** |
+
+目标物终点误差需不超过 10 毫米，两邻物在整个过程中位移均不得超过 20 毫米。V72 联合成功率为 52.78%，比 V46 少成功 11 组。V72 第五推挽回 8 组，V46 挽回 18 组。独立资格测试保留 V46 作为默认策略。V72 计入全部 488 次规划调用，含探测和停止判断，其中 2 次超过 100 毫秒。计时不含采图和执行动作。
+
+四步误差使用试探后实际执行了四推的 37 组轨迹，从同一个初始观测开环预测。完整三维姿态平均误差由 11.67° 升至 12.31°，中位数 7.64°，有 20 组低于 10°。详见[逐步误差](../reference/cycle/rollout.json)与[末推诊断](CYCLE_FINISH.md)。
+
+[现场成功片段](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=high#cycle) · [West 014 改善](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#cycle) · [West 000 退步](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#cycle) · [拍摄与选片方法](CYCLE_VIDEO.md)
+
+下载后运行 `python v72-review.zip`，可仅用 Python 标准库核对 216 次主测试与 60 次消融执行。解压后打开 `inspect.html` 可离线浏览。
+
 ## V65–V68 · 第四推如何给第五推留出空间？
 
 **[108 对逐推对比和 13 组实测分支](https://lhappycureall.github.io/physical-ai-simulation-lab/#fork)** · [评测和消融](FORK_RESULTS.md) · [控制器设计](FORK_CONTROL.md) · [复现步骤](FORK_REPRODUCE.md) · [离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v68-review.zip)

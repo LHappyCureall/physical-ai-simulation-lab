@@ -29,6 +29,16 @@ The training loss combines robust XY distance and squared sine of half the quate
 
 The coupled fit reduced four-push position error by 0.80 mm but increased mean orientation error by 0.36°. Neither the 10° objective nor a consistent benefit from recurrence follows from these results. The coupled model was frozen for the V72 test to evaluate what the full intervention actually does. The independent test uses normalized quaternion geodesics and the paired physical outcomes.
 
+## Supplementary lever-arm experiment
+
+The online model estimates its lever from the paddle centerline. In a separate [offline experiment](../cycle_lab/footprint.py) we rotated the scanned target tiles by the previous predicted heading, projected each tile onto and across the push direction, and downweighted tiles outside the swept paddle. A soft contact assignment estimates the lateral offset and depth of the leading face. The prior heading now changes the next contact estimate directly. Reflecting the signed inputs through the push axis reverses the neural angular correction.
+
+Two matched 100-epoch fits share network size, seed and objective. One uses this tile assignment and the other uses just the paddle centerline. Both are auxiliary yaw predictors with the same nominal guide. Neither controlled the robot. On [38 historical four-push windows](../reference/cycle/world/footprint.json) the scanned variant averaged 16.43° versus 16.53° for the centerline, improving 19 cases. The frozen guide averaged 14.60°. The additional geometry alone did not solve the accumulated spin error. The [independent check](../reference/cycle/footprint_eval.json) uses exactly the same four-push cases as the primary test and verifies both published baseline means.
+
+Run `python -m cycle_lab.footprint` to refit both variants and `python -m cycle_lab.footprint_eval` to reproduce the separate diagnostic after the rollout audit.
+
+On all 37 independent four-step histories the centerline auxiliary fit averaged 11.41° and the scanned fit averaged 12.50°. Paired change was +1.09° with a 95% bootstrap interval of −0.99° to +3.31°. The scanned variant had the lower error on 19 histories. This does not show a clear gain. The primary online model remains the joint correction at 12.31°.
+
 ## Rebuild
 
 From the repository root with the native verifier and PyTorch available, run the following commands. They reconstruct the windows, refit all three models, compare parameters and metrics, and exercise finite differences, temporal causality and the CUDA/CPU comparison when CUDA is present.

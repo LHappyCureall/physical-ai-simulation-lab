@@ -10,7 +10,8 @@ from statistics import mean
 
 from fork_lab.score_report import check as earlier
 from continual_lab.score_report import _require, discordant, p95, predictions
-from .score_protocol import CALLS, DESIGN, call_types, finish, orientation_targets, targets, verify_cases
+from .score_protocol import (CALLS, DESIGN, call_types, finish, impulse_review,
+                             orientation_targets, targets, verify_cases)
 
 
 def timing(times, info):
@@ -54,6 +55,7 @@ def block_report(block, data, totals):
     verify_cases(data, block)
     families, _, modes = DESIGN[block]
     rows = data['cases']
+    _require(impulse_review(rows, modes) == data['impulse_review'], 'opening impulse review')
     export = [dict(family=r['split'], case=r['case']) for r in rows]
     passes = {}
     for mode in modes:
@@ -71,6 +73,8 @@ def block_report(block, data, totals):
             for k in ('success', 'category', 'final_mm', 'peak_mm', 'shortfall_mm'):
                 item[mode+'_'+k] = r[k]
             item[mode+'_opening_contact'] = r['probe'].get('any_early')
+            item[mode+'_opening_impulse_ns'] = r['probe'].get('hand_ns')
+            item[mode+'_before_sweep_ns'] = r['probe'].get('early_ns')
             item[mode+'_probe_changed'] = r['probe']['modified']
             item[mode+'_fifth_result'] = finish(r)
             item[mode+'_short_after_four'] = r['after']['4']['short_over_10']
@@ -159,6 +163,7 @@ def report(root, csv=None):
         _require(main[mode] == summary[mode], mode+' headline')
     _require(summary['targets'] == targets(main['full']), 'primary targets')
     _require(summary['paired'] == main['paired'], 'paired layout changes')
+    _require(summary['impulse_review'] == main['impulse_review'], 'opening impulse sensitivity')
     forecasts = json.loads((root/'rollout.json').read_bytes())
     metrics = check_rollout(main, 'full', forecasts['paired']['full'])
     _require(metrics == forecasts['targets'], 'four-step targets')

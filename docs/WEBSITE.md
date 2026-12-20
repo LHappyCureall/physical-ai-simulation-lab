@@ -4,6 +4,14 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V72 evidence
+
+The [V72 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#cycle) separates online planning from open-loop prediction. Select **Four-step forecasts** and scrub the recorded actions. **Show frozen guide** switches only the cyan prediction for the selected plan. The table below holds the first observation fixed and reports errors under the whole executed command sequence. The two views can differ from the second predicted step onward.
+
+The [film guide](CYCLE_VIDEO.md) documents all six clips. High 000 starts the home page and Low 000 opens the benchmark. The toggles must change the video, download link and caption together. Low 000 shows a miss of 24.76 mm. The 16 replay pairs are separate development layouts. The [gain](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#cycle) and [loss](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#cycle) links must select the corresponding layout, without changing the older V68 controls.
+
+Use `python -m tools.cycle_site --studio` to encode the two unannotated hero clips from the capture folders on the host. After the [scoring and video checks](CYCLE_REPRODUCE.md), run `python -m tools.cycle_site` to export the viewer, copy the films and create the standard-library review archive. Verify the ZIP with `python -S examples/v72-review.zip`. The HTML summary and static captions should agree with the measured data.
+
 ## V68 evidence
 
 The [V68 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#fork) adds two different ways to inspect a fourth push. The decision viewer overlays a cyan forecast for a feasible plan on the measured motion. The replay below it uses two physical executions from the same saved state. The annotations and [video guide](FORK_VIDEO.md) distinguish the four original camera recordings from the two paired replays.

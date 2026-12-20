@@ -25,9 +25,9 @@ and [reuse terms](https://github.com/LHappyCureall/physical-ai-simulation-lab/bl
 """
 
 
-def positions(split,case,arm,result):
+def positions(split,case,arm,result,root=ROOT):
     """Read real ticks since the common restart. Keep exact boundary samples."""
-    with np.load(ROOT/f'branches/{split}/{arm}-{case:03d}.npz',allow_pickle=False) as z:
+    with np.load(root/f'branches/{split}/{arm}-{case:03d}.npz',allow_pickle=False) as z:
         states,ticks,goal = z['state'].astype(float),z['ticks'][3:],z['goal']
         if float(z['hz'].item())!=240. or len(ticks) not in (2,3):
             raise ValueError('Unrecognized branch timing')
@@ -41,9 +41,9 @@ def positions(split,case,arm,result):
     return dict(frames=frames.round(3).tolist(),boundary=int(ticks[1]-ticks[0]))
 
 
-def branches():
-    scores = read(ROOT/'branches/scores.json')
-    returns = read(ROOT/'branches/returns.json')
+def branches(root=ROOT,source=previous,count=13):
+    scores = read(root/'branches/scores.json')
+    returns = read(root/'branches/returns.json')
     out = []
     for c,d in zip(scores['cases'],returns['cases'],strict=True):
         if (c['split'],c['case'])!=(d['split'],d['case']):
@@ -53,19 +53,19 @@ def branches():
             result,experience = c[arm],d[arm]
             if result['joint']!=experience['success']:
                 raise ValueError('Inconsistent branch outcome')
-            trials.append(dict(**positions(c['split'],c['case'],arm,result),
+            trials.append(dict(**positions(c['split'],c['case'],arm,result,root),
                                after=result['immediate_mm'],final=result['final_mm'],
                                drift=result['peak_mm'],reward=experience['realized'],
                                fifth=experience['final_push']))
-        shapes = [(a*1000).round(4).tolist() for a in previous.arm_layout(c['split'])]
+        shapes = [(a*1000).round(4).tolist() for a in source.arm_layout(c['split'])]
         out.append(dict(split=c['split'],index=c['case'],trials=trials,shapes=shapes))
-    if len(out)!=13:
+    if len(out)!=count:
         raise ValueError('Missing physical branches')
     return out
 
 
-def layout(split,i,case):
-    folder = ROOT/'paired'/split
+def layout(split,i,case,root=ROOT):
+    folder = root/'paired'/split
     if (case['split'],case['case'])!=(split,i):
         raise ValueError('Wrong case index')
     arms = []
@@ -97,8 +97,15 @@ def layout(split,i,case):
                              best=round(float(np.linalg.norm(xy[-1])),4)))
         if sum(r['chosen'] for r in rows)!=int(bool(rows)):
             raise ValueError('Feasible plan missing')
-        forecasts[str(push)] = dict(ms=round(plan['planning_ms'],3),branches=h['expanded_parents']
-                                    if h['fork'] else 0,options=rows)
+        entry = dict(ms=round(plan['planning_ms'],3),branches=h['expanded_parents']
+                     if h['fork'] else 0,options=rows)
+        if 'screened' in h:
+            entry.update({k:h[k] for k in ('generated','screened','kept')})
+            entry['branches'] = h.get('expanded_parents',0)
+            for view,f in zip(rows,(r for r in h['finalists'] if r['feasible']),strict=True):
+                view['world'] = round(1000*f['world_cost_m'],3)
+                view['guide'] = (1000*(np.asarray(f['unrotated'])[:,0,:2]-goal)).round(3).tolist()
+        forecasts[str(push)] = entry
     return dict(split=split,index=i,arms=arms,finish=finish(record),forecasts=forecasts)
 
 

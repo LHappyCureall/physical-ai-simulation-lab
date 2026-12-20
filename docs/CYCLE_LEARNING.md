@@ -2,7 +2,7 @@
 
 [Training code](../cycle_lab/train.py) · [Weights and logs](../reference/cycle/learning/) · [Intervention schedule](../cycle_lab/branch.py) · [Acquisition protocol](../cycle_lab/robot.py)
 
-**The first candidate was rolled back. The second cleared all five checks.** On 56 intervention pairs, the retained update raised mean two-action return by 0.000184. The held-out late probability error improved, while overall return and probability errors rose slightly. Neither fitted candidate changed a greedy command on its own exploration states.
+**The first candidate was rolled back. The second cleared all five checks.** On 56 intervention pairs, the retained update raised mean two-action return by 0.000184. On [new V72 layouts](#did-the-update-change-a-command-on-v72), it changed only three of 309 post-probe commands. The improvement in late probability forecasts on historical retention data did not carry over to those test actions.
 
 ## What the controller learns
 
@@ -87,6 +87,46 @@ The [offline optimizer control](../reference/cycle/learning/pair_control.json) r
 The new loss raised the pair return in both comparisons. Only the new second update passed the complete guard. Its overall and late Brier errors were slightly higher than those of the older second update. The control tests a training objective on fixed recordings. It supplies no physical trial under the discarded weights.
 
 
+## Did the update change a command on V72?
+
+**Three of 309 post-probe commands changed (0.97%).** All three occurred on push four. The [policy audit](../cycle_lab/policy_audit.py) holds each full controller observation, feasible queue, corrected path and world-model cost fixed. It checks the geometric cost against the path correction, independently rebuilds the three learned cost terms, and verifies the deployed selections and executed actions. The [report](../reference/cycle/policy.json) repeats ranking with the two earlier checkpoints and with the V71 terms disabled. Disabling those terms also removes the obstacle fee included in the action-value adjustment.
+
+| Comparison | Changed queues | Changed first commands | Different body | Affected layouts |
+|---|---:|---:|---:|---:|
+| Seed → round 1 retained | 0 | 0 | 0 | 0 / 108 |
+| Seed → round 2 retained | 3 | 3 | 0 | 3 / 108 |
+| V71 adjustments off → round 2 retained | 13 | 12 | 3 | 12 / 108 |
+
+The first retained checkpoint is identical to the seed. Several queues may start with the same command. Only first-command changes count in the following table.
+
+| Push | Executions | From seed | From V71 adjustments off |
+|---|---:|---:|---:|
+| 2 | 108 | 0 | 2 |
+| 3 | 94 | 0 | 1 |
+| 4 | 70 | 3 | 5 |
+| 5 | 37 | 0 | 4 |
+
+The changed fourth pushes represent **3/70 (4.29%)** of the executed fourth commands. All three still pushed the target. These are the final results of the deployed trajectories. The alternative seed commands were never executed from the same states, so the table cannot attribute a pass or failure to adaptation.
+
+| Layout | Pushes | Final error, mm | Peak neighbor drift, mm | Joint outcome |
+|---|---:|---:|---:|---|
+| [High 012](../reference/cycle/paired/high/full-012.json) | 4 | 5.84 | 16.37 | Pass |
+| [West 012](../reference/cycle/paired/west/full-012.json) | 5 | 4.19 | 15.39 | Pass |
+| [East 013](../reference/cycle/paired/east/full-013.json) | 5 | 13.74 | 14.92 | Miss |
+
+### Predictions on the same executed commands
+
+Each checkpoint scores the actions that round two actually executed. The labels come from their physical trajectories. The 95% percentile intervals use 5,000 paired bootstrap draws of whole layouts within each of four scene families. The late subset contains 107 actions on pushes four and five.
+
+| Error | Seed and retained round 1 | Round 2 | Round 2 minus seed [95% interval] |
+|---|---:|---:|---:|
+| Return RMSE | 0.52640 | 0.53579 | +0.00939 [−0.00407, +0.02075] |
+| Brier | 0.11243 | 0.11666 | +0.00423 [−0.00185, +0.00983] |
+| Late Brier | 0.06858 | 0.07454 | +0.00597 [+0.00034, +0.01179] |
+
+All three errors rose on these test actions. Only the late Brier interval excludes zero. The gain in late Brier on historical retention data reversed on the new layouts. These exploratory intervals condition on the deployed trajectory and do not adjust for multiple comparisons.
+
+
 ## Reproduce
 
 Use the [analysis environment](../requirements-world.txt) from the repository root. Camera replay needs a C++17 compiler on PATH. The stage commands retrain in memory and check the saved parameters and reports.
@@ -100,6 +140,7 @@ python -m cycle_lab.train --stage round2
 python -m cycle_lab.train --audit
 python -m cycle_lab.train --control
 python -m cycle_lab.acquisition
+python -m cycle_lab.policy_audit reference/cycle
 python -m unittest discover -s tests -p 'test_cycle_train.py'
 ```
 

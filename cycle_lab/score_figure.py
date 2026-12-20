@@ -15,7 +15,7 @@ from refine_lab.figure import BLUE, EDGE, LEFT, MID, RIGHT
 from tools.pose_figure import GREEN, INK, PAPER, RUST, SOFT, _axes, _label, _line
 
 from . import robot
-from .score_protocol import BASELINE, CONTROLS, DESIGN, FAMILIES, finish, verify_cases
+from .score_protocol import BASELINE, CONTROLS, DESIGN, FAMILIES, IMPULSE_NS, finish, verify_cases
 from .score_report import check
 
 POLICIES = (('v46', 'V46', BLUE), ('full', 'V72', GREEN))
@@ -100,36 +100,34 @@ def _deadline(fig, rows, primary):
 
 
 def rollout(report, output):
-    """Separate complete rigid orientation from its planar heading."""
+    """Separate error accumulation from changes in which trials are still running."""
     fig = plt.figure(figsize=(15, 7), facecolor=PAPER)
     try:
         _label(fig, LEFT, .937, 'PHYSICAL AI SIMULATION LAB   /   V72', 12, GREEN, True)
         _label(fig, RIGHT, .937, '108 matched layouts    •    V72 actions only', 12, SOFT, align='right')
         _label(fig, LEFT, .852, 'How fast does orientation error grow without new observations?', 24, bold=True)
-        _label(fig, LEFT, .776, 'Frozen material estimate and hand impulse. Each window starts from RGB-D and uses the commands Franka received.', 12.1, SOFT)
+        _label(fig, LEFT, .776, 'Mean target orientation error on SO(3). Each window starts from RGB-D and uses the commands Franka received.', 12.1, SOFT)
         _line(fig, LEFT, .73, RIGHT)
-        rows = [report['all'][str(h)] for h in range(1, 5)]
-        high = max([10.]+[r[group][key] for group in ('rotation_deg', 'yaw_deg')
-                           for r in rows if r['windows'] for key in ('before', 'after')])
-        for x, group, title in [(LEFT, 'rotation_deg', '3D orientation error on SO(3)'),
-                                (MID, 'yaw_deg', 'Yaw error around the vertical axis')]:
+        high = max([10.]+[r['rotation_deg'][key+'_ci95'][1] for group in ('all', 'four_steps')
+                           for r in report[group].values() if r['windows'] for key in ('before', 'after')])
+        for x, group, title in [(LEFT, 'all', 'All available windows'),
+                                (MID, 'four_steps', 'Same four-push sequences throughout')]:
+            rows = [report[group][str(h)] for h in range(1, 5)]
             _label(fig, x, .666, title, 15.3, bold=True)
             ax = _axes(fig, [x+.038, .245, .369, .365])
-            if group == 'rotation_deg':
-                ax.axhline(10., ls='--', lw=1.5, color=RUST)
-                _label(fig, EDGE, .666, '4-step target < 10°', 11., RUST, align='right')
-                level = [r[group]['level_deg'] if r['windows'] else np.nan for r in rows]
-                ax.plot(range(1, 5), level, 's--', color=SOFT, lw=1.7, ms=6.)
+            ax.axhline(10., ls='--', lw=1.5, color=RUST)
             for key, color in [('before', BLUE), ('after', GREEN)]:
-                y = [r[group][key] if r['windows'] else np.nan for r in rows]
-                ax.plot(range(1, 5), y, 'o-', color=color, lw=2.3, ms=7.5)
+                y = [r['rotation_deg'][key] if r['windows'] else np.nan for r in rows]
+                ci = [r['rotation_deg'][key+'_ci95'] if r['windows'] else [np.nan]*2 for r in rows]
+                ax.fill_between(range(1, 5), *np.array(ci).T, color=color, alpha=.13, lw=0)
+                ax.plot(range(1, 5), y, 'o-' if key == 'before' else 's-', color=color, lw=2., ms=6.)
             ticks = [f"{j+1} push{'es' if j else ''}\nn = {r['windows']}" for j, r in enumerate(rows)]
-            ax.set(xlim=(.8, 4.2), ylim=(0., high*1.12), xticks=range(1, 5), xticklabels=ticks)
+            ax.set(xlim=(.8, 4.2), ylim=(0., high*1.10), xticks=range(1, 5), xticklabels=ticks)
             ax.yaxis.set_major_formatter('{x:g}°')
         _label(fig, LEFT, .098, '●   Before world update', 12., BLUE, True)
-        _label(fig, LEFT+.219, .098, '●   After world update', 12., GREEN, True)
-        _label(fig, LEFT+.445, .098, '■   Level table only (SO(3))', 11.5, SOFT, True)
-        _label(fig, RIGHT, .098, 'Mean error    •    n = windows', 11.5, SOFT, align='right')
+        _label(fig, LEFT+.219, .098, '■   After world update', 12., GREEN, True)
+        _label(fig, LEFT+.445, .098, '4-step target < 10°', 11.5, RUST, True)
+        _label(fig, RIGHT, .098, 'Bands show 95% bootstrap intervals', 11.5, SOFT, align='right')
         _label(fig, LEFT, .042, 'The same commands drive both predictions. Later commands came from closed-loop execution and were supplied during replay.', 11., SOFT)
         fig.savefig(output, dpi=150, facecolor=PAPER)
     finally:
@@ -185,7 +183,8 @@ def payload(root, study):
                 if probe['modified']:
                     gap = probe['clearance']
                     note = f" · Probe clearance {gap['before_mm']:.2f} → {gap['after_mm']:.2f} mm"
-                trial['frames'][1]['detail'] = f'{contact} · {shift}{note}'
+                trial['frames'][1]['detail'] = (f"{contact} · {shift}{note}"
+                    f" · Opening hand impulse {probe['hand_ns']:.3f} N·s")
             for search in case[mode]['searches']:
                 if not search['queue_length']:
                     continue
@@ -213,6 +212,8 @@ def payload(root, study):
         tags = []
         if any(case[m]['probe'].get('any_early') for m in BASELINE):
             tags.append('early')
+        if any(case[m]['probe'].get('hand_ns', 0.) > IMPULSE_NS for m in BASELINE):
+            tags.append('high')
         if case['full']['probe']['modified']:
             tags.append('changed')
         if any(ms >= 100. for ms in case['full']['planning_ms']):
@@ -235,6 +236,7 @@ def viewer(root, study):
     scene = ('<label for="family">Scene</label><select id="family"><option value="">All scenes</option>'
              + ''.join(f'<option>{s.capitalize()}</option>' for s in FAMILIES) + '</select>')
     extra = ('<option value="early">Early probe contact</option>'
+             f'<option value="high">Opening hand impulse &gt; {IMPULSE_NS:g} N·s</option>'
              '<option value="changed">V72 changed its probe</option>'
              '<option value="world">V72 world cost changed the action</option>'
              '<option value="library">V72 command matched library</option>'

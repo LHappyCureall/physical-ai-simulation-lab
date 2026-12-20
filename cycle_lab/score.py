@@ -20,7 +20,8 @@ from reach_lab import contact
 from refine_lab.score_metrics import indices, timing
 from unified_lab.arm_score import _scan, _scan_errors
 from . import library, robot
-from .score_protocol import CALLS, DESIGN, FAMILIES, TEST, call_types, targets, verify_cases, verify_schedule
+from .score_protocol import (CALLS, DESIGN, FAMILIES, TEST, call_types, impulse_review,
+                             targets, verify_cases, verify_schedule)
 
 
 def yaw(path):
@@ -51,9 +52,12 @@ def original(f, mode):
     np.testing.assert_allclose(before[:, 0, 2], after[:, 0, 2], rtol=0., atol=1.e-8)
     diff = yaw(after)-yaw(before)
     np.testing.assert_allclose(np.arctan2(np.sin(diff), np.cos(diff)), delta, rtol=0., atol=1.e-6)
-    shift = np.abs(after[:, 0, :2]-before[:, 0, :2])
-    if (shift[0].max() > .01000001 or shift.max() > .01800001 or abs(delta).max() > .550001):
+    shift = after[:, 0, :2]-before[:, 0, :2]
+    step = np.diff(shift, axis=0, prepend=np.zeros((1, 2)))
+    if (abs(step).max() > .01000001 or abs(shift).max() > .01800001 or abs(delta).max() > .550001):
         raise ValueError('World update exceeds pose bounds')
+    if mode != 'noworld' and abs(after[:, 0, 3:5]).max() > 1.e-8:
+        raise ValueError('The settled target was expected to be level')
     cost = f['world_cost_m']
     if not np.isfinite(cost) or abs(cost) > .025000001 or f['fork_cost_m'] != 0.:
         raise ValueError('Invalid world charge or nonzero V68 fee')
@@ -84,7 +88,7 @@ def legacy(plans, mode):
             raise ValueError('Inconsistent model or search control')
         a, b, c = h['generated'], h['screened'], h['kept']
         if (type(h['gpu']) is not bool or not all(type(t) is int for t in (a, b, c))
-                or not (0 <= a <= b and 0 <= c <= b) or (mode == 'nogen' and a)):
+                or not (0 <= a <= min(b, 8) and 0 <= c <= b) or (mode == 'nogen' and a)):
             raise ValueError('Invalid first-layer candidate counts')
         pool = [original(f, mode) for f in h['finalists']]
         result.append(dict(plan, horizon=dict(h, finalists=pool, learning=dict(h['learning'], mode=tag))))
@@ -107,11 +111,16 @@ def library_matches(h, proposed):
 def annotate(row, plans, mode, goal, archive, *, inferred, bank):
     projected, tag = legacy(plans, mode)
     prior.annotate(row, projected, tag, goal, archive, inferred=inferred)
-    if mode == 'v46':
-        return
     # Older yaw-only corrections preserved position. V72 also changes XY, so the
     # terminal checkpoint and its feasibility diagnosis must use the deployed paths.
     with np.load(archive, allow_pickle=False) as z:
+        if row['probe']['executed']:
+            hi = int(z['ticks'][1])
+            impulses = z['paddle'][:hi].astype(float)
+            row['probe'].update(hand_ns=float(impulses.sum()),
+                                early_ns=float(impulses[z['phase'][:hi] < 2].sum()))
+        if mode == 'v46':
+            return
         centers = z['state'][z['ticks'], 0, :2].astype(float)
         observed = z['observed']
     row['after'] = {str(k): checkpoints._checkpoint(row, plans, centers, goal, k)
@@ -179,6 +188,7 @@ def generation(searches):
 
 def study(cases, modes):
     result = previous.study(cases, modes)
+    result['impulse_review'] = impulse_review(cases, modes)
     draws = indices(cases)
     samples = {}
     for mode in modes:
@@ -243,6 +253,7 @@ def summarize(studies):
     return dict(layouts=primary['layouts'], ablation_layouts=studies['ablate']['layouts'],
                 bootstrap=BOOTSTRAP, seed=SEED, v46=primary['v46'], full=primary['full'],
                 paired=primary['paired'], targets=targets(primary['full']),
+                impulse_review=primary['impulse_review'],
                 all_runs=total, unique_layouts=robot.independence(),
                 scenes={s: g['scene'] for s, g in primary['cohorts'].items()})
 
