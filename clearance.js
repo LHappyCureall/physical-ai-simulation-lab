@@ -47,6 +47,6 @@
   cycle('crescue',row=>row.finish==='recovered',5)
   const film = new URLSearchParams(location.search).get('film')
   for (const b of document.querySelectorAll('#clearance [data-movie]')) {
-    if (b.dataset.movie===film) b.click()
+    if (location.hash==='#clearance' && b.dataset.movie===film) b.click()
   }
 })()
