@@ -52,6 +52,8 @@ SPLITS = {
     's38blind':(8,8,84,38408),
     # V40 locked eight-body collision and force sequence replication.
     'h40blind':(8,8,84,40408),
+    # V42 hard-replay study, independent forces and initial states.
+    'r42blind':(8,8,84,42408),
 }
 
 

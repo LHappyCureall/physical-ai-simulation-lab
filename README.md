@@ -2,6 +2,18 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V41–V42 · Learning from failed pushes
+
+[Franka results](docs/REFINE.md) · [Replay training](docs/REFINE_LEARNING.md) · [84-second rotation tests](docs/REFINE_LONG.md) · [Evaluation protocol](docs/REFINE_PROTOCOL.md)
+
+**A better one-step forecast still left Franka short of the goal.** On 411 identical commands, the learned correction reduced position error from 3.67 to 3.34 mm. In closed loop V42 passed **36/104** matched layouts, compared with **43/104** for V38. Neighbor violations fell from 34 to 16. Search p95 reached **143.48 ms** on this machine. The 50% joint success target remains open.
+
+[![V42 high-friction trial with Isaac Sim video, synchronized RGB-D, live errors and the V38 comparison](reference/refine/high-pair.png)](reference/refine/high-pair.mp4)
+
+**Watch the first pair from each group** · [High friction, 4.14 mm final error](reference/refine/high-pair.mp4) · [Low friction, 8.33 mm final error](reference/refine/low-pair.mp4)
+
+Both recordings show a successful final correction. Across 47 attempts that used all five pushes and missed only the goal, the planner predicted 42 of the misses before the last push. The next question is how to keep a feasible approach available earlier in the sequence.
+
 ## V39–V40 · Can Franka finish a push without disturbing its neighbors?
 
 [Closed-loop study](docs/HORIZON.md) · [Learning from execution](docs/HORIZON_LEARNING.md) · [Long-horizon rotation](docs/HORIZON_LONG.md) · [Scores](reference/horizon/scores/)
