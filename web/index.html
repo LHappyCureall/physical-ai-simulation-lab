@@ -50,7 +50,7 @@
 <p class="intro">With two pushes left, Franka can move a neighbor or go straight for the goal. We replayed 12 failures in Isaac Sim, trained on executed returns and sent the arm back for two rounds of exploration. The four test scenes each introduce a new target shape.</p>
 <div class="watch">
 <figure>
-<div class="feed"><video id="btrialFilm" controls muted playsinline preload="metadata" width="1600" height="900" src="v60-low-pair.mp4" poster="v60-low-pair.png" aria-label="V60 Low 000, Isaac Sim camera and measured motion"></video></div>
+<div class="feed"><video id="btrialFilm" controls muted playsinline preload="none" width="1600" height="900" src="v60-low-pair.mp4" poster="v60-low-pair.png" aria-label="V60 Low 000, Isaac Sim camera and measured motion"></video></div>
 <figcaption><div class="switch" role="group" aria-label="V60 films">
 <button data-movie="low" aria-pressed="true">Low</button>
 <button data-movie="high" aria-pressed="false">High</button>
@@ -97,7 +97,7 @@
 <p class="intro">Franka works backward from the goal to find room for a final push. It tests two-push sequences, scores likely contact and replans from RGB-D. We changed the shapes and friction together across two tabletop scenes.</p>
 <div class="watch">
 <figure>
-<div class="feed"><video id="trialFilm" controls muted playsinline preload="metadata" width="1600" height="900" src="v56-low-pair.mp4" poster="v56-low-pair.png" aria-label="Low 000, Isaac Sim camera and contact trace"></video></div>
+<div class="feed"><video id="trialFilm" controls muted playsinline preload="none" width="1600" height="900" src="v56-low-pair.mp4" poster="v56-low-pair.png" aria-label="Low 000, Isaac Sim camera and contact trace"></video></div>
 <figcaption><div class="switch" role="group" aria-label="V56 films">
 <button data-movie="low" aria-pressed="true">Low 000</button>
 <button data-movie="high" aria-pressed="false">High 000</button>
@@ -142,7 +142,7 @@
 <p class="intro">Franka predicts contact, adjusts its forecast of position and yaw, then chooses a push from a set of physically checked actions. V46 and V52 faced the same 108 new layouts, with up to five pushes each.</p>
 <div class="watch">
 <figure>
-<div class="feed"><video id="comparison" controls muted playsinline preload="metadata" width="1600" height="900" src="action-pair.mp4" poster="action-pair.png" aria-label="Recorded joint-state comparison of two Franka controllers on low friction layout 018"></video></div>
+<div class="feed"><video id="comparison" controls muted playsinline preload="none" width="1600" height="900" src="action-pair.mp4" poster="action-pair.png" aria-label="Recorded joint-state comparison of two Franka controllers on low friction layout 018"></video></div>
 <figcaption><div class="switch" role="group" aria-label="V52 videos"><button data-film="action" aria-pressed="true">Low 018</button><button data-film="low" aria-pressed="false">Low 000</button><button data-film="high" aria-pressed="false">High 000</button></div>
 <a id="filmLink" href="action-pair.mp4" download>Download MP4 ↓</a></figcaption>
 <p id="filmCaption" aria-live="polite">Low 018 · Recorded-state replay. Both controllers reach the goal. Only V52 keeps both neighbors inside their limits.</p>
