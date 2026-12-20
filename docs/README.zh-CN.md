@@ -26,7 +26,7 @@ python labs.zip
 
 ## 第一次复现
 
-**[下载 1.6 MB 复算包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip)** · [V1–V48 版本索引](EXPERIMENTS.md) · [V43 权重](../reference/steer/learning/weights.npz) · [V44 配对结果](../reference/steer/scores/pilot.json)
+**[下载 1.6 MB 复算包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip)** · [V48 评分规则](RETURN_PROTOCOL.md) · [V43 权重](../reference/steer/learning/weights.npz) · [V44 配对结果](../reference/steer/scores/pilot.json)
 
 将压缩包下载到本地，在下载目录执行下面的命令。只需要普通 Python，无需克隆仓库或安装 Isaac Sim。
 
