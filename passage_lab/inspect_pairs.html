@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Franka • Paired placements</title>
+<style>
+:root {
+  color-scheme:light dark; --bg:#f7f8f6; --ink:#142536; --dim:#4a6170; --edge:#cfdbdd;
+  --pad:#fff; --target:#027362; --block:#a3b4be; --alert:#b53821; --plan:#b55f00;
+}
+@media(prefers-color-scheme:dark) {
+  :root{--bg:#0b1421;--ink:#f2f6fa;--dim:#b5cbd9;--edge:#2b4151;--pad:#122337;
+    --target:#62ead4;--block:#7894a8;--alert:#ff927f;--plan:#ffca71}
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1050px;padding:24px 4%;font:15px/1.45 system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+p,h1,h2,dl,dd{margin:0}
+h1{font-size:clamp(24px,4.5vw,38px);letter-spacing:-.035em;line-height:1.2;margin:.25em 0}
+h2{font-size:19px}
+header small{letter-spacing:.12em;color:var(--target);font-weight:700}
+header p,footer,p,dt{color:var(--dim)}
+section,.line,nav,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{margin:20px 0 14px}
+label,select,button{font:inherit}
+select,button{min-height:43px;padding:7px 10px;color:inherit;border:1px solid var(--edge);
+ background:var(--pad);border-radius:7px;max-width:100%}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+input{min-width:70px;flex:1;accent-color:var(--target)}
+section{margin-bottom:13px}
+section label{min-width:110px}
+.key{justify-content:flex-start;gap:6px 18px;margin:0 0 15px;font-size:14px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+article{background:var(--pad);border:1px solid var(--edge);border-radius:12px;overflow:hidden;padding:16px}
+svg{display:block;width:100%;margin:10px 0 0}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px;border-top:1px solid var(--edge);padding-top:10px}
+dd{font-weight:600;font-size:clamp(16px,2.5vw,21px)}
+dt,.note,footer{font-size:13px}
+.pass{color:var(--target)}
+.fail{color:var(--alert)}
+.plan{color:var(--plan)}
+footer{margin-top:14px}
+@media(max-width:710px){main{grid-template-columns:1fr}body{padding:15px 3%}article{padding:12px}}
+</style>
+<header>
+  <small>PHYSICAL AI SIMULATION LAB &nbsp; / &nbsp; ISAAC SIM</small>
+  <h1>Where did the push go wrong?</h1>
+  <p id="summary"></p>
+</header>
+<nav aria-label="Paired trial">
+  <div class="line">
+    <label for="group">Show</label>
+    <select id="group">
+      <option value="all">All layouts</option><option value="gained">Only V46 passed</option>
+      <option value="lost">Only V38 passed</option><option value="both">Both passed</option>
+      <option value="neither">Neither passed</option>
+    </select>
+  </div>
+  <div class="line">
+    <button id="prev" aria-label="Previous layout">←</button>
+    <label for="pair">Pair</label><select id="pair"></select>
+    <button id="next" aria-label="Next layout">→</button>
+  </div>
+</nav>
+<section aria-label="Stroke navigation">
+  <label id="position" for="step">Push</label>
+  <input id="step" type="range" min="0" max="5" step="1" value="5">
+</section>
+<div class="key"><span class="pass">━ Target path</span><span class="plan">┄ Forecast</span>
+  <span>⊕ Goal ±10 mm</span><span>◌ Neighbor limits ±20 mm</span></div>
+<main id="plots" aria-live="polite"></main>
+<footer>Measured centers and yaw after each push. Both displays advance by stroke, including the probe.
+The orange line follows the planned target positions before the selected push. Later pushes may change.
+Peak drift includes every 240 Hz tick since reset. A negative shortfall means overshoot.
+Planning time excludes camera and motion. Camera rates refer to the within-push schedule in simulated time.</footer>
+<script>
+'use strict';
+const dataset = /*PAYLOAD*/;
+const el = id => document.getElementById(id);
+const group = el('group'), selector = el('pair'), slider = el('step');
+const rows = dataset.rows, colors = {target:'var(--target)',block:'var(--block)',plan:'var(--plan)',
+    line:'var(--edge)',ink:'var(--ink)',alert:'var(--alert)'};
+const outcome = row => ['neither','gained','lost','both'][2*Number(row.pair[0].success)+Number(row.pair[1].success)];
+const successes = n => rows.filter(r=>r.pair[n].success).length;
+el('summary').textContent = rows.length+' matched layouts · V38 passed '+successes(0)+' · V46 passed '+successes(1);
+let available=[];
+function selectGroup(){
+  available=rows.filter(r=>group.value==='all'||outcome(r)===group.value);
+  selector.replaceChildren(...available.map((r,i)=>new Option(r.name,String(i))));
+  choose(0);
+}
+function choose(index){
+  selector.selectedIndex=index;
+  el('prev').disabled=index<=0;
+  el('next').disabled=index>=available.length-1;
+  const item=available[index];
+  if(!item){el('plots').textContent='No matching layouts';slider.disabled=true;return}
+  slider.disabled=false;
+  slider.max=Math.max(...item.pair.map(p=>p.frames.length-1));
+  slider.value=slider.max;
+  refresh();
+}
+function map(trial,step,shape,title){
+  const frames=trial.frames, k=Math.min(frames.length-1,step), frame=frames[k], c=colors;
+  const g=trial.goal, start=frames[0].pose;
+  const pts=available[selector.selectedIndex].pair.flatMap(p=>
+    p.frames.flatMap(f=>f.pose.concat(f.forecast,f.path))).concat([g]);
+  const bounds=[0,1].map(i=>[Math.min(...pts.map(p=>p[i]))-63,Math.max(...pts.map(p=>p[i]))+63]);
+  const span=Math.max(bounds[0][1]-bounds[0][0],(bounds[1][1]-bounds[1][0])*1.36);
+  const left=(bounds[0][0]+bounds[0][1]-span)/2;
+  const bottom=(bounds[1][0]+bounds[1][1]-span/1.36)/2;
+  const lines=(path,color,style='')=>'<polyline fill="none" stroke="'+color+
+    '" stroke-width="2.8" points="'+path.map(p=>p[0]+','+p[1]).join(' ')+'" '+style+'/>';
+  const circle=(p,r,color,style='')=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="none" stroke="'+color+
+     '" stroke-width="2" '+style+'/>';
+  let s='<svg role="img" aria-label="'+title+' measured tabletop, push '+k+'" viewBox="'+[left,bottom,span,span/1.36].join(' ')+
+    '"><g transform="translate(0 '+(bottom*2+span/1.36)+') scale(1 -1)">';
+  for(let i=0;i<Math.ceil(span/50);i++){
+    const x=Math.ceil(left/50)*50+i*50,y=Math.ceil(bottom/50)*50+i*50;
+    s+=lines([[x,bottom],[x,bottom+span]],c.line,'style="stroke-width:.65"');
+    s+=lines([[left,y],[left+span,y]],c.line,'style="stroke-width:.65"');
+  }
+  frame.pose.forEach(([x,y,a],j)=>{
+    s+='<g transform="translate('+x+' '+y+') rotate('+(a*180/Math.PI)+')" fill="'+(j?c.block:c.target)+'" opacity=".47">';
+    for(const [dx,dy] of shape[j])s+='<rect x="'+(dx-dataset.cell/2)+'" y="'+(dy-dataset.cell/2)+
+      '" width="'+dataset.cell+'" height="'+dataset.cell+'" rx="2"/>';
+    s+='</g>';
+    if(j)s+=circle(start[j],20,c.ink,'stroke-dasharray="3 4"')+circle([x,y],2,c.ink);
+  });
+  for(let j=1;j<=k;j++)s+=lines(frames[j].path,c.target);
+  if(k&&k===step&&frame.forecast.length){
+    s+=lines([frames[k-1].pose[0],...frame.forecast],c.plan,'stroke-dasharray="6 4"');
+    frame.forecast.forEach(q=>s+=circle(q,4,c.plan));
+  }
+  s+=circle(g,10,c.ink)+lines([[g[0]-5,g[1]],[g[0]+5,g[1]]],c.ink)+
+      lines([[g[0],g[1]-5],[g[0],g[1]+5]],c.ink)+circle(frame.pose[0],3,c.target);
+  return s+'</g></svg>';
+}
+function panel(trial,step,shape,id){
+  const k=Math.min(step,trial.frames.length-1), f=trial.frames[k], last=k===trial.frames.length-1;
+  const name=id?'V46 · Adaptive':'V38 · Baseline';
+  const label=last?(trial.success?'Pass':f.breach?(f.hit?'Drift breach':'Miss + breach'):'Goal miss'):
+      f.breach?'Drift breach':'In progress';
+  const category=last&&trial.success?'pass':last||f.breach?'fail':'';
+  const action=({move:'Move obstacle',probe:'Probe',direct:'Direct push',detour:'Detour',reset:'At reset'})[f.route]||f.route;
+  const info=step>k?'Stopped after '+k+' pushes':action+(k?' · '+f.ms.toFixed(1)+' ms':'')+
+    (f.hz?' · '+f.hz+' Hz':'')+(f.contact?' · Collision':'');
+  const metric=(label,n,style)=>'<div><dt>'+label+'</dt><dd class="'+style+'">'+n.toFixed(2)+'</dd></div>';
+  return '<article><div class="line"><h2>'+name+'</h2><b class="'+category+'">'+label+'</b></div>'+
+    map(trial,step,shape,name)+'<p class="note">'+info+'</p><dl>'+
+    metric('Error · mm',f.error,f.hit?'pass':'')+metric('Shortfall',f.short,'')+
+    metric('Peak drift',f.peak,f.breach?'fail':'')+'</dl></article>';
+}
+function refresh(){
+  const entry=available[selector.selectedIndex], step=Number(slider.value);
+  const shape=dataset.shapes[entry.name.split(' ')[0]];
+  el('position').textContent=step?'Push '+step+' of '+slider.max:'Reset';
+  el('plots').innerHTML=entry.pair.map((p,i)=>panel(p,step,shape,i)).join('');
+}
+group.onchange=selectGroup;
+selector.onchange=()=>choose(selector.selectedIndex);
+el('prev').onclick=()=>choose(selector.selectedIndex-1);
+el('next').onclick=()=>choose(selector.selectedIndex+1);
+slider.oninput=refresh;
+selectGroup();
+</script>
+</html>

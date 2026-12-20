@@ -57,6 +57,16 @@ The score includes Wilson 95% intervals for each individual success rate and a t
 
 Paired percentile intervals use 5,000 draws with seed 15137. Each draw resamples entire layouts within each friction group, retaining all controllers, actions and timings on the selected layouts. It recomputes pooled contact-angle means and search p95, preserving different numbers of observations per layout. If any draw lacks a required observation the corresponding interval is left unset. These intervals capture layout variability on this host.
 
+## Two ways to investigate the last push
+
+The [pair viewer](../passage_lab/inspect_pairs.py) aligns the two trials by completed strokes, even when one controller stopped earlier. It renders the yaw and center of each body on the same XY scale. The target trace drops displacements below 1 mm between displayed points. The decision label and forecast belong to the selected stroke. Future points may change at the next observation. The peak and verdict use the full-resolution data.
+
+The [expanded search](../passage_lab/terminal.py) is an exploratory analysis designed during capture. It checks V46 trials which used all five pushes, missed the target without a breach and had no feasible reviewed central prediction within 10 mm on the last push. This is a deliberately selected failure population. We keep the online policy and reported results frozen.
+
+Reconstruct the fifth decision from the first five settled RGB-D images, the four executed strokes and their hand impulses. Use the logged choice of target or neighbor for each stroke to rebuild the material posterior and check it against the recorded posterior. Sweep 19 directions (−72° to 72° in 8° increments relative to the goal), 11 offsets (−35 to 35 mm) and five travel corrections (−14 to 14 mm). Apply the same contact and workspace screen. Remove duplicate commands, then evaluate every remaining command under all five material hypotheses with the online solver and forecast corrections.
+
+Keep only commands whose raw displacement peaks **and** corrected endpoints stay within 20 mm in every lane. Count a central hit if the central lane's final target error is within 10 mm. Count an all-five hit if the **same command** satisfies this in every lane. The best command stored in the diagnostic minimizes central error among feasible candidates. No alternative is sent to the robot. This search can identify overlooked predictions, but cannot prove impossibility or establish the success of an unexecuted action. Its cost lies outside online timing.
+
 ## Reproduce the audit
 
 Run these commands from the repository root with the saved models and captures.
@@ -66,7 +76,10 @@ python -m unittest discover -s tests -p 'test_passage_score*.py'
 python -m passage_lab.score reference/passage --block paired --split low
 python -m passage_lab.score reference/passage --block ablate
 python -m passage_lab.score reference/passage
+python -m passage_lab.replay reference/passage
+python -m passage_lab.terminal reference/passage
+python -m passage_lab.inspect_pairs reference/passage
 python -m passage_lab.figure reference/passage
 ```
 
-The full audit verifies the input hashes and recomputes both studies. The figure reads the two scored blocks and checks the physical pass counts. For a separate experiment, run [passage_franka.py](../passage_franka.py) in Isaac Sim with the V45 weights and six renders. Use both `--split low` and `--split high` under `paired`, then add `--ablate` for both splits under `ablate`. Give each capture an unused output directory. Run `python -m passage_lab.score <root> --publish` once after completing both blocks. Existing score files are protected. Use `--block paired --split dev --partial` for a development recording without publishing scores.
+The full audit verifies the input hashes and recomputes both studies. The figure reads the two scored blocks and checks the physical pass counts. For a separate experiment, run [passage_franka.py](../passage_franka.py) in Isaac Sim with the V45 weights and six renders. Use both `--split low` and `--split high` under `paired`, then add `--ablate` for both splits under `ablate`. Give each capture an unused output directory. Run `python -m passage_lab.score <root> --publish` once after completing both blocks, then `python -m passage_lab.terminal <root> --publish` for the exploratory check. Existing score files are protected. Use `--block paired --split dev --partial` for a development recording without publishing scores.
