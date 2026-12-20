@@ -49,7 +49,7 @@ def series(d, x, y, w, h, values, last, maximum, scale, color):
 
 
 def frame(studio, z, plans, curves, split, tick, done, *, version='V42', baseline='V38',
-          heading='Precision pushing with RGB-D feedback', inset=None, detail=None):
+          heading='Precision pushing with RGB-D feedback', inset=None, detail=None, group_label=None):
     image = Image.new('RGB', SIZE, BG)
     d = ImageDraw.Draw(image)
 
@@ -67,7 +67,8 @@ def frame(studio, z, plans, curves, split, tick, done, *, version='V42', baselin
     title = 'Joint success' if ok else ('Displacement exceeded' if peak > 20 else 'Outside goal')
     label(36, 29, f'PHYSICAL AI SIMULATION LAB     /     {version}', 18, MINT, 1)
     label(36, 76, f'Franka   /   {heading}', 36, INK, 1)
-    label(1564, 32, f'ISAAC SIM    /    {split.upper()} FRICTION    /    PAIR 000', 19, SUB, 2, 'rm')
+    group = group_label or f'{split.upper()} FRICTION'
+    label(1564, 32, f'ISAAC SIM    /    {group}    /    PAIR 000', 19, SUB, 2, 'rm')
     label(1564, 77, 'Measured motion    ·    240 Hz physics', 21, INK, 0, 'rm')
     image.paste(studio, (36, 116))
     if inset:

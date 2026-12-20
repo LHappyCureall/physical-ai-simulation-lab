@@ -1,0 +1,6482 @@
+{
+  "total": {
+    "executed": 294,
+    "one_choice": 20,
+    "both_bodies": 60,
+    "neighbor": 24,
+    "changed": {
+      "no_value": 19,
+      "no_actor": 6,
+      "no_network": 25,
+      "no_surcharge": 1,
+      "no_budget": 21,
+      "no_shortfall": 9,
+      "seed": 21
+    }
+  },
+  "by_push": {
+    "2": {
+      "executed": 106,
+      "one_choice": 11,
+      "both_bodies": 27,
+      "neighbor": 15,
+      "changed": {
+        "no_value": 1,
+        "no_actor": 0,
+        "no_network": 1,
+        "no_surcharge": 0,
+        "no_budget": 1,
+        "no_shortfall": 0,
+        "seed": 2
+      }
+    },
+    "3": {
+      "executed": 96,
+      "one_choice": 4,
+      "both_bodies": 16,
+      "neighbor": 7,
+      "changed": {
+        "no_value": 1,
+        "no_actor": 0,
+        "no_network": 4,
+        "no_surcharge": 0,
+        "no_budget": 1,
+        "no_shortfall": 0,
+        "seed": 2
+      }
+    },
+    "4": {
+      "executed": 57,
+      "one_choice": 3,
+      "both_bodies": 17,
+      "neighbor": 2,
+      "changed": {
+        "no_value": 11,
+        "no_actor": 3,
+        "no_network": 14,
+        "no_surcharge": 1,
+        "no_budget": 13,
+        "no_shortfall": 2,
+        "seed": 13
+      }
+    },
+    "5": {
+      "executed": 35,
+      "one_choice": 2,
+      "both_bodies": 0,
+      "neighbor": 0,
+      "changed": {
+        "no_value": 6,
+        "no_actor": 3,
+        "no_network": 6,
+        "no_surcharge": 0,
+        "no_budget": 6,
+        "no_shortfall": 7,
+        "seed": 4
+      }
+    }
+  },
+  "cases": [
+    {
+      "split": "low",
+      "case": 0,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        }
+      ],
+      "json": "91e7fe7a14bb5c5e8de8aead17638438a0fc813bda415d6096d41ca6e0dd6423",
+      "archive": "4073a24ca0e93c495573d22a9ce9ca4340fd9e4f849be6a0e41ab5a31fe14c72"
+    },
+    {
+      "split": "low",
+      "case": 1,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 1,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [
+            "no_value",
+            "no_actor",
+            "no_network",
+            "no_budget",
+            "no_shortfall",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "f54c434078bfc338b35aa8c1574510b854f8ab901dd786a2922751727e3af487",
+      "archive": "1ceb3fa7a4b26b24720a15a36951243feaed3e813cf268c2926cd92489a91859"
+    },
+    {
+      "split": "low",
+      "case": 2,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 2,
+            "no_network": 0,
+            "no_surcharge": 2,
+            "no_budget": 0,
+            "no_shortfall": 2,
+            "seed": 0
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        }
+      ],
+      "json": "7060b2647075e294632fb04c885da408981d5434d32b56adf66b814eb2f16fb5",
+      "archive": "c0ade63b8abe9cea2a0835a60e06fd1eea9e446faedb2ac1ee07afbd1379d83c"
+    },
+    {
+      "split": "low",
+      "case": 3,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 1
+          },
+          "changed": [
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "b12551ef0db90f6d4759669b796d94ac4ebd3f6e9ca2a2374dd7d3463d70054a",
+      "archive": "385ba7c4a495515f3abc9efef98b1a5621319a4d0071a042aaa34a000364ba64"
+    },
+    {
+      "split": "low",
+      "case": 4,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "daf89c1960b9f9192cfba40523f9157b7a2f45f2810c268a3ceb914e76103eb5",
+      "archive": "235f68ebd3fae9a6f0f233c3236640673abda83f7079d869d383e5bcac240190"
+    },
+    {
+      "split": "low",
+      "case": 5,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 3
+          },
+          "changed": [
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 4,
+            "seed": 0
+          },
+          "changed": [
+            "no_shortfall"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "4420e3b4e989ceebe67473cc8309973031a14c031f533695dfdebd155fad1b01",
+      "archive": "255147e016c93d9a5abe9009e905279c705e2cc8792ee98ad9befbb95609a41a"
+    },
+    {
+      "split": "low",
+      "case": 6,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "8109fe906cd1548aa37060153382571b2b9aa6dc50162562e409f205e3ad797e",
+      "archive": "d2a52c16cf37fce8f875edfe9934e8af1f7a5aff411ff9d37e71c0e3b52ccf87"
+    },
+    {
+      "split": "low",
+      "case": 7,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "e6db9cf1868b7d344305f5888d47fd72cbb14563142ae77dc1b6245df834a825",
+      "archive": "1e6d45ebf850f50e5872f59f622a13ff006c763ce319c62d8123ab3669848e21"
+    },
+    {
+      "split": "low",
+      "case": 8,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 1,
+            "no_network": 0,
+            "no_surcharge": 1,
+            "no_budget": 0,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "b98b8f9bae22da8ebfcc14be5e9d636f064a842522b6dce918cc1015dca52f36",
+      "archive": "d78ba9527b1e23ac9421fbfa90213320c1ba29af91301dcafc973c8a6a7eff70"
+    },
+    {
+      "split": "low",
+      "case": 9,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "00d487b57bbd969e70b82d378fe46cf5fdef910a3cead32e2c803a2af94944bd",
+      "archive": "dc439dc49b3b059bd53d1950ff1254bf546605731e66903489ac336987c8c150"
+    },
+    {
+      "split": "low",
+      "case": 10,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "a439dfde9877ea1b015b9985a4215ce9d85c2653b42b0f844effac6fb10f4615",
+      "archive": "b7884950627702f4bf32cf42bdfe8b34590a78fdb76883071a4e260e96ca7e0e"
+    },
+    {
+      "split": "low",
+      "case": 11,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 2,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 2
+          },
+          "changed": [
+            "no_network",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "9a49e0a80a438f56541568ee313fd9e9c68fe14793fdc4a4242e48ec22dbf4b1",
+      "archive": "baad780c679560272e7b2715581398ac666b13d62f2c8a0586502ed0fb8c7f4f"
+    },
+    {
+      "split": "low",
+      "case": 12,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "30bd3ab26094ee0ed9fd7a77e51c3c8dba63a9ff11a442e20023b1af70e292a3",
+      "archive": "7e64abfc312356ee5adf673379bad27f2633c665c72841448dbfb8df1d28aa74"
+    },
+    {
+      "split": "low",
+      "case": 13,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 1,
+            "no_network": 0,
+            "no_surcharge": 1,
+            "no_budget": 0,
+            "no_shortfall": 1,
+            "seed": 0
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "b32096c8f4af3810b8536fb0fd9fe67929b80e691562e498234851a81eec1038",
+      "archive": "94126547514fb19aa8e4da12bf338491986931562e4766442ec345278776f8f1"
+    },
+    {
+      "split": "low",
+      "case": 14,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 1,
+            "no_network": 0,
+            "no_surcharge": 1,
+            "no_budget": 0,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "cd489cb8f1459e8e61ef534bbb208366e78cf5133c19e0f6c6293597f3152535",
+      "archive": "7112873caf58a3fc0994ecb1b9f10c345bacc82c5c1096832858bd049b2b7509"
+    },
+    {
+      "split": "low",
+      "case": 15,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "b69da5f6e249eae274956efddfcb18c7347bceddc3ff0eae356c794fa1d03e19",
+      "archive": "77b3d3a3344601e9960edd2d6ec3f167c25c4dd884b99c5bc83b64659649acac"
+    },
+    {
+      "split": "low",
+      "case": 16,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "52860f323dc3b0dcf59c3a3b11fd327e49d72a24ec6942560c2b8366ecacefdd",
+      "archive": "1a4c3de2ed6058658fcaf64c0a843855111d25851272fc2b75527413e3f29197"
+    },
+    {
+      "split": "low",
+      "case": 17,
+      "pass_joint": false,
+      "decisions": [],
+      "json": "f44208f5724f327658eb15da411c953653a6a46e6d9a082dfa8fdc8a0f655375",
+      "archive": "09d0d5a0ab648db0cca9d873a78d77d5bfceea54b47462e51c17e7ee06e42e3d"
+    },
+    {
+      "split": "low",
+      "case": 18,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "fba31d487564b423361d1677817e6f659f1e654f02b76f8ea27e90ba359b4127",
+      "archive": "b50b8eecc53079cb05ecd785b70555145499beaabd91aa69f3b1ec6ece0aefdc"
+    },
+    {
+      "split": "low",
+      "case": 19,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 2,
+            "no_network": 0,
+            "no_surcharge": 2,
+            "no_budget": 0,
+            "no_shortfall": 2,
+            "seed": 0
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "f7a11d92b8d4406f8e282a855d6072fd2ed6f74e682c57cc3afc16540547dfb2",
+      "archive": "10ab4a0f861fdd061f05ad910981d062219ea48869f66fa4e5b62de25f6e55ca"
+    },
+    {
+      "split": "low",
+      "case": 20,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "d74f3d0db1e13d136ca9bed979c9d816ff603e897b26a4de9fcbcf3508afedbf",
+      "archive": "4530a7a2534abe124c006de3f300b82b1f48067536e92da3138dc9020da0e0dd"
+    },
+    {
+      "split": "low",
+      "case": 21,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "b6edfd295c9a231a81b234934bc2bb5fe3bf0ecdd68faea4b4234cd592be9277",
+      "archive": "0fd03ac12e731c8f8fa3c6c36a5c40f3e3579b8fb3002a07d20d04e309ce78c0"
+    },
+    {
+      "split": "low",
+      "case": 22,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": false,
+          "only_one_command": true
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "535523aff7f33e7365636c44e934965657bd4c0f1d0dd49f2edac34f8238b197",
+      "archive": "5b4560a50416c0ce456a847b99c1d621687baacce126732affab191caef53927"
+    },
+    {
+      "split": "low",
+      "case": 23,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "a5b678bf58b57bfdd069bc8df0c575e63f61d96a5d3ea11c91cbe6a02f6671e7",
+      "archive": "9f0c0865a7c0533d16faca6df053eec9241767da7279da86bb6929818c904573"
+    },
+    {
+      "split": "low",
+      "case": 24,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "0f830dc0fdbdae22c756039f41392e9986826fd3f96fa8a72b2fe02b71681d1e",
+      "archive": "0dae204fba323be88a967d96a5fa224dece94de2691edf2d6f1cd734f64b2b0f"
+    },
+    {
+      "split": "low",
+      "case": 25,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 0,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [
+            "no_value",
+            "no_actor",
+            "no_network",
+            "no_budget",
+            "no_shortfall",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "7b2b8abee084b233aec0c9f9f6005f0036aa2f94ce956649766d5dcb6a311e74",
+      "archive": "fe88b1b74d8b66c7584eacae7e46e52a377eb2c063d38550f8eb9aa14bb632b7"
+    },
+    {
+      "split": "low",
+      "case": 26,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "dd677bd7cc55c3be74b74eb429be08e88a02e43726f7f18e2e0a94640f42ea27",
+      "archive": "5aa4e0167d188e53b0916632e21daffbf7cc1511d3f1f7ddda1d34fbec004277"
+    },
+    {
+      "split": "high",
+      "case": 0,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "8d0e117773fc644a7a8384a0f219728c79969191b2c3c2bd032114ebb1cf9b3f",
+      "archive": "2e10d53c25505dcaa23a2e683930abea7974d71354f882ee73e06a33a42f44bd"
+    },
+    {
+      "split": "high",
+      "case": 1,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "4d0c8952bbdd7a378ec9e31ab5f473d4d7063f95d85e1d56affbbbf8eb076cdb",
+      "archive": "704c266cae7a340544b56ffa0c3381aba6dd9cee0e8df9fd0699c6f6429908c2"
+    },
+    {
+      "split": "high",
+      "case": 2,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "553984eb08c01b208db39f535070e350881c538a2efc336bfb7222af05fa527b",
+      "archive": "19faf8c05e95d899e05c8d91dfddfb8e51d448b0fc5ed7b13aea606af0b88975"
+    },
+    {
+      "split": "high",
+      "case": 3,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "5138d545a421212626c2cfab607daafbae133085f2ed495ad5efb4bf74f4201b",
+      "archive": "cf403ae17ca204be9d4114408245ae4f962fa5737f7e705d119a245d7bb18a3a"
+    },
+    {
+      "split": "high",
+      "case": 4,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "9f2f574400fd2871102ae14e7b4678005ddc8d95dc3babe3cd46464fcf211804",
+      "archive": "414196cc8396fa8230deb4c8203884310ea22e6086db35aa751d8640b0824083"
+    },
+    {
+      "split": "high",
+      "case": 5,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [
+            "no_surcharge",
+            "no_budget"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 3,
+            "no_network": 1,
+            "no_surcharge": 3,
+            "no_budget": 1,
+            "no_shortfall": 0,
+            "seed": 3
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget",
+            "no_shortfall"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "d9715daa25f25586de40803aa658ff08fc425ae673004718c46d8f6753da8fd1",
+      "archive": "780c031f8fd32d19264e7bf863fe50c5eaadc366d1632cfe8cb9f9d824643d44"
+    },
+    {
+      "split": "high",
+      "case": 6,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "b905d5ade76ca9a725c653aa31a9abc6de9a2861239deb3197fd942d3cd64f74",
+      "archive": "6cdfddaa92fe0c96b99f1fb3691b09b44e19d331a4bcd3a92f35dd137c70e219"
+    },
+    {
+      "split": "high",
+      "case": 7,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 3,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [
+            "no_budget"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "dc239306b3871637f78c88f5057bd15105a605717b558e95bf7040d0c0d1cf8a",
+      "archive": "2cd31496f06c9a18e6d96703c8b4af43e5139bd8c88995ec5206f546272f8730"
+    },
+    {
+      "split": "high",
+      "case": 8,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "410f0af9dfa4c960134e525ee3d386e5a5c13473b44a386ba25007e16eff6fb6",
+      "archive": "c90e86ff50f7132c26a09107fdd06891089dc1564bbd0133120ced2f76b966b7"
+    },
+    {
+      "split": "high",
+      "case": 9,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 0,
+            "no_network": 1,
+            "no_surcharge": 0,
+            "no_budget": 1,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "ba42ccf9197ba41153da093384deaa040b6342be613540c018c6ff360b81558a",
+      "archive": "98b767ba25aec211f7352eeb0c1d8c9f7cda674cdfdf6bdc6e7cd261f1a529a9"
+    },
+    {
+      "split": "high",
+      "case": 10,
+      "pass_joint": false,
+      "decisions": [],
+      "json": "9d0f6ffd4a788dd149410413435b1ef37102af25f91a803b8999c01da972486f",
+      "archive": "46f6f07b1bc459e012235132ee9b7458915d5166cbaed16ac063546fca6fc8be"
+    },
+    {
+      "split": "high",
+      "case": 11,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "fb908d9922080c4eed9a28bb6402ff94ee07d57a6e49ec5cc4c07aa97677cfc5",
+      "archive": "15f39abe08aa723318c707d1e6e8de1778e897cd063d0d546a9bd2f54e99e11e"
+    },
+    {
+      "split": "high",
+      "case": 12,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "47dabb303447b9c6631445b21acb46551aaa9731e645ab7921db8b2d80a2c4d2",
+      "archive": "2418f6e9ec4e2c1776d63f1fc10e9d845baaad62de02d7cb2f6b2cd937485f71"
+    },
+    {
+      "split": "high",
+      "case": 13,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "5e1d9f750627b1565451438a572ad8d4b8afa8bcb2633d40c23ec07706328604",
+      "archive": "f7919bb551fe1da468e0d628e8f56c9cb5fa78649a92ca17c39ec3d1bed9a4df"
+    },
+    {
+      "split": "high",
+      "case": 14,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "a77ab67fc0f773d11ff4198d9af409c03614225f5508cfecebef4ebd74a8bcc9",
+      "archive": "30fa1cbe06de506b5eff87f45dc91fea9a8cc71926dc7adcfb02ccc187a8e71a"
+    },
+    {
+      "split": "high",
+      "case": 15,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 3
+          },
+          "changed": [
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "ad7aa59a462c3fd390f076a279d20035785fe0ed12f4794e1fbda1f775fc243d",
+      "archive": "b5c4307bc5c3d53eb66f1bf7b7cee4f630e66a11dbbcc189cc601f5b6b499916"
+    },
+    {
+      "split": "high",
+      "case": 16,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "87e29d8e0e6d23fdc9fa1b405bdf62906f6017833a00b439c9efde4cd34d945b",
+      "archive": "489667f32f01eef43f2bab22faf5471f4267be3aa4930f99f0cec52b23bb08e6"
+    },
+    {
+      "split": "high",
+      "case": 17,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 2,
+            "no_network": 3,
+            "no_surcharge": 2,
+            "no_budget": 3,
+            "no_shortfall": 2,
+            "seed": 0
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "eb793a47329ad116059e6884b45540eff8bf19baf43d424526d210ffbeb0b9ff",
+      "archive": "4f5e7ba785041e9c9bf76e7b7d0dee4bb87216aa0fcb86c555f4b544cf6ed649"
+    },
+    {
+      "split": "high",
+      "case": 18,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "94a768991d7a0c6c665594558670e4466ff130faa666f96f5867bcf2d0301162",
+      "archive": "47115981827d7dbbecf94d2d4ef296b610fa428bf7425e01a7ee6a8baa27519b"
+    },
+    {
+      "split": "high",
+      "case": 19,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "d5a694c642c11d35cd167ceac26b75b31b1437185cc82f4548497323e7af1994",
+      "archive": "04515a5a997219dec1074325ab8ed96a3b2351445aa903727fd4d865cd9d5795"
+    },
+    {
+      "split": "high",
+      "case": 20,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 0,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 0
+          },
+          "changed": [
+            "no_network",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 1,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [
+            "no_network"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "9a44ad920c28e12614a023bde210f139e60e91dcc494cee4a9990eea1ca3ea82",
+      "archive": "34c40138e37e698806cf54b2781cf94de853b3df440eecc3834c6177ac012b32"
+    },
+    {
+      "split": "high",
+      "case": 21,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "8f0a5296f4549fb2382b41912a397d916c027cfdf8b068e0e90e2a188ace1b2d",
+      "archive": "2700f299b6137912193b591873a0a54d4a2e6fb3fe5cb38e8d495847c70add70"
+    },
+    {
+      "split": "high",
+      "case": 22,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 1,
+            "seed": 2
+          },
+          "changed": [
+            "no_shortfall"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "6b1453ef777d658de6e18074b5e2b4fa2cf058db83dfaa000d683be8763c05d2",
+      "archive": "89826e94ec7c5822a25a7d0e9b60b801394f2542df3f712455035652c2080ce4"
+    },
+    {
+      "split": "high",
+      "case": 23,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "cf2e7ea54c61ee49cd5d93bea4962ed087472d216a845c8693a5845b1ed99688",
+      "archive": "a485729bfe79dd79de9f72c034c807d4c90c63752928991b98769e3ae735e0ae"
+    },
+    {
+      "split": "high",
+      "case": 24,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "fe9485a1adee693cbb0f2b9bf3daff9fd03a4cd76b3b2f8d1f4677b4710f1dd8",
+      "archive": "4449674831bdd30ccd145e9dfbae42d8eb9f9ae13e0db8dc514fb6419cb9fae5"
+    },
+    {
+      "split": "high",
+      "case": 25,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 1,
+            "no_network": 0,
+            "no_surcharge": 1,
+            "no_budget": 3,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "8b2a31ec336d753bd8d9250bd4cd52263cb39cad2bb12ed0f3ffefe96a12a68e",
+      "archive": "c61ecc8fd09c1b9cf4961271e6ec570fa6173c010194cd5003e26aaea2b702ba"
+    },
+    {
+      "split": "high",
+      "case": 26,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "d840fe38aec0ad61a3450becce059604cddb9693a322b9836ba34b642c38109e",
+      "archive": "e748dc14dd989d672e16e7f17115466454139a018125648589cb02d17621bdff"
+    },
+    {
+      "split": "west",
+      "case": 0,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "af0eabf6f041360abd76a64b9b79bdd88acc7302f86fc33a963de771421b6307",
+      "archive": "67c3618e08ccca0e8df7f4ef63ca8e92219890c4f4e8fc545763d997f5453383"
+    },
+    {
+      "split": "west",
+      "case": 1,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "7eeae79cfb32f528051e99af2f6844de4bff3a7b9ab7dc1e567c3df0027b32ad",
+      "archive": "5b00bdf757f6c8228d14927f3e2648174693ec0d5d5c027b6c0b4bd78ea65b10"
+    },
+    {
+      "split": "west",
+      "case": 2,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 0,
+            "no_network": 1,
+            "no_surcharge": 0,
+            "no_budget": 1,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "5ff3c36eb6df91aa9493e653eb732302ba6f6fadf0e45810f731d77b65e573c7",
+      "archive": "a5bc49d7ffac88a2be09b372d90e64398254d130f0db9bf65c715f93832eacd9"
+    },
+    {
+      "split": "west",
+      "case": 3,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "48ca3f84f1bbc60075538ec8d93330ccb10719a97818acb2864bea360e7ca37c",
+      "archive": "246f01eafb108ab0b7b23e3bc86d84b41fc3691f2cf0fa32227e3244048b00ad"
+    },
+    {
+      "split": "west",
+      "case": 4,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "a5d7a1a07043ebf437826d8294fec91947dfbf72b308da168ccbf3be51921518",
+      "archive": "24b819b2da05b910798fac89f01dc23d43009455ed0bc88e761af0e80078cada"
+    },
+    {
+      "split": "west",
+      "case": 5,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "9c5d145571742d00aae6a97e6535c950a6d21264f3f263e57fd4cbecf86bddd7",
+      "archive": "0b8bd2444b9a1cf2f86ea5c3a4b1ccb3c1f7da0b3009790cd68226acfa862a95"
+    },
+    {
+      "split": "west",
+      "case": 6,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "e4de21c82cc6c5621c1a71620e17e771f4a6e519567f4feb14ab03c917b8651f",
+      "archive": "6f2d7872087884ed7fb8ed7306dad0784ff8b147eda213565694f48f7b891515"
+    },
+    {
+      "split": "west",
+      "case": 7,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 0,
+            "no_budget": 3,
+            "no_shortfall": 0,
+            "seed": 3
+          },
+          "changed": [
+            "no_value",
+            "no_actor",
+            "no_network",
+            "no_budget",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "c531589e7a04c15d71f3e9e6ea907725d6d4cf527a016e82d8c9242d85b203a8",
+      "archive": "d7c55f0cd898e22f5e408b99c4330d60d86de9424f581c4609683c7671ea3053"
+    },
+    {
+      "split": "west",
+      "case": 8,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "dbee7e8f5a9c6b4049e489d2c510bf6022ac396272f6213e1bb8af2e414db44a",
+      "archive": "87f36f264d18b90d341d9ce526c58a71d6bd41c5d7d65c2ec735ac1d1e42a493"
+    },
+    {
+      "split": "west",
+      "case": 9,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "b54aef696dfbb935df653e702d15926da63cf4417d630f3bc75c66746c0c1a0d",
+      "archive": "650e41ab79bbf7454ff56fdfda0e1a5d4c872ae016265a682e61f114fe828fbc"
+    },
+    {
+      "split": "west",
+      "case": 10,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 0,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [
+            "no_network"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "812e8a187fdb6ccd019cdbcb3d9b0d8948fd6890e44d65d0f586b9c83525661b",
+      "archive": "11f7fb43fd5936deb9439f0732e18adb148919ba331cc54f935ca8db67ce68c0"
+    },
+    {
+      "split": "west",
+      "case": 11,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "da7e5b77330b03911bf5e6d8504479e21650a15d24b67f44e11a86fad74e9467",
+      "archive": "2c031c74879595857892255a2eb34295a923b94e8be2cf961478c862adc3c467"
+    },
+    {
+      "split": "west",
+      "case": 12,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "2920b1b8dc830b65b5bfbcf94645c3ed3fa64e5ff2c46d62c9315047c2e7f4dd",
+      "archive": "a3f00a3f1aeef12ad715d5e128bc83a88b8cc3ac829f5129932535b2118af228"
+    },
+    {
+      "split": "west",
+      "case": 13,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "a11a7eaf716d7c0dae06cf9b3a73dfc2c5281f0c50a13ec7ff9aa9ef1d481f75",
+      "archive": "601dd8c2efde3ee1085565cce1a9494860fd1898da1d8764e549644e3411c7d5"
+    },
+    {
+      "split": "west",
+      "case": 14,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 0,
+            "no_network": 3,
+            "no_surcharge": 0,
+            "no_budget": 3,
+            "no_shortfall": 0,
+            "seed": 3
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 1,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 1
+          },
+          "changed": [
+            "no_actor",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "c2906656afaa40650033d8046032742f66dbb4e7ba67c5559c4ede992fb92272",
+      "archive": "6412f8b0d2702c73dfe536b4c1945f160840366443288a7f312168f1347a78c4"
+    },
+    {
+      "split": "west",
+      "case": 15,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "0f9373dc16943f764b79dd9585dfb57410cb6069dbade3dd840244643f1a68e0",
+      "archive": "6909dba1ae22997fdcd9259081070497c01d18cb05d04d21bf558f4b2e4370bb"
+    },
+    {
+      "split": "west",
+      "case": 16,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "517203163e4d830a6d8a27c7a73ba653710e435556ce9fbedb5ab0949d4e59dd",
+      "archive": "0477b888bf31264c2fc534f6a0b22138bef325a00f08f72be7b85c1be57f178f"
+    },
+    {
+      "split": "west",
+      "case": 17,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 4,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "c6da651ee25331301ea95411626ba1a7ee4fb2536a0237d79f6bc23d443b9900",
+      "archive": "96242a6020e52491a6f4576e35786a2807cf1b8a945e5bd1b361d0b13d5c7bb2"
+    },
+    {
+      "split": "west",
+      "case": 18,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "f29afb43fcd7b861847a45bf839682e1071d218974301ac1750d04fbf16b403d",
+      "archive": "cd9944646a9c5f2b60212a1a4ddd9807c8137713c839269045ae8a9bc69d1e65"
+    },
+    {
+      "split": "west",
+      "case": 19,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 2
+          },
+          "changed": [
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "1a0f3c8a6def84ad17177bbee4c386612bd63ad788a314a2454762194692f5eb",
+      "archive": "f120f5ed25b46e1272cb8d800b4159e5926c68474546b1c48274a9c5fa5d3d06"
+    },
+    {
+      "split": "west",
+      "case": 20,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "6e4d8de9ad50a4a3537ac3f3bd94cb3b3a927c0921cd5e1670bc017d2c4ef8a6",
+      "archive": "13e25910c923f526e06581d52e6b21fc75d97405d247b61c0701650e87a7a19a"
+    },
+    {
+      "split": "west",
+      "case": 21,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 2,
+            "no_network": 1,
+            "no_surcharge": 2,
+            "no_budget": 1,
+            "no_shortfall": 3,
+            "seed": 1
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget",
+            "no_shortfall",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "3754b16e2b236a354b89d8b0e9375d3f6d25afed3ddea67b4c0aefcb9ca82e84",
+      "archive": "b9ea222a13caf2a149869e95b79b3b9adff2df83d41f1c18116293b6075861a8"
+    },
+    {
+      "split": "west",
+      "case": 22,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "db381d1f584319a4653e3b142d5e630d212777965a9bb217a6e28e86ea672bf0",
+      "archive": "d0c1be7940c581e278de30c5aa36c1eea487afddf8209a4b3c616f8abae99140"
+    },
+    {
+      "split": "west",
+      "case": 23,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 2,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [
+            "no_network"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "7b00b436f6636a876a44d49d0f2bf8b4ac722b9ed8eb190ab6a804d4fbb0faa4",
+      "archive": "340b03a19b8a74ca4bfe74c6bcd54f9a376060ca1753957dc3b7fe07f74d58c9"
+    },
+    {
+      "split": "west",
+      "case": 24,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "86f8fa410e2a38f19374001a85fa3c3dde2dd1368c88abc348b4e87b695a52e7",
+      "archive": "33334bfce520b4c7e8f58b7947350573317dd92cb8afd9f188fcc0a677f54b2a"
+    },
+    {
+      "split": "west",
+      "case": 25,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "431713a463af83ab041df98cecbe11d207d7a64f7e17b9f3a7da8dbd70851815",
+      "archive": "4e2466017699625b1be5ed6ef7d696a9b1d73dfa7a0bf1b65fce62223f57db4a"
+    },
+    {
+      "split": "west",
+      "case": 26,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "031b6630320ca9145e50012bbac752bbcba9453abd86031ba8177834b77d0115",
+      "archive": "f1f1f6326367230c138fb8362360e2aa0bee633844a7c98715aadb42188654f0"
+    },
+    {
+      "split": "east",
+      "case": 0,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "74fc41ea5d954b87d44a360a68119b725e855d663837bda135da8524500b1427",
+      "archive": "590234e884f85ee9710e18953a0e05731ddb10019079736d0105245df01493ec"
+    },
+    {
+      "split": "east",
+      "case": 1,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 2,
+            "seed": 0
+          },
+          "changed": [
+            "no_shortfall"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "1a4a4e7a3596fe40df056ebdecd9927652445e9a1b5ea6a3c04a3c49bd9fa5dd",
+      "archive": "a4bd689c2f4f0113e8f5a44d96f4bce09817febdca29015fea316932aea60597"
+    },
+    {
+      "split": "east",
+      "case": 2,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "86af9d388d9d16d94709e2002a876e2b92d9e258daadc0b0d9900b626364a0d2",
+      "archive": "50b1ce5fac474fcad9dd7f45b4852234d10cf8fcf36e93cc410426088e873cf1"
+    },
+    {
+      "split": "east",
+      "case": 3,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "086855a122989371eada5615dd5065b51c18265113e56858c8bda9bba807ef56",
+      "archive": "346f685d2a7666bd00e8f1603dd1b55c45856895ea941f9ac369178e7f591f10"
+    },
+    {
+      "split": "east",
+      "case": 4,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "42f42c068a436c147a68570f5e268f2fe8f31b028397981dce8811e5cfbf38a1",
+      "archive": "ad02fc0ee4bafc955c66a75fe9b7eb8e69e1b4bc3eec7b4c184bcf0a6b90c804"
+    },
+    {
+      "split": "east",
+      "case": 5,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 1,
+            "no_network": 0,
+            "no_surcharge": 2,
+            "no_budget": 0,
+            "no_shortfall": 2,
+            "seed": 1
+          },
+          "changed": [
+            "no_value",
+            "no_actor",
+            "no_network",
+            "no_budget",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "6e32c3193b04f99ecd1aff44ab15fc1ced80eda7fb25a8de2cc3d88ae803ac74",
+      "archive": "233d78379f0b16d2472c8cbf933aeea17d9f9b780068a5670a70c7ee408cd1e9"
+    },
+    {
+      "split": "east",
+      "case": 6,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "457e0f572b8815edf347224b46857da8d1dc5a864087cc5a804a1c7e0d1eff08",
+      "archive": "cbad5be55f6c67dc2b58ee92e9c48fb008ccc980d4adab95a6545ec9bc70eafc"
+    },
+    {
+      "split": "east",
+      "case": 7,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "b73a1e8b8affd031eab5ac93bcfca647af776cab27c1d8be18230493a357ccb9",
+      "archive": "8855b0ca2f0fa987e0780d13bf60c1538dc7f450d091c89a196fdf5a24c19f5f"
+    },
+    {
+      "split": "east",
+      "case": 8,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "7744c2b33381e91291da1aac968e32340ea093149b46a8a3f1b3aa9ae9569302",
+      "archive": "1d9b867757e09cff5cdb4fee6f607b585eee423ca127e9203d878e464222793c"
+    },
+    {
+      "split": "east",
+      "case": 9,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "4b0cd8e20ba9852f66b5e9cdd8a3453bceefe54c2a730ff2899a5f97e86003da",
+      "archive": "c7d2f61c7bead7419d4c8a401709953581c628c6b1963c4be90cfddf7efcc046"
+    },
+    {
+      "split": "east",
+      "case": 10,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 0,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [
+            "no_network"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "5b9b29a610c1b5235aec47a8e3637fb8618c0ef935f0608156979c4a4519571e",
+      "archive": "df0661777422b678c99f694c19ab1a8a973d6669ec497b9a4843575a200b878d"
+    },
+    {
+      "split": "east",
+      "case": 11,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 1,
+            "no_network": 0,
+            "no_surcharge": 1,
+            "no_budget": 0,
+            "no_shortfall": 1,
+            "seed": 0
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 1,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 1
+          },
+          "changed": [
+            "no_value",
+            "no_actor",
+            "no_network",
+            "no_budget",
+            "no_shortfall"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "2acca081014c1bd7df934cdb708016d8613ceb10f3d78436e09a6b09ae200243",
+      "archive": "657db1afdb71eff1f013726502c05db1dcff04c5d755b1cefcf5fb2dadf0edad"
+    },
+    {
+      "split": "east",
+      "case": 12,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "fb6c0fd80a889e4eafdc9fc9a80804a26235ecd92ff751498f1ad528eba60f96",
+      "archive": "d7efc3dd4dd18ab759a1319b6ed8859805857cbdb2b43ed1be2bea3f4667f0d1"
+    },
+    {
+      "split": "east",
+      "case": 13,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 0,
+            "no_network": 3,
+            "no_surcharge": 0,
+            "no_budget": 3,
+            "no_shortfall": 1,
+            "seed": 3
+          },
+          "changed": [
+            "no_value",
+            "no_network",
+            "no_budget",
+            "no_shortfall",
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "d97165dbba91678a82084a0d8bbf8afcb2eec2ad95f614b5d5aeec6cd89132d0",
+      "archive": "1faca13a58a8cd466079002eed6b26bf880fd0fead8b0b5e0da1e37f71a97198"
+    },
+    {
+      "split": "east",
+      "case": 14,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "bb3213bbbd7cc1adbad72cf871f82919989d5c8bd6afc5e923019bbc577bb1cf",
+      "archive": "8c9b960d907c556ed5054a5758f802feea89a7209d4286c9b4d800b083062a5d"
+    },
+    {
+      "split": "east",
+      "case": 15,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "e9970a57338078ffae1f858befd1287f004397fa39e9ee64e5fb0b89c3431818",
+      "archive": "519685eed9b46b5e6fa448b537e0ebc4bda13e1b675990812fa06a50e139e7aa"
+    },
+    {
+      "split": "east",
+      "case": 16,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": true,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "ec5dd62f2bc70593da9ff1619176d12850b81d2c523ceebc595fabb8222d8f0e",
+      "archive": "6b62a1dc3875e58cc33b540f5ad891f13722576a25dbae2fe405c27853e1462b"
+    },
+    {
+      "split": "east",
+      "case": 17,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 1
+          },
+          "changed": [
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "fea6f92c6a29d5084ac4d7199b63742e5df17f0289d7f3988e5d6572729926f1",
+      "archive": "af1fa46e2c41cac1cd99b4946ef258065f9632fbdec9402dc805ed17f732e61f"
+    },
+    {
+      "split": "east",
+      "case": 18,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "3420551ab4cd5450668b95bdb5c7a25eb9ad5ff8b3dd9dbae741bc10352ee3bc",
+      "archive": "632c8bf9c7c5e9a9172bb5d059bd67bfc64c067a52289152d9a7cd72f4cef5e2"
+    },
+    {
+      "split": "east",
+      "case": 19,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 1,
+          "other_indices": {
+            "no_value": 1,
+            "no_actor": 1,
+            "no_network": 1,
+            "no_surcharge": 1,
+            "no_budget": 1,
+            "no_shortfall": 1,
+            "seed": 1
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "adedee26ab9fbb0f6b2c7412a5fe2bd38cf66d1ccf756dee0e210b2920c386dc",
+      "archive": "8d6a1ae890286c0da80d54f6ea9d4ef1c20ed7286aeef95d15b6aba5132e9e95"
+    },
+    {
+      "split": "east",
+      "case": 20,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "0fe5ea4b64d4cc33f9628dd98b0e578e1427e7a422a34dcc2f84d09542e8a3f9",
+      "archive": "e4060ce7c2ed3eac508fb0b4c9f37c2e43a1e65341e835a313b16e85452cc700"
+    },
+    {
+      "split": "east",
+      "case": 21,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "a502d369302697297fb832b65f74538f005cdef773b77a9c57b3b6962e5d9908",
+      "archive": "f9b8c7ed2549e2cfcb045e32d687b4ef54ed2a83142b75c63ccccbd83079a8bd"
+    },
+    {
+      "split": "east",
+      "case": 22,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "33c8d05a02737c1a22768d0c2195232707130f0cbf7657640b97060c47e4f4ff",
+      "archive": "db8667021dfb493e92a9e40fba0479ea117c6df62b5a5dae40d565864afd0afc"
+    },
+    {
+      "split": "east",
+      "case": 23,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 3,
+          "other_indices": {
+            "no_value": 3,
+            "no_actor": 3,
+            "no_network": 3,
+            "no_surcharge": 3,
+            "no_budget": 3,
+            "no_shortfall": 3,
+            "seed": 3
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 1
+          },
+          "changed": [
+            "seed"
+          ],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "c0bdb82324585f1134ba3394bc6462b8142c261764be51bd279b803305a0c9fb",
+      "archive": "ede763a7bb8942c02741fe73e64a9c242f9da75e4bb92507c1a31343526db5f7"
+    },
+    {
+      "split": "east",
+      "case": 24,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 4,
+          "other_indices": {
+            "no_value": 4,
+            "no_actor": 4,
+            "no_network": 4,
+            "no_surcharge": 4,
+            "no_budget": 4,
+            "no_shortfall": 4,
+            "seed": 4
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "f8af231836aebaeba1ab7b8acbdba75606c0acff5d64ba21edc65aa3c5d8863c",
+      "archive": "66f6e8e9af1d709160d9a8f8b335fbcfc4463741e13b7c1979424e2104380d7b"
+    },
+    {
+      "split": "east",
+      "case": 25,
+      "pass_joint": false,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 4,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": true,
+          "can_push_target": true,
+          "only_one_command": false
+        },
+        {
+          "push": 5,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "519cbd3919fdb3378eca803d312a7209d79d4a0c6c63e99f4891436a0eae4fc4",
+      "archive": "ac818a596d661c9f4ce3323244d9d15251e731dc16a614b1eb7d1e8e254905fd"
+    },
+    {
+      "split": "east",
+      "case": 26,
+      "pass_joint": true,
+      "decisions": [
+        {
+          "push": 2,
+          "selected": 2,
+          "other_indices": {
+            "no_value": 2,
+            "no_actor": 2,
+            "no_network": 2,
+            "no_surcharge": 2,
+            "no_budget": 2,
+            "no_shortfall": 2,
+            "seed": 2
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": true
+        },
+        {
+          "push": 3,
+          "selected": 0,
+          "other_indices": {
+            "no_value": 0,
+            "no_actor": 0,
+            "no_network": 0,
+            "no_surcharge": 0,
+            "no_budget": 0,
+            "no_shortfall": 0,
+            "seed": 0
+          },
+          "changed": [],
+          "neighbor": false,
+          "can_move_neighbor": false,
+          "can_push_target": true,
+          "only_one_command": false
+        }
+      ],
+      "json": "5f4da7948df0287cedad1e682ef854c3356e00ea3c41625fc8edd6d95138cc22",
+      "archive": "70f34507190785721acb94ed838976397250b628313aeba79e911cbb662f34f6"
+    }
+  ]
+}
