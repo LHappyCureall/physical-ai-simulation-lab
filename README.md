@@ -2,6 +2,18 @@
 
 **Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
 
+## V45–V46 · Can Franka leave room for the last push?
+
+[Paired study](docs/PASSAGE.md) · [Failure-based training](docs/PASSAGE_LEARNING.md) · [84-second rotation tests](docs/PASSAGE_LONG.md) · [Protocol](docs/PASSAGE_PROTOCOL.md) · [Offline replay](reference/passage/inspect.html)
+
+**V46 passed 47 of 104 layouts (45.2%).** V38 passed 48 on the same resets. Planning p95 dropped from 171.83 to **136.87 ms**. Fewer neighbors crossed the 20 mm limit (35 → 18 trials), but the target finished more than 10 mm short more often (15 → 26). The 50% success target remains open.
+
+[![Isaac Sim recording with measured and forecast positions, a synchronized overhead view and matched V38 trace](reference/passage/low-pair.png)](reference/passage/low-pair.mp4)
+
+**Watch the first trial in each group** · [Low friction, successful detour](reference/passage/low-pair.mp4) · [High friction, obstacle move and failed placement](reference/passage/high-pair.mp4)
+
+Franka checks up to four pushes ahead, reuses shared contact calculations and replans from RGB-D. On 29 of the 34 trials that used all five pushes and missed only the goal, none of the final reviewed feasible commands predicted a hit. [Inspect those predictions](reference/passage/scores/terminal.json) and compare the alternative searches with the executed trajectories.
+
 ## V41–V42 · Learning from failed pushes
 
 [Franka results](docs/REFINE.md) · [Replay training](docs/REFINE_LEARNING.md) · [84-second rotation tests](docs/REFINE_LONG.md) · [Evaluation protocol](docs/REFINE_PROTOCOL.md)

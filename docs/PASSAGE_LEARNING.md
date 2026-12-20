@@ -47,6 +47,18 @@ The V45 model predicted 43.1% mean joint success against 36.3% observed across a
 
 We used 5,000 layout bootstrap draws with seed 45088, retaining all decisions from every sampled reset. Relative to the distance baseline, paired Brier reductions were 0.01819 (95% interval −0.02101 to 0.05830) for joint success and 0.06386 (0.02922 to 0.10166) for undershoot. Relative to the full model without pair loss, the reductions were −0.00644 (−0.01576 to 0.00274) and 0.00643 (−0.00313 to 0.01573) respectively.
 
+## Frozen transfer to 104 new layouts
+
+The [transfer audit](../reference/passage/learning/transfer.json) compared the three scores on the same 396 eligible V38 actions after the probe. The labels describe how V38 finished from those decisions. A smaller Brier score means smaller squared probability error.
+
+| Predictor | Joint success | Undershoot |
+|---|---:|---:|
+| Distance, drift and budget | 0.17924 | 0.17063 |
+| All features, no pair loss | **0.16532** | **0.13792** |
+| V45 with pairs | 0.17711 | 0.13964 |
+
+V45 reduced undershoot Brier loss by 0.03100 against the simple baseline (95% layout interval 0.00339 to 0.05812). The interval for its joint success reduction included zero. Against the same features without the pair loss, V45 increased joint loss by 0.01179 (0.00489 to 0.01885) and the undershoot difference was inconclusive. A future trial should compare the simpler all-feature model online. We kept the paired version frozen for all [V46 trials](PASSAGE.md).
+
 ## Reproduction
 
 From the repository root with the project Python environment, the first two commands check the feature extraction, group separation, retraining and saved weights. The third command checks the [frozen transfer audit](../passage_lab/policy_transfer.py) on the same V38 actions across the new paired layouts. It reconstructs the input poses from the camera frames. The action-level analysis excludes post-breach decisions. The independent closed-loop scoring includes every scheduled episode.
