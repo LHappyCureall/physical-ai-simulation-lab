@@ -1,0 +1,345 @@
+{
+  "features": [
+    "miss",
+    "drift",
+    "remaining",
+    "miss_per_push",
+    "drift_excess",
+    "near_goal",
+    "undershoot",
+    "transverse",
+    "outside",
+    "neighbor_range",
+    "outward_motion",
+    "reserve",
+    "support",
+    "support_after_travel",
+    "sin_target",
+    "cos_target",
+    "sin_near",
+    "cos_near",
+    "yaw_alignment",
+    "blocked_budget",
+    "advance",
+    "side_travel",
+    "target_turn",
+    "near_turn",
+    "other_motion",
+    "command_travel",
+    "command_forward",
+    "command_lever",
+    "approach_side",
+    "early_advance",
+    "early_disturbance",
+    "off_axis",
+    "signed_lever",
+    "stall"
+  ],
+  "penalties": [
+    4.0,
+    16.0,
+    64.0
+  ],
+  "pair_weight": 4.0,
+  "sweep": {
+    "distance": {
+      "joint": {
+        "val_brier": [
+          0.15757025616714687,
+          0.15916936296851092,
+          0.1664721630969643
+        ],
+        "selected_penalty": 4.0
+      },
+      "undershoot": {
+        "val_brier": [
+          0.17215786401482305,
+          0.1751024641175388,
+          0.18406979601466852
+        ],
+        "selected_penalty": 4.0
+      }
+    },
+    "pointwise": {
+      "joint": {
+        "val_brier": [
+          0.10671804115368826,
+          0.10883346019388047,
+          0.1168109810794056
+        ],
+        "selected_penalty": 4.0
+      },
+      "undershoot": {
+        "val_brier": [
+          0.13753064915009117,
+          0.13766045482950146,
+          0.14272675660003745
+        ],
+        "selected_penalty": 4.0
+      }
+    },
+    "paired": {
+      "joint": {
+        "val_brier": [
+          0.1068805906866642,
+          0.10850624368463907,
+          0.11661983057514526
+        ],
+        "selected_penalty": 4.0
+      },
+      "undershoot": {
+        "val_brier": [
+          0.13267158432980877,
+          0.13329966366035798,
+          0.13839301215635327
+        ],
+        "selected_penalty": 4.0
+      }
+    }
+  },
+  "deployed": "paired",
+  "train": {
+    "layouts": 196,
+    "pairs": 219,
+    "distance": {
+      "joint": {
+        "n": 1130,
+        "rate": 0.3672566371681416,
+        "mean_prob": 0.37550958087728675,
+        "brier": 0.1691206630683093,
+        "auc": 0.8023590866964361,
+        "discordant": 39,
+        "preferred": 20,
+        "tied": 0
+      },
+      "undershoot": {
+        "n": 1130,
+        "rate": 0.3407079646017699,
+        "mean_prob": 0.37431582433268795,
+        "brier": 0.18227781625532208,
+        "auc": 0.77575176501351,
+        "discordant": 63,
+        "preferred": 36,
+        "tied": 0
+      }
+    },
+    "pointwise": {
+      "joint": {
+        "n": 1130,
+        "rate": 0.3672566371681416,
+        "mean_prob": 0.39586222874459837,
+        "brier": 0.1334477562600007,
+        "auc": 0.8872188052910944,
+        "discordant": 39,
+        "preferred": 23,
+        "tied": 0
+      },
+      "undershoot": {
+        "n": 1130,
+        "rate": 0.3407079646017699,
+        "mean_prob": 0.3794777559964132,
+        "brier": 0.14137036161749394,
+        "auc": 0.8582724657892443,
+        "discordant": 63,
+        "preferred": 42,
+        "tied": 0
+      }
+    },
+    "paired": {
+      "joint": {
+        "n": 1130,
+        "rate": 0.3672566371681416,
+        "mean_prob": 0.3975031565850857,
+        "brier": 0.13894791872668819,
+        "auc": 0.878695762069256,
+        "discordant": 39,
+        "preferred": 27,
+        "tied": 0
+      },
+      "undershoot": {
+        "n": 1130,
+        "rate": 0.3407079646017699,
+        "mean_prob": 0.3665918656378861,
+        "brier": 0.14319343730634373,
+        "auc": 0.8517876754118365,
+        "discordant": 63,
+        "preferred": 47,
+        "tied": 0
+      }
+    }
+  },
+  "validation": {
+    "layouts": 44,
+    "pairs": 75,
+    "distance": {
+      "joint": {
+        "n": 319,
+        "rate": 0.4012539184952978,
+        "mean_prob": 0.39856425140832363,
+        "brier": 0.15564200013504625,
+        "auc": 0.8317244764397905,
+        "discordant": 14,
+        "preferred": 4,
+        "tied": 0
+      },
+      "undershoot": {
+        "n": 319,
+        "rate": 0.3730407523510972,
+        "mean_prob": 0.36833505610302253,
+        "brier": 0.16690310009593778,
+        "auc": 0.8196638655462185,
+        "discordant": 26,
+        "preferred": 13,
+        "tied": 0
+      }
+    },
+    "pointwise": {
+      "joint": {
+        "n": 319,
+        "rate": 0.4012539184952978,
+        "mean_prob": 0.3959540521076373,
+        "brier": 0.09984427087904432,
+        "auc": 0.9237974476439791,
+        "discordant": 14,
+        "preferred": 3,
+        "tied": 0
+      },
+      "undershoot": {
+        "n": 319,
+        "rate": 0.3730407523510972,
+        "mean_prob": 0.3680864941344478,
+        "brier": 0.13307662750208218,
+        "auc": 0.8825210084033613,
+        "discordant": 26,
+        "preferred": 12,
+        "tied": 0
+      }
+    },
+    "paired": {
+      "joint": {
+        "n": 319,
+        "rate": 0.4012539184952978,
+        "mean_prob": 0.39586264055443227,
+        "brier": 0.10017573066734088,
+        "auc": 0.9239201570680629,
+        "discordant": 14,
+        "preferred": 5,
+        "tied": 0
+      },
+      "undershoot": {
+        "n": 319,
+        "rate": 0.3730407523510972,
+        "mean_prob": 0.36926641187070497,
+        "brier": 0.1298298529270304,
+        "auc": 0.8903781512605042,
+        "discordant": 26,
+        "preferred": 16,
+        "tied": 0
+      }
+    }
+  },
+  "test": {
+    "layouts": 44,
+    "pairs": 87,
+    "distance": {
+      "joint": {
+        "n": 377,
+        "rate": 0.363395225464191,
+        "mean_prob": 0.39603208609830937,
+        "brier": 0.15157077013832343,
+        "auc": 0.8292883211678832,
+        "discordant": 16,
+        "preferred": 9,
+        "tied": 0
+      },
+      "undershoot": {
+        "n": 377,
+        "rate": 0.40583554376657827,
+        "mean_prob": 0.38630439580904463,
+        "brier": 0.1913494811459901,
+        "auc": 0.7699288048552755,
+        "discordant": 17,
+        "preferred": 10,
+        "tied": 0
+      }
+    },
+    "pointwise": {
+      "joint": {
+        "n": 377,
+        "rate": 0.363395225464191,
+        "mean_prob": 0.4286295433077046,
+        "brier": 0.12694242180864093,
+        "auc": 0.9055352798053528,
+        "discordant": 16,
+        "preferred": 10,
+        "tied": 0
+      },
+      "undershoot": {
+        "n": 377,
+        "rate": 0.40583554376657827,
+        "mean_prob": 0.3999870102060682,
+        "brier": 0.1339239637145638,
+        "auc": 0.8870506535947712,
+        "discordant": 17,
+        "preferred": 8,
+        "tied": 0
+      }
+    },
+    "paired": {
+      "joint": {
+        "n": 377,
+        "rate": 0.363395225464191,
+        "mean_prob": 0.43055706052444737,
+        "brier": 0.13337834307697097,
+        "auc": 0.8950729927007299,
+        "discordant": 16,
+        "preferred": 10,
+        "tied": 0
+      },
+      "undershoot": {
+        "n": 377,
+        "rate": 0.40583554376657827,
+        "mean_prob": 0.4007401762627543,
+        "brier": 0.1274933218191953,
+        "auc": 0.8982843137254902,
+        "discordant": 17,
+        "preferred": 11,
+        "tied": 0
+      }
+    },
+    "paired_brier_reduction": {
+      "distance": {
+        "joint": {
+          "mean": 0.018192427061352493,
+          "ci95": [
+            -0.02101011399229612,
+            0.05829737902643687
+          ]
+        },
+        "undershoot": {
+          "mean": 0.06385615932679478,
+          "ci95": [
+            0.029215477006851866,
+            0.10165876784474634
+          ]
+        }
+      },
+      "pointwise": {
+        "joint": {
+          "mean": -0.006435921268330035,
+          "ci95": [
+            -0.015756293658104055,
+            0.0027405709676357657
+          ]
+        },
+        "undershoot": {
+          "mean": 0.006430641895368521,
+          "ci95": [
+            -0.0031311232933826437,
+            0.015727019156774755
+          ]
+        }
+      }
+    }
+  }
+}

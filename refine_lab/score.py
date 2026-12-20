@@ -70,7 +70,7 @@ def _servo(z, mode, plans, scan, *, select_servo=None):
     return results
 
 
-def _trial(src, meta, i, mode, layout, scan, *, select_servo=None):
+def _trial(src, meta, i, mode, layout, scan, *, select_servo=None, shared=False):
     stem = src/f'{mode}-{i:03d}'
     log = read(stem.with_suffix('.json'))
     if (log['mode'], log['case'], log['split']) != (mode, i, meta['split']):
@@ -105,7 +105,7 @@ def _trial(src, meta, i, mode, layout, scan, *, select_servo=None):
         row['paddle_Ns'] = sensor['paddle_Ns']
     searches = []
     for k, plan in enumerate(log['plans'][1:], 1):
-        item = previous._decision(plan, mode, BUDGET-k, poses[k], inferred)
+        item = previous._decision(plan, mode, BUDGET-k, poses[k], inferred, shared=shared)
         if item is None:
             continue
         stage = 'v38' if mode == 'v38' else plan['horizon']['stage']

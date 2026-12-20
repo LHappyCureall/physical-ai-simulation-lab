@@ -48,7 +48,8 @@ def series(d, x, y, w, h, values, last, maximum, scale, color):
     d.ellipse((a-4, b-4, a+4, b+4), fill=color)
 
 
-def frame(studio, z, plans, curves, split, tick, done):
+def frame(studio, z, plans, curves, split, tick, done, *, version='V42',
+          heading='Precision pushing with RGB-D feedback', inset=None):
     image = Image.new('RGB', SIZE, BG)
     d = ImageDraw.Draw(image)
 
@@ -64,17 +65,20 @@ def frame(studio, z, plans, curves, split, tick, done):
     dist, peak, side = (r[tick] for r in a)
     ok = dist <= 10 and peak <= 20
     title = 'Joint success' if ok else ('Displacement exceeded' if peak > 20 else 'Outside goal')
-    label(36, 29, 'PHYSICAL AI SIMULATION LAB     /     V42', 18, MINT, 1)
-    label(36, 76, 'Franka   /   Precision pushing with RGB-D feedback', 36, INK, 1)
+    label(36, 29, f'PHYSICAL AI SIMULATION LAB     /     {version}', 18, MINT, 1)
+    label(36, 76, f'Franka   /   {heading}', 36, INK, 1)
     label(1564, 32, f'ISAAC SIM    /    {split.upper()} FRICTION    /    PAIR 000', 19, SUB, 2, 'rm')
     label(1564, 77, 'Measured motion    ·    240 Hz physics', 21, INK, 0, 'rm')
     image.paste(studio, (36, 116))
+    if inset:
+        inset(image, z, p, i, tick, done)
     d.rounded_rectangle((1016, 116, 1564, 656), 13, fill=PANEL)
     rgb, camera_t, msg, during = sensor(z, tick)
     label(1038, 145, 'LATEST RGB-D OBSERVATION', 17, SUB, 1)
     label(1542, 145, f'{camera_t/240:.2f} s', 18, MINT if during else SUB, 2, 'rm')
     image.paste(Image.fromarray(rgb).resize((504, 284), Image.Resampling.LANCZOS), (1038, 169))
-    label(1038, 480, '15 Hz in contact' if during else 'Overhead camera', 19, SUB)
+    cadence = p.get('requested_hz', 15)
+    label(1038, 480, f'{cadence:g} Hz in contact' if during else 'Overhead camera', 19, SUB)
     label(1542, 480, msg, 19, MINT if during else INK, 2, 'rm')
     d.line((1038, 508, 1542, 508), fill=EDGE)
     for n, (name, value, color) in enumerate([
@@ -86,7 +90,7 @@ def frame(studio, z, plans, curves, split, tick, done):
 
     label(36, 694, 'DISTANCE TO GOAL    /    mm', 18, SUB, 1)
     label(500, 694, 'V38   baseline', 19, BASE, 1)
-    label(695, 694, 'V42   feedback', 19, MINT, 1)
+    label(695, 694, f'{version}   feedback', 19, MINT, 1)
     label(996, 694, f'{tick/240:.2f} s', 20, INK, 2, 'rm')
     scale, length = 170., max(len(a[0]), len(b[0]))-1
     for v in (150, 100, 50, 10):
@@ -101,23 +105,28 @@ def frame(studio, z, plans, curves, split, tick, done):
     if done:
         label(1038, 699, 'FINAL RESULT    /    SAME LAYOUT', 18, SUB, 1)
         label(1038, 746, title, 32, MINT if ok else RED, 1)
-        for j, (name, track, color) in enumerate((('V38', b, BASE), ('V42', a, MINT))):
+        for j, (name, track, color) in enumerate((('V38', b, BASE), (version, a, MINT))):
             label(1038, 803+j*40, name, 20, color, 1)
             label(1542, 803+j*40, f'{track[0][-1]:.2f} mm error   /   {track[1][-1]:.2f} mm peak',
                   19, INK, 2, 'rm')
     else:
         label(1038, 699, f'PUSH {i+1}    /    5 AVAILABLE', 18, SUB, 1)
-        label(1038, 746, TITLE[stage], 31, INK, 1)
+        action = TITLE[stage]
+        if inset and trace.get('route') == 'detour':
+            action = TITLE['detour']
+        label(1038, 746, action, 31, INK, 1)
         label(1038, 803, f"Plan   {p['planning_ms']:.1f} ms", 21, MINT, 2)
         label(1542, 803, f"Queue   {len(p['commands'])}", 21, INK, 2, 'rm')
         variants = trace.get('counterfactuals', 0)
         note = (f'{variants} additional fine adjustments tested' if variants else
                 'Check five material hypotheses' if trace else 'Estimate mass and friction')
+        if inset and trace:
+            note = f"Search depth  {trace['h']}    /    Predicted peak  {trace['peak_mm']:.1f} mm"
         label(1038, 845, note, 19, SUB)
     return image
 
 
-def render(root, capture, split):
+def render(root, capture, split, *, preview_index=None, **options):
     src = root/'paired'/split
     plans = read(src/'full-000.json')['plans']
     with np.load(src/'full-000.npz') as source:
@@ -135,17 +144,19 @@ def render(root, capture, split):
             '-s','1600x900','-r',str(FPS),'-i','-', '-an','-c:v','libx264','-threads','2',
             '-pix_fmt','yuv420p','-crf','16','-movflags','+faststart',str(root/f'{split}-pair.mp4')]
     preview = z['servo_ticks'][-1] if len(z['servo_ticks']) else ticks[len(ticks)//2]
+    if preview_index is not None:
+        preview = int(z['ticks'][preview_index]+.58*np.diff(z['ticks'])[preview_index])
     with subprocess.Popen(args, stdin=subprocess.PIPE) as encoder:
         for i, (t, jpg) in enumerate(zip(ticks, frames)):
             with Image.open(jpg) as source:
                 studio = source.convert('RGB')
             if studio.size != (960, 540):
                 raise ValueError('Unexpected camera resolution')
-            panel = frame(studio, z, plans, curves, split, t, False)
+            panel = frame(studio, z, plans, curves, split, t, False, **options)
             if i == np.searchsorted(ticks, preview):
                 panel.save(root/f'{split}-pair.png')
             encoder.stdin.write(panel.tobytes())
-        final = frame(studio, z, plans, curves, split, ticks[-1], True).tobytes()
+        final = frame(studio, z, plans, curves, split, ticks[-1], True, **options).tobytes()
         for _ in range(3*FPS):
             encoder.stdin.write(final)
         encoder.stdin.close()

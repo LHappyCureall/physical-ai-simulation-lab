@@ -33,7 +33,7 @@ def _finite(value):
     return type(value) in (float, int) and np.isfinite(value)
 
 
-def _review(plan, mode, remaining, pose, inferred):
+def _review(plan, mode, remaining, pose, inferred, *, shared=False):
     """Check all verified queues, including rejected plans in a risk stop."""
     trace = plan['horizon']
     levels, finals = trace['levels'], trace['finalists']
@@ -46,7 +46,7 @@ def _review(plan, mode, remaining, pose, inferred):
         if (level['h'] != h or not 0 <= n <= level['safe'] <= level['proposed']
                 or n != sum(len(f['commands']) == h for f in finals)):
             raise ValueError('Invalid search frontier')
-        expected += h*(level['proposed']+5*n)
+        expected += (1 if shared else h)*level['proposed'] + 5*h*n
     if plan['evaluated'] != expected:
         raise ValueError('Solver count differs from frontier and five-point verification')
     allowed = []
@@ -78,7 +78,7 @@ def _review(plan, mode, remaining, pose, inferred):
     return len(allowed)
 
 
-def _decision(plan, mode, remaining, pose, inferred):
+def _decision(plan, mode, remaining, pose, inferred, *, shared=False):
     """Separate deliberate stops that incurred search cost from pre-search stops."""
     commands = plan['commands']
     if mode == 'v38':
@@ -102,7 +102,7 @@ def _decision(plan, mode, remaining, pose, inferred):
                 raise ValueError('Inconsistent executed decision')
         elif r['route'] != 'stop' or any(r[k] is not None for k in ('body', 'risk', 'q', 'peak_mm')):
             raise ValueError('A rejected queue has no measured first action')
-        allowed = _review(plan, mode, remaining, pose, inferred)
+        allowed = _review(plan, mode, remaining, pose, inferred, shared=shared)
         # Physics mode supplies zeros solely to neutralize the score terms.
         record = dict(horizon=r['h'], body=r['body'], route=r['route'],
                       q=None if mode == 'physics' else r['q'],
