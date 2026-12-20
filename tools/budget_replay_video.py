@@ -17,20 +17,21 @@ from tools.continual_replay_video import (SIZE,BG,PANEL,INK,MUTED,EDGE,MINT,LILA
                                           KINDS,S,MAP,strip,text,trace)
 
 
-@lru_cache(maxsize=4)
-def tiles(split):
+@lru_cache(maxsize=8)
+def tiles(split,layout=arm_layout):
     corners = np.array([[-1.,-1.],[-1.,1.],[1.,1.],[1.,-1.]])*CELL/2.
     return tuple(np.concatenate([p[:,None,:]+corners,np.zeros((len(p),4,1))],axis=2)
-                 for p in arm_layout(split))
+                 for p in layout(split))
 
 
-def plan_map(row,split,t,k,done,change):
+def plan_map(row,split,t,k,done,change,*,layout=arm_layout,window=None):
     """Measured state in an orthographic XY view. Arrows show proposed commands."""
     w,h = MAP
     view = Image.new('RGB',(S*w,S*h),'#132838')
     d = ImageDraw.Draw(view)
-    scale = min(w/.397,h/.316)*S
-    center = np.array([.516,0.])
+    cx,cy,dx,dy = window or (.516,0.,.397,.316)
+    scale = min(w/dx,h/dy)*S
+    center = np.array([cx,cy])
     def point(p):
         return (np.asarray(p)[...,:2]-center)*[scale,-scale]+[w*S/2,h*S/2]
     def ring(p,r,color,width=2,fill=None):
@@ -58,7 +59,7 @@ def plan_map(row,split,t,k,done,change):
     state = row['state']
     for i in (0,1,2):
         pose = state[t,i]
-        cells = tiles(split)[i]
+        cells = tiles(split,layout)[i]
         xy = Rotation.from_quat(pose[3:7]).apply(cells.reshape(-1,3))+pose[:3]
         for vertices in point(xy).reshape(-1,4,2):
             d.polygon(list(map(tuple,vertices)),fill=('#af942e','#c55442','#39875c')[i])
@@ -77,8 +78,8 @@ def plan_map(row,split,t,k,done,change):
     return view.resize(MAP,Image.Resampling.LANCZOS)
 
 
-def compare_strokes(canvas,x,event):
-    """Magnify the two V60 nominal commands in the same XY frame at decision time."""
+def compare_strokes(canvas,x,event,version='V60'):
+    """Magnify the two nominal commands in the same XY frame at decision time."""
     a,b = (np.asarray(event[name][:4]).reshape(2,2) for name in ('original','executed'))
     points = np.vstack((a,b))
     center = (points.max(0)+points.min(0))/2.
@@ -105,19 +106,20 @@ def compare_strokes(canvas,x,event):
         r = S*4.
         draw.ellipse((p-r,q-r,p+r,q+r),fill=color)
         draw.polygon(list(map(tuple,(finish,tail+wings,tail-wings))),fill=color)
-    text(draw,15*S,20*S,'V60   /   COMMANDS',17*S,MUTED)
+    text(draw,15*S,20*S,version+'   /   COMMANDS',17*S,MUTED)
     text(draw,15*S,155*S,'Before',18*S,'#ffb776')
     text(draw,255*S,155*S,'Selected',18*S,MINT,1,'rm')
     canvas.paste(card.resize((270,176),Image.Resampling.LANCZOS),(x+622,217))
 
 
-def board(canvas,d,x,m,r,meta,t,end,photo):
+def board(canvas,d,x,m,r,meta,t,end,photo,*,layout=arm_layout):
     color = MINT if m=='full' else LILAC
     t = min(t,r['end'])
     done = t == r['end']
     k = min(len(r['actions'])-1,np.searchsorted(r['ticks'],t,side='right')-1)
     change = next((a for a in meta['changes'] if a['push']==k+1 and m=='full'),None)
-    title = 'V60    Budget planner' if m=='full' else 'V46    Baseline'
+    version = meta.get('version','V60')
+    title = meta.get('challenger','V60    Budget planner') if m=='full' else 'V46    Baseline'
     strip(d,x,138,0,34,color,6)
     text(d,x+20,154,title,32,color)
     if done:
@@ -126,14 +128,14 @@ def board(canvas,d,x,m,r,meta,t,end,photo):
         text(d,x+912,154,message,26,MINT if meta[m]['success'] else RED,1,'rm')
     else:
         phase = KINDS[r['phase'][t]]
-        prefix = 'Reranked   /   ' if change else ''
+        prefix = ('Revised   /   ' if k==0 else 'Reranked   /   ') if change else ''
         text(d,x+912,154,f'{prefix}Push {k+1} of {len(r["actions"])}   ·   {phase}',
              23,color if change else INK,1,'rm')
     canvas.paste(photo.resize((912,513),Image.Resampling.LANCZOS),(x,193))
     if change and not done:
-        compare_strokes(canvas,x,change)
+        compare_strokes(canvas,x,change,version)
     d.rectangle((x,719,x+911,960),fill=PANEL)
-    canvas.paste(plan_map(r,meta['split'],t,k,done,change),(x,719))
+    canvas.paste(plan_map(r,meta['split'],t,k,done,change,layout=layout,window=meta.get('map_window')),(x,719))
     trace(d,x+347,749,t,end,r['miss'],'Target error',10,meta['scale_miss'],color,done)
     strip(d,x+347,839,545,0,EDGE,1)
     trace(d,x+347,868,t,end,r['peak'],'Peak drift',20,meta['scale_peak'],color,done)
@@ -198,11 +200,11 @@ def explanation(meta,t):
     return 'TASK','Place the yellow center within 10 mm of the goal. Keep both neighbors within 20 mm of their start.'
 
 
-def frame(rows,meta,t,photos,hold=False):
+def frame(rows,meta,t,photos,hold=False,*,layout=arm_layout,caption=explanation):
     end = max(r['end'] for r in rows.values())
     img = Image.new('RGB',SIZE,BG)
     d = ImageDraw.Draw(img)
-    text(d,36,30,'PHYSICAL AI SIMULATION LAB     /     FRANKA     /     V60',19,MINT)
+    text(d,36,30,'PHYSICAL AI SIMULATION LAB     /     FRANKA     /     '+meta.get('version','V60'),19,MINT)
     text(d,34,81,'A placement gained' if meta['direction']=='gain' else 'A placement lost',42)
     text(d,1884,30,f'ISAAC SIM   /   {meta["split"].upper()} {meta["case"]:03d}   /   '
          f'TARGET {meta["shape_ids"][0]}   /   FRICTION {meta["friction"]:.3f}',20,MUTED,2,'rm')
@@ -220,19 +222,19 @@ def frame(rows,meta,t,photos,hold=False):
     strip(d,36,117,1848,0,EDGE,2)
     strip(d,36,117,round(1848*t/end),0,MINT,3)
     for m,x in zip(MODES,(36,972)):
-        board(img,d,x,m,rows[m],meta,t,end,photos[m])
-    label,detail = explanation(meta,t)
+        board(img,d,x,m,rows[m],meta,t,end,photos[m],layout=layout)
+    label,detail = caption(meta,t)
     text(d,36,1016,label,23,MINT)
     strip(d,238,999,0,36,EDGE)
     text(d,264,1015,detail,26 if len(detail)>103 else 28,INK,0)
     return img
 
 
-def schedule(rows,meta):
+def schedule(rows,meta,*,focus=None):
     """Pause at selected decisions without interpolating poses or shifting either camera clock."""
     stop = max(row['end'] for row in rows.values())
     timeline = [*range(0,stop,HZ//FPS),stop]
-    sequence = [c['push'] for c in meta['changes']]
+    sequence = [c['push'] for c in meta['changes']] if focus is None else focus
     if not sequence:
         sequence = [len(rows['full']['actions'])]
     pauses = {}
@@ -244,13 +246,13 @@ def schedule(rows,meta):
     return timeline,pauses,preview
 
 
-def verify_data(root,capture):
+def verify_data(root,capture,*,selector=select,layout=arm_layout):
     record = json.loads((capture/'capture.json').read_text(encoding='utf8'))
     stored = record['selection']
     kwargs = dict(split=stored['split'],case=stored['case']) if stored['named'] else {}
-    rows,meta = select(root,stored['direction'],**kwargs)
+    rows,meta = selector(root,stored['direction'],**kwargs)
     if (stored!=meta or record['physics_steps']!=0
-            or [a.tolist() for a in arm_layout(meta['split'])]!=meta['offsets_m']):
+            or [a.tolist() for a in layout(meta['split'])]!=meta['offsets_m']):
         raise ValueError('Wrong source recordings or clock')
     for m,r in rows.items():
         stream = record['capture'][m]
@@ -262,9 +264,10 @@ def verify_data(root,capture):
     return rows,meta,record
 
 
-def encode(root,capture,dest):
-    rows,meta,record = verify_data(root,capture)
-    timeline,pauses,preview = schedule(rows,meta)
+def encode(root,capture,dest,*,selector=select,layout=arm_layout,caption=explanation,prepare=None):
+    rows,meta,record = verify_data(root,capture,selector=selector,layout=layout)
+    focus = prepare(rows,meta) if prepare else None
+    timeline,pauses,preview = schedule(rows,meta,focus=focus)
     name = 'action-pair' if meta['direction']=='gain' else 'regression-pair'
     dest.mkdir(parents=True,exist_ok=True)
     mp4 = dest/(name+'.mp4')
@@ -285,7 +288,7 @@ def encode(root,capture,dest):
                     if source.size != (960,540):
                         raise ValueError('Unexpected scene resolution')
                     photos[m] = source.convert('RGB')
-            panel = frame(rows,meta,t,photos,hold=t in pauses)
+            panel = frame(rows,meta,t,photos,hold=t in pauses,layout=layout,caption=caption)
             if t == preview:
                 panel.save(poster)
             data = panel.tobytes()

@@ -4,9 +4,17 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V64 evidence
+
+The hero plays unannotated V64 side-camera footage from Low 000 and High 000. The [V64 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#clearance) links four camera recordings and two recorded-state comparisons to the 108 primary layouts. See the [film notes](CLEARANCE_VIDEO.md) and [reproduction guide](CLEARANCE_REPRODUCE.md).
+
+Run `python -m tools.clearance_site --studio` on the capture machine to encode the two raw clips. With the physical scores, decision replay, offline viewer and all six annotated films in place, run `python -m tools.clearance_site` to check outcomes against the checkpoints, export `web/clearance-data.js`, package the review ZIP and copy the annotated movies.
+
+Check the opening clearance of 15.76 mm and final error of 7.96 mm in Low 000. Advancing beyond the last push should keep the final state visible. The revised-probe control should show the gap before and after the change. Selecting a comparison film must also select its source layout. Check the independent V60 and V56 controls below it.
+
 ## V60 evidence
 
-The silent hero clips show the original Low 000 and High 000 side camera. The [V60 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#budget) pairs four annotated camera recordings with two outcome-selected state replays. See the [film notes](BUDGET_VIDEO.md) and [reproduction guide](BUDGET_REPRODUCE.md). Run `python -m tools.budget_site --studio` on the capture host to encode the hero footage. After the score audit, replay and comparison films, run `python -m tools.budget_site` to verify labels, export `web/budget-data.js`, assemble the offline ZIP and copy the films.
+The archived V60 hero clips show the original Low 000 and High 000 side camera. The [V60 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#budget) pairs four annotated camera recordings with two outcome-selected state replays. See the [film notes](BUDGET_VIDEO.md) and [reproduction guide](BUDGET_REPRODUCE.md). Run `python -m tools.budget_site --studio` on the capture host to encode the hero footage. After the score audit, replay and comparison films, run `python -m tools.budget_site` to verify labels, export `web/budget-data.js`, assemble the offline ZIP and copy the films.
 
 Check that all four families have 27 options. In Low 000 the fourth and fifth V60 errors are 16.58 and 11.22 mm. In East 000 the two-push outcome stays visible at push five. The selected film also loads its pair. The shared viewer in `web/terminal.js` should leave the earlier V56 controls independent.
 

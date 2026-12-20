@@ -171,7 +171,26 @@ class TestClearanceScore(unittest.TestCase):
         self.assertEqual(labels['5']['calibration']['successes'], 1)
         self.assertAlmostEqual(labels['5']['calibration']['brier'], .085)
         self.assertEqual(labels['5']['extra_rays'], 8)
-        self.assertTrue(callable(score_report.report))
+
+    def test_lightweight_review_recounts_terminal_options_and_changes(self):
+        fourth = dict(miss_mm=12., cumulative_peak_mm=19.)
+        state = dict(breach=False, passed=False, executed=True, searched=True, best_queue_mm=9.,
+                     selected_queue_mm=11.)
+        p = dict(executed=True, modified=True, descent=False, any_early=False, target_ns=.6, shift_mm=11.)
+        r = dict(strokes=[{}, {}, {}, fourth], after={'4':state}, success=False, peak_mm=19., probe=p)
+        summary = dict(terminal=dict(pending=1, possible=1, selected=0),
+                       probe=dict(executed=1, changed=1, any_early=0, short_motion=0, target_descent=0, high_ns=0),
+                       finish=dict(missed_alternative=1))
+        with patch.object(score_report, 'recount', return_value=[{}]):
+            labels = score_report.check([r], summary)
+            self.assertEqual(labels, [dict(pending=True, possible=True, selected=False)])
+            state['best_queue_mm'] = 10.01
+            with self.assertRaisesRegex(ValueError, 'terminal possible'):
+                score_report.check([r], summary)
+            state['best_queue_mm'] = 9.
+            p['modified'] = False
+            with self.assertRaisesRegex(ValueError, 'modified probes'):
+                score_report.check([r], summary)
 
     def test_shadow_keeps_feasibility_and_counts_only_first_action(self):
         def command(i, cost):

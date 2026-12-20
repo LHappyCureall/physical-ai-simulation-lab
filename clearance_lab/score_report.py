@@ -15,8 +15,19 @@ from .score_protocol import DESIGN, finish, verify_cases
 def check(rows, summary):
     """Recount the standard placement and sensor metrics, then the V64 diagnostics."""
     stages = recount(rows, summary)
+    for r, stage in zip(rows, stages, strict=True):
+        fourth = r['strokes'][3] if len(r['strokes']) >= 4 else None
+        pending = fourth is not None and fourth['miss_mm'] > 10. and fourth['cumulative_peak_mm'] <= 20.
+        stage['pending'] = pending
+        for field, queue in (('possible', 'best_queue_mm'), ('selected', 'selected_queue_mm')):
+            error = r['after']['4'][queue]
+            stage[field] = pending and error is not None and error <= 10.
+    for key in ('pending', 'possible', 'selected'):
+        _require(sum(s[key] for s in stages) == summary['terminal'][key], 'terminal '+key)
     probes = [r['probe'] for r in rows if r['probe']['executed']]
     _require(len(probes) == summary['probe']['executed'], 'probe count')
+    _require(sum(p['modified'] for p in probes) == summary['probe']['changed'], 'modified probes')
+    _require(sum(p['shift_mm'] < 10. for p in probes) == summary['probe']['short_motion'], 'probe motion')
     _require(sum(p['any_early'] for p in probes) == summary['probe']['any_early'], 'early contact')
     _require(sum(p['descent'] for p in probes) == summary['probe']['target_descent'], 'descent')
     _require(sum(p['target_ns'] >= 1. for p in probes) == summary['probe']['high_ns'], 'probe impulse')
@@ -27,11 +38,17 @@ def check(rows, summary):
             entries = [(s['adjustments']['reach'], ok) for s, ok in searches if s['queue_length']]
             stats = summary['reach'][str(i+1)]
             _require(len(searches) == stats['searches'], 'reach searches')
-            _require(sum(s['extra_rays'] for s, _ in searches) == stats['extra_rays'], 'extra rays')
+            for field in ('extra_rays', 'allowed', 'adaptive'):
+                _require(sum(s[field] for s, _ in searches) == stats[field], field)
+            _require(sum(s.get('reach_changed', False) for s, _ in searches) == stats['changed'],
+                     'reach command changes')
             cal = stats['calibration']
             _require(len(entries) == cal['n'] and sum(ok for _, ok in entries) == cal['successes'],
                      'terminal outcomes')
             if entries:
+                _require(all(0. <= p <= 1. for p, _ in entries), 'reach probability')
+                _require(isclose(sum(p for p, _ in entries)/len(entries), cal['mean_probability']),
+                         'mean reach probability')
                 brier = sum((p-ok)**2 for p, ok in entries)/len(entries)
                 _require(isclose(brier, cal['brier'], abs_tol=1.e-12), 'reach calibration')
     return stages
@@ -58,6 +75,7 @@ def block_report(block, data, totals):
             for k in ('success', 'category', 'final_mm', 'peak_mm', 'shortfall_mm'):
                 item[mode+'_'+k] = r[k]
             item[mode+'_opening_contact'] = r['probe'].get('any_early')
+            item[mode+'_probe_changed'] = r['probe']['modified']
             item[mode+'_fifth_result'] = finish(r)
             item[mode+'_short_after_four'] = r['after']['4']['short_over_10']
             item.update({mode+'_'+k: v for k, v in stages.items()})

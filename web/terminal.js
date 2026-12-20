@@ -1,8 +1,9 @@
 'use strict'
 
-function compareTrials({shapes, layouts, stats}, version, folder, movies) {
+function compareTrials({shapes, layouts, stats}, version, folder, movies, describe) {
   const root = document.getElementById(folder)
-  const $ = id => root.querySelector('#'+(version===56 ? id : 'b'+id.replace('56','60')))
+  const prefix = {56:'',60:'b',64:'c'}[version]
+  const $ = id => root.querySelector('#'+prefix+id.replace('56',String(version)))
   const names = ['V46','V'+version]
   const select = $('pairPick')
   const stroke = $('stroke56')
@@ -89,6 +90,7 @@ function compareTrials({shapes, layouts, stats}, version, folder, movies) {
       else lines.push(names[index]+(drift>20?' has exceeded the drift limit.':' has '+(5-k)+' pushes available.'))
     })
     $('notes56').textContent = lines.join(' ')
+    if (describe) describe(row,pick)
     $('decisions56').href = 'https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/'+folder+'/paired/'+row.split+'/full-'+pad(row.index)+'.json'
   }
   function change(index,k) {
@@ -121,6 +123,7 @@ function compareTrials({shapes, layouts, stats}, version, folder, movies) {
     if (running) player.play().catch(()=>{})
   }
   change(0,5)
+  return change
 }
 
 compareTrials(terminal56,56,'terminal',{

@@ -4,6 +4,25 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V61–V64 · Can a safer approach leave room to finish?
+
+**[Play the films and inspect 108 matched layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/#clearance)** · [Results and ablations](docs/CLEARANCE_RESULTS.md) · [Controller](docs/CLEARANCE_CONTROL.md) · [Reproduce](docs/CLEARANCE_REPRODUCE.md) · [Offline review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v64-review.zip)
+
+Franka used RGB-D to check the paddle's clearance, tested new contact angles with two pushes left and estimated each plan's chance of finishing. We tested four previously unseen target shapes across four tabletop conditions. Each controller got the same 108 initial layouts. A pass required at most 10 mm final target error and at most 20 mm of displacement for either neighbor throughout the trial.
+
+| Controller | Early probe contacts | Passes by push 4 | Recovered on push 5 | Final passes | Breaches | Search p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| V46 | 6 | 49 | 15 | 64/108 | 19 | 121.33 ms |
+| V64 | 0 | 54 | 10 | 64/108 | 18 | 93.33 ms |
+
+**Both passed 59.26%.** V64 met the 100 ms search target and fell seven passes short of 65%. The fifth push alone took 109.37 ms at p95. Timing excludes sensing and arm motion. A [same-observation check](docs/CLEARANCE_CONTROL.md) found that wider search increased the number of feasible final plans from 156 to 215. Both searches predicted a hit on exactly the same 11 of 35 fifth-push states.
+
+We replayed [16 failures](docs/CLEARANCE_BRANCH.md) with two continuations each and collected two further rounds of exploration. The [retention check](docs/CLEARANCE_LEARNING.md) rolled back both updates. The separate qualification trial kept V46 active. We also [let the rejected update drive Franka](docs/CLEARANCE_SHADOW.md) on the 12 ablation layouts. With the same finalists, removing only the terminal probability changed zero of 301 executed choices.
+
+[![Franka in the High 000 trial](reference/clearance/high-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=high#clearance)
+
+[Original camera](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=high#clearance) · [Replay where V64 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#clearance) · [Replay where V46 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#clearance) · [Film selection](docs/CLEARANCE_VIDEO.md) · [Probe stress test](docs/CLEARANCE_STRESS.md)
+
 ## V57–V60 · Which push is worth spending?
 
 **[Watch six films and step through 108 paired layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/#budget)** · [Results and ablations](docs/BUDGET_RESULTS.md) · [Reproduce](docs/BUDGET_REPRODUCE.md) · [Offline review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v60-review.zip)

@@ -119,17 +119,24 @@ def payload(root, study):
             if probe['executed']:
                 contact = 'Early contact' if probe['any_early'] else 'Clear approach'
                 shift = f"{probe['shift_mm']:.1f} mm target motion"
-                note = ' · Probe changed' if probe['modified'] else ''
+                note = ''
+                if probe['modified']:
+                    gap = probe['clearance']
+                    note = f" · Probe clearance {gap['before_mm']:.2f} → {gap['after_mm']:.2f} mm"
                 trial['frames'][1]['detail'] = f'{contact} · {shift}{note}'
             for search in case[mode]['searches']:
                 if not search['queue_length']:
                     continue
                 frame = trial['frames'][search['stroke']+1]
-                line = f"{search['proposed']} proposals · {search['verified']} reviewed"
+                line = (f"{search['proposed']} proposals · {search['verified']} reviewed"
+                        f" · {search['allowed']} feasible")
                 if 'adjustments' in search:
                     line += f" · Estimated chance of a joint pass {search['adjustments']['reach']:.1%}"
                     if search['adaptive']:
                         line += f" · {search['extra_rays']} extra rays"
+                if search['stroke'] == 4:
+                    best = case[mode]['after']['4']['best_queue_mm']
+                    line += f" · Best predicted error {best:.2f} mm"
                 frame['detail'] = line
             pair.append(trial)
         if pair[0]['goal'] != pair[1]['goal']:
@@ -146,6 +153,8 @@ def payload(root, study):
 
 def viewer(root, study):
     html = page(payload(root, study))
+    html = html.replace('Franka • Paired placements', 'V64 • Contact clearance and final pushes')
+    html = html.replace('Where did the push go wrong?', 'How did the final push change the outcome?')
     # Use the common renderer and filter before applying its outcome selector.
     marker = '<label for="group">Show</label>'
     scene = ('<label for="family">Scene</label><select id="family"><option value="">All scenes</option>'

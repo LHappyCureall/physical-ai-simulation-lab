@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V64](CLEARANCE_RESULTS.md) | Franka MPC on four unseen shapes, [rollback diagnostic](CLEARANCE_SHADOW.md), [films](CLEARANCE_VIDEO.md) and [reproduction](CLEARANCE_REPRODUCE.md) | [Scores](../reference/clearance/scores/summary.json) · [Ablations](../reference/clearance/scores/ablate.json) | [clearance](../reference/clearance/) |
+| [V63](CLEARANCE_LEARNING.md) | [Restored failures](CLEARANCE_BRANCH.md), long-term returns, continued learning and promotion | [Branches](../reference/clearance/branches/scores.json) · [Gate](../reference/clearance/qualify/promotion.json) | [learning](../reference/clearance/learning/) |
+| [V62](CLEARANCE_CONTROL.md) | Terminal success prediction and adaptive contact generation | [Fixed inputs](../reference/clearance/opportunity.json) · [Ranking](../reference/clearance/ranking.json) | [paired](../reference/clearance/paired/) |
+| [V61](CLEARANCE_PROBE.md) | RGB-D approach clearance and a [paired contact stress test](CLEARANCE_STRESS.md) | [Probes](../reference/clearance/probe.json) · [Stress](../reference/clearance/stress/scores.json) | [stress](../reference/clearance/stress/) |
 | [V60](BUDGET_RESULTS.md) | Four unseen shapes, [fourth and fifth pushes](BUDGET_CONTROL.md), [probe audit](BUDGET_PROBE.md) and [films](BUDGET_VIDEO.md) | [Scores](../reference/budget/scores/summary.json) · [Ablations](../reference/budget/scores/ablate.json) | [budget](../reference/budget/) |
 | [V59](BUDGET_LEARNING.md) | Two exploration rounds with execution rewards and a separate promotion test | [Acquisition](../reference/budget/learning/acquisition.json) · [Gate](../reference/budget/qualify/promotion.json) | [learning](../reference/budget/learning/) |
 | [V58](BUDGET_LEARNING.md) | Remaining-action value and policy learning | [Historical fit](../reference/budget/learning/seed/training.json) · [Checks](../reference/budget/learning/checks.json) | [seed](../reference/budget/learning/seed/) |

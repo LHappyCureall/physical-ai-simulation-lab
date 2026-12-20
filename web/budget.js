@@ -1,8 +1,7 @@
 'use strict'
 
-;(() => {
+function filmLabels({movies,layouts},version) {
   const videos = {}
-  const {movies,layouts} = budget60
   for (const [film,i] of Object.entries(movies)) {
     const {split,index,arms} = layouts[i]
     const title = split[0].toUpperCase()+split.slice(1)+' '+String(index).padStart(3,'0')
@@ -11,10 +10,15 @@
     const status = arms.map((arm,j) => {
       const [miss,drift] = arm.mm[arm.mm.length-1]
       const outcome = arm.ok ? 'passes' : 'fails'
-      return (j?'V60':'V46')+' '+outcome+' with '+miss.toFixed(2)+' mm error and '+drift.toFixed(2)+' mm peak drift.'
+      return (j?'V'+version:'V46')+' '+outcome+' with '+miss.toFixed(2)+' mm error and '+drift.toFixed(2)+' mm peak drift.'
     })
     videos[film] = [title,label+' · '+title+'. '+status.join(' ')]
   }
+  return videos
+}
+
+;(() => {
+  const videos = filmLabels(budget60,60)
   document.getElementById('btrialCaption').textContent = videos.low[1]
   compareTrials(budget60,60,'budget',videos)
 })()

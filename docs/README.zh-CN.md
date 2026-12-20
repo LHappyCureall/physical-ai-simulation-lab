@@ -6,6 +6,21 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V61–V64 · 首推避开提前碰撞后，第五推还有解吗？
+
+**[六段视频与 108 对逐推回放](https://lhappycureall.github.io/physical-ai-simulation-lab/#clearance)** · [主测和消融](CLEARANCE_RESULTS.md) · [复现步骤](CLEARANCE_REPRODUCE.md) · [离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v64-review.zip)
+
+Franka 在 Isaac Sim 中根据 RGB-D 估计首推下压间隙，最后两推增加接触角度，并用长期回报、策略分数和终局成功概率给候选排序。测试使用四种未参与训练的目标形状和四组桌面条件。每对从相同布局开始，目标最终误差须在 10 毫米以内，两个邻物各自在全过程中的位移均不得超过 20 毫米。
+
+| 控制器 | 首推提前接触 | 第四推后成功 | 第五推挽回 | 最终成功 | 邻物越界 | 规划 P95 |
+|---|---:|---:|---:|---:|---:|---:|
+| V46 | 6 | 49 | 15 | 64/108 | 19 | 121.33 毫秒 |
+| V64 | 0 | 54 | 10 | 64/108 | 18 | 93.33 毫秒 |
+
+两者联合成功率均为 **59.26%**，距离 65% 还差 7 对。V64 总体规划耗时达标，单看第五推 P95 仍为 109.37 毫秒。计时不含视觉采集和机械臂执行。[同状态重算](CLEARANCE_CONTROL.md)发现，第五推通过约束的候选从 156 个增至 215 个，但能预测命中的仍是同样的 11/35 个状态。
+
+我们从 [16 条失败轨迹](CLEARANCE_BRANCH.md)分别执行两种后续动作，另做两轮自主探索。[历史表现检查](CLEARANCE_LEARNING.md)触发两次回滚，独立晋升测试保留 V46。被拒模型另在 [12 个消融布局](CLEARANCE_SHADOW.md)上实跑。查看[首推压力测试](CLEARANCE_STRESS.md)、[V64 胜出回放](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#clearance)和 [V64 退步回放](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#clearance)。固定候选后，单独移除终局概率项，301 次已执行决策均未改选。
+
 ## V57–V60 · 只剩两推时，先挪障碍物还是直接推目标？
 
 **[六段演示和 108 对逐推记录](https://lhappycureall.github.io/physical-ai-simulation-lab/#budget)** · [主测与消融](BUDGET_RESULTS.md) · [复现方法](BUDGET_REPRODUCE.md) · [离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v60-review.zip)

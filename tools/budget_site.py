@@ -24,21 +24,26 @@ and [reuse terms](https://github.com/LHappyCureall/physical-ai-simulation-lab/bl
 """
 
 
-def archive():
-    score_report.report(ROOT)
-    dest = REPO/'examples/v60-review.zip'
-    entry = START.replace('V52','V60').replace('from score_report','from budget_lab.score_report')
-    members = {'__main__.py':entry.encode(),'README.md':README.encode(),
+def archive(*,root=ROOT,version=60,checker=score_report,info=README,package='budget_lab'):
+    if version not in (60,64):
+        raise ValueError('Unsupported review')
+    checker.report(root)
+    dest = REPO/f'examples/v{version}-review.zip'
+    entry = START.replace('V52',f'V{version}').replace('from score_report',f'from {package}.score_report')
+    members = {'__main__.py':entry.encode(),'README.md':info.encode(),
                'LICENSE':(REPO/'LICENSE').read_bytes(),
-               'inspect.html':(ROOT/'inspect.html').read_bytes(),
+               'inspect.html':(root/'inspect.html').read_bytes(),
                'budget_lab/score_protocol.py':(REPO/'budget_lab/score_protocol.py').read_bytes()}
-    for package in ('budget_lab','terminal_lab','continual_lab'):
+    if package!='budget_lab':
+        key = package+'/score_protocol.py'
+        members[key] = (REPO/key).read_bytes()
+    for package in dict.fromkeys((package,'budget_lab','terminal_lab','continual_lab')):
         members[package+'/__init__.py'] = b''
         name = package+'/score_report.py'
         members[name] = (REPO/name).read_bytes()
     for f in ('paired','ablate','replay','summary'):
         name = f'scores/{f}.json'
-        members[name] = (ROOT/name).read_bytes()
+        members[name] = (root/name).read_bytes()
     with ZipFile(dest,'w') as z:
         for name,content in members.items():
             z.writestr(ZipInfo(name),content,compress_type=ZIP_DEFLATED,compresslevel=6)
@@ -89,19 +94,19 @@ def export():
     return 'const budget60 = '+json.dumps(result,allow_nan=False,separators=(',',':'))+'\n'
 
 
-def studio():
+def studio(root=ROOT,version=60):
     for s in ('low','high'):
-        folder = ROOT/'paired'/s/'frames'
+        folder = root/'paired'/s/'frames'
         with np.load(folder.parent/'full-000.npz',allow_pickle=False) as z:
             ticks = z['studio_ticks']
             if len(ticks)!=len(list(folder.glob('*.jpg'))):
                 raise ValueError('Missing camera frames')
             k = min(3,len(z['actions'])-1)
             poster = np.searchsorted(ticks,.58*z['ticks'][k+1]+.42*z['ticks'][k])
-        shutil.copyfile(folder/f'{poster:05d}.jpg',WEB/f'v60-{s}.jpg')
+        shutil.copyfile(folder/f'{poster:05d}.jpg',WEB/f'v{version}-{s}.jpg')
         subprocess.run(['ffmpeg','-loglevel','error','-y','-framerate','15','-i',str(folder/'%05d.jpg'),
                         '-an','-c:v','libx264','-threads','2','-pix_fmt','yuv420p','-crf','17',
-                        '-movflags','+faststart',str(WEB/f'v60-{s}.mp4')],check=True)
+                        '-movflags','+faststart',str(WEB/f'v{version}-{s}.mp4')],check=True)
 
 
 if __name__=='__main__':
