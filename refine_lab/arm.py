@@ -105,7 +105,8 @@ def run(args):
     collect(args, block, planner, protocol)
 
 
-def collect(args, block, planner, protocol, *, label='V42', select_servo=None, extra=None):
+def collect(args, block, planner, protocol, *, label='V42', select_servo=None, extra=None,
+            shapes=arm_layout):
     modes, splits, source = protocol(block)
     layouts = source(args.split)[:args.count]
     if not layouts or not set(args.modes) <= set(modes):
@@ -122,7 +123,7 @@ def collect(args, block, planner, protocol, *, label='V42', select_servo=None, e
     scan[:, 0] = [.385, .52, .655]
     scan[:, 2] = FLOOR+HEIGHT/2+.0001
     scan[:, 6] = 1.
-    bench = PropertyBench(args.out, args.renders, scan, arm_layout(args.split), layouts[0][2], args.studio)
+    bench = PropertyBench(args.out, args.renders, scan, shapes(args.split), layouts[0][2], args.studio)
     scan_sha = bench.calibrate(scan)
     start = perf_counter()
     setup = planner.warmup(models, bench.inferred, gpu=False)

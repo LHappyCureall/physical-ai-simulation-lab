@@ -120,6 +120,11 @@ def assess(paths, peaks, origin, goal, advantage, recovery):
 def search(state, origin, goal, layout, cache, remaining, mode, points, history, *, strategy=None):
     geometry = contact.frame(state, layout)
     cap = horizon(np.linalg.norm(state[0, :2]-goal), remaining)
+    joint = getattr(strategy, 'joint', False)
+    if joint:
+        if remaining != 2:
+            raise ValueError('Joint terminal review requires two strokes')
+        cap = 2
     cmd, bodies = (initial(state, goal, geometry, cache, cap, mode == 'direct')
                    if strategy is None else strategy.initial(geometry, cache, cap))
     if not len(cmd):
@@ -200,7 +205,7 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history,
                     sigma_mm=float(1000*np.sqrt((shift**2).sum(1)@beam.PROB))))
                 if strategy is not None:
                     strategy.log(reviewed[-1], adjust[i], policy_cost[i])
-            if ((hit >= .83) & (bound <= .018)).any():
+            if not joint and ((hit >= .83) & (bound <= .018)).any():
                 break
         if depth == cap:
             break
