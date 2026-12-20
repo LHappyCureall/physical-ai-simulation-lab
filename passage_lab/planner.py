@@ -117,10 +117,11 @@ def assess(paths, peaks, origin, goal, advantage, recovery):
     return rank, bound, ((miss <= .010) & (joint <= LIMIT))@prob
 
 
-def search(state, origin, goal, layout, cache, remaining, mode, points, history):
+def search(state, origin, goal, layout, cache, remaining, mode, points, history, *, strategy=None):
     geometry = contact.frame(state, layout)
     cap = horizon(np.linalg.norm(state[0, :2]-goal), remaining)
-    cmd, bodies = initial(state, goal, geometry, cache, cap, mode == 'direct')
+    cmd, bodies = (initial(state, goal, geometry, cache, cap, mode == 'direct')
+                   if strategy is None else strategy.initial(geometry, cache, cap))
     if not len(cmd):
         return dict(commands=[], reason='no admissible contact')
     stats, reviewed, levels = {}, [], []
@@ -135,6 +136,8 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history)
     def advice(u, paths):
         after = paths[:, 0, 0]
         value = viability.predict(cache['reach'], after, origin, goal, layout, remaining-1)
+        if strategy is not None:
+            return strategy.advice(u[:, 0], after, value, cache)
         penalty = (policy.cost(cache['improve'], state, origin, goal, u[:, 0], after, layout, remaining)
                    if mode != 'novalue' else np.zeros(len(u)))
         # A free approach on the open side protects a future push. A direct
@@ -147,6 +150,7 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history)
             bonus = .006*free*np.clip((turn-.005)/.012, 0., 1.)
         return penalty-bonus, value, penalty
 
+    objective = assess if strategy is None else strategy.assess
     for depth in range(1, cap+1):
         u = layer.commands
         p = forecast(u, layer.raw)
@@ -154,9 +158,9 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history)
             adjust, recover, policy_cost = advice(u, p)
         else:
             adjust, recover, policy_cost = adjust[parents], recover[parents], policy_cost[parents]
-        rank, peak, _ = assess(p, layer.peaks, origin, goal, adjust, recover)
+        rank, peak, _ = objective(p, layer.peaks, origin, goal, adjust, recover)
         if cap == 1:
-            ids = reach._diverse(u, rank+2.*np.maximum(peak-.018, 0.), 6, .12)
+            ids = reach._diverse(u, rank+2.*np.maximum(peak-.018, 0.), 6 if strategy is None else 3, .12)
             more = local.counterfactual(u[ids, 0], p[ids, 0, 0], state, goal, geometry)
             if len(more):
                 extras = len(more)
@@ -168,12 +172,14 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history)
                 layer = branch.Layer(*(np.concatenate((getattr(layer, k), getattr(ext, k)))
                                        for k in branch.Layer.__dataclass_fields__))
                 p, u = np.concatenate((p, ep)), layer.commands
-                rank, peak, _ = assess(p, layer.peaks, origin, goal, adjust, recover)
+                rank, peak, _ = objective(p, layer.peaks, origin, goal, adjust, recover)
         safe = peak <= LIMIT
         pool = np.flatnonzero(safe)
         levels.append(dict(h=depth, proposed=len(u), safe=len(pool), verified=0))
         if len(pool):
             count = 6 if cap == 1 else REVIEW[depth-1]
+            if strategy is not None:
+                count = strategy.reviews(cap, depth)
             shortlist = pool[reach._diverse(u[pool], rank[pool], count, .07)]
             levels[-1]['verified'] = len(shortlist)
             raw, counts, peaks = cache['engine'].predict(state, u[shortlist], layout, points,
@@ -182,7 +188,7 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history)
             final = forecast(u[shortlist], raw)
             _, risk = critic.infer(cache['event'], state, origin, goal, remaining,
                                    u[shortlist], final, history)
-            cost, bound, hit = assess(final, peaks, origin, goal, adjust[shortlist], recover[shortlist])
+            cost, bound, hit = objective(final, peaks, origin, goal, adjust[shortlist], recover[shortlist])
             for j, i in enumerate(shortlist):
                 shift = final[j, :, 0, 0, :2]-final[j, 0, 0, 0, :2]
                 reviewed.append(dict(commands=u[i].tolist(), body=int(layer.bodies[i]),
@@ -192,11 +198,14 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history)
                     detour_bonus_mm=float(1000*(policy_cost[i]-adjust[i])),
                     cost_m=float(cost[j]), feasible=bool(bound[j] <= LIMIT),
                     sigma_mm=float(1000*np.sqrt((shift**2).sum(1)@beam.PROB))))
+                if strategy is not None:
+                    strategy.log(reviewed[-1], adjust[i], policy_cost[i])
             if ((hit >= .83) & (bound <= .018)).any():
                 break
         if depth == cap:
             break
-        children = extend(layer, p, safe, rank, state, goal, origin, layout, depth+1, mode)
+        children = (extend(layer, p, safe, rank, state, goal, origin, layout, depth+1, mode)
+                    if strategy is None else strategy.children(layer, p, safe, rank, depth+1))
         if children is None:
             break
         commands, parents = children
@@ -204,6 +213,8 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history)
 
     trace = dict(stage='finish' if cap == 1 else 'align', counterfactuals=extras, solver=stats,
                  h=len(levels), cap=cap, levels=levels, finalists=reviewed)
+    if strategy is not None:
+        trace.update(strategy.settings())
     common = dict(horizon=trace, evaluated=stats['ticks']//60)
     valid = [i for i, r in enumerate(reviewed) if r['feasible']]
     if not valid:
@@ -218,8 +229,9 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history)
                 sigma_mm=item['sigma_mm'], **common)
 
 
-def decide(observed, goal, remaining, models, inferred, mode, history):
-    if mode not in ('v38','full','novalue','fixed','direct') or remaining < 1 or len(history)+remaining != BUDGET:
+def decide(observed, goal, remaining, models, inferred, mode, history, *, factory=None):
+    if ((factory is None and mode not in ('v38','full','novalue','fixed','direct'))
+            or remaining < 1 or len(history)+remaining != BUDGET):
         raise ValueError('Invalid V46 decision')
     if mode == 'v38' or not history:
         return v38.plan(observed, goal, remaining, models, inferred, 'sequence', history)
@@ -231,7 +243,9 @@ def decide(observed, goal, remaining, models, inferred, mode, history):
     valid = [history[i] for i in cache['target_steps']]
     z, post = beam.update(valid, inferred, models[0][0][0])
     mass, mu = beam.CENTER+z[0, 0, :2]*beam.WIDTH
-    result = search(observed, origin, goal, inferred, cache, remaining, mode, beam._points(z, post), history)
+    strategy = factory(observed, origin, goal, inferred, remaining, mode, mu) if factory else None
+    result = search(observed, origin, goal, inferred, cache, remaining, mode, beam._points(z, post), history,
+                    strategy=strategy)
     if result['commands']:
         if result['horizon']['body']:
             cache['moves'] += 1

@@ -13,7 +13,7 @@ from refine_lab.score_metrics import outcome
 from .robot import arm_layout, protocol
 
 
-def track(stem, expected=None):
+def track(stem, expected=None, *, detail=None):
     plans = read(stem.with_suffix('.json'))['plans']
     with np.load(stem.with_suffix('.npz'), allow_pickle=False) as archive:
         z = {key: archive[key] for key in ('state', 'ticks', 'goal', 'contact', 'actions', 'paddle')}
@@ -51,14 +51,16 @@ def track(stem, expected=None):
                          path=np.asarray(path+[trail[-1]]).round(1).tolist(),
                          forecast=(1000*np.asarray(action['predicted'])[:, 0, :2]).round(2).tolist(),
                          ms=round(action['planning_ms'], 1), hz=action['requested_hz'])
+            if detail:
+                frame.update(detail(action, trace, goal))
         frames.append(frame)
     return dict(frames=frames, success=bool(row['success']), goal=(1000*goal).round(2).tolist())
 
 
-def export(root):
+def export(root, *, schedule=protocol, detail=None):
     study = read(root/'scores/paired.json')
     sources = read(root/'scores/sources.json')
-    modes, _, scheduled = protocol('paired')
+    modes, _, scheduled = schedule('paired')
     roster = [(s, i) for s in ('low', 'high') for i in range(len(scheduled(s)))]
     if [(c['split'], c['case']) for c in study['cases']] != roster:
         raise ValueError('Missing or shuffled pair')
@@ -72,7 +74,7 @@ def export(root):
                 p = stem.with_suffix(suffix)
                 if digest(p) != sources[p.relative_to(root).as_posix()]:
                     raise ValueError(f'Changed source {p}')
-            pair.append(track(stem, case[mode]))
+            pair.append(track(stem, case[mode], detail=detail))
         if pair[0]['goal'] != pair[1]['goal']:
             raise ValueError('Mismatched goals')
         rows.append(dict(name=f'{s.capitalize()}  {i:03d}', pair=pair))

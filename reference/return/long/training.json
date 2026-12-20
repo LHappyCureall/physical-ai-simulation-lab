@@ -1,0 +1,442 @@
+{
+  "cache": {
+    "inputs": {
+      "manifest": "314a01a095f4983a8e7ec028c26d99c74a40ecafdd31a15a9ecb728c9d566772",
+      "v31": "075c8ef84b4a99ab4aeadada568dabb5e0a1f3cfa1db2c4759270a12676ddf42",
+      "full": "7f796f8b0598d8a7c2501c05a753e9a48c2c9293ce094f68a8023f73e05d3c53"
+    },
+    "device": "cuda",
+    "torch": "2.11.0+cu128",
+    "hz": 10,
+    "experts": {
+      "v31": {
+        "sha256": "e2997afb9c511a89c07b3130549848de53627e5f9bc449446c0292c419b1f3f2",
+        "solver": {
+          "ticks": 933120,
+          "initial_mean": 2.967883675484217,
+          "residual_mean": 0.001195541410470964,
+          "unconverged": 9358,
+          "loose": 12134,
+          "pair_points": 222120,
+          "multi_pairs": 56323,
+          "newton": 1295701,
+          "pcg": 2177915
+        }
+      },
+      "full": {
+        "sha256": "03173f98f1d52c6311c352f41cc6d486b563ddb925726a6adf0b1d80060d0d8c",
+        "solver": {
+          "ticks": 933120,
+          "initial_mean": 2.9781662212216378,
+          "residual_mean": 0.0013100514580859266,
+          "unconverged": 10507,
+          "loose": 13419,
+          "pair_points": 222454,
+          "multi_pairs": 55070,
+          "newton": 1303993,
+          "pcg": 2196258
+        }
+      }
+    }
+  },
+  "protocol": {
+    "seeds": [
+      48031,
+      48032,
+      48033
+    ],
+    "modes": [
+      "momentum",
+      "kinematic"
+    ],
+    "batch": 128,
+    "epochs": 6,
+    "window": 24,
+    "trace": 10,
+    "steps": 1080,
+    "period": 180,
+    "scale": 0.001,
+    "coefficient": 0.25,
+    "inputs": {
+      "manifest": "314a01a095f4983a8e7ec028c26d99c74a40ecafdd31a15a9ecb728c9d566772",
+      "v31": "075c8ef84b4a99ab4aeadada568dabb5e0a1f3cfa1db2c4759270a12676ddf42",
+      "full": "7f796f8b0598d8a7c2501c05a753e9a48c2c9293ce094f68a8023f73e05d3c53"
+    },
+    "parameters": 5929
+  },
+  "torch": "2.11.0+cu128",
+  "models": {
+    "momentum_48031": {
+      "mode": "momentum",
+      "seed": 48031,
+      "history": [
+        {
+          "step": 180,
+          "loss": 1.98545893629392,
+          "angle_deg": 96.14212036132812,
+          "repeat_deg": 98.28600311279297,
+          "increment_deg": 3.056192398071289,
+          "momentum_mNms": 0.0720163956284523,
+          "objective": 101.30181301644551
+        },
+        {
+          "step": 360,
+          "loss": 1.9714936772982279,
+          "angle_deg": 97.14685821533203,
+          "repeat_deg": 99.3847427368164,
+          "increment_deg": 2.3970577716827393,
+          "momentum_mNms": 0.05887558311223984,
+          "objective": 101.50618885493272
+        },
+        {
+          "step": 540,
+          "loss": 1.9727567990620931,
+          "angle_deg": 96.66377258300781,
+          "repeat_deg": 98.74723815917969,
+          "increment_deg": 2.6637516021728516,
+          "momentum_mNms": 0.06436348706483841,
+          "objective": 101.29119601415663
+        },
+        {
+          "step": 720,
+          "loss": 1.9676759660243988,
+          "angle_deg": 96.91184997558594,
+          "repeat_deg": 98.72480773925781,
+          "increment_deg": 2.7158493995666504,
+          "momentum_mNms": 0.06548766046762466,
+          "objective": 101.47221989573369
+        },
+        {
+          "step": 900,
+          "loss": 1.9626141448815664,
+          "angle_deg": 97.17716979980469,
+          "repeat_deg": 99.17042541503906,
+          "increment_deg": 2.4257991313934326,
+          "momentum_mNms": 0.059508249163627625,
+          "objective": 101.4519896196375
+        },
+        {
+          "step": 1080,
+          "loss": 1.9627734184265138,
+          "angle_deg": 97.19429779052734,
+          "repeat_deg": 98.93160247802734,
+          "increment_deg": 2.469611644744873,
+          "momentum_mNms": 0.060508985072374344,
+          "objective": 101.399289145839
+        }
+      ],
+      "selected": 540,
+      "sha256": "5a6b74f04035398d6287793aae6355119a9f9b441938928be7bab8e57928366e"
+    },
+    "kinematic_48031": {
+      "mode": "kinematic",
+      "seed": 48031,
+      "history": [
+        {
+          "step": 180,
+          "loss": 1.952969139814377,
+          "angle_deg": 96.02001190185547,
+          "repeat_deg": 98.24703216552734,
+          "increment_deg": 3.2904012203216553,
+          "momentum_mNms": 0.07651723176240921,
+          "objective": 101.51995186401567
+        },
+        {
+          "step": 360,
+          "loss": 1.9429178734620411,
+          "angle_deg": 96.87409210205078,
+          "repeat_deg": 99.06494140625,
+          "increment_deg": 2.5184998512268066,
+          "momentum_mNms": 0.061283212155103683,
+          "objective": 101.36583395825026
+        },
+        {
+          "step": 540,
+          "loss": 1.9430983589755164,
+          "angle_deg": 96.57388305664062,
+          "repeat_deg": 98.47403717041016,
+          "increment_deg": 2.890310287475586,
+          "momentum_mNms": 0.06899640709161758,
+          "objective": 101.40257113298003
+        },
+        {
+          "step": 720,
+          "loss": 1.9386401845349206,
+          "angle_deg": 97.12562561035156,
+          "repeat_deg": 98.67601776123047,
+          "increment_deg": 2.908938407897949,
+          "momentum_mNms": 0.0695568174123764,
+          "objective": 101.80608811221178
+        },
+        {
+          "step": 900,
+          "loss": 1.9329674177699618,
+          "angle_deg": 97.15019989013672,
+          "repeat_deg": 98.85208129882812,
+          "increment_deg": 2.5963447093963623,
+          "momentum_mNms": 0.06306853890419006,
+          "objective": 101.50087557869547
+        },
+        {
+          "step": 1080,
+          "loss": 1.9313078721364338,
+          "angle_deg": 99.20459747314453,
+          "repeat_deg": 100.76403045654297,
+          "increment_deg": 2.7736940383911133,
+          "momentum_mNms": 0.06662596017122269,
+          "objective": 103.71235458418931
+        }
+      ],
+      "selected": 360,
+      "sha256": "a7c38cca29cb2b338546192522cb5f200427373317c8efd2ff1c1cf0cb2e9864"
+    },
+    "momentum_48032": {
+      "mode": "momentum",
+      "seed": 48032,
+      "history": [
+        {
+          "step": 180,
+          "loss": 1.9806238333384196,
+          "angle_deg": 100.40259552001953,
+          "repeat_deg": 103.45361328125,
+          "increment_deg": 2.6056153774261475,
+          "momentum_mNms": 0.06301870197057724,
+          "objective": 105.43639619138763
+        },
+        {
+          "step": 360,
+          "loss": 1.9554057505395677,
+          "angle_deg": 100.36508178710938,
+          "repeat_deg": 103.45426940917969,
+          "increment_deg": 2.5964720249176025,
+          "momentum_mNms": 0.06351949274539948,
+          "objective": 105.41599733584295
+        },
+        {
+          "step": 540,
+          "loss": 1.9532002574867673,
+          "angle_deg": 100.80009460449219,
+          "repeat_deg": 103.8602294921875,
+          "increment_deg": 2.523967742919922,
+          "momentum_mNms": 0.0614628940820694,
+          "objective": 105.73452089815031
+        },
+        {
+          "step": 720,
+          "loss": 1.9524267342355517,
+          "angle_deg": 101.25951385498047,
+          "repeat_deg": 104.3182144165039,
+          "increment_deg": 2.470794439315796,
+          "momentum_mNms": 0.060109831392765045,
+          "objective": 106.12066848657008
+        },
+        {
+          "step": 900,
+          "loss": 1.9490664144357046,
+          "angle_deg": 100.39491271972656,
+          "repeat_deg": 103.1693115234375,
+          "increment_deg": 2.603606939315796,
+          "momentum_mNms": 0.06318402290344238,
+          "objective": 105.29076352215412
+        },
+        {
+          "step": 1080,
+          "loss": 1.9482793655660418,
+          "angle_deg": 100.89846801757812,
+          "repeat_deg": 104.0879135131836,
+          "increment_deg": 2.4567930698394775,
+          "momentum_mNms": 0.059854526072740555,
+          "objective": 105.80733676740128
+        }
+      ],
+      "selected": 900,
+      "sha256": "2afba5aad5aca09e534eebc216a33386444b9c21b7dcb351677d20ef37e44fb3"
+    },
+    "kinematic_48032": {
+      "mode": "kinematic",
+      "seed": 48032,
+      "history": [
+        {
+          "step": 180,
+          "loss": 1.9470711761050754,
+          "angle_deg": 99.85292053222656,
+          "repeat_deg": 102.95844268798828,
+          "increment_deg": 2.7290918827056885,
+          "momentum_mNms": 0.06569043546915054,
+          "objective": 105.07571966950282
+        },
+        {
+          "step": 360,
+          "loss": 1.9248526083098518,
+          "angle_deg": 100.73760986328125,
+          "repeat_deg": 103.43525695800781,
+          "increment_deg": 2.672461986541748,
+          "momentum_mNms": 0.065059132874012,
+          "objective": 105.6907988303017
+        },
+        {
+          "step": 540,
+          "loss": 1.9254772312111326,
+          "angle_deg": 100.7716064453125,
+          "repeat_deg": 103.59925842285156,
+          "increment_deg": 2.5991950035095215,
+          "momentum_mNms": 0.0633532926440239,
+          "objective": 105.6920965092815
+        },
+        {
+          "step": 720,
+          "loss": 1.9204020188914406,
+          "angle_deg": 100.95004272460938,
+          "repeat_deg": 103.8212890625,
+          "increment_deg": 2.5017008781433105,
+          "momentum_mNms": 0.06081355735659599,
+          "objective": 105.75845681512543
+        },
+        {
+          "step": 900,
+          "loss": 1.9208689192930857,
+          "angle_deg": 99.77398681640625,
+          "repeat_deg": 102.66368865966797,
+          "increment_deg": 2.7870359420776367,
+          "momentum_mNms": 0.06734147667884827,
+          "objective": 104.97046928008392
+        },
+        {
+          "step": 1080,
+          "loss": 1.9124034616682264,
+          "angle_deg": 101.06243133544922,
+          "repeat_deg": 104.10728454589844,
+          "increment_deg": 2.4897711277008057,
+          "momentum_mNms": 0.06064748764038086,
+          "objective": 105.94334033834105
+        }
+      ],
+      "selected": 900,
+      "sha256": "1acceec7673eb32786dbb840c14bcb7846bfd2aa199f0e823813613cb03b69f3"
+    },
+    "momentum_48033": {
+      "mode": "momentum",
+      "seed": 48033,
+      "history": [
+        {
+          "step": 180,
+          "loss": 1.9828900986247593,
+          "angle_deg": 96.76708984375,
+          "repeat_deg": 99.04540252685547,
+          "increment_deg": 2.515900135040283,
+          "momentum_mNms": 0.061115458607673645,
+          "objective": 101.29756078064956
+        },
+        {
+          "step": 360,
+          "loss": 1.9748833894729614,
+          "angle_deg": 97.06344604492188,
+          "repeat_deg": 99.27827453613281,
+          "increment_deg": 2.434638738632202,
+          "momentum_mNms": 0.059657517820596695,
+          "objective": 101.46003002599622
+        },
+        {
+          "step": 540,
+          "loss": 1.973558282852173,
+          "angle_deg": 96.85807037353516,
+          "repeat_deg": 99.15312957763672,
+          "increment_deg": 2.4940948486328125,
+          "momentum_mNms": 0.06091594323515892,
+          "objective": 101.37225143732702
+        },
+        {
+          "step": 720,
+          "loss": 1.970199335945977,
+          "angle_deg": 96.87781524658203,
+          "repeat_deg": 99.20973205566406,
+          "increment_deg": 2.483118772506714,
+          "momentum_mNms": 0.060600463300943375,
+          "objective": 101.39493011955014
+        },
+        {
+          "step": 900,
+          "loss": 1.9680874307950338,
+          "angle_deg": 97.04180145263672,
+          "repeat_deg": 99.22624969482422,
+          "increment_deg": 2.452610492706299,
+          "momentum_mNms": 0.06002198904752731,
+          "objective": 101.44638772903771
+        },
+        {
+          "step": 1080,
+          "loss": 1.9674021230803596,
+          "angle_deg": 97.03255462646484,
+          "repeat_deg": 98.64262390136719,
+          "increment_deg": 2.8600687980651855,
+          "momentum_mNms": 0.0684720128774643,
+          "objective": 101.67844740014223
+        }
+      ],
+      "selected": 180,
+      "sha256": "739c5ca13b5144595f45f9d6c099254d931a418d40ceb8cec135363a620cae2c"
+    },
+    "kinematic_48033": {
+      "mode": "kinematic",
+      "seed": 48033,
+      "history": [
+        {
+          "step": 180,
+          "loss": 1.9511715610822042,
+          "angle_deg": 96.19670867919922,
+          "repeat_deg": 98.4260025024414,
+          "increment_deg": 2.8525309562683105,
+          "momentum_mNms": 0.06783930212259293,
+          "objective": 101.13561297127299
+        },
+        {
+          "step": 360,
+          "loss": 1.9420702848169538,
+          "angle_deg": 97.12445831298828,
+          "repeat_deg": 99.34141540527344,
+          "increment_deg": 2.4030323028564453,
+          "momentum_mNms": 0.05894814059138298,
+          "objective": 101.48033907849482
+        },
+        {
+          "step": 540,
+          "loss": 1.9462617642349667,
+          "angle_deg": 96.83634185791016,
+          "repeat_deg": 98.79112243652344,
+          "increment_deg": 2.601491928100586,
+          "momentum_mNms": 0.06298090517520905,
+          "objective": 101.31735908943067
+        },
+        {
+          "step": 720,
+          "loss": 1.939244998163647,
+          "angle_deg": 98.22700500488281,
+          "repeat_deg": 100.88733673095703,
+          "increment_deg": 2.6962368488311768,
+          "momentum_mNms": 0.06484071910381317,
+          "objective": 103.18218260306155
+        },
+        {
+          "step": 900,
+          "loss": 1.9307479156388176,
+          "angle_deg": 98.26143646240234,
+          "repeat_deg": 100.88142395019531,
+          "increment_deg": 2.6255784034729004,
+          "momentum_mNms": 0.0637407973408699,
+          "objective": 103.11002827737937
+        },
+        {
+          "step": 1080,
+          "loss": 1.9293823586569891,
+          "angle_deg": 98.67765045166016,
+          "repeat_deg": 101.24092864990234,
+          "increment_deg": 2.843461036682129,
+          "momentum_mNms": 0.06827306747436523,
+          "objective": 103.78069024263664
+        }
+      ],
+      "selected": 180,
+      "sha256": "8792f85592a72f6dc7ad019be3ec24df89205ee8e005b5fac3c875c6723b6c3b"
+    }
+  }
+}

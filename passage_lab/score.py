@@ -26,7 +26,7 @@ def _key(layout):
     return tuple(np.r_[pose[:, :2].ravel(), goal].round(7))
 
 
-def independence():
+def independence(*additional):
     """Check scheduled centers and goals, irrespective of mass or controller."""
     seen = set()
     counts = {}
@@ -34,7 +34,7 @@ def independence():
                                    ('v40', v40, (*v40.BLOCKS, 'reserve')),
                                    ('v42', v42, v42.BLOCKS),
                                    ('v44', v44, v44.BLOCKS),
-                                   ('v46', robot, robot.BLOCKS)):
+                                   ('v46', robot, robot.BLOCKS), *additional):
         start = len(seen)
         for block in blocks:
             source = module.protocol(block)[2]
@@ -63,7 +63,7 @@ def _forecast(plan, goal):
                 best_reviewed_mm=min(map(distance, paths)), reviewed_paths=len(paths))
 
 
-def _diagnose(row, plans, mode, goal):
+def _diagnose(row, plans, mode, goal, *, select=servo.select):
     """Separate never seeing a terminal candidate from selecting or executing one."""
     n = len(row['strokes'])
     rates = {}
@@ -81,7 +81,7 @@ def _diagnose(row, plans, mode, goal):
                 if not (0. <= f['q'] <= 1. and 0. <= f['risk'] <= 1.
                         and 0. <= f['predicted_hit_mass'] <= 1.+1.e-12):
                     raise ValueError('Invalid reachability or risk')
-        policy = servo.select(mode, k, plan)
+        policy = select(mode, k, plan)
         if policy is None:
             rate = 0.
         else:
@@ -236,10 +236,11 @@ def study(cases, modes):
     return out
 
 
-def evaluate(src, block, split, *, partial=False):
+def collect(src, block, split, *, partial, bench, select, extra=None, annotate=None):
+    """Audit the common five-stroke protocol, then add version-specific diagnostics."""
     src = Path(src)
     meta = read(src/'manifest.json')
-    modes, splits, source = robot.protocol(block)
+    modes, splits, source = bench.protocol(block)
     layouts = list(source(split))
     if partial:
         subset = meta['modes']
@@ -252,50 +253,63 @@ def evaluate(src, block, split, *, partial=False):
                     recordings=names, hz=HZ, servo_hz=15, servo_low_hz=7.5, stroke_budget=robot.BUDGET)
     if not partial:
         expected['renders'] = 6
-    if not layouts or any(meta.get(k) != v for k, v in expected.items()):
+    if bench.BUDGET != robot.BUDGET or not layouts or any(meta.get(k) != v for k, v in expected.items()):
         raise ValueError('Wrong protocol or incomplete matched trial set')
-    checkpoints = dict(model=robot.MODEL, prior=robot.PRIOR, event=robot.EVENT,
-                       hard=robot.HARD, uniform=robot.UNIFORM, viability=robot.VIABILITY)
+    checkpoints = dict(model=bench.MODEL, prior=bench.PRIOR, event=bench.EVENT,
+                       hard=bench.HARD, uniform=bench.UNIFORM, viability=bench.VIABILITY)
+    if extra:
+        checkpoints.update(extra)
     hashes = {k+'_sha256': digest(v) for k, v in checkpoints.items()}
-    if any(meta.get(k) != v for k, v in {**hashes, **references(robot.PRIOR)}.items()):
+    if any(meta.get(k) != v for k, v in {**hashes, **references(bench.PRIOR)}.items()):
         raise ValueError('Mismatched predictor or policy')
     scan = _scan(src/'scan.npz', meta['scan_sha256'])
     cases = []
     for i, layout in enumerate(layouts):
         case = dict(block=block, split=split, case=i)
         for mode in modes:
-            row = refine._trial(src, meta, i, mode, layout, scan,
-                                select_servo=servo.select, shared=True)
+            row = refine._trial(src, meta, i, mode, layout, scan, select_servo=select, shared=True)
             plans = read(src/f'{mode}-{i:03d}.json')['plans']
-            case[mode] = _diagnose(row, plans, mode, layout[1])
+            case[mode] = _diagnose(row, plans, mode, layout[1], select=select)
+            if annotate:
+                annotate(row, plans, mode, layout[1], src/f'{mode}-{i:03d}.npz')
         cases.append(case)
-    return dict(**study(cases, modes), seed=meta['seed'], cases=cases)
+    return cases, modes, meta['seed']
 
 
-def evaluate_both(root, block):
+def evaluate(src, block, split, *, partial=False):
+    cases, modes, seed = collect(src, block, split, partial=partial, bench=robot, select=servo.select)
+    return dict(**study(cases, modes), seed=seed, cases=cases)
+
+
+def evaluate_both(root, block, *, evaluate=evaluate, study=study, bench=robot):
     groups = {s: evaluate(Path(root)/block/s, block, s) for s in ('low', 'high')}
     cases = [r for group in groups.values() for r in group.pop('cases')]
-    return dict(**study(cases, robot.protocol(block)[0]), cases=cases,
-                cohorts=groups, stroke_budget=robot.BUDGET)
+    return dict(**study(cases, bench.protocol(block)[0]), cases=cases,
+                cohorts=groups, stroke_budget=bench.BUDGET)
+
+
+def telemetry(studies, bench):
+    trials = [c[m] for b in bench.BLOCKS for c in studies[b]['cases'] for m in bench.protocol(b)[0]]
+    total = horizon._telemetry(trials)
+    total.update(search=timing([s['planning_ms'] for r in trials for s in r['searches']]),
+                 all_calls=timing([t for r in trials for t in r['planning_ms']]),
+                 servo=_rates(refine._servo_summary(trials), trials))
+    return total
 
 
 def summarize(studies):
     primary = studies['paired']
     full = primary['full']
-    trials = [c[m] for b in robot.BLOCKS for c in studies[b]['cases'] for m in robot.protocol(b)[0]]
-    total = horizon._telemetry(trials)
-    total.update(search=timing([s['planning_ms'] for r in trials for s in r['searches']]),
-                 all_calls=timing([t for r in trials for t in r['planning_ms']]),
-                 servo=_rates(refine._servo_summary(trials), trials))
     return dict(layouts=primary['layouts'], ablation_layouts=studies['ablate']['layouts'],
                 bootstrap=BOOTSTRAP, seed=SEED, v38=primary['v38'], full=full, paired=primary['paired'],
                 targets=dict(success_rate=full['successes']/full['trials'],
                              at_least_half=2*full['successes'] >= full['trials'],
                              search_p95_under_150_ms=full['search']['p95_under_150_ms']),
-                all_runs=total, unique_layouts=independence())
+                all_runs=telemetry(studies, robot), unique_layouts=independence())
 
 
-def audit(root, *, publish=False):
+def audit(root, *, publish=False, evaluate_both=evaluate_both, summarize=summarize, independence=independence):
+    """Both versions have a paired block and a separate ablation block."""
     root = Path(root)
     folder = root/'scores'
     independence()
@@ -318,8 +332,8 @@ def audit(root, *, publish=False):
     return reports['summary']
 
 
-if __name__ == '__main__':
-    cli = ArgumentParser(description=__doc__)
+def main(description, evaluate=evaluate, evaluate_both=evaluate_both, audit=audit):
+    cli = ArgumentParser(description=description)
     cli.add_argument('root', type=Path)
     cli.add_argument('--publish', action='store_true')
     cli.add_argument('--block', choices=list(robot.BLOCKS))
@@ -339,3 +353,7 @@ if __name__ == '__main__':
     else:
         result = audit(args.root, publish=args.publish)
     print(json.dumps(result, indent=2, allow_nan=False))
+
+
+if __name__ == '__main__':
+    main(__doc__)

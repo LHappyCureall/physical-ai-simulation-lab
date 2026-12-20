@@ -56,6 +56,8 @@ SPLITS = {
     'r42blind':(8,8,84,42408),
     # V46 independent long-horizon test with the same held-out family.
     'p46blind':(8,8,84,46408),
+    # V48 predeclared angular momentum transfer experiment.
+    'r48blind':(8,8,84,48408),
 }
 
 

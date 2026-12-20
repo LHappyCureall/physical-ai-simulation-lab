@@ -81,9 +81,12 @@ const el = id => document.getElementById(id);
 const group = el('group'), selector = el('pair'), slider = el('step');
 const rows = dataset.rows, colors = {target:'var(--target)',block:'var(--block)',plan:'var(--plan)',
     line:'var(--edge)',ink:'var(--ink)',alert:'var(--alert)'};
+const versions=dataset.versions||['V38','V46'];
+group.options[1].textContent='Only '+versions[1]+' passed';
+group.options[2].textContent='Only '+versions[0]+' passed';
 const outcome = row => ['neither','gained','lost','both'][2*Number(row.pair[0].success)+Number(row.pair[1].success)];
 const successes = n => rows.filter(r=>r.pair[n].success).length;
-el('summary').textContent = rows.length+' matched layouts · V38 passed '+successes(0)+' · V46 passed '+successes(1);
+el('summary').textContent = rows.length+' matched layouts · '+versions.map((v,i)=>v+' passed '+successes(i)).join(' · ');
 let available=[];
 function selectGroup(){
   available=rows.filter(r=>group.value==='all'||outcome(r)===group.value);
@@ -139,7 +142,7 @@ function map(trial,step,shape,title){
 }
 function panel(trial,step,shape,id){
   const k=Math.min(step,trial.frames.length-1), f=trial.frames[k], last=k===trial.frames.length-1;
-  const name=id?'V46 · Adaptive':'V38 · Baseline';
+  const name=versions[id]+(id?(dataset.label||' · Adaptive'):' · Baseline');
   const label=last?(trial.success?'Pass':f.breach?(f.hit?'Drift breach':'Miss + breach'):'Goal miss'):
       f.breach?'Drift breach':'In progress';
   const category=last&&trial.success?'pass':last||f.breach?'fail':'';
@@ -147,10 +150,11 @@ function panel(trial,step,shape,id){
   const info=step>k?'Stopped after '+k+' pushes':action+(k?' · '+f.ms.toFixed(1)+' ms':'')+
     (f.hz?' · '+f.hz+' Hz':'')+(f.contact?' · Collision':'');
   const metric=(label,n,style)=>'<div><dt>'+label+'</dt><dd class="'+style+'">'+n.toFixed(2)+'</dd></div>';
+  const extra=f.detail&&step===k?'<p class="note">'+f.detail+'</p>':'';
   return '<article><div class="line"><h2>'+name+'</h2><b class="'+category+'">'+label+'</b></div>'+
     map(trial,step,shape,name)+'<p class="note">'+info+'</p><dl>'+
     metric('Error · mm',f.error,f.hit?'pass':'')+metric('Shortfall',f.short,'')+
-    metric('Peak drift',f.peak,f.breach?'fail':'')+'</dl></article>';
+    metric('Peak drift',f.peak,f.breach?'fail':'')+'</dl>'+extra+'</article>';
 }
 function refresh(){
   const entry=available[selector.selectedIndex], step=Number(slider.value);

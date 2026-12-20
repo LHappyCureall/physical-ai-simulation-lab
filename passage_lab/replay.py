@@ -13,32 +13,34 @@ from . import planner, score, servo
 from .robot import BLOCKS, protocol
 
 
-def recordings(src, models, scan, modes, indices):
+def recordings(src, models, scan, modes, indices, *, controller=planner, select=servo.select):
     total = np.zeros(2, dtype=int)
     for i in indices:
         for mode in modes:
-            total += episode(src, f'{mode}-{i:03d}', models, scan, controller=planner,
-                             select_servo=servo.select)
+            total += episode(src, f'{mode}-{i:03d}', models, scan, controller=controller,
+                             select_servo=select)
     return total
 
 
-def replay(root, block_name=None, split_name=None, workers=3):
+def replay(root, block_name=None, split_name=None, workers=3, *, controller=planner,
+           scoring=score, schedule=protocol, select=servo.select):
     if split_name and not block_name:
         raise ValueError('Choose a block before selecting a split')
     if not block_name:
-        score.audit(root)
-    models = planner.load_models()
+        scoring.audit(root)
+    models = controller.load_models()
     models[2]['engine'] = Verifier(V33_WEIGHTS, workers=workers)
     total = np.zeros(2, dtype=int)
     try:
         for block in ([block_name] if block_name else BLOCKS):
-            modes, _, layouts = protocol(block)
+            modes, _, layouts = schedule(block)
             for split in ([split_name] if split_name else ('low', 'high')):
                 src = root/block/split
                 if block_name:
-                    score.evaluate(src, block, split)
+                    scoring.evaluate(src, block, split)
                 scan = _scan(src/'scan.npz', read(src/'manifest.json')['scan_sha256'])
-                subtotal = recordings(src, models, scan, modes, range(len(layouts(split))))
+                subtotal = recordings(src, models, scan, modes, range(len(layouts(split))),
+                                      controller=controller, select=select)
                 print(f'{block}/{split} verified {subtotal[0]} decisions, {subtotal[1]} updates',
                       flush=True)
                 total += subtotal

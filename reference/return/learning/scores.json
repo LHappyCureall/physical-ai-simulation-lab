@@ -1,0 +1,371 @@
+{
+  "features": [
+    "miss",
+    "drift",
+    "remaining",
+    "miss_per_push",
+    "drift_excess",
+    "near_goal",
+    "undershoot",
+    "transverse",
+    "outside",
+    "neighbor_range",
+    "outward_motion",
+    "reserve",
+    "support",
+    "support_after_travel",
+    "sin_target",
+    "cos_target",
+    "sin_near",
+    "cos_near",
+    "yaw_alignment",
+    "blocked_budget",
+    "advance",
+    "side_travel",
+    "target_turn",
+    "near_turn",
+    "other_motion",
+    "command_travel",
+    "command_forward",
+    "command_lever",
+    "approach_side",
+    "early_advance",
+    "early_disturbance",
+    "off_axis",
+    "signed_lever",
+    "stall",
+    "prior_joint",
+    "prior_short",
+    "stalled_progress",
+    "slow_approach",
+    "needed_per_push",
+    "hit_margin",
+    "short_after_last",
+    "tight_turn",
+    "contact_short",
+    "push_efficiency",
+    "recent_pressure"
+  ],
+  "penalties": [
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+  ],
+  "sweep": {
+    "executed": {
+      "joint": {
+        "brier": [
+          0.17575002738989587,
+          0.17389380223036235,
+          0.1783841568146883,
+          0.18564018218194256
+        ],
+        "penalty": 64.0
+      },
+      "undershoot": {
+        "brier": [
+          0.0842792511578966,
+          0.0833094626813055,
+          0.0877081374621161,
+          0.09333045686131254
+        ],
+        "penalty": 64.0
+      }
+    },
+    "branches": {
+      "joint": {
+        "brier": [
+          0.1722105252421547,
+          0.17160575331193806,
+          0.17688606197188575,
+          0.18478746668623913
+        ],
+        "penalty": 64.0
+      },
+      "undershoot": {
+        "brier": [
+          0.08249073008279847,
+          0.0827996699837612,
+          0.08745914380572894,
+          0.09302692561565594
+        ],
+        "penalty": 16.0
+      }
+    }
+  },
+  "deployed": "branches",
+  "seed": 47093,
+  "bootstrap": 5000,
+  "train": {
+    "layouts": 72,
+    "episodes": 160,
+    "joint_passes": 72,
+    "short": 38,
+    "executed": 537,
+    "executed_from_failures": 301,
+    "model_only": 688,
+    "model_from_failures": 397,
+    "model_weight": 66.35,
+    "model_by_push": {
+      "2": {
+        "total": 159,
+        "from_failures": 87
+      },
+      "3": {
+        "total": 173,
+        "from_failures": 73
+      },
+      "4": {
+        "total": 142,
+        "from_failures": 83
+      },
+      "5": {
+        "total": 214,
+        "from_failures": 154
+      }
+    },
+    "scores": {
+      "v45": {
+        "joint": {
+          "n": 537,
+          "rate": 0.43947858472998136,
+          "mean_prob": 0.4359242372801402,
+          "brier": 0.15833416956519358,
+          "auc": 0.8569176192353173
+        },
+        "undershoot": {
+          "n": 537,
+          "rate": 0.20670391061452514,
+          "mean_prob": 0.29708119087342194,
+          "brier": 0.17132823425380106,
+          "auc": 0.7221376305883348
+        }
+      },
+      "executed": {
+        "joint": {
+          "n": 537,
+          "rate": 0.43947858472998136,
+          "mean_prob": 0.439478583882466,
+          "brier": 0.10931534403543192,
+          "auc": 0.9234613435441185
+        },
+        "undershoot": {
+          "n": 537,
+          "rate": 0.20670391061452514,
+          "mean_prob": 0.2067039225792468,
+          "brier": 0.12403638029897537,
+          "auc": 0.8267351858901155
+        }
+      },
+      "branches": {
+        "joint": {
+          "n": 537,
+          "rate": 0.43947858472998136,
+          "mean_prob": 0.43899798132264856,
+          "brier": 0.10946037952329007,
+          "auc": 0.9237710456669858
+        },
+        "undershoot": {
+          "n": 537,
+          "rate": 0.20670391061452514,
+          "mean_prob": 0.2103286328137622,
+          "brier": 0.11569567169986342,
+          "auc": 0.8566594763777863
+        }
+      }
+    }
+  },
+  "validation": {
+    "layouts": 18,
+    "episodes": 40,
+    "joint_passes": 19,
+    "short": 7,
+    "executed": 127,
+    "executed_from_failures": 70,
+    "model_only": 155,
+    "model_from_failures": 73,
+    "model_weight": 13.5,
+    "model_by_push": {
+      "2": {
+        "total": 53,
+        "from_failures": 22
+      },
+      "3": {
+        "total": 43,
+        "from_failures": 17
+      },
+      "4": {
+        "total": 30,
+        "from_failures": 15
+      },
+      "5": {
+        "total": 29,
+        "from_failures": 19
+      }
+    },
+    "scores": {
+      "v45": {
+        "joint": {
+          "n": 127,
+          "rate": 0.44881889763779526,
+          "mean_prob": 0.5292729390256071,
+          "brier": 0.1921032622795498,
+          "auc": 0.8117794486215539
+        },
+        "undershoot": {
+          "n": 127,
+          "rate": 0.13385826771653545,
+          "mean_prob": 0.24457517006712945,
+          "brier": 0.1169200728597887,
+          "auc": 0.8074866310160428
+        }
+      },
+      "executed": {
+        "joint": {
+          "n": 127,
+          "rate": 0.44881889763779526,
+          "mean_prob": 0.5365279318116613,
+          "brier": 0.17389380223036235,
+          "auc": 0.8305764411027569
+        },
+        "undershoot": {
+          "n": 127,
+          "rate": 0.13385826771653545,
+          "mean_prob": 0.15970009154604015,
+          "brier": 0.08330946268130546,
+          "auc": 0.893048128342246
+        }
+      },
+      "branches": {
+        "joint": {
+          "n": 127,
+          "rate": 0.44881889763779526,
+          "mean_prob": 0.5349096317496148,
+          "brier": 0.17160575331193806,
+          "auc": 0.8345864661654135
+        },
+        "undershoot": {
+          "n": 127,
+          "rate": 0.13385826771653545,
+          "mean_prob": 0.16216499329274958,
+          "brier": 0.08249073008279852,
+          "auc": 0.895187165775401
+        }
+      }
+    }
+  },
+  "test": {
+    "layouts": 26,
+    "episodes": 56,
+    "joint_passes": 27,
+    "short": 13,
+    "executed": 178,
+    "executed_from_failures": 101,
+    "model_only": 184,
+    "model_from_failures": 107,
+    "model_weight": 20.05,
+    "model_by_push": {
+      "2": {
+        "total": 50,
+        "from_failures": 22
+      },
+      "3": {
+        "total": 48,
+        "from_failures": 22
+      },
+      "4": {
+        "total": 41,
+        "from_failures": 18
+      },
+      "5": {
+        "total": 45,
+        "from_failures": 45
+      }
+    },
+    "scores": {
+      "v45": {
+        "joint": {
+          "n": 178,
+          "rate": 0.43258426966292135,
+          "mean_prob": 0.4929823326253765,
+          "brier": 0.1125449113555777,
+          "auc": 0.927992799279928
+        },
+        "undershoot": {
+          "n": 178,
+          "rate": 0.23595505617977527,
+          "mean_prob": 0.28990642739839284,
+          "brier": 0.09035116942243979,
+          "auc": 0.9217436974789915
+        }
+      },
+      "executed": {
+        "joint": {
+          "n": 178,
+          "rate": 0.43258426966292135,
+          "mean_prob": 0.4809836115375831,
+          "brier": 0.10914759934749485,
+          "auc": 0.9300501478719301
+        },
+        "undershoot": {
+          "n": 178,
+          "rate": 0.23595505617977527,
+          "mean_prob": 0.23549180295596572,
+          "brier": 0.08517995584969161,
+          "auc": 0.9441526610644257
+        }
+      },
+      "branches": {
+        "joint": {
+          "n": 178,
+          "rate": 0.43258426966292135,
+          "mean_prob": 0.4791435750420668,
+          "brier": 0.1080009040171298,
+          "auc": 0.9305644850199306
+        },
+        "undershoot": {
+          "n": 178,
+          "rate": 0.23595505617977527,
+          "mean_prob": 0.24230369269061466,
+          "brier": 0.08850420808751303,
+          "auc": 0.9399509803921569
+        }
+      }
+    },
+    "branch_brier_reduction": {
+      "v45": {
+        "joint": {
+          "mean": 0.004544007338447907,
+          "ci95": [
+            -0.025459202777195898,
+            0.028012038797883037
+          ]
+        },
+        "undershoot": {
+          "mean": 0.001846961334926749,
+          "ci95": [
+            -0.01671562835977787,
+            0.020401606377659445
+          ]
+        }
+      },
+      "executed": {
+        "joint": {
+          "mean": 0.001146695330365042,
+          "ci95": [
+            -0.0006321835507543797,
+            0.003433882688795534
+          ]
+        },
+        "undershoot": {
+          "mean": -0.0033242522378214272,
+          "ci95": [
+            -0.007871224643765008,
+            0.001331218499077112
+          ]
+        }
+      }
+    }
+  }
+}

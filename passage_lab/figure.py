@@ -14,18 +14,22 @@ ABLATIONS = (('novalue', 'No V45 correction'), ('direct', 'Direct proposals'),
              ('fixed', 'Fixed 15 Hz'), ('full', 'V46 full'))
 
 
-def _outcomes(fig, rows, primary):
+def _outcomes(fig, rows, primary, policies=POLICIES, target=.5):
     n = len(rows)
-    change = primary['paired']['v38_vs_full']
+    (baseline, before, _), (tested, after, _) = policies
+    change = primary['paired'][f'{baseline}_vs_{tested}']
     _label(fig, LEFT, .758, 'A    Joint success', 16, bold=True)
-    _label(fig, EDGE, .758, '95% Wilson intervals', 11.7, SOFT, align='right')
+    interval = '95% Wilson intervals'
+    if target != .5:
+        interval = f'{target:.0%} target    •    {interval}'
+    _label(fig, EDGE, .758, interval, 11.7, SOFT, align='right')
     ax = _axes(fig, [.109, .601, .266, .099])
     ax.grid(False)
     ax.grid(axis='x', color=RULE)
-    ax.axvline(.5, ls='--', color=RUST, lw=1.5)
+    ax.axvline(target, ls='--', color=RUST, lw=1.5)
     ax.set(xlim=(0., 1.), ylim=(-.55, 1.55), yticks=[], xticks=np.linspace(0, 1, 5))
     ax.xaxis.set_major_formatter(PercentFormatter(xmax=1., decimals=0))
-    for j, (m, name, color) in enumerate(POLICIES):
+    for j, (m, name, color) in enumerate(policies):
         count = primary[m]['successes']
         low, high = primary[m]['wilson_ci95']
         y = 1-j
@@ -34,11 +38,11 @@ def _outcomes(fig, rows, primary):
         ax.text(-.27, y, name, fontsize=13, weight='bold', color=color, va='center')
         ax.text(1.46, y, f'{count}/{n}   {count/n:.1%}', fontsize=12, color=color,
                 va='center', ha='right', weight='bold')
-    a, b = [np.array([row[m]['success'] for row in rows]) for m, _, _ in POLICIES]
+    a, b = [np.array([row[m]['success'] for row in rows]) for m, _, _ in policies]
     for name, expected in [('gained', ~a & b), ('lost', a & ~b), ('both', a & b), ('neither', ~a & ~b)]:
         if change[name] != expected.sum():
             raise ValueError('Inconsistent layout pairing')
-    _label(fig, LEFT, .535, f'V46 only   {change["gained"]}       V38 only   {change["lost"]}       '
+    _label(fig, LEFT, .535, f'{after} only   {change["gained"]}       {before} only   {change["lost"]}       '
            f'Both   {change["both"]}       Neither   {change["neither"]}', 12, SOFT)
     delta = change['success']
     lo, hi = np.multiply(delta['ci95'], 100.)
@@ -66,14 +70,14 @@ def _undershoot(fig, rows, primary):
     _label(fig, RIGHT, .490, 'more than 10 mm short', 11.6, SOFT, align='right')
 
 
-def _controls(fig, ablate):
+def _controls(fig, ablate, ablations=ABLATIONS):
     _label(fig, LEFT, .398, 'C    Ablations', 16, bold=True)
     _label(fig, EDGE, .398, f'{ablate["layouts"]} separate matched layouts', 11.6, SOFT, align='right')
     columns = [.252, .331, .403, .488]
     for x, name in zip(columns, ('Hits', 'Breaches', 'Passes', 'P95 ms')):
         _label(fig, x, .344, name, 11.3, SOFT, align='right')
     _line(fig, LEFT, .32, EDGE)
-    for j, (m, name) in enumerate(ABLATIONS):
+    for j, (m, name) in enumerate(ablations):
         y = .29-.046*j
         stats, full = ablate[m], m == 'full'
         if full:
@@ -87,14 +91,14 @@ def _controls(fig, ablate):
            11, SOFT)
 
 
-def _latency(fig, rows, primary):
+def _latency(fig, rows, primary, policies=POLICIES, deadline=150):
     _label(fig, MID, .398, 'D    Search time (ms)', 16, bold=True)
-    _label(fig, RIGHT, .398, 'P95 target below 150 ms', 11.6, RUST, align='right')
+    _label(fig, RIGHT, .398, f'P95 target below {deadline:g} ms', 11.6, RUST, align='right')
     ax = _axes(fig, [.588, .166, .368, .173])
     ax.axhline(.95, ls='--', lw=1., color=SOFT)
-    ax.axvline(150., ls='--', lw=1.5, color=RUST)
-    edge = 165.
-    for j, (m, name, color) in enumerate(POLICIES):
+    ax.axvline(deadline, ls='--', lw=1.5, color=RUST)
+    edge = deadline + 15.
+    for j, (m, name, color) in enumerate(policies):
         times = np.sort([s['planning_ms'] for row in rows for s in row[m]['searches']])
         p95 = np.percentile(times, 95)
         np.testing.assert_allclose([len(times), p95],
@@ -108,24 +112,25 @@ def _latency(fig, rows, primary):
     ax.xaxis.set_major_locator(MaxNLocator(nbins=6))
 
 
-def render(primary, ablate, output):
-    rows = checked(primary, [m for m, _, _ in POLICIES])
-    checked(ablate, [m for m, _ in ABLATIONS])
+def render(primary, ablate, output, *, policies=POLICIES, ablations=ABLATIONS,
+           target=.5, deadline=150, panel=_undershoot, title='V45–V46'):
+    rows = checked(primary, [m for m, _, _ in policies])
+    checked(ablate, [m for m, _ in ablations])
     if (len(rows), ablate['layouts']) != (104, 12):
-        raise ValueError('Expected both complete V46 studies')
+        raise ValueError('Expected 104 primary layouts and 12 ablation layouts')
     fig = plt.figure(figsize=(16, 10.5), facecolor=PAPER)
     try:
-        _label(fig, LEFT, .949, 'PHYSICAL AI SIMULATION LAB     /     V45–V46', 12, GREEN, True)
+        _label(fig, LEFT, .949, f'PHYSICAL AI SIMULATION LAB     /     {title}', 12, GREEN, True)
         _label(fig, RIGHT, .949, 'Isaac Sim    •    Franka Panda    •    RGB-D feedback', 12, SOFT, align='right')
         _label(fig, LEFT, .885, f'Franka placement across {len(rows)} paired layouts', 26, bold=True)
         _label(fig, LEFT, .832, 'Up to five pushes. The target must finish within 10 mm of the goal. '
                'Both neighbors must stay within 20 mm of reset at every 240 Hz tick.', 12.2, SOFT)
         _line(fig, LEFT, .799, RIGHT, INK, 1.2)
-        _outcomes(fig, rows, primary)
-        _undershoot(fig, rows, primary)
+        _outcomes(fig, rows, primary, policies, target)
+        panel(fig, rows, primary)
         _line(fig, LEFT, .444, RIGHT)
-        _controls(fig, ablate)
-        _latency(fig, rows, primary)
+        _controls(fig, ablate, ablations)
+        _latency(fig, rows, primary, policies, deadline)
         _line(fig, LEFT, .062, RIGHT)
         _label(fig, LEFT, .032, 'Paired intervals resample layouts within friction groups.   pp = percentage points.',
                10.7, SOFT)

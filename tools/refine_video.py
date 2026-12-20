@@ -48,8 +48,8 @@ def series(d, x, y, w, h, values, last, maximum, scale, color):
     d.ellipse((a-4, b-4, a+4, b+4), fill=color)
 
 
-def frame(studio, z, plans, curves, split, tick, done, *, version='V42',
-          heading='Precision pushing with RGB-D feedback', inset=None):
+def frame(studio, z, plans, curves, split, tick, done, *, version='V42', baseline='V38',
+          heading='Precision pushing with RGB-D feedback', inset=None, detail=None):
     image = Image.new('RGB', SIZE, BG)
     d = ImageDraw.Draw(image)
 
@@ -89,7 +89,7 @@ def frame(studio, z, plans, curves, split, tick, done, *, version='V42',
         label(1542, 537+44*n, f'{value:.2f} mm', 23, color, 2, 'rm')
 
     label(36, 694, 'DISTANCE TO GOAL    /    mm', 18, SUB, 1)
-    label(500, 694, 'V38   baseline', 19, BASE, 1)
+    label(500, 694, f'{baseline}   baseline', 19, BASE, 1)
     label(695, 694, f'{version}   feedback', 19, MINT, 1)
     label(996, 694, f'{tick/240:.2f} s', 20, INK, 2, 'rm')
     scale, length = 170., max(len(a[0]), len(b[0]))-1
@@ -105,7 +105,7 @@ def frame(studio, z, plans, curves, split, tick, done, *, version='V42',
     if done:
         label(1038, 699, 'FINAL RESULT    /    SAME LAYOUT', 18, SUB, 1)
         label(1038, 746, title, 32, MINT if ok else RED, 1)
-        for j, (name, track, color) in enumerate((('V38', b, BASE), (version, a, MINT))):
+        for j, (name, track, color) in enumerate(((baseline, b, BASE), (version, a, MINT))):
             label(1038, 803+j*40, name, 20, color, 1)
             label(1542, 803+j*40, f'{track[0][-1]:.2f} mm error   /   {track[1][-1]:.2f} mm peak',
                   19, INK, 2, 'rm')
@@ -122,7 +122,7 @@ def frame(studio, z, plans, curves, split, tick, done, *, version='V42',
                 'Check five material hypotheses' if trace else 'Estimate mass and friction')
         if inset and trace:
             note = f"Search depth  {trace['h']}    /    Predicted peak  {trace['peak_mm']:.1f} mm"
-        label(1038, 845, note, 19, SUB)
+        label(1038, 845, detail(p) if detail else note, 19, SUB)
     return image
 
 
@@ -131,7 +131,7 @@ def render(root, capture, split, *, preview_index=None, **options):
     plans = read(src/'full-000.json')['plans']
     with np.load(src/'full-000.npz') as source:
         z = dict(source)
-    with np.load(src/'v38-000.npz') as other:
+    with np.load(src/(options.get('baseline', 'V38').lower()+'-000.npz')) as other:
         np.testing.assert_array_equal(other['initial'], z['initial'])
         np.testing.assert_array_equal(other['goal'], z['goal'])
         curves = signals(z), signals(other)
@@ -156,7 +156,8 @@ def render(root, capture, split, *, preview_index=None, **options):
             if i == np.searchsorted(ticks, preview):
                 panel.save(root/f'{split}-pair.png')
             encoder.stdin.write(panel.tobytes())
-        final = frame(studio, z, plans, curves, split, ticks[-1], True, **options).tobytes()
+        last = len(z['state'])-1 if options.get('detail') else ticks[-1]
+        final = frame(studio, z, plans, curves, split, last, True, **options).tobytes()
         for _ in range(3*FPS):
             encoder.stdin.write(final)
         encoder.stdin.close()
