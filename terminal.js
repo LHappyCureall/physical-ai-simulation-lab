@@ -1,27 +1,21 @@
 'use strict'
 
-;(() => {
-  const $ = id => document.getElementById(id)
-  const {shapes, layouts, stats} = terminal56
-  const names = ['V46','V56']
+function compareTrials({shapes, layouts, stats}, version, folder, movies) {
+  const root = document.getElementById(folder)
+  const $ = id => root.querySelector('#'+(version===56 ? id : 'b'+id.replace('56','60')))
+  const names = ['V46','V'+version]
   const select = $('pairPick')
   const stroke = $('stroke56')
   const num = v => v.toFixed(2)
   const pad = v => String(v).padStart(3,'0')
-  const title = row => (row.split === 'low' ? 'Low ' : 'High ') + pad(row.index)
-  const movies = {
-    low: ['Low 000', 'Original camera · Low 000. Both policies pass. V56 uses one more push and limits peak drift to 10.94 mm.'],
-    high: ['High 000', 'Original camera · High 000. V46 moves a neighbor too far. V56 stays inside the limit and falls short of the goal.'],
-    action: ['Low 013', 'Recorded-state replay · Low 013. V56 changes its final approach and passes. V46 misses.'],
-    regression: ['High 012', 'Recorded-state replay · High 012. V56 chooses a neighbor move on push four and fails the task. V46 passes.']
-  }
+  const title = row => row.split[0].toUpperCase() + row.split.slice(1) + ' ' + pad(row.index)
   if (stats) {
     stats.forEach((s,i) => {
       const r = $('terminalStats').insertRow()
       for (const v of [names[i], s.passed + ' / 108', s.breaches, num(s.p95) + ' ms']) r.insertCell().textContent = v
     })
   }
-  const options = ['Neither','V46 only','V56 only','Both']
+  const options = ['Neither','V46 only',names[1]+' only','Both']
   layouts.forEach((row,i) => {
     const outcome = Number(row.arms[0].ok) + 2*Number(row.arms[1].ok)
     select.add(new Option(title(row) + ' · ' + options[outcome],i))
@@ -79,20 +73,23 @@
       const last = arm.poses.length-1
       const k = Math.min(last,pick)
       const [miss,drift] = arm.mm[k]
-      const version = index ? 56 : 46
-      draw($('map'+version),shapes[row.split],arm,k,scale)
-      const readout = $('read'+version)
+      const id = index ? 56 : 46
+      draw($('map'+id),shapes[row.split],arm,k,scale)
+      const readout = $('read'+id)
       readout.replaceChildren()
       for (const text of [num(miss)+' mm error', num(drift)+' mm peak']) {
         const value = document.createElement('span')
         value.textContent = text
         readout.append(value)
       }
+      if (arm.actions) {
+        $('action'+id).textContent = arm.actions[k]+(k ? ' · Push '+k : '')
+      }
       if (k===last) lines.push(names[index]+(arm.ok?' passed':' failed')+' after '+k+(k===1?' push.':' pushes.'))
       else lines.push(names[index]+(drift>20?' has exceeded the drift limit.':' has '+(5-k)+' pushes available.'))
     })
     $('notes56').textContent = lines.join(' ')
-    $('decisions56').href = 'https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/terminal/paired/'+row.split+'/full-'+pad(row.index)+'.json'
+    $('decisions56').href = 'https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/'+folder+'/paired/'+row.split+'/full-'+pad(row.index)+'.json'
   }
   function change(index,k) {
     select.selectedIndex = (index+layouts.length)%layouts.length
@@ -106,7 +103,7 @@
   select.onchange = show
   stroke.oninput = show
   const player = $('trialFilm')
-  const buttons = document.querySelectorAll('[data-movie]')
+  const buttons = root.querySelectorAll('[data-movie]')
   for (const b of buttons) b.onclick = () => {
     const kind = b.dataset.movie
     const [name,caption] = movies[kind]
@@ -116,12 +113,19 @@
     const running = !player.paused
     player.pause()
     buttons.forEach(item => item.setAttribute('aria-pressed',String(b===item)))
-    player.poster = 'v56-'+kind+'-pair.png'
-    player.src = 'v56-'+kind+'-pair.mp4'
+    player.poster = 'v'+version+'-'+kind+'-pair.png'
+    player.src = 'v'+version+'-'+kind+'-pair.mp4'
     player.setAttribute('aria-label',caption)
     $('trialDownload').href = player.src
     $('trialCaption').textContent = caption
     if (running) player.play().catch(()=>{})
   }
   change(0,5)
-})()
+}
+
+compareTrials(terminal56,56,'terminal',{
+    low: ['Low 000', 'Original camera · Low 000. Both policies pass. V56 uses one more push and limits peak drift to 10.94 mm.'],
+    high: ['High 000', 'Original camera · High 000. V46 moves a neighbor too far. V56 stays inside the limit and falls short of the goal.'],
+    action: ['Low 013', 'Recorded-state replay · Low 013. V56 changes its final approach and passes. V46 misses.'],
+    regression: ['High 012', 'Recorded-state replay · High 012. V56 chooses a neighbor move on push four and fails the task. V46 passes.']
+  })
