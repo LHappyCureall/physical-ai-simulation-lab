@@ -14,6 +14,12 @@
 
 Franka checks up to four pushes ahead, reuses shared contact calculations and replans from RGB-D. On 29 of the 34 trials that used all five pushes and missed only the goal, none of the final reviewed feasible commands predicted a hit. [Inspect those predictions](reference/passage/scores/terminal.json) and compare the alternative searches with the executed trajectories.
 
+## V43–V44 · Predicting whether a push leaves room to finish
+
+[V43 training](docs/STEER_LEARNING.md) · [Weights](reference/steer/learning/weights.npz) · [V44 experiment](docs/STEER.md) · [48 Franka runs](reference/steer/pilot/) · [Scores](reference/steer/scores/pilot.json) · [Camera replay](docs/STEER_LONG.md)
+
+V43 learned from 1,305 intermediate states. Adding pose and clearance features reduced Brier loss from 0.2182 to 0.1294 on held-out historical layouts. The V44 pilot tested four controllers on 12 new layouts. V42 and V44 each passed 4/12. The camera study used another 24 recorded worlds.
+
 ## V41–V42 · Learning from failed pushes
 
 [Franka results](docs/REFINE.md) · [Replay training](docs/REFINE_LEARNING.md) · [84-second rotation tests](docs/REFINE_LONG.md) · [Evaluation protocol](docs/REFINE_PROTOCOL.md)
@@ -25,8 +31,6 @@ Franka checks up to four pushes ahead, reuses shared contact calculations and re
 **Watch the first pair from each group** · [High friction, 4.14 mm final error](reference/refine/high-pair.mp4) · [Low friction, 8.33 mm final error](reference/refine/low-pair.mp4)
 
 Both recordings show a successful final correction. Across 47 attempts that used all five pushes and missed only the goal, the planner predicted 42 of the misses before the last push. The next question is how to keep a feasible approach available earlier in the sequence.
-
-**[V43–V44 follow-up](docs/STEER.md)** · A learned score for future success reduced forecast error on historical layouts. In a separate 12-layout Franka pilot, V42 and V44 each passed four. [Independent camera scheduling tests](docs/STEER_LONG.md) cover 24 more recorded worlds.
 
 ## V39–V40 · Can Franka finish a push without disturbing its neighbors?
 

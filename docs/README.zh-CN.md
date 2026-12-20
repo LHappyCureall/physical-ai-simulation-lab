@@ -26,6 +26,12 @@
 
 在机械臂连续两个行程都发生物体间碰撞的样本中，下一步目标旋转预测误差从 4.94° 降到 3.72°。另做的 8 个 84 秒无相机重置场景中，反复碰撞后的绝对姿态误差仍有 91.57°。长时漂移仍是主要问题。
 
+## V43–V44 · 下一推之后，还有空间完成任务吗？
+
+[V43 训练](STEER_LEARNING.md) · [模型权重](../reference/steer/learning/weights.npz) · [V44 报告](STEER.md) · [48 条 Franka 轨迹](../reference/steer/pilot/) · [逐布局评分](../reference/steer/scores/pilot.json) · [相机调度](STEER_LONG.md)
+
+V43 用 1,305 个中间状态学习后续成功概率，加入姿态和可用空间后，历史留出集的 Brier 损失从 0.2182 降至 0.1294。V44 在另外 12 个新布局上比较四种控制器，V42 和 V44 各成功 4 次。另有 24 个五物体场景用于相机调度回放。
+
 ## V41–V42 · 从失败轨迹学习，机械臂能否把最后一推做准？
 
 [完整实验](REFINE.md) · [困难样本重放](REFINE_LEARNING.md) · [长时旋转与视觉反馈](REFINE_LONG.md) · [评测方法](REFINE_PROTOCOL.md) · [逐布局结果](../reference/refine/scores/)
@@ -45,8 +51,6 @@ V41 从之前的 168 条执行轨迹学习位置和偏航修正。V42 先规划�
 [![高摩擦布局中，Franka 根据相机观测做末端修正，底部为同布局 V38 和 V42 的目标距离](../reference/refine/high-pair.png)](../reference/refine/high-pair.mp4)
 
 **两段 Isaac Sim 原始评测录像** · [高摩擦组首个布局，最终误差 4.14 毫米](../reference/refine/high-pair.mp4) · [低摩擦组首个布局，最终误差 8.33 毫米](../reference/refine/low-pair.mp4)。两个布局都在最后一推到位，完整评测保留全部失败记录。
-
-**[V43–V44 后续试验](STEER.md)** 用历史操作记录预测第一推之后的成功概率。在另外 12 个新布局中，V42 和 V44 完整策略各成功 4 次。独立的[视觉观测调度评测](STEER_LONG.md)使用了 24 个五物体场景的相机回放。
 
 ## V39–V40 · 让开一条路之后，能把目标推到位吗？
 
