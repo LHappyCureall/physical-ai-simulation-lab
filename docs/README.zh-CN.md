@@ -24,6 +24,8 @@ V41 从之前的 168 条执行轨迹学习位置和偏航修正。V42 先规划�
 
 **两段 Isaac Sim 原始评测录像** · [高摩擦组首个布局，最终误差 4.14 毫米](../reference/refine/high-pair.mp4) · [低摩擦组首个布局，最终误差 8.33 毫米](../reference/refine/low-pair.mp4)。两个布局都在最后一推到位，完整评测保留全部失败记录。
 
+**[V43–V44 后续试验](STEER.md)** 用历史操作记录预测第一推之后的成功概率。在另外 12 个新布局中，V42 和 V44 完整策略各成功 4 次。独立的[视觉观测调度评测](STEER_LONG.md)使用了 24 个五物体场景的相机回放。
+
 ## V39–V40 · 让开一条路之后，能把目标推到位吗？
 
 [闭环评测](HORIZON.md) · [成功与失败轨迹学习](HORIZON_LEARNING.md) · [长时旋转预测](HORIZON_LONG.md) · [原始结果](../reference/horizon/scores/)

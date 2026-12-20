@@ -14,23 +14,23 @@ from . import planner, score, servo
 from .robot import BLOCKS, BUDGET, MODEL, protocol
 
 
-def feedback(z, scan, i, command, poses, predicted, offset):
+def feedback(z, scan, i, command, poses, predicted, offset, *, policy=servo):
     """Rebuild the visual input and requested XY offset before each subsequent setpoint."""
     first = int(z['ticks'][i])
     begin = first+int(np.flatnonzero(z['phase'][first:] == 2)[0])
     desired = np.zeros(2)
-    for k in servo.schedule(command):
+    for k in policy.schedule(command):
         if z['servo_ticks'][offset] != begin+k:
             raise ValueError('Visual update occurred at an unexpected tick')
         pose = estimate(z['servo_rgb'][offset], z['servo_depth'][offset], *scan, tabletop=True)
-        desired = servo.feedback(pose, poses[-1], poses[0], z['goal'], command, predicted, k, desired)
+        desired = policy.feedback(pose, poses[-1], poses[0], z['goal'], command, predicted, k, desired)
         np.testing.assert_allclose(pose, z['servo_pose'][offset], atol=1.e-6, rtol=0., equal_nan=True)
         np.testing.assert_allclose(desired, z['servo_delta'][offset], atol=1.e-8, rtol=0.)
         offset += 1
     return offset
 
 
-def episode(src, stem, models, scan):
+def episode(src, stem, models, scan, *, controller=planner, select_servo=None):
     log = read(src/(stem+'.json'))
     mode, history, poses = log['mode'], [], []
     with np.load(src/(stem+'.npz'), allow_pickle=False) as archive:
@@ -45,7 +45,7 @@ def episode(src, stem, models, scan):
             history.append((poses[-2], command, poses[-1], impulse))
         if i == BUDGET or not np.isfinite(poses[-1]).all():
             break
-        result = planner.plan(poses[-1], z['goal'], BUDGET-i, models, scan[2], mode, list(history))
+        result = controller.plan(poses[-1], z['goal'], BUDGET-i, models, scan[2], mode, list(history))
         recorded = dict(log['plans'][i])
         recorded.pop('planning_ms')
         check(result, recorded, f'{stem}[{i}]')
@@ -53,9 +53,11 @@ def episode(src, stem, models, scan):
         if not result['commands']:
             break
         command = np.array(result['commands'][0])
-        if servo.enabled(mode, i, result):
+        policy = (select_servo(mode, i, result) if select_servo is not None else
+                  servo if servo.enabled(mode, i, result) else None)
+        if policy is not None:
             predicted = np.asarray(result['predicted'][0])
-            offset = feedback(z, scan, i, command, poses, predicted, offset)
+            offset = feedback(z, scan, i, command, poses, predicted, offset, policy=policy)
     if offset != len(z['servo_ticks']) or count != len(log['plans']):
         raise ValueError('Unexpected controller or feedback records')
     np.testing.assert_allclose(poses, z['observed'], atol=1.e-6, rtol=0., equal_nan=True)

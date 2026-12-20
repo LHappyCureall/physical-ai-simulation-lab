@@ -14,6 +14,8 @@
 
 Both recordings show a successful final correction. Across 47 attempts that used all five pushes and missed only the goal, the planner predicted 42 of the misses before the last push. The next question is how to keep a feasible approach available earlier in the sequence.
 
+**[V43–V44 follow-up](docs/STEER.md)** · A learned score for future success reduced forecast error on historical layouts. In a separate 12-layout Franka pilot, V42 and V44 each passed four. [Independent camera scheduling tests](docs/STEER_LONG.md) cover 24 more recorded worlds.
+
 ## V39–V40 · Can Franka finish a push without disturbing its neighbors?
 
 [Closed-loop study](docs/HORIZON.md) · [Learning from execution](docs/HORIZON_LEARNING.md) · [Long-horizon rotation](docs/HORIZON_LONG.md) · [Scores](reference/horizon/scores/)

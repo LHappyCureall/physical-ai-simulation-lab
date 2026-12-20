@@ -1,0 +1,109 @@
+{
+  "features": [
+    "distance",
+    "drift",
+    "remaining",
+    "distance_per_push",
+    "cross",
+    "along",
+    "outside",
+    "center_clearance",
+    "travel_left",
+    "goal_gap",
+    "overlap_area_proxy",
+    "support_gap",
+    "support_after_move",
+    "budgeted_gap",
+    "sin_target",
+    "cos_target",
+    "sin_neighbor",
+    "cos_neighbor",
+    "off_axis",
+    "near_drift",
+    "jammed",
+    "relative_yaw"
+  ],
+  "penalty": [
+    1.0,
+    4.0,
+    16.0,
+    64.0
+  ],
+  "sweep": {
+    "basic": {
+      "validation_brier": [
+        0.20474104092196715,
+        0.20490912718432225,
+        0.2055259821587081,
+        0.20782732672707865
+      ],
+      "selected_penalty": 1.0
+    },
+    "geometry": {
+      "validation_brier": [
+        0.13615874027674338,
+        0.1349746564501932,
+        0.13435397496725401,
+        0.13905294004190236
+      ],
+      "selected_penalty": 16.0
+    }
+  },
+  "deployed": "geometry",
+  "train": {
+    "layouts": 160,
+    "basic": {
+      "n": 912,
+      "rate": 0.3673245614035088,
+      "mean_prob": 0.36732455890658045,
+      "brier": 0.2066735482823004,
+      "auc": 0.6963242711917018
+    },
+    "geometry": {
+      "n": 912,
+      "rate": 0.3673245614035088,
+      "mean_prob": 0.3673245588198704,
+      "brier": 0.16743746435858914,
+      "auc": 0.8185416073876717
+    }
+  },
+  "validation": {
+    "layouts": 32,
+    "basic": {
+      "n": 173,
+      "rate": 0.35260115606936415,
+      "mean_prob": 0.37423548030044923,
+      "brier": 0.20474104092196715,
+      "auc": 0.6926229508196722
+    },
+    "geometry": {
+      "n": 173,
+      "rate": 0.35260115606936415,
+      "mean_prob": 0.3698683020983883,
+      "brier": 0.13435397496725401,
+      "auc": 0.8827576112412178
+    }
+  },
+  "test": {
+    "layouts": 32,
+    "basic": {
+      "n": 220,
+      "rate": 0.36818181818181817,
+      "mean_prob": 0.3840531937513478,
+      "brier": 0.21818935396507344,
+      "auc": 0.6419753086419753
+    },
+    "geometry": {
+      "n": 220,
+      "rate": 0.36818181818181817,
+      "mean_prob": 0.36502294306975136,
+      "brier": 0.12942125206617044,
+      "auc": 0.8819610977884359
+    },
+    "gain": 0.08876810189890298,
+    "ci95": [
+      0.053197355517728306,
+      0.12460147943660503
+    ]
+  }
+}

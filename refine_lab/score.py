@@ -21,11 +21,20 @@ from .robot import BLOCKS, BUDGET, MODEL, PRIOR, EVENT, UNIFORM, protocol
 from .score_metrics import indices, latency_interval, outcome, paired, step_error, timing
 
 
-def _servo(z, mode, plans, scan):
+def _servo(z, mode, plans, scan, *, select_servo=None):
     """Verify cadence against measured push phases, then register every saved frame."""
     ticks, owners = [], []
     for k, cmd in enumerate(z['actions']):
-        if k and mode not in ('blind', 'v38') and plans[k]['horizon']['body'] == 0:
+        if select_servo is not None:
+            policy = select_servo(mode, k, plans[k])
+            if policy is None:
+                continue
+            start = int(z['ticks'][k])
+            push = np.flatnonzero(z['phase'][start:z['ticks'][k+1]] == 2)
+            for offset in policy.schedule(cmd):
+                ticks.append(start+int(push[offset]))
+                owners.append(k)
+        elif k and mode not in ('blind', 'v38') and plans[k]['horizon']['body'] == 0:
             start = int(z['ticks'][k])
             push = np.flatnonzero(z['phase'][start:z['ticks'][k+1]] == 2)
             for tick in push[48::16]:
@@ -61,7 +70,7 @@ def _servo(z, mode, plans, scan):
     return results
 
 
-def _trial(src, meta, i, mode, layout, scan):
+def _trial(src, meta, i, mode, layout, scan, *, select_servo=None):
     stem = src/f'{mode}-{i:03d}'
     log = read(stem.with_suffix('.json'))
     if (log['mode'], log['case'], log['split']) != (mode, i, meta['split']):
@@ -91,7 +100,7 @@ def _trial(src, meta, i, mode, layout, scan):
         raise ValueError('Measured reset differs from schedule by over 1 mm or 1 degree')
     errors = _pose_error(poses, state[ticks, :, :7])
     physical, strokes, transverse = outcome(z)
-    servo = _servo(z, mode, log['plans'], scan)
+    servo = _servo(z, mode, log['plans'], scan, select_servo=select_servo)
     for sensor, row in zip(sensors, strokes):
         row['paddle_Ns'] = sensor['paddle_Ns']
     searches = []

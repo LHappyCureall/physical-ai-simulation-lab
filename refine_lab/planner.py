@@ -61,13 +61,13 @@ def objective(paths, peaks, origin, goal, q, risk):
     return score, worst, ((miss <= .01) & (bound <= LIMIT))@prob
 
 
-def search(state, goal, remaining, cache, layout, mode, history, points):
+def search(state, goal, remaining, cache, layout, mode, history, points, *, policy=None):
     origin = history[0][0]
     geometry = contact.frame(state, layout)
     distance = np.linalg.norm(state[0, :2]-goal)
-    multi = remaining >= 2 and distance > .040
+    multi = remaining >= 2 and distance > (.040 if policy is None else policy.threshold)
     stage = 'align' if multi else 'finish'
-    model = cache['uniform' if mode == 'uniform' else 'hard']
+    model = cache['uniform' if mode == 'uniform' or policy is not None else 'hard']
     stats, reviewed, levels = {}, [], []
     extra_count = 0
 
@@ -79,6 +79,8 @@ def search(state, goal, remaining, cache, layout, mode, history, points):
         path = correct.apply(model, state, origin, goal, u, path, layout)
         q, risk = critic.infer(cache['event'], state, origin, goal, remaining, u, path, history)
         rank, peak, hits = objective(path, peaks, origin, goal, q, risk)
+        if policy is not None:
+            rank = policy.rank(path, rank, peak, origin, goal, layout, remaining)
         return path, peaks, q, risk, rank, peak, hits
 
     def review(u, bodies, nominal, n):
@@ -117,7 +119,7 @@ def search(state, goal, remaining, cache, layout, mode, history, points):
             bodies = np.zeros(len(queues), int)
             pred = tuple(np.concatenate((a, b)) for a, b in zip(pred, solve(extra[:, None], points[:1])))
     review(queues, bodies, pred, 3 if multi else 6)
-    if multi:
+    if multi and policy is None:
         for item in reviewed:
             # The last contact has a dedicated controller. Avoid spending its
             # displacement allowance on an incomplete single push.
@@ -127,7 +129,10 @@ def search(state, goal, remaining, cache, layout, mode, history, points):
     if multi:
         poses = pred[0][:, 0, 0]
         branch, parents = [], []
-        for i in v38.parents(queues[:, 0], bodies, poses, state, goal, origin, layout):
+        ids = v38.parents(queues[:, 0], bodies, poses, state, goal, origin, layout)
+        if policy is not None:
+            ids = policy.parents(ids, queues, pred[4], pred[5], bodies)
+        for i in ids:
             if pred[5][i] > LIMIT:
                 continue
             g = contact.frame(poses[i], layout)
@@ -155,7 +160,7 @@ def search(state, goal, remaining, cache, layout, mode, history, points):
                 cost_m=item['cost_m'], sigma_mm=item['sigma_mm'])
 
 
-def plan(observed, goal, remaining, models, inferred, mode, history):
+def plan(observed, goal, remaining, models, inferred, mode, history, *, policy=None):
     if remaining < 1 or len(history)+remaining != BUDGET or mode not in ('v38','uniform','blind','coarse','full'):
         raise ValueError('Invalid V42 decision')
     if mode == 'v38' or not history:
@@ -168,7 +173,8 @@ def plan(observed, goal, remaining, models, inferred, mode, history):
     valid = [history[i] for i in cache['target_steps']]
     z, post = beam.update(valid, inferred, models[0][0][0])
     mass, mu = beam.CENTER+z[0, 0, :2]*beam.WIDTH
-    choice = search(observed, goal, remaining, cache, inferred, mode, history, beam._points(z, post))
+    choice = search(observed, goal, remaining, cache, inferred, mode, history, beam._points(z, post),
+                    policy=policy)
     if choice['commands']:
         if choice['horizon']['body']:
             cache['moves'] += 1
