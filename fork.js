@@ -1,13 +1,13 @@
 'use strict'
 
-;(() => {
-  const $ = id => document.getElementById(id)
-  const labels = filmLabels(fork68,68)
-  $('ftrialCaption').textContent = labels.low[1]
-  const picker = $('foption')
+function setupInspector(study,version,folder,prefix) {
+  const $ = id => document.getElementById(prefix+id.replace('68',String(version)))
+  const labels = filmLabels(study,version)
+  $('trialCaption').textContent = labels.low[1]
+  const picker = $('option')
   const mm = x => x.toFixed(2)+' mm'
   function projected(points) {
-    const map = $('fmap68').querySelector('g')
+    const map = $('map68').querySelector('g')
     map.querySelector('.forecast')?.remove()
     const el = (parent,tag,attrs) => {
       const node = document.createElementNS('http://www.w3.org/2000/svg',tag)
@@ -25,21 +25,34 @@
     }
   }
   function show(row,stroke) {
+    if (row.error) {
+      const cells = $('error').querySelectorAll('td')
+      for (let i=0;i<4;i++) {
+        const step = row.error[i]
+        for (let j=0;j<3;j++) {
+          const cell = cells[4*j+i]
+          cell.textContent = step ? step[j].toFixed(2)+(j===2?' mm':'°') : '—'
+          cell.classList.toggle('current',Boolean(step && stroke===i+2))
+        }
+      }
+    }
     const k = Math.min(stroke,Math.max(1,...Object.keys(row.forecasts).map(Number)))
     const forecast = row.forecasts[k]
     picker.replaceChildren()
     picker.disabled = !forecast?.options.length
     if (picker.disabled) {
       picker.add(new Option(forecast?'No feasible contact':'No forecast'))
-      $('fsearch').textContent = forecast ? 'Push '+k+' · '+forecast.ms.toFixed(2)+' ms' : 'Before planning'
-      $('festimate').textContent = forecast ? 'The planner stopped.' : stroke<2 ?
+      $('search').textContent = forecast ? 'Push '+k+' · '+forecast.ms.toFixed(2)+' ms' : 'Before planning'
+      $('estimate').textContent = forecast ? 'The planner stopped.' : stroke<2 ?
         'Franka measures the response to the first push before ranking alternatives.' :
         'There was no further search in this trial.'
       return
     }
-    const {options,ms,branches} = forecast
-    $('fsearch').textContent = 'Push '+k+' · '+ms.toFixed(2)+' ms. '+options.length+
-      ' feasible '+(options.length===1?'plan':'plans')+(k===4?' from a search that expanded '+branches+' first actions.':'.')
+    const {options,ms,branches,screened,kept,generated} = forecast
+    $('search').textContent = 'Push '+k+' · '+ms.toFixed(2)+' ms. '+options.length+
+      ' feasible '+(options.length===1?'plan':'plans')+(screened!==undefined ?
+      '. GPU kept '+kept+' of '+screened+' proposals. '+generated+' came from the library before screening.' :
+      k===4?' from a search that expanded '+branches+' first actions.':'.')
     options.forEach((plan,i)=>{
       const tag = plan.chosen ? 'Chosen' : 'Option '+(i+1)
       picker.add(new Option(tag+' · '+(plan.body?'neighbor':'target'),i,false,plan.chosen))
@@ -47,33 +60,37 @@
     picker.onchange = () => {
       const plan = options[picker.selectedIndex]
       const start = row.arms[1].poses[k-1].slice(0,2)
-      projected([start,...plan.path])
+      const guide = plan.guide && $('guide').checked
+      projected([start,...(guide ? plan.guide : plan.path)])
       const caption = plan.chosen ? 'Chosen first action.' : 'Alternative, unexecuted plan.'
-      $('festimate').textContent = caption+' Predicted error after '+plan.path.length+
-        (plan.path.length===1?' push was ':' pushes was ')+mm(plan.best)+
-        '. Yaw adjustment '+plan.yaw.toFixed(2)+'°.'+
+      $('estimate').textContent = caption+' Predicted error after '+plan.path.length+
+        (plan.path.length===1?' push was ':' pushes was ')+mm(guide ? Math.hypot(...plan.guide.at(-1)) : plan.best)+
+        (guide ? '. Frozen guide.' : '. Yaw adjustment '+plan.yaw.toFixed(2)+'°.')+
+        (plan.world===undefined?'':' World cost change '+mm(plan.world)+'.')+
         (plan.rays===null?'':' '+plan.rays+' of 25 approaches cleared the geometry check for push five.')
     }
     picker.onchange()
   }
-  const select = compareTrials(fork68,68,'fork',labels,show)
+  if ($('guide')) $('guide').onchange = () => {if(!picker.disabled)picker.onchange()}
+  const select = compareTrials(study,version,folder,labels,show)
   function cycle(id,test,k) {
-    const list = fork68.layouts.map((row,i)=>test(row)?i:-1).filter(i=>i>=0)
+    const list = study.layouts.map((row,i)=>test(row)?i:-1).filter(i=>i>=0)
     const btn = $(id)
     if (!list.length) {btn.hidden=true; return}
     btn.textContent += ' ('+list.length+')'
-    btn.onclick = () => select(list.find(i=>i>$('fpairPick').selectedIndex) ?? list[0],k)
+    btn.onclick = () => select(list.find(i=>i>$('pairPick').selectedIndex) ?? list[0],k)
   }
-  cycle('fbranch',r=>r.forecasts[4]?.branches>0 && r.forecasts[4].options.length>1,4)
-  cycle('frescue',r=>r.finish==='recovered',5)
-  cycle('fmiss',r=>r.arms[1].actions.length===6 && !r.arms[1].ok,5)
-  const replay = $('freplay')
-  fork68.branches.forEach(({split,index},i)=>{
+  cycle('branch',r=>r.forecasts[4]?.branches>0 && r.forecasts[4].options.length>1,4)
+  if ($('long')) cycle('long',r=>r.error.length===4,5)
+  cycle('rescue',r=>r.finish==='recovered',5)
+  cycle('miss',r=>r.arms[1].actions.length===6 && !r.arms[1].ok,5)
+  const replay = $('replay')
+  study.branches.forEach(({split,index},i)=>{
     const tag = split[0].toUpperCase()+split.slice(1)+' '+String(index).padStart(3,'0')
     replay.add(new Option(tag,i))
   })
-const clock = $('fclock')
-  const run = $('frun')
+  const clock = $('clock')
+  const run = $('run')
   let timer = 0
   function pause(){
     cancelAnimationFrame(timer)
@@ -81,14 +98,14 @@ const clock = $('fclock')
     run.textContent = 'Replay'
   }
   function drawPair(){
-    const {shapes,trials} = fork68.branches[replay.selectedIndex]
+    const {shapes,trials} = study.branches[replay.selectedIndex]
     const t = Number(clock.value)
-    $('felapsed').textContent = (t/240).toFixed(2)+' s'
+    $('elapsed').textContent = (t/240).toFixed(2)+' s'
     const extent = Math.max(...trials.flatMap(a=>a.frames.map(f=>Math.max(
       ...[1,2,4,5,7,8].map(i=>Math.abs(f[i]))))))+78
     const scale = 187/extent
     trials.forEach((a,n)=>{
-      const ctx = $(n?'falternate':'foriginal').getContext('2d')
+      const ctx = $(n?'alternate':'original').getContext('2d')
       const end = a.frames.at(-1)[0]
       const active = a.frames.filter(frame=>frame[0]<=t)
       const frame = active.at(-1)
@@ -147,12 +164,12 @@ const clock = $('fclock')
   }
 
   replay.onchange = () => {
-    const {split,trials} = fork68.branches[replay.selectedIndex]
+    const {split,trials} = study.branches[replay.selectedIndex]
     pause()
     clock.max=Math.max(...trials.map(a=>a.frames.at(-1)[0]))
     clock.value=clock.max
     drawPair()
-    const table = $('factuals')
+    const table = $('actuals')
     table.replaceChildren()
     trials.forEach((a,i)=>{
       const line = table.insertRow()
@@ -161,14 +178,17 @@ const clock = $('fclock')
       }
     })
     const gain = trials[0].final-trials[1].final
-    $('fgain').textContent = 'The alternative finished '+mm(Math.abs(gain))+
+    $('gain').textContent = 'The alternative finished '+mm(Math.abs(gain))+
       (gain>=0?' closer to':' farther from')+' the goal. '+
       (trials.every(t=>t.fifth)?'Both branches used push five.':'At least one branch stopped before push five.')
-    $('fsource').href = 'https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/fork/branches/'+split
+    $('source').href = 'https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/'+folder+'/branches/'+split
   }
   replay.onchange()
   const film = new URLSearchParams(location.search).get('film')
-  for(const b of document.querySelectorAll('#fork [data-movie]')){
-    if (location.hash==='#fork' && b.dataset.movie===film) b.click()
+  for(const b of document.querySelectorAll('#'+folder+' [data-movie]')){
+    if (location.hash==='#'+folder && b.dataset.movie===film) b.click()
   }
-})()
+}
+
+setupInspector(fork68,68,'fork','f')
+if (typeof cycle72 !== 'undefined') setupInspector(cycle72,72,'cycle','y')
