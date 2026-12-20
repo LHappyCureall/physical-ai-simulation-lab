@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Physical AI Simulation Lab · Robot world models and differentiable contact</title>
-<meta name="description" content="Learn Newton–Krylov contact dynamics and robot world models in seven Python labs. Test a displacement limit on 208 recorded Isaac Sim trials.">
+<meta name="description" content="Learn Newton–Krylov contact dynamics in seven Python labs. Explore 108 paired Franka layouts and watch a learned contact model choose a different push.">
 <meta property="og:title" content="Physical AI Simulation Lab">
 <meta property="og:description" content="From a contact impulse to a closed-loop Franka push. Seven Python labs, robot recordings and paired results.">
 <meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/high.jpg">
@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="site.css">
 <script defer src="trials.js"></script>
 <script defer src="site.js"></script>
+<script defer src="paired.js"></script>
+<script defer src="control.js"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -27,7 +29,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="#labs">Start the labs <span>↓</span></a><a href="#results">Explore results →</a></div>
+<div class="actions"><a class="primary" href="#results">Watch V52 <span>↓</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka moving an obstacle and pushing the target in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="high.jpg" src="high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V48 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -37,6 +39,45 @@
 </figcaption>
 <p id="caption" aria-live="polite">High 000 · The arm clears a path. The target finishes 3.93 mm from its goal.</p>
 </figure>
+</section>
+<section id="results" class="paper">
+<div class="wrap">
+<div class="sect"><p class="tag">V50–V52 &nbsp; / &nbsp; New study</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CONTINUAL_RESULTS.md">Results and protocol ↗</a></div>
+<h2>Can a better forecast change a push?</h2>
+<p class="intro">Franka predicts contact, adjusts its forecast of position and yaw, then chooses a push from a set of physically checked actions. V46 and V52 faced the same 108 new layouts, with up to five pushes each.</p>
+<div class="watch">
+<figure>
+<div class="feed"><video id="comparison" controls muted playsinline preload="metadata" width="1600" height="900" src="action-pair.mp4" poster="action-pair.png" aria-label="Recorded joint-state comparison of two Franka controllers on low friction layout 018"></video></div>
+<figcaption><div class="switch" role="group" aria-label="V52 videos"><button data-film="action" aria-pressed="true">Low 018</button><button data-film="low" aria-pressed="false">Low 000</button><button data-film="high" aria-pressed="false">High 000</button></div>
+<a id="filmLink" href="action-pair.mp4" download>Download MP4 ↓</a></figcaption>
+<p id="filmCaption" aria-live="polite">Low 018 · Recorded-state replay. Both controllers reach the goal. Only V52 keeps both neighbors inside their limits.</p>
+</figure>
+<div class="overview">
+<h3>Joint success</h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Search p95</th></tr></thead>
+<tbody><tr><th>V46</th><td id="oldCount">48 / 108</td><td id="oldTime">112.62 ms</td></tr>
+<tr><th>V52</th><td id="newCount">46 / 108</td><td id="newTime">116.41 ms</td></tr></tbody></table>
+<p><strong>V52 met the timing target.</strong> It reduced neighbor violations from 23 to 18 but passed two fewer layouts. V46 remains the baseline.</p>
+<p id="verdict">The targets were 60 passes and search p95 under 120 ms. Timing excludes sensing and arm motion.</p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v52-review.zip">Review the scores with Python ↓</a>
+<code>python v52-review.zip</code>
+</div>
+</div>
+<div class="audit">
+<div><h3>Inspect all 108 pairs</h3>
+<p>Each cell represents one layout. Select a cell or use the arrow keys. The target must finish within 10 mm and neither neighbor may move more than 20 mm at any 240 Hz sample.</p>
+<div id="legend"></div>
+<div id="layouts" aria-label="Layouts grouped by friction"></div>
+</div>
+<div id="reading" aria-live="polite">
+<div class="sect"><h3 id="layoutName">Low 018</h3><div class="stepper"><button id="back" aria-label="Previous pair">←</button><button id="next" aria-label="Next pair">→</button></div></div>
+<table><thead><tr><th>Policy</th><th>Miss</th><th>Peak drift</th><th>Result</th></tr></thead><tbody id="pairedMetric"></tbody></table>
+<p id="actionChange"></p>
+<a id="decisionLog" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/continual/paired/low/full-018.json">Read the V52 decisions ↗</a>
+</div>
+</div>
+<div class="actions"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CONTINUAL_LONG.md">Long rollouts ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CONTINUAL_EXPLORE.md">Active exploration ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CONTINUAL_LEARNING.md">Replay and rollback ↗</a><a href="#v48">Earlier V48 benchmark ↓</a></div>
+</div>
 </section>
 <section class="wrap panel" id="research">
 <div class="sect"><p class="tag">01 &nbsp; / &nbsp; Research</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/EXPERIMENTS.md">Experiment index ↗</a></div>
@@ -83,7 +124,7 @@
 </ol>
 </div>
 </section>
-<section id="results" class="wrap panel">
+<section id="v48" class="wrap panel">
 <div class="sect"><p class="tag">03 &nbsp; / &nbsp; Paired trials</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RETURN_PROTOCOL.md">Protocol ↗</a></div>
 <h2>Faster search, fewer successful pushes</h2>
 <p class="intro">Both controllers had five pushes on each of 104 layouts. V48 cut search p95 from 114.36 to 103.36 ms, yet passed 13 fewer layouts. We kept V46 as the baseline. Timings cover planner search on the capture machine.</p>
@@ -109,7 +150,7 @@
 <section class="wrap panel" id="learning">
 <div class="sect"><p class="tag">04 &nbsp; / &nbsp; Autonomous exploration</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/ROADMAP.md">Roadmap ↗</a></div>
 <h2>Can Franka choose what to learn?</h2>
-<p class="intro">In V49 the robot chose a different push in 15 of 32 opportunities. It learned from 40 RGB-D observations, then froze its model. On 35 target pushes across 12 new layouts, mean position error fell from 3.94 to 3.81 mm and rotation error rose from 6.26° to 6.36°. Both intervals include zero. V46 still controls the arm during evaluation.</p>
+<p class="intro">In V49 the robot chose a different push in 15 of 32 opportunities. It learned from 40 RGB-D observations, then froze its model. On 35 target pushes across 12 new layouts, mean position error fell from 3.94 to 3.81 mm and rotation error rose from 6.26° to 6.36°. Both intervals include zero. In that earlier study, V46 chose all test actions.</p>
 <div class="actions"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/SELF_LEARNING.md">Study the learning loop ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/ACQUISITION.md">Compare ordinary pushes ↗</a></div>
 </section>
 </main>

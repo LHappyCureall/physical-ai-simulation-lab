@@ -59,7 +59,35 @@ li a:hover{text-decoration:none;color:var(--blue)}
 li span{color:var(--blue);font:600 15px var(--mono)}
 strong{font-size:clamp(17px,1.37vw,21px);font-weight:600;letter-spacing:-.035em;line-height:1.26}
 small{color:var(--sub);font:13px var(--mono)}
-#results{border:0}
+#v48{border:0}
+.watch,.audit{display:grid;gap:5%;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);margin-top:36px;align-items:center}
+.audit{grid-template-columns:minmax(0,1.3fr) minmax(360px,1fr);border-top:1px solid #bdc9da;padding-top:32px;align-items:start}
+#filmCaption{font-size:14px;min-height:3em}
+.overview,#reading{padding:26px;border:1px solid var(--line);border-radius:10px;background:white}
+#results table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;text-align:right;font-size:15px;margin:16px 0}
+#results td,#results th{border-bottom:1px solid var(--line);padding:10px 0}
+#results th:first-child{text-align:left}
+#results thead{color:var(--sub);font-size:13px}
+#results p:not(.tag,.intro,#filmCaption){font-size:15px;margin:14px 0}
+#results a{color:var(--blue);font-size:15px}
+.overview code{display:block;margin-top:8px;font-size:14px}
+.stepper{display:flex;gap:6px}
+.stepper button{font:18px var(--mono);background:var(--paper);width:36px;height:34px;border-radius:5px}
+.excess{color:#a03817;font-weight:600}
+#legend{display:flex;gap:10px 16px;flex-wrap:wrap;font-size:14px}
+.neither{--shade:#c3ccdb}
+.both{--shade:#223349}
+.oldOnly{--shade:#cb6b30}
+.newOnly{--shade:var(--blue)}
+#legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--shade)}
+#layouts span{display:block;color:var(--sub);font-size:14px;margin:12px 0 6px}
+.cells{display:grid;grid-template-columns:repeat(27,1fr);gap:4px}
+.cells button{border-radius:2px;aspect-ratio:1;background:var(--shade)}
+.cells button[aria-pressed=true],.cells button:hover{outline:2px solid var(--ink);outline-offset:1px}
+.cells button:focus-visible{outline-color:#ec7821}
+@media(max-width:1100px){.cells{grid-template-columns:repeat(18,1fr)}.watch,.audit{gap:3%}}
+@media(max-width:900px){.watch,.audit{grid-template-columns:1fr;gap:22px}.overview,#reading{padding:20px}}
+@media(max-width:550px){.cells{gap:5px;grid-template-columns:repeat(9,1fr)}#results table{font-size:13px}.overview,#reading{padding:15px}#results .switch button{font-size:12px}}
 .intro{max-width:810px;font-size:18px}
 .explorer{grid-template-columns:40fr 55fr;gap:6%;margin-top:38px}
 .explorer p{margin-top:14px}
