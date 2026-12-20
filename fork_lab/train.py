@@ -84,24 +84,25 @@ def complete(folder):
     return read(folder/'manifest.json')
 
 
-def branches(files, replay):
-    """Pair the two physical suffixes from each failed V64 development state."""
-    from . import branch
+def branches(files, replay, *, root=ROOT, branch=None):
+    """Pair two physical suffixes per failed development state. Default to the V65 study."""
+    if branch is None:
+        from . import branch
     parents = {r.key:r for r in replay if r.stroke==3 and not r.success}
     pairs,details = [],[]
     for split in SCENES:
-        folder = ROOT/'branches'/split
+        folder = root/'branches'/split
         schedule, manifest = branch.schedule(split),complete(folder)
         names = [f"{m}-{d['case']:03d}" for d in schedule['cases'] for m in d['order']]
         if (read(folder/'schedule.json')!=schedule or manifest['recordings']!=names
                 or any(manifest[k]!=v for k,v in schedule.items())):
-            raise ValueError('Unexpected V65 schedule')
+            raise ValueError('Unexpected intervention schedule')
         for item in schedule['cases']:
             i = item['case']
             if not 0<=i<CUT or item['fork_index']!=3:
-                raise ValueError('Expected a V64 development layout and fourth push')
+                raise ValueError('Expected a development layout and fourth push')
             stem = branch.source(split,i)
-            parent = parents[stem.relative_to(ROOT.parent).as_posix()]
+            parent = parents[stem.relative_to(root.parent).as_posix()]
             pool = read(stem.with_suffix('.json'))['plans'][3]['horizon']['finalists']
             feasible = [j for j,p in enumerate(pool) if p['feasible']]
             pair,summary = [],dict(case=i,split=split,stroke=3)
@@ -123,20 +124,21 @@ def branches(files, replay):
     return pairs,details
 
 
-def exploration(stage, files):
-    from . import robot
+def exploration(stage, files, *, root=ROOT, robot=None):
+    if robot is None:
+        from . import robot
     if stage not in STAGES[1:]:
-        raise ValueError('Only the two V67 acquisition rounds can supply policy updates')
+        raise ValueError('Only the two acquisition rounds can supply policy updates')
     modes,spec,generate = robot.protocol(stage)
     if tuple(modes)!=('explore',) or tuple(spec)!=('low','high') or any(s[1]!=8 for s in spec.values()):
         raise ValueError('Expected two sets of eight layouts')
-    checkpoint = DEST/STAGES[STAGES.index(stage)-1]/'weights.npz'
+    checkpoint = root/'learning'/STAGES[STAGES.index(stage)-1]/'weights.npz'
     teacher = learn.load(checkpoint)
     rows = []
     stats = dict(trials=0,successes=0,breaches=0,changed_commands=0)
     roster = [f'explore-{i:03d}' for i in range(8)]
     for split in spec:
-        folder = ROOT/stage/split
+        folder = root/stage/split
         meta = complete(folder)
         if (meta['recordings']!=roster or meta['model_sha256']!=digest(checkpoint)
                 or (meta['block'],meta['split'],meta['seed'])!=(stage,split,spec[split][0])):
@@ -233,12 +235,12 @@ def train(stage, publish=False):
     return report
 
 
-def greedy_changes(stage, incoming, updated):
+def greedy_changes(stage, incoming, updated, *, root=ROOT, extra_terms=()):
     """Hold each acquisition state and feasible pool fixed while replacing the three heads."""
     from copy import deepcopy
     from . import planner
     changed = total = 0
-    for path in sorted((ROOT/stage).glob('*/explore-*.json')):
+    for path in sorted((root/stage).glob('*/explore-*.json')):
         log = read(path)
         with np.load(path.with_suffix('.npz'),allow_pickle=False) as z:
             obs,goal,actions = z['observed'],z['goal'],z['actions']
@@ -252,7 +254,7 @@ def greedy_changes(stage, incoming, updated):
                 scores = learn.infer(net,obs[k],obs[0],goal,5-k,new)
                 planner.adjust(new,scores,obs[k],goal,5-k,'explore')
                 for row in new:
-                    row['cost_m'] += row['fork_cost_m']
+                    row['cost_m'] += row['fork_cost_m']+sum(row[k] for k in extra_terms)
                 if net is incoming:
                     np.testing.assert_allclose([r['cost_m'] for r in new],
                                                [r['cost_m'] for r in pool],atol=1.e-8)

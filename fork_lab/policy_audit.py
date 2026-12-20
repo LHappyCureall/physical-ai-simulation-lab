@@ -81,7 +81,7 @@ def decision(plan,action,obs,origin,goal,k,models):
                 scores={s:[float(z[best,0]),float(z[best,2])] for s,z in scores.items()})
 
 
-def trial(stem,split,i,models,layout):
+def trial(stem,split,i,models,layout,*,project=None):
     log = read(stem.with_suffix('.json'))
     if (log['mode'],log['split'],log['case'])!=('full',split,i):
         raise ValueError('Wrong deployment record')
@@ -99,7 +99,8 @@ def trial(stem,split,i,models,layout):
     rows = []
     for k in range(1,len(plans)):
         action = actions[k] if k<len(actions) else None
-        row = decision(plans[k],action,obs[k],obs[0],goal,k,models)
+        plan = plans[k] if project is None else project(plans[k],goal)
+        row = decision(plan,action,obs[k],obs[0],goal,k,models)
         if row is not None:
             row.update(layout=f'{split}-{i:03d}',success=ok,target=float(target[k]))
             rows.append(row)
@@ -168,7 +169,8 @@ def summarize(rows,n):
     return result
 
 
-def audit(root,publish=False):
+def audit(root,publish=False,*,bench=robot,schedule=verify_schedule,project=None,
+          bootstrap_seed=68083,label='V68'):
     target = root/'policy.json'
     if publish and target.exists():
         raise FileExistsError(target)
@@ -179,8 +181,8 @@ def audit(root,publish=False):
         if read(folder/'training.json')['hashes']['weights']!=hashes[stage]:
             raise ValueError('Checkpoint mismatch')
         models[stage] = learn.load(folder)
-    families,modes,generate = verify_schedule(robot,'paired')
-    specs = robot.protocol('paired')[1]
+    families,modes,generate = schedule(bench,'paired')
+    specs = bench.protocol('paired')[1]
     rows,files = [],{}
     for split in families:
         folder = root/'paired'/split
@@ -195,13 +197,13 @@ def audit(root,publish=False):
         for i,layout in enumerate(layouts):
             stem = folder/f'full-{i:03d}'
             files[f'{split}-{i:03d}'] = [digest(stem.with_suffix(s)) for s in ('.npz','.json')]
-            rows.extend(trial(stem,split,i,models,layout))
+            rows.extend(trial(stem,split,i,models,layout,project=project))
     report = dict(weights=hashes,inputs=files,**summarize(rows,len(files)),
-                  round2_minus_seed=paired_errors(rows,list(files)))
+                  round2_minus_seed=paired_errors(rows,list(files),seed=bootstrap_seed))
     if publish:
         save(target,report)
     else:
-        compare(report,read(target),'V68 post-hoc policy audit')
+        compare(report,read(target),label+' post-hoc policy audit')
     print('executed',len(rows),'prediction',report['prediction'])
     for k,s in report['comparisons'].items():
         print(k,'commands',s['command_changes'],'bodies',s['body_changes'],'layouts',s['layouts_changed'])
