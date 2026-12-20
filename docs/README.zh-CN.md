@@ -6,6 +6,24 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V50–V52 · 世界模型参与 Franka 闭环规划
+
+**[观看实测对照，逐个查看 108 个布局](https://lhappycureall.github.io/physical-ai-simulation-lab/#results)** · [V52 结果](CONTINUAL_RESULTS.md) · [训练与回滚](CONTINUAL_LEARNING.md) · [自主探索](CONTINUAL_EXPLORE.md) · [长时旋转](CONTINUAL_LONG.md)
+
+V50 采集新探索数据，V51 对四批经验做增量学习，通过一次更新、自动回滚三次。V52 使用冻结的模型修正位置和偏航预测，在物理求解器复核过的候选中选择动作。37 个布局里共改选了 43 次实际推送。
+
+| 108 个新布局 | V46 | V52 |
+|---|---:|---:|
+| 联合通过 | 48（44.4%） | 46（42.6%） |
+| 邻物越界 | 23 | 18 |
+| 搜索 P95 | 112.62 毫秒 | 116.41 毫秒 |
+| 第四推后已通过 | 36 | 42 |
+| 第五推挽回 | 12 | 4 |
+
+搜索耗时达标，联合成功率低于 55% 目标。配对差异的 95% 区间包含零。继续保留 V46 做基线，重点排查最后一推之前的可达性。独立的长时动力学实验中，专用起碰预测器的平均精度 AP 从 0.122 提高到 0.232。这条分支还没有参与机械臂控制。
+
+[下载复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v52-review.zip)，执行 `python v52-review.zip` 可核对 248 局评分表。解压后打开 `inspect.html`，逐推比较两个控制器。[完整复现说明](CONTINUAL_REPRODUCE.md)包括原始观测复核和本地 Isaac Sim 运行命令。
+
 ## 从七个实验入门
 
 [下载 labs.zip](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/tutorials/labs.zip)，在下载目录运行下面的命令。只需 Python 3.10 或更高版本。预期最后一行是 `PASS  7/7 labs`。
@@ -22,7 +40,7 @@ python labs.zip
 
 在相同的 16 个探索布局上分别采集自主选动作和常规试推数据，另用 12 个新布局测试。共完成 44 局 Isaac Sim 仿真，覆盖 28 个不同布局。Franka 在 32 次可选机会中主动改选 15 次，用 40 次 RGB-D 观测更新模型，随后冻结权重。
 
-独立测试由 V46 执行。在同一批 35 次目标动作上，主动学习模型相对 V46 的平均位置误差从 3.94 降至 3.81 毫米，三维旋转误差从 6.26° 升至 6.36°。两项变化的置信区间都包含零。当前仍处于第三阶段自主探索，已能自动学习预测修正，尚未验证持续学习能提高闭环成功率。
+独立测试由 V46 执行。在同一批 35 次目标动作上，主动学习模型相对 V46 的平均位置误差从 3.94 降至 3.81 毫米，三维旋转误差从 6.26° 升至 6.36°。两项变化的置信区间都包含零。这轮试验由 V46 负责动作执行。V52 进一步检验了把学习结果用于实际闭环控制的效果。
 
 ## 第一次复现
 

@@ -4,6 +4,18 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V50–V52 · Does learning from contact improve a robot's next push?
+
+**[Watch the comparison and inspect 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/#results)** · [V52 results](docs/CONTINUAL_RESULTS.md) · [Replay and rollback](docs/CONTINUAL_LEARNING.md) · [Exploration](docs/CONTINUAL_EXPLORE.md) · [Long rollouts](docs/CONTINUAL_LONG.md)
+
+The learned world model changed 43 first commands on 37 layouts. V52 passed **46/108** versus **48/108** for V46. Neighbor breaches fell from 23 to 18. Search p95 was **116.41 ms**, within the 120 ms budget. The 55% joint success target remains open. V52 led by six placements after four pushes, then recovered only four more on the final push while V46 recovered twelve.
+
+[![A replay of the recorded V46 and V52 trajectories on Low 018](reference/continual/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/#results)
+
+[Recorded-state replay · Low 018](docs/CONTINUAL_VIDEO.md) · [Original low-friction trial](reference/continual/low-pair.mp4) · [Original high-friction trial](reference/continual/high-pair.mp4)
+
+[Download the offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v52-review.zip) and run `python v52-review.zip` with Python 3.10+. It checks score tables from 248 Isaac Sim trials. Extract the ZIP to open the stroke viewer. [Reproduce the study](docs/CONTINUAL_REPRODUCE.md) for the raw sensor audit and fresh simulation commands.
+
 ## Learn the methods in seven labs
 
 **[Download labs.zip](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/tutorials/labs.zip)** and run the command below in your downloads folder. Python 3.10+ is enough. You can skip the full repository download. Expect `PASS  7/7 labs`.

@@ -8,6 +8,9 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V52](CONTINUAL_RESULTS.md) | Learned Franka MPC on 108 new pairs · [video](CONTINUAL_VIDEO.md) | [Scores](../reference/continual/scores/summary.json) · [Ablations](../reference/continual/scores/ablate.json) | [continual](../reference/continual/) |
+| [V51](CONTINUAL_LEARNING.md) | Continual updates, experience replay and automatic rollback | [Training log](../reference/continual/learning/training.json) | [learning](../reference/continual/learning/) |
+| [V50](CONTINUAL_LONG.md) | Contact events, long rotation forecasts and [active exploration](CONTINUAL_EXPLORE.md) | [Dynamics](../reference/continual/long/scores.json) · [Exploration](../reference/continual/explore/scores.json) | [long](../reference/continual/long/) · [explore](../reference/continual/explore/) |
 | [V49](SELF_LEARNING.md) | Autonomous exploration and [matched acquisition](ACQUISITION.md) | [Active](../reference/discovery/scores.json) · [Control](../reference/discovery/passive/comparison.json) | [discovery](../reference/discovery/) |
 | [V48](RETURN.md) | Backward reachability and friction adaptation | [Scores](../reference/return/scores/summary.json) | [return](../reference/return/) |
 | [V47](RETURN_LEARNING.md) | Counterfactual alternatives | [Scores](../reference/return/learning/scores.json) | [return](../reference/return/) |
