@@ -53,7 +53,7 @@ def restore(b,z,k):
     return trace,b.arm.get_dof_velocities()[0,b.order].tolist()
 
 
-def rollout(b,args,spec,mode,z,archive,models,layout):
+def rollout(b,args,spec,mode,z,archive,models,layout,*,branch=branch,planner=planner,label="V57"):
     i,k = spec['case'],spec['fork_index']
     start,goal,props = layout
     props = b.configure(start,goal,props)
@@ -101,15 +101,15 @@ def rollout(b,args,spec,mode,z,archive,models,layout):
     log['planner_ticks'] = log['ticks'][:len(plans)]
     _save(args.out/(name+'.json'),log)
     miss = np.linalg.norm(state['state'][-1,0,:2]-goal)*1000
-    print(f'[V57] {name} fork push {k+1}, {len(history)-k} live pushes, miss {miss:.2f} mm',flush=True)
+    print(f'[{label}] {name} fork push {k+1}, {len(history)-k} live pushes, miss {miss:.2f} mm',flush=True)
     return name
 
 
-def run(args):
+def run(args,*,branch=branch,robot=robot,planner=planner,label="V57",origin="V56"):
     s = args.split
     if (s not in branch.DESIGN or args.studio or args.renders!=6 or args.count is not None
             or tuple(args.modes)!=branch.MODES or digest(args.model)!=digest(robot.MODEL)):
-        raise ValueError('Require the complete V57 design and frozen V56 weights')
+        raise ValueError('Require the complete branch design and frozen source weights')
     meta = branch.schedule(s)
     _save(args.out/'schedule.json',meta)
     layouts = robot.protocol('paired')[2](s)
@@ -130,13 +130,14 @@ def run(args):
             with np.load(path.with_suffix('.npz'),allow_pickle=False) as data:
                 z = dict(data)
             for mode in spec['order']:
-                names.append(rollout(b,args,spec,mode,z,archive,models,layouts[i]))
+                names.append(rollout(b,args,spec,mode,z,archive,models,layouts[i],
+                                     branch=branch,planner=planner,label=label))
     finally:
         models[2]['engine'].close()
     meta.update(isaac=(Path(os.environ['ISAAC_PATH'])/'VERSION').read_text().strip(),
                 scan_sha256=sha,recordings=names,phases=PHASE,joints=joint_names,
                 base_mass_kg=b.nominal_mass.ravel()[b.order_bodies].tolist(),
                 base_inertia_kg_m2=b.nominal_inertia[b.order_bodies].tolist(),
-                prefix='V56 archive before fork tick. Restored sensor at fork. New physical suffix.',
+                prefix=origin+' archive before fork tick. Restored sensor at fork. New physical suffix.',
                 clock='240 Hz. Fork planning time covers forced selection only.')
     _save(args.out/'manifest.json',meta)

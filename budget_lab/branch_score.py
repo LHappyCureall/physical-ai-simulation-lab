@@ -42,13 +42,15 @@ def legal(cmd,body,observed,shapes):
 
 class Replay:
     """Reconstruct the proposal on its archival frame and control on fresh observations."""
-    def __init__(self,spec,archive,scan):
+    def __init__(self,spec,archive,scan,*,planner=planner,branch=branch):
+        self.planner,self.branch = planner,branch
         self.spec = spec
         k = spec['fork_index']
         self.original = estimate(archive['rgb'][k],archive['depth'][k],*scan,tabletop=True)
         np.testing.assert_allclose(self.original,archive['observed'][k],rtol=0.,atol=1.e-6)
 
     def plan(self,pose,goal,remaining,models,layout,mode,history):
+        planner,branch = self.planner,self.branch
         k,j = self.spec['fork_index'],len(history)
         if j>=k:
             # The previous push ended on the original observation. The first
@@ -88,7 +90,7 @@ def verify_prefix(src,z,k,log):
     return dict(bodies=body,tool_mm=tip,vision=delta(src['observed'][k],z['observed'][k]))
 
 
-def run_one(folder,spec,mode,src,orig,meta,scan,models):
+def run_one(folder,spec,mode,src,orig,meta,scan,models,*,branch=branch,robot=robot,planner=planner):
     split,case,k = meta['split'],spec['case'],spec['fork_index']
     stem = f'{mode}-{case:03d}'
     log = read(folder/(stem+'.json'))
@@ -112,7 +114,7 @@ def run_one(folder,spec,mode,src,orig,meta,scan,models):
         raise ValueError('Wrong command or sensor reference')
     for frame in (src['observed'][k],z['observed'][k]):
         legal(z['actions'][k],intervention['horizon']['body'],frame,scan[2])
-    controller = Replay(spec,src,scan)
+    controller = Replay(spec,src,scan,planner=planner,branch=branch)
     n,frames = episode(folder,stem,models,scan,controller=controller,select_servo=servo.select)
     t = int(z['ticks'][k])
     physical,strokes = measurements(z)
@@ -129,12 +131,13 @@ def run_one(folder,spec,mode,src,orig,meta,scan,models):
     return summary,z
 
 
-def pair(folder,spec,meta,scan,models,archive_hashes):
+def pair(folder,spec,meta,scan,models,archive_hashes,**context):
+    branch,robot = context["branch"],context["robot"]
     split,case,k = meta['split'],spec['case'],spec['fork_index']
     stem = branch.source(split,case)
     for ext,value in spec['hashes'].items():
         if archive_hashes[stem.with_suffix('.'+ext).relative_to(robot.ROOT).as_posix()]!=value:
-            raise ValueError('Unverified V56 source')
+            raise ValueError('Unverified fork source')
     with np.load(stem.with_suffix('.npz'),allow_pickle=False) as d:
         src = dict(d)
     orig = read(stem.with_suffix('.json'))
@@ -149,7 +152,7 @@ def pair(folder,spec,meta,scan,models,archive_hashes):
                   original_body=pool[spec['selected']]['body'])
     states = []
     for mode in branch.MODES:
-        result[mode],z = run_one(folder,spec,mode,src,orig,meta,scan,models)
+        result[mode],z = run_one(folder,spec,mode,src,orig,meta,scan,models,**context)
         states.append(z)
     t = int(src['ticks'][k])
     a,b = states
@@ -186,7 +189,7 @@ def summary(cases):
     return out
 
 
-def audit(root,publish=False):
+def audit(root,publish=False,*,branch=branch,robot=robot,planner=planner):
     path = root/'scores.json'
     if publish and path.exists():
         raise FileExistsError(path)
@@ -208,14 +211,15 @@ def audit(root,publish=False):
                 raise ValueError('Changed schedule')
             scan = _scan(folder/'scan.npz',meta['scan_sha256'])
             for item in meta['cases']:
-                cases.append(pair(folder,item,meta,scan,models,archive))
+                cases.append(pair(folder,item,meta,scan,models,archive,
+                                  robot=robot,branch=branch,planner=planner))
     finally:
         models[2]['engine'].close()
     result = dict(cases=cases,summary=summary(cases),sources=files)
     if publish:
         save(path,result)
     else:
-        compare(result,read(path),'V57 results')
+        compare(result,read(path),'Physical fork results')
     return result['summary']
 
 

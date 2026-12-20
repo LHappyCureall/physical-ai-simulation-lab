@@ -19,10 +19,10 @@ def source(split,case):
     return robot.ROOT/'paired'/split/f'full-{case:03d}'
 
 
-def schedule(split):
+def schedule(split,*,design=DESIGN,lookup=source,bench=robot,version="V57"):
     cases = []
-    for i,(case,push) in enumerate(DESIGN[split]):
-        stem = source(split,case)
+    for i,(case,push) in enumerate(design[split]):
+        stem = lookup(split,case)
         k = push-1
         p = read(stem.with_suffix('.json'))['plans'][k]
         h = p['horizon']
@@ -37,8 +37,8 @@ def schedule(split):
         cases.append(dict(case=case,fork_index=k,push=push,selected=selected,alternative=alt,
                           order=list(MODES if i%2==0 else MODES[::-1]),
                           hashes={s:digest(stem.with_suffix('.'+s)) for s in ('json','npz')}))
-    return dict(split=split,cases=cases,protocol='V57',hz=240,stroke_budget=5,renders=6,
-                model=digest(robot.MODEL),onset=digest(robot.ONSET),policy=digest(robot.POLICY))
+    return dict(split=split,cases=cases,protocol=version,hz=240,stroke_budget=5,renders=6,
+                model=digest(bench.MODEL),onset=digest(bench.ONSET),policy=digest(bench.POLICY))
 
 
 def intervene(plan,mode,spec,start,goal):

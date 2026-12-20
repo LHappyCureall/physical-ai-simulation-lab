@@ -14,7 +14,7 @@ from reach_lab.robot import V33_WEIGHTS
 from . import planner,robot
 
 
-def audit(root=robot.ROOT,publish=False):
+def audit(root=robot.ROOT,publish=False,*,robot=robot,planner=planner,label='V59'):
     report = {}
     for block,stage in [('round1','seed'),('round2','round1'),('qualify','round2')]:
         modes,spec,source = robot.protocol(block)
@@ -62,7 +62,7 @@ def audit(root=robot.ROOT,publish=False):
             raise FileExistsError(where)
         save(where,report)
     else:
-        compare(report,read(where),'V59 acquisition')
+        compare(report,read(where),label+' acquisition')
     print(report)
     return report
 
