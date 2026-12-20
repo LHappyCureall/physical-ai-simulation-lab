@@ -1,0 +1,850 @@
+{
+  "source_selection_sha256": "3ddc3c6dfed02f52696972ea234670279f493c1739da6626ea0dff6653079ded",
+  "thresholds": {
+    "contact_ns": 1e-07,
+    "high_ns": 1.0,
+    "short_mm": 10.0,
+    "near_mm": 2.0
+  },
+  "summary": {
+    "layouts": 8,
+    "paired_issued": 8,
+    "earlier_contact_avoided": 8,
+    "earlier_contact_introduced": 0,
+    "greater_progress": 7,
+    "median_progress_gain_mm": 47.80961893154646,
+    "max_reset": {
+      "max_mm": 0.00017896924691740423,
+      "max_deg": 3.145935875976942e-05,
+      "tcp_mm": 0.00015276102215270793,
+      "vision_mm": 0.08160694338041773,
+      "vision_deg": 0.13229523848008762
+    },
+    "plain": {
+      "issued": 8,
+      "modified": 0,
+      "early": 8,
+      "descent": 8,
+      "target_contact": 8,
+      "push_contact": 8,
+      "neighbor_contact": 0,
+      "short": 6,
+      "high": 8,
+      "min_median_max": {
+        "command_mm": [
+          0.4161573761440329,
+          1.1613018820321261,
+          2.731574376504179
+        ],
+        "near_mm": [
+          -2.244690827246071,
+          -1.4607863325722983,
+          -0.11392363762132915
+        ],
+        "min_mm": [
+          -3.25041867305079,
+          -2.4653157801428884,
+          -1.0892848291896295
+        ],
+        "target_Ns": [
+          1.1875962798221735,
+          119.19577616848983,
+          140.16826095432043
+        ],
+        "shift_mm": [
+          0.0062369732731203985,
+          0.6970280738981365,
+          51.2702675182287
+        ],
+        "progress_mm": [
+          -21.218720971395072,
+          0.06686119601862117,
+          50.75871651641492
+        ],
+        "peak_neighbor_mm": [
+          7.450580596923828e-06,
+          0.00021261138362500863,
+          0.0038453153111700626
+        ]
+      }
+    },
+    "guarded": {
+      "issued": 8,
+      "modified": 8,
+      "early": 0,
+      "descent": 0,
+      "target_contact": 8,
+      "push_contact": 8,
+      "neighbor_contact": 0,
+      "short": 0,
+      "high": 0,
+      "min_median_max": {
+        "command_mm": [
+          8.335754447705575,
+          8.604854849375677,
+          9.7668488576526
+        ],
+        "near_mm": [
+          5.592951928886054,
+          5.808842607587286,
+          7.040233907805293
+        ],
+        "min_mm": [
+          4.591188796215867,
+          4.8325230081707655,
+          6.046769377262444
+        ],
+        "target_Ns": [
+          0.15341883045766735,
+          0.19830186986655463,
+          0.3415085113956593
+        ],
+        "shift_mm": [
+          40.866525839699335,
+          47.85240338760558,
+          52.95421370919574
+        ],
+        "progress_mm": [
+          40.866366432696154,
+          47.48876996377767,
+          52.8642468951511
+        ],
+        "peak_neighbor_mm": [
+          7.450580596923828e-06,
+          0.002548683795368891,
+          11.783671368561164
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "split": "low",
+      "case": 0,
+      "first": "plain",
+      "reset": {
+        "max_mm": 0.0,
+        "max_deg": 0.0,
+        "tcp_mm": 0.00014204301398997612,
+        "vision_mm": 0.08160694338041773,
+        "vision_deg": 0.043553916335530275
+      },
+      "plain": {
+        "issued": true,
+        "modified": false,
+        "command_mm": 1.7670368909391416,
+        "original": [
+          0.3696569087565901,
+          0.00030961554827027115,
+          0.4326569087565901,
+          -0.008690384451729729,
+          0.46
+        ],
+        "action": [
+          0.3696569087565901,
+          0.00030961554827027115,
+          0.4326569087565901,
+          -0.008690384451729729,
+          0.46
+        ],
+        "min_mm": -1.8654412288364521,
+        "near_mm": -0.8539167032642139,
+        "early": true,
+        "descent": true,
+        "first_tick": 214,
+        "target_contact": true,
+        "target_Ns": 113.28253028169274,
+        "descent_Ns": 30.131041824817657,
+        "hand_Ns": 113.28253028169274,
+        "tcp_error_mm": 0.0023115617354956684,
+        "push_start_height_mm": 139.45941201473684,
+        "shift_mm": 0.3434416452899288,
+        "start_mm": 129.15388658431138,
+        "end_mm": 129.04217440369953,
+        "progress_mm": 0.11171218061184618,
+        "peak_neighbor_mm": 0.0012520522795677188,
+        "neighbor_contact": false,
+        "push_contact": true
+      },
+      "guarded": {
+        "issued": true,
+        "modified": true,
+        "command_mm": 9.686888017343117,
+        "original": [
+          0.3696551619057079,
+          0.0003083081129452301,
+          0.4326551619057079,
+          -0.00869169188705477,
+          0.46
+        ],
+        "action": [
+          0.3617355659564186,
+          0.001439678962843706,
+          0.4207757679817739,
+          -0.006994635612207056,
+          0.51875
+        ],
+        "min_mm": 5.999419783744235,
+        "near_mm": 6.997747135661508,
+        "early": false,
+        "descent": false,
+        "first_tick": 294,
+        "target_contact": true,
+        "target_Ns": 0.20400851851445623,
+        "descent_Ns": 0.0,
+        "hand_Ns": 0.20400851851445623,
+        "tcp_error_mm": 0.0033250054347120153,
+        "push_start_height_mm": 115.88697001307771,
+        "shift_mm": 40.866525839699335,
+        "start_mm": 129.15388658431138,
+        "end_mm": 88.28752015161523,
+        "progress_mm": 40.866366432696154,
+        "peak_neighbor_mm": 0.0012520522795677188,
+        "neighbor_contact": false,
+        "push_contact": true
+      }
+    },
+    {
+      "split": "high",
+      "case": 5,
+      "first": "guarded",
+      "reset": {
+        "max_mm": 0.0,
+        "max_deg": 0.0,
+        "tcp_mm": 0.0001103774629041922,
+        "vision_mm": 0.0520093459370383,
+        "vision_deg": 0.04563271172234168
+      },
+      "plain": {
+        "issued": true,
+        "modified": false,
+        "command_mm": 2.731574376504179,
+        "original": [
+          0.3475300528339039,
+          0.004399627123201949,
+          0.41053005283390387,
+          0.004399627123201949,
+          0.46
+        ],
+        "action": [
+          0.3475300528339039,
+          0.004399627123201949,
+          0.41053005283390387,
+          0.004399627123201949,
+          0.46
+        ],
+        "min_mm": -1.0892848291896295,
+        "near_mm": -0.11392363762132915,
+        "early": true,
+        "descent": true,
+        "first_tick": 214,
+        "target_contact": true,
+        "target_Ns": 1.1875962798221735,
+        "descent_Ns": 0.9656643271446228,
+        "hand_Ns": 1.1875962798221735,
+        "tcp_error_mm": 0.002512063009553742,
+        "push_start_height_mm": 115.93611445784002,
+        "shift_mm": 51.2702675182287,
+        "start_mm": 155.741181495247,
+        "end_mm": 104.98246497883207,
+        "progress_mm": 50.75871651641492,
+        "peak_neighbor_mm": 7.450580596923828e-06,
+        "neighbor_contact": false,
+        "push_contact": true
+      },
+      "guarded": {
+        "issued": true,
+        "modified": true,
+        "command_mm": 8.731574376504184,
+        "original": [
+          0.3475300528339039,
+          0.004399627123201949,
+          0.41053005283390387,
+          0.004399627123201949,
+          0.46
+        ],
+        "action": [
+          0.3415300528339039,
+          0.004399627123201949,
+          0.40453005283390386,
+          0.004399627123201949,
+          0.5020833333333333
+        ],
+        "min_mm": 4.880919993539744,
+        "near_mm": 5.836930239248576,
+        "early": false,
+        "descent": false,
+        "first_tick": 290,
+        "target_contact": true,
+        "target_Ns": 0.23512368791125482,
+        "descent_Ns": 0.0,
+        "hand_Ns": 0.23512368791125482,
+        "tcp_error_mm": 0.003261846817542099,
+        "push_start_height_mm": 115.93864930429062,
+        "shift_mm": 49.23400980465719,
+        "start_mm": 155.741181495247,
+        "end_mm": 106.7631623500747,
+        "progress_mm": 48.9780191451723,
+        "peak_neighbor_mm": 7.450580596923828e-06,
+        "neighbor_contact": false,
+        "push_contact": true
+      }
+    },
+    {
+      "split": "high",
+      "case": 24,
+      "first": "plain",
+      "reset": {
+        "max_mm": 0.0,
+        "max_deg": 0.0,
+        "tcp_mm": 1.4168222151056398e-08,
+        "vision_mm": 0.03608282251310119,
+        "vision_deg": 0.04563658492940678
+      },
+      "plain": {
+        "issued": true,
+        "modified": false,
+        "command_mm": 1.7647837631319871,
+        "original": [
+          0.36474255364780317,
+          0.008369020359563663,
+          0.4277425536478031,
+          -0.0006309796404363362,
+          0.46
+        ],
+        "action": [
+          0.36474255364780317,
+          0.008369020359563663,
+          0.4277425536478031,
+          -0.0006309796404363362,
+          0.46
+        ],
+        "min_mm": -1.8777397586447613,
+        "near_mm": -0.8754208050908325,
+        "early": true,
+        "descent": true,
+        "first_tick": 214,
+        "target_contact": true,
+        "target_Ns": 140.16826095432043,
+        "descent_Ns": 37.41998731717467,
+        "hand_Ns": 140.16826095432043,
+        "tcp_error_mm": 0.0023501581868168547,
+        "push_start_height_mm": 139.06975316018125,
+        "shift_mm": 0.04421102459559971,
+        "start_mm": 136.34781822221512,
+        "end_mm": 136.32580801078973,
+        "progress_mm": 0.022010211425396164,
+        "peak_neighbor_mm": 1.4901161193847656e-05,
+        "neighbor_contact": false,
+        "push_contact": true
+      },
+      "guarded": {
+        "issued": true,
+        "modified": true,
+        "command_mm": 9.684379712421302,
+        "original": [
+          0.36474255364780317,
+          0.008369020359563663,
+          0.4277425536478031,
+          -0.0006309796404363362,
+          0.46
+        ],
+        "action": [
+          0.35682295769851385,
+          0.009500391209462139,
+          0.4218028566858361,
+          0.00021754849698752137,
+          0.51875
+        ],
+        "min_mm": 5.966582889688412,
+        "near_mm": 6.966719565659113,
+        "early": false,
+        "descent": false,
+        "first_tick": 292,
+        "target_contact": true,
+        "target_Ns": 0.3415085113956593,
+        "descent_Ns": 0.0,
+        "hand_Ns": 0.3415085113956593,
+        "tcp_error_mm": 0.003440596680962071,
+        "push_start_height_mm": 115.89965905315847,
+        "shift_mm": 52.95421370919574,
+        "start_mm": 136.34781822221512,
+        "end_mm": 83.48357132706403,
+        "progress_mm": 52.8642468951511,
+        "peak_neighbor_mm": 11.783671368561164,
+        "neighbor_contact": false,
+        "push_contact": true
+      }
+    },
+    {
+      "split": "west",
+      "case": 2,
+      "first": "guarded",
+      "reset": {
+        "max_mm": 0.0,
+        "max_deg": 0.0,
+        "tcp_mm": 0.00015276102215270793,
+        "vision_mm": 0.03487774974007632,
+        "vision_deg": 0.13229523848008762
+      },
+      "plain": {
+        "issued": true,
+        "modified": false,
+        "command_mm": 0.5578200009322652,
+        "original": [
+          0.37019851747336807,
+          -0.007180036477167231,
+          0.433198517473368,
+          0.0018199635228327684,
+          0.46
+        ],
+        "action": [
+          0.37019851747336807,
+          -0.007180036477167231,
+          0.433198517473368,
+          0.0018199635228327684,
+          0.46
+        ],
+        "min_mm": -3.083372739488662,
+        "near_mm": -2.0731795408710854,
+        "early": true,
+        "descent": true,
+        "first_tick": 214,
+        "target_contact": true,
+        "target_Ns": 118.6303700581193,
+        "descent_Ns": 31.713166370987892,
+        "hand_Ns": 118.6303700581193,
+        "tcp_error_mm": 0.002585018755475181,
+        "push_start_height_mm": 139.34526675126708,
+        "shift_mm": 3.833886347888458,
+        "start_mm": 129.3828209903738,
+        "end_mm": 132.9335370828466,
+        "progress_mm": -3.550716092472811,
+        "peak_neighbor_mm": 6.143906154658885e-05,
+        "neighbor_contact": false,
+        "push_contact": true
+      },
+      "guarded": {
+        "issued": true,
+        "modified": true,
+        "command_mm": 8.478135322247168,
+        "original": [
+          0.3702041553024834,
+          -0.007174456501419024,
+          0.4332041553024834,
+          0.001825543498580975,
+          0.46
+        ],
+        "action": [
+          0.3622845593531941,
+          -0.008305827351317501,
+          0.4213247613785494,
+          0.00012848722373326113,
+          0.51875
+        ],
+        "min_mm": 4.773767924619313,
+        "near_mm": 5.77251976375678,
+        "early": false,
+        "descent": false,
+        "first_tick": 291,
+        "target_contact": true,
+        "target_Ns": 0.18119634652975947,
+        "descent_Ns": 0.0,
+        "hand_Ns": 0.18119634652975947,
+        "tcp_error_mm": 0.0033364266376337843,
+        "push_start_height_mm": 115.88521282247687,
+        "shift_mm": 47.45546589969022,
+        "start_mm": 129.3828209903738,
+        "end_mm": 82.26105503925447,
+        "progress_mm": 47.12176595111933,
+        "peak_neighbor_mm": 6.143906154658885e-05,
+        "neighbor_contact": false,
+        "push_contact": true
+      }
+    },
+    {
+      "split": "west",
+      "case": 3,
+      "first": "plain",
+      "reset": {
+        "max_mm": 0.00012484239414334297,
+        "max_deg": 3.145935875976942e-05,
+        "tcp_mm": 8.145446588530615e-05,
+        "vision_mm": 0.03531456944871294,
+        "vision_deg": 0.09208296801369467
+      },
+      "plain": {
+        "issued": true,
+        "modified": false,
+        "command_mm": 1.82754604746211,
+        "original": [
+          0.36750796843412137,
+          0.012462547046934067,
+          0.4395079684341213,
+          0.0034625470469340676,
+          0.46
+        ],
+        "action": [
+          0.36750796843412137,
+          0.012462547046934067,
+          0.4395079684341213,
+          0.0034625470469340676,
+          0.46
+        ],
+        "min_mm": -1.8318489688120518,
+        "near_mm": -0.8244815971430626,
+        "early": true,
+        "descent": true,
+        "first_tick": 214,
+        "target_contact": true,
+        "target_Ns": 118.95702167414129,
+        "descent_Ns": 31.711036670953035,
+        "hand_Ns": 118.95702167414129,
+        "tcp_error_mm": 0.00242680642455621,
+        "push_start_height_mm": 139.30660787414652,
+        "shift_mm": 0.7828956705010612,
+        "start_mm": 150.03581243819121,
+        "end_mm": 149.8940743500518,
+        "progress_mm": 0.14173808813941946,
+        "peak_neighbor_mm": 0.0003668985441996196,
+        "neighbor_contact": false,
+        "push_contact": true
+      },
+      "guarded": {
+        "issued": true,
+        "modified": true,
+        "command_mm": 9.7668488576526,
+        "original": [
+          0.36751186310432515,
+          0.012461769392582932,
+          0.43951186310432516,
+          0.003461769392582933,
+          0.46
+        ],
+        "action": [
+          0.3595736400906158,
+          0.0134540472692966,
+          0.43951186310432516,
+          0.003461769392582933,
+          0.5104166666666666
+        ],
+        "min_mm": 6.046769377262444,
+        "near_mm": 7.040233907805293,
+        "early": false,
+        "descent": false,
+        "first_tick": 288,
+        "target_contact": true,
+        "target_Ns": 0.19048189744353294,
+        "descent_Ns": 0.0,
+        "hand_Ns": 0.19048189744353294,
+        "tcp_error_mm": 0.0033651436012954194,
+        "push_start_height_mm": 115.89310581782838,
+        "shift_mm": 47.082934728636715,
+        "start_mm": 150.03568926950288,
+        "end_mm": 103.60881508990597,
+        "progress_mm": 46.42687417959691,
+        "peak_neighbor_mm": 0.04841131359229914,
+        "neighbor_contact": false,
+        "push_contact": true
+      }
+    },
+    {
+      "split": "west",
+      "case": 6,
+      "first": "guarded",
+      "reset": {
+        "max_mm": 0.00017896924691740423,
+        "max_deg": 3.6978252552437572e-06,
+        "tcp_mm": 0.00015208950748404388,
+        "vision_mm": 0.01358045732087128,
+        "vision_deg": 0.09048435727935154
+      },
+      "plain": {
+        "issued": true,
+        "modified": false,
+        "command_mm": 0.4599521756702869,
+        "original": [
+          0.364182034482627,
+          -0.007124059182076184,
+          0.4271820344826269,
+          0.001875940817923815,
+          0.46
+        ],
+        "action": [
+          0.364182034482627,
+          -0.007124059182076184,
+          0.4271820344826269,
+          0.001875940817923815,
+          0.46
+        ],
+        "min_mm": -3.2132342052360285,
+        "near_mm": -2.2110835678590437,
+        "early": true,
+        "descent": true,
+        "first_tick": 214,
+        "target_contact": true,
+        "target_Ns": 120.84775502234697,
+        "descent_Ns": 32.54094755649567,
+        "hand_Ns": 120.84775502234697,
+        "tcp_error_mm": 0.002391487952268771,
+        "push_start_height_mm": 139.51927454562335,
+        "shift_mm": 0.6111604772952117,
+        "start_mm": 135.34381456714087,
+        "end_mm": 135.20215716486024,
+        "progress_mm": 0.14165740228062873,
+        "peak_neighbor_mm": 0.00036378370570342843,
+        "neighbor_contact": false,
+        "push_contact": true
+      },
+      "guarded": {
+        "issued": true,
+        "modified": true,
+        "command_mm": 8.379389875829954,
+        "original": [
+          0.3641805013868161,
+          -0.007122473148518093,
+          0.42718050138681607,
+          0.0018775268514819067,
+          0.46
+        ],
+        "action": [
+          0.3562609054375268,
+          -0.008253843998416568,
+          0.41530110746288207,
+          0.00018047057663419163,
+          0.51875
+        ],
+        "min_mm": 4.671979215163844,
+        "near_mm": 5.649978133824205,
+        "early": false,
+        "descent": false,
+        "first_tick": 291,
+        "target_contact": true,
+        "target_Ns": 0.31174059919430874,
+        "descent_Ns": 0.0,
+        "hand_Ns": 0.31174059919430874,
+        "tcp_error_mm": 0.003331842439205904,
+        "push_start_height_mm": 115.90165487069929,
+        "shift_mm": 47.10687038509475,
+        "start_mm": 135.34381456714087,
+        "end_mm": 88.34854555814486,
+        "progress_mm": 46.995269008996004,
+        "peak_neighbor_mm": 1.5568175795243138,
+        "neighbor_contact": false,
+        "push_contact": true
+      }
+    },
+    {
+      "split": "west",
+      "case": 7,
+      "first": "plain",
+      "reset": {
+        "max_mm": 3.118279710179195e-05,
+        "max_deg": 1.2987399687531676e-05,
+        "tcp_mm": 0.00011037820570365721,
+        "vision_mm": 0.0301850112501776,
+        "vision_deg": 0.04631158685756301
+      },
+      "plain": {
+        "issued": true,
+        "modified": false,
+        "command_mm": 0.4717397147162121,
+        "original": [
+          0.36818544665306663,
+          -0.0020807700344354302,
+          0.4311854466530666,
+          -0.01108077003443543,
+          0.46
+        ],
+        "action": [
+          0.36818544665306663,
+          -0.0020807700344354302,
+          0.4311854466530666,
+          -0.01108077003443543,
+          0.46
+        ],
+        "min_mm": -3.052891801641016,
+        "near_mm": -2.046151860053764,
+        "early": true,
+        "descent": true,
+        "first_tick": 214,
+        "target_contact": true,
+        "target_Ns": 119.43453066283837,
+        "descent_Ns": 31.88769519329071,
+        "hand_Ns": 119.43453066283837,
+        "tcp_error_mm": 0.00250609276882292,
+        "push_start_height_mm": 139.371683628048,
+        "shift_mm": 21.55771201226569,
+        "start_mm": 138.70187111064791,
+        "end_mm": 159.920592082043,
+        "progress_mm": -21.218720971395072,
+        "peak_neighbor_mm": 1.1175870895385742e-05,
+        "neighbor_contact": false,
+        "push_contact": true
+      },
+      "guarded": {
+        "issued": true,
+        "modified": true,
+        "command_mm": 8.389004118957013,
+        "original": [
+          0.3682087334054074,
+          -0.0020999758166270264,
+          0.4312087334054074,
+          -0.011099975816627026,
+          0.46
+        ],
+        "action": [
+          0.36028913745611807,
+          -0.0009686049667285506,
+          0.4193293394814734,
+          -0.009402919541779312,
+          0.51875
+        ],
+        "min_mm": 4.784126022801788,
+        "near_mm": 5.780754975925995,
+        "early": false,
+        "descent": false,
+        "first_tick": 291,
+        "target_contact": true,
+        "target_Ns": 0.19259522121865302,
+        "descent_Ns": 0.0,
+        "hand_Ns": 0.19259522121865302,
+        "tcp_error_mm": 0.003423722894642175,
+        "push_start_height_mm": 115.89125937412132,
+        "shift_mm": 48.24934087552094,
+        "start_mm": 138.70184184289022,
+        "end_mm": 90.8460678664542,
+        "progress_mm": 47.85577397643601,
+        "peak_neighbor_mm": 1.1175870895385742e-05,
+        "neighbor_contact": false,
+        "push_contact": true
+      }
+    },
+    {
+      "split": "west",
+      "case": 23,
+      "first": "guarded",
+      "reset": {
+        "max_mm": 0.0,
+        "max_deg": 0.0,
+        "tcp_mm": 0.00014205531883412618,
+        "vision_mm": 0.07951575560493775,
+        "vision_deg": 0.030497462381102663
+      },
+      "plain": {
+        "issued": true,
+        "modified": false,
+        "command_mm": 0.4161573761440329,
+        "original": [
+          0.3654548850148558,
+          -0.0020909847536200506,
+          0.4284548850148558,
+          -0.01109098475362005,
+          0.46
+        ],
+        "action": [
+          0.3654548850148558,
+          -0.0020909847536200506,
+          0.4284548850148558,
+          -0.01109098475362005,
+          0.46
+        ],
+        "min_mm": -3.25041867305079,
+        "near_mm": -2.244690827246071,
+        "early": true,
+        "descent": true,
+        "first_tick": 214,
+        "target_contact": true,
+        "target_Ns": 120.1579479649663,
+        "descent_Ns": 32.22536236047745,
+        "hand_Ns": 120.1579479649663,
+        "tcp_error_mm": 0.0024758344409135484,
+        "push_start_height_mm": 139.3825844730547,
+        "shift_mm": 0.0062369732731203985,
+        "start_mm": 151.2315698569183,
+        "end_mm": 151.2253604759207,
+        "progress_mm": 0.006209380997603375,
+        "peak_neighbor_mm": 0.0038453153111700626,
+        "neighbor_contact": false,
+        "push_contact": true
+      },
+      "guarded": {
+        "issued": true,
+        "modified": true,
+        "command_mm": 8.335754447705575,
+        "original": [
+          0.36545841539544743,
+          -0.0020911458780295596,
+          0.4284584153954474,
+          -0.011091145878029559,
+          0.46
+        ],
+        "action": [
+          0.3575388194461581,
+          -0.0009597750281310829,
+          0.4165790214715134,
+          -0.009394089603181844,
+          0.51875
+        ],
+        "min_mm": 4.591188796215867,
+        "near_mm": 5.592951928886054,
+        "early": false,
+        "descent": false,
+        "first_tick": 291,
+        "target_contact": true,
+        "target_Ns": 0.15341883045766735,
+        "descent_Ns": 0.0,
+        "hand_Ns": 0.15341883045766735,
+        "tcp_error_mm": 0.0032846609642112287,
+        "push_start_height_mm": 115.89903343099361,
+        "shift_mm": 48.822190883063634,
+        "start_mm": 151.2315698569183,
+        "end_mm": 102.45973421954315,
+        "progress_mm": 48.77183563737515,
+        "peak_neighbor_mm": 0.0038453153111700626,
+        "neighbor_contact": false,
+        "push_contact": true
+      }
+    }
+  ],
+  "sources": {
+    "low/guarded-000.json": "189865e33c8012f2ca4772e59f80b23f5be1b520c9db2dde0b41f075fd856acc",
+    "low/guarded-000.npz": "3c9471463e1d361d6bd92aa3385599a4c5c825778ece9f4819d6ea686b80e5cc",
+    "low/manifest.json": "2b0c208c6fdf65fc31cd5f3bc6c736c00f428ddd66ff3dd9922c5bf37bbb1bd8",
+    "low/plain-000.json": "617a632d600763dd1f3bfa3c3979fd8743aedab23af32b2b897e5acf13eeb185",
+    "low/plain-000.npz": "07434997ada9aa5d2660d5e7f80071570ff879ffed004d59b2131fcab3c6f0ab",
+    "low/scan.npz": "fed87ef736d169885f090c5071ce99cfbd17ddc13bda002be01793e98d71f3f4",
+    "high/guarded-005.json": "1c06d262ff17753aeb216ef7785b1f4aac7356d196a96758c56bc8b39ce8a870",
+    "high/guarded-005.npz": "9ca8b3b925d386be9ef7b364a6fcd9dc4ba2982de6c339b8cc6fe6b3f7517c7e",
+    "high/guarded-024.json": "e1ac01097f6e5db09f3d66b8692e297ca9ca116fe2ddf161d1214695b57fdb28",
+    "high/guarded-024.npz": "ff9b41757b380e405946f3e72bea028f6547093d5a30e61478e3ff79d30bbb5e",
+    "high/manifest.json": "4665b38fa613f57a0b4e3699efe357a68607e896f439976845836c862891f4fc",
+    "high/plain-005.json": "bc8dbd0f5a36b9621a0381f5cd9fab87b00ea5faaf3feed5effe8f97e602e145",
+    "high/plain-005.npz": "dbf3be095ad07f0ef20321ee8496f4abcc20ec37b367aaa2d9fa1f6c50216f63",
+    "high/plain-024.json": "9509f81870a51de94bb84fb79dfdee822634ee32690af1618d1d93ed407a37b0",
+    "high/plain-024.npz": "ecfab0360b840ce4550a9cc2dfa5c6c51c2f023c72193f4788058d585f12c10e",
+    "high/scan.npz": "8b91d92858b6ae4136a02cd6c346b6b4b392cca5c39851d7c5f6a63b7cb132ee",
+    "west/guarded-002.json": "9c153d2d0e23a71adaa854d6409956ada5522ef395d4527d24139fb344e3fb67",
+    "west/guarded-002.npz": "e701ae3c156927d12a3c2cfc7318bb2395a49a0f8de0300777c38d0257fc9868",
+    "west/guarded-003.json": "43912238abedf768e047cb646451f042cacdb3e552a7f1500e3962344621cbf5",
+    "west/guarded-003.npz": "1ab2c63a40356b03f0d79d41eaedbdb7234cae4a0e40975f100d1726330ac056",
+    "west/guarded-006.json": "f039be5adce1c4a04e71f65652ab7e4927a711e9df000806ad1d7dd7d41f2be9",
+    "west/guarded-006.npz": "ccdd2950d36c10cd777b688f6eb0940eff72f95480461575c584e976ab4836d2",
+    "west/guarded-007.json": "ce66426de5aa4f32e844734e95545efab751003c3fd2d275236b9d7929aed80c",
+    "west/guarded-007.npz": "e5e86f81b231b289659ed604d8b3ea0aeca29f677b3adc99e950090a6b732ee6",
+    "west/guarded-023.json": "2de54e34be7885a4ba7bf08da845a7afa8ba3931b04159a096b25937c5454a5d",
+    "west/guarded-023.npz": "6238540f6090097d64626affd97760dd46a87f4674fec3ae313febcc95495b31",
+    "west/manifest.json": "f3e4723eb8785ca8801415ad1bb4b763a2beffd7d7cb930c189ec80df8c71bae",
+    "west/plain-002.json": "0dc6981429df5b0a94d4efa38b53dced569365dab4f5e56f2cc4a257858e61e4",
+    "west/plain-002.npz": "d8f140b6a1a02343ed2fb84e896bb684a5265d96c81ef1c71143cb96c0310634",
+    "west/plain-003.json": "369683d8e9973a6ed9361102b51d96eabb509788037898b2ba2503df5507e393",
+    "west/plain-003.npz": "c62da42ea826e2193bf07ff45b1b2d5f01a522cf1c9f170d37ab55bfe97a3b15",
+    "west/plain-006.json": "e9ed6a83540f642967ff5acc3e5e2a9444666578c17370b94b3e847cea23f5f7",
+    "west/plain-006.npz": "bd6ad0157968903bcaabefd933694861c3b95be3abeb0174abe77bba14e077b0",
+    "west/plain-007.json": "936bce9fe7132fa3e646337b5eb5807d5693886e7998a53b3c894924e645764a",
+    "west/plain-007.npz": "5c0f11fce1ace32719333bcdce8b68f6f9fc111d4d54a1f207f23730f2affb3a",
+    "west/plain-023.json": "9f3e63594acecc4c0bdd389d64f4bdeeae6d405bf4ff6a53f70af47c86f41e6e",
+    "west/plain-023.npz": "50aca494dc159c525d713db18d217f640914db86327b23b3e159b0407a539a13",
+    "west/scan.npz": "41bc29e0b93909de6361d61aa82c4655a9ccf738184cba027ac50fda07f0276b"
+  }
+}

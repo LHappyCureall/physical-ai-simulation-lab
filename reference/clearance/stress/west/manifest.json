@@ -1,0 +1,104 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "block": "stress",
+  "split": "west",
+  "seed": 60064,
+  "cases": [
+    2,
+    3,
+    6,
+    7,
+    23
+  ],
+  "modes": [
+    "plain",
+    "guarded"
+  ],
+  "recordings": [
+    "guarded-002",
+    "plain-002",
+    "plain-003",
+    "guarded-003",
+    "guarded-006",
+    "plain-006",
+    "plain-007",
+    "guarded-007",
+    "guarded-023",
+    "plain-023"
+  ],
+  "shape_ids": [
+    73,
+    9,
+    2
+  ],
+  "source": "V60 paired descent contacts",
+  "model_sha256": "74d63f96b8688f9d45d960d8d991c9256be6691401aab01caa64a43e5a61981a",
+  "v22_sha256": "ea49b1cc34a142a1ea85915f0a719c40fd7a7405b802c2e97b6b140d3ce5578a",
+  "scan_sha256": "41bc29e0b93909de6361d61aa82c4655a9ccf738184cba027ac50fda07f0276b",
+  "margin_mm": 8.0,
+  "base_mass_kg": [
+    0.16061538457870483,
+    0.22099998593330383,
+    0.25600001215934753
+  ],
+  "base_inertia_kg_m2": [
+    [
+      0.00011138732952531427,
+      -9.749683522386476e-05,
+      0.0,
+      -9.749682794790715e-05,
+      0.00017343077342957258,
+      0.0,
+      0.0,
+      0.0,
+      0.0002574063546489924
+    ],
+    [
+      0.00010185644350713119,
+      8.299775799969211e-06,
+      0.0,
+      8.299779437948018e-06,
+      0.00011430609447415918,
+      0.0,
+      0.0,
+      0.0,
+      0.0001784452033462003
+    ],
+    [
+      0.00013317806588020176,
+      2.0766721718246117e-05,
+      0.0,
+      2.0766721718246117e-05,
+      7.780012674629688e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.00016728747868910432
+    ]
+  ],
+  "phases": [
+    "approach",
+    "descend",
+    "push",
+    "lift",
+    "park",
+    "settle"
+  ],
+  "joints": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "hz": 240,
+  "renders": 6,
+  "stroke_budget": 1,
+  "controller_budget": 5,
+  "feedback": "Fresh RGB-D reset observation. Open-loop probe and settled RGB-D observation.",
+  "impulses": "Pair and hand normal impulse magnitudes in N s, tick t advances state t to t+1"
+}

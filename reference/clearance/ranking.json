@@ -1,0 +1,5936 @@
+{
+  "hashes": {
+    "weights": "c7ef284b5ec7227802becbea631a18cf177d92456d6afd37aca23afbe3f8fe19",
+    "candidate": "2d049b11679aaeb82ab6bbb6f55a14120ea0dfc7d53cd2eb9a783eaebbc2bbf7"
+  },
+  "rollback": [
+    "policy_nll"
+  ],
+  "paired": {
+    "total": {
+      "executed": 301,
+      "changed": {
+        "no_value": 2,
+        "no_policy": 5,
+        "no_reach": 0,
+        "no_heads": 8,
+        "candidate": 4
+      },
+      "candidate_switch_body": 0
+    },
+    "by_push": {
+      "2": {
+        "executed": 107,
+        "changed": {
+          "no_value": 0,
+          "no_policy": 1,
+          "no_reach": 0,
+          "no_heads": 1,
+          "candidate": 0
+        },
+        "candidate_switch_body": 0
+      },
+      "3": {
+        "executed": 99,
+        "changed": {
+          "no_value": 0,
+          "no_policy": 1,
+          "no_reach": 0,
+          "no_heads": 2,
+          "candidate": 2
+        },
+        "candidate_switch_body": 0
+      },
+      "4": {
+        "executed": 60,
+        "changed": {
+          "no_value": 1,
+          "no_policy": 0,
+          "no_reach": 0,
+          "no_heads": 3,
+          "candidate": 1
+        },
+        "candidate_switch_body": 0
+      },
+      "5": {
+        "executed": 35,
+        "changed": {
+          "no_value": 1,
+          "no_policy": 3,
+          "no_reach": 0,
+          "no_heads": 2,
+          "candidate": 1
+        },
+        "candidate_switch_body": 0
+      }
+    },
+    "affected_layouts": {
+      "no_value": 2,
+      "no_policy": 5,
+      "no_reach": 0,
+      "no_heads": 8,
+      "candidate": 4
+    },
+    "cases": [
+      {
+        "split": "low",
+        "case": 0,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7879552276986987,
+            "reach_candidate": 0.7614901741948342
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8949823373175358,
+            "reach_candidate": 0.8647393070627603
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 1,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9640227522784601,
+            "reach_candidate": 0.9619052833955848
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9739890249173009,
+            "reach_candidate": 0.9753869114861579
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 2,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3353688356483436,
+            "reach_candidate": 0.3255885157555039
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8936618242649971,
+            "reach_candidate": 0.8778710111603962
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 3,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3305831981533086,
+            "reach_candidate": 0.4170409757119833
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 0
+            },
+            "changed": [
+              "candidate"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.26202580671005915,
+            "reach_candidate": 0.2986635842110129
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.08035770842044418,
+            "reach_candidate": 0.10155862261726646
+          },
+          {
+            "push": 5,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.02885333652431429,
+            "reach_candidate": 0.03447264142784691
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 4,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.39327245835570074,
+            "reach_candidate": 0.45735507642121154
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.24131458483709922,
+            "reach_candidate": 0.2557121664304559
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.14570935110533,
+            "reach_candidate": 0.14686883795870395
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.024907532366560476,
+            "reach_candidate": 0.02413167176032941
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 5,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8686245623229406,
+            "reach_candidate": 0.8807710712456612
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 4,
+              "candidate": 2
+            },
+            "changed": [
+              "no_heads"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6336388968509183,
+            "reach_candidate": 0.6140270713370891
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9414129841242697,
+            "reach_candidate": 0.9263952837169989
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 6,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7831129084230745,
+            "reach_candidate": 0.8006036277236217
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9267470517248279,
+            "reach_candidate": 0.9266890979553299
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9691787202954044,
+            "reach_candidate": 0.9620199624363402
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 7,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9798588918839396,
+            "reach_candidate": 0.9785121349331409
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9757174497603393,
+            "reach_candidate": 0.9780914669277073
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 8,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9675361188636079,
+            "reach_candidate": 0.9599021010491711
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 9,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3065158918242173,
+            "reach_candidate": 0.3864466105298378
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.20433114610765224,
+            "reach_candidate": 0.3415396258443483
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.17439200720165782,
+            "reach_candidate": 0.17133040767951555
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.43978348406411516,
+            "reach_candidate": 0.4277456844386502
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 10,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7090384803792479,
+            "reach_candidate": 0.7283936913560434
+          },
+          {
+            "push": 3,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.22258342806815598,
+            "reach_candidate": 0.2135862850073027
+          },
+          {
+            "push": 4,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6824739566310373,
+            "reach_candidate": 0.6798614461968869
+          },
+          {
+            "push": 5,
+            "selected": 5,
+            "indices": {
+              "no_value": 5,
+              "no_policy": 5,
+              "no_reach": 5,
+              "no_heads": 5,
+              "candidate": 5
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9179316043021375,
+            "reach_candidate": 0.8865520465512203
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 11,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7803555927477834,
+            "reach_candidate": 0.8098314137439928
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.41722041978358493,
+            "reach_candidate": 0.42843081630942603
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.11574104718716688,
+            "reach_candidate": 0.12879960662510737
+          },
+          {
+            "push": 5,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.013729802050771824,
+            "reach_candidate": 0.013902176522419546
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 12,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5292040159881912,
+            "reach_candidate": 0.5268956395613432
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.948528714688021,
+            "reach_candidate": 0.9436788860525563
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 13,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.43074611711274785,
+            "reach_candidate": 0.5518688665947457
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8248708997055817,
+            "reach_candidate": 0.8269926064773684
+          },
+          {
+            "push": 4,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.2953125538533942,
+            "reach_candidate": 0.32906519912107207
+          },
+          {
+            "push": 5,
+            "selected": 5,
+            "indices": {
+              "no_value": 5,
+              "no_policy": 5,
+              "no_reach": 5,
+              "no_heads": 5,
+              "candidate": 5
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.042215350400108674,
+            "reach_candidate": 0.052026661413817614
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 14,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5187146182374099,
+            "reach_candidate": 0.4879258071329242
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9205166554781333,
+            "reach_candidate": 0.9307788192922708
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9248609419945023,
+            "reach_candidate": 0.9153282810635053
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 15,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9568139123865044,
+            "reach_candidate": 0.9611175286317652
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 1
+            },
+            "changed": [
+              "candidate"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9736782442659394,
+            "reach_candidate": 0.9703345412153682
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 16,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9540901591390015,
+            "reach_candidate": 0.9532797900970753
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.858188405461813,
+            "reach_candidate": 0.8580747841538691
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [
+              "no_value",
+              "no_heads",
+              "candidate"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9733867910262213,
+            "reach_candidate": 0.9690236852720753
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 17,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9130176401303549,
+            "reach_candidate": 0.9243338028809892
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.935378830274526,
+            "reach_candidate": 0.9330820414750547
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9790784480096557,
+            "reach_candidate": 0.9773788177330726
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 18,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9303456129265727,
+            "reach_candidate": 0.9299475709338825
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9670367943853454,
+            "reach_candidate": 0.9607377852282871
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 19,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8687499405699264,
+            "reach_candidate": 0.9293079209228633
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9598009810639963,
+            "reach_candidate": 0.951036027993342
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9627951098241715,
+            "reach_candidate": 0.9623686174594064
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 20,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.24712820656103932,
+            "reach_candidate": 0.26469691157374975
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9703779454808171,
+            "reach_candidate": 0.9648743799149418
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 21,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.16906009226842983,
+            "reach_candidate": 0.22925340276363887
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.08323320040254353,
+            "reach_candidate": 0.11560000799217891
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.06898705832790838,
+            "reach_candidate": 0.0852813924129112
+          },
+          {
+            "push": 5,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7795417788497727,
+            "reach_candidate": 0.7629832684867168
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 22,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9254002309449136,
+            "reach_candidate": 0.9500894887214096
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9250504520278156,
+            "reach_candidate": 0.9380414190311872
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9854891736892695,
+            "reach_candidate": 0.9823476647950141
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 23,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.48486859839527385,
+            "reach_candidate": 0.533057717352863
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6014202434690037,
+            "reach_candidate": 0.6376758539161664
+          },
+          {
+            "push": 4,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9676521016346104,
+            "reach_candidate": 0.9644516280782681
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9486330543200961,
+            "reach_candidate": 0.9433677841920574
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 24,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6723142239817571,
+            "reach_candidate": 0.7115012637595963
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.32425449869302175,
+            "reach_candidate": 0.32312634042728944
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8054996226817389,
+            "reach_candidate": 0.7730725338841633
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 25,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3104918920072362,
+            "reach_candidate": 0.40423181043285206
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.12481303532884135,
+            "reach_candidate": 0.13552623940218894
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.062066774816522535,
+            "reach_candidate": 0.07611295707069801
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.020020762457938827,
+            "reach_candidate": 0.023662794269544266
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 26,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9723560752464668,
+            "reach_candidate": 0.9731639915864336
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9764179506747585,
+            "reach_candidate": 0.9731964494943195
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 0,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9757127147584517,
+            "reach_candidate": 0.9751882876138258
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9617752351326354,
+            "reach_candidate": 0.953204118176805
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 1,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.2670958339690265,
+            "reach_candidate": 0.3352977667743346
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.238859867910423,
+            "reach_candidate": 0.259332767240235
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.0856984890448431,
+            "reach_candidate": 0.09824721857853108
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6764749393813525,
+            "reach_candidate": 0.653274544765351
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 2,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9429897077640905,
+            "reach_candidate": 0.9502832494339679
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9621045559367466,
+            "reach_candidate": 0.9634665951068175
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 3,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.04127840039667775,
+            "reach_candidate": 0.051592880404977844
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.40582706672157326,
+            "reach_candidate": 0.45928580038789346
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.03287662820853102,
+            "reach_candidate": 0.03576162918183275
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.01078563331512219,
+            "reach_candidate": 0.013481778148426084
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 4,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.07331687231087738,
+            "reach_candidate": 0.08054959901614327
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.01913373313769072,
+            "reach_candidate": 0.02444549176540475
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 5,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9446048267327266,
+            "reach_candidate": 0.9531768358918797
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9737414461149907,
+            "reach_candidate": 0.9739945647796129
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 6,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7145218387526174,
+            "reach_candidate": 0.7905065830260735
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9729478483834298,
+            "reach_candidate": 0.9669446488996893
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 7,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5120121525983048,
+            "reach_candidate": 0.5761135277532179
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.2560110250453944,
+            "reach_candidate": 0.27226910745299593
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 8,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.11034461924880223,
+            "reach_candidate": 0.17462153658677526
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.16503281926494515,
+            "reach_candidate": 0.15770266809417188
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 9,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.1439789024517428,
+            "reach_candidate": 0.1743884180856567
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.29683187139848743,
+            "reach_candidate": 0.3009252831994635
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 10,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6487961370611176,
+            "reach_candidate": 0.7062033739132003
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.20416610438695956,
+            "reach_candidate": 0.18969490028543334
+          },
+          {
+            "push": 4,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6117630778843016,
+            "reach_candidate": 0.6734900153058351
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 11,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.2054682765237732,
+            "reach_candidate": 0.26485869690865516
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.10520285127486124,
+            "reach_candidate": 0.14137383917094418
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.023279356199350083,
+            "reach_candidate": 0.02812512778861718
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.009190624247137461,
+            "reach_candidate": 0.009963063445394731
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 12,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 0,
+              "candidate": 1
+            },
+            "changed": [
+              "no_heads"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.031935653138970455,
+            "reach_candidate": 0.0431515054930052
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.011892906014498935,
+            "reach_candidate": 0.013159591402070583
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 13,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9309235714303247,
+            "reach_candidate": 0.9251840780490841
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 14,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9393280704940821,
+            "reach_candidate": 0.9341540282858731
+          },
+          {
+            "push": 3,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9746395887840323,
+            "reach_candidate": 0.9729459701098373
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 15,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.2766119761182682,
+            "reach_candidate": 0.4670394506278231
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.2168171094256808,
+            "reach_candidate": 0.24484505084843786
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9795906261102315,
+            "reach_candidate": 0.9763313966472126
+          },
+          {
+            "push": 5,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8760950664617728,
+            "reach_candidate": 0.8492938334576049
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 16,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.03757512623757217,
+            "reach_candidate": 0.04164184085467802
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.0315900266394289,
+            "reach_candidate": 0.042975599553228515
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.020850883975236364,
+            "reach_candidate": 0.022021471382023216
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 17,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.2123362919988907,
+            "reach_candidate": 0.26633351266644295
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.09397800472588554,
+            "reach_candidate": 0.16768517312149137
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.05478681210957762,
+            "reach_candidate": 0.06747721151721292
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.013140576901910025,
+            "reach_candidate": 0.014448111229223931
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 18,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.008629682736745303,
+            "reach_candidate": 0.009747566126250726
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.012545677775198886,
+            "reach_candidate": 0.014496616465846575
+          },
+          {
+            "push": 4,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.0046329044870614495,
+            "reach_candidate": 0.00559451750140312
+          },
+          {
+            "push": 5,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.0032231113369056326,
+            "reach_candidate": 0.003368684205360691
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 19,
+        "decisions": []
+      },
+      {
+        "split": "high",
+        "case": 20,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9634490189152594,
+            "reach_candidate": 0.963722911799157
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9806925072887054,
+            "reach_candidate": 0.9772185075042832
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 21,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8248614099350008,
+            "reach_candidate": 0.9024354851316594
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9358050789294109,
+            "reach_candidate": 0.9306326532805389
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 22,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.11168589724752438,
+            "reach_candidate": 0.1442019399015999
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.18936236444963941,
+            "reach_candidate": 0.22893717943862094
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.057764825201534926,
+            "reach_candidate": 0.05987951465955345
+          },
+          {
+            "push": 5,
+            "selected": 6,
+            "indices": {
+              "no_value": 6,
+              "no_policy": 1,
+              "no_reach": 6,
+              "no_heads": 6,
+              "candidate": 6
+            },
+            "changed": [
+              "no_policy"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.014759513865430058,
+            "reach_candidate": 0.013655906299230075
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 23,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.39010803434009983,
+            "reach_candidate": 0.44742695552801387
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.18215688326138899,
+            "reach_candidate": 0.20563222690516916
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.18142283361633643,
+            "reach_candidate": 0.2015244583702491
+          },
+          {
+            "push": 5,
+            "selected": 5,
+            "indices": {
+              "no_value": 5,
+              "no_policy": 5,
+              "no_reach": 5,
+              "no_heads": 5,
+              "candidate": 5
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.055991661496763726,
+            "reach_candidate": 0.05892367344004004
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 24,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8938710792424183,
+            "reach_candidate": 0.8787883319247154
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 25,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9236444514764656,
+            "reach_candidate": 0.9286902515376435
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9725858183043026,
+            "reach_candidate": 0.971810321858666
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 26,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.37599457160861843,
+            "reach_candidate": 0.4214748816034887
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.19566847316316388,
+            "reach_candidate": 0.21565205785491437
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.11553685597976489,
+            "reach_candidate": 0.11862249991485786
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7031821469000089,
+            "reach_candidate": 0.6840014801833241
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 0,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7540080251409809,
+            "reach_candidate": 0.7662051508920285
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9696113721718723,
+            "reach_candidate": 0.9606955129570881
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 1,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.715503687586583,
+            "reach_candidate": 0.7670260808534238
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.08733518400669636,
+            "reach_candidate": 0.13574217246450826
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 2,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5805916575327508,
+            "reach_candidate": 0.7082953592543068
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8289716194779734,
+            "reach_candidate": 0.8439646694914349
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.960898595176411,
+            "reach_candidate": 0.9443980429484272
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 3,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.684968103073448,
+            "reach_candidate": 0.7473274675112419
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9320377431949382,
+            "reach_candidate": 0.940341360698527
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9778052236362439,
+            "reach_candidate": 0.9770645491899429
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 4,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.35511722740119384,
+            "reach_candidate": 0.4152610227635924
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.1911759329745347,
+            "reach_candidate": 0.20549697076277043
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.04173924143238216,
+            "reach_candidate": 0.04645910715301682
+          },
+          {
+            "push": 5,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 0,
+              "no_reach": 2,
+              "no_heads": 0,
+              "candidate": 2
+            },
+            "changed": [
+              "no_policy",
+              "no_heads"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.012524237771369096,
+            "reach_candidate": 0.013451435945285957
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 5,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.45229749508963624,
+            "reach_candidate": 0.5145145131538087
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 6,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.942397443632474,
+            "reach_candidate": 0.9469223297451235
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8287004197702152,
+            "reach_candidate": 0.8368961594842642
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9808245726563734,
+            "reach_candidate": 0.9754740436473927
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 7,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9321547961434775,
+            "reach_candidate": 0.9285101495181758
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9495272085281303,
+            "reach_candidate": 0.9506649970845813
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 8,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7153812126402845,
+            "reach_candidate": 0.7471883545137425
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8888189042843213,
+            "reach_candidate": 0.8953436699974053
+          },
+          {
+            "push": 4,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9575860221473135,
+            "reach_candidate": 0.9466650546770902
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 9,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8566732935260946,
+            "reach_candidate": 0.8598436276513836
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9387573918081055,
+            "reach_candidate": 0.9346515215728757
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9247160118952646,
+            "reach_candidate": 0.9171580504619237
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 10,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9398702224892066,
+            "reach_candidate": 0.9428205204115272
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9346586965428857,
+            "reach_candidate": 0.932528918110491
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9810337485328735,
+            "reach_candidate": 0.9784893769758695
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 11,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9630066095173985,
+            "reach_candidate": 0.9623659008718566
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9805151447995285,
+            "reach_candidate": 0.9816406300756515
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 12,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8797087549999127,
+            "reach_candidate": 0.9043280959626625
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.974178678557803,
+            "reach_candidate": 0.9712529400211675
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 13,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.49249788976779724,
+            "reach_candidate": 0.5311689854523965
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9055256593256555,
+            "reach_candidate": 0.9184003700644853
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9823199309856007,
+            "reach_candidate": 0.9813768361649039
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 14,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5075288646252814,
+            "reach_candidate": 0.5665276971576331
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.09095004623016538,
+            "reach_candidate": 0.09631963216553115
+          },
+          {
+            "push": 4,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.11038405328063418,
+            "reach_candidate": 0.10906682680505794
+          },
+          {
+            "push": 5,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.06320748787959374,
+            "reach_candidate": 0.05956911846834117
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 15,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.48933932858859697,
+            "reach_candidate": 0.5467841365448862
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3493587561736505,
+            "reach_candidate": 0.3546939760000112
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8108246248176884,
+            "reach_candidate": 0.7990382259348987
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 16,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7620305510612012,
+            "reach_candidate": 0.778893770030315
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5935164075075852,
+            "reach_candidate": 0.5605448460766891
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.970947003822921,
+            "reach_candidate": 0.9622089494968624
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 17,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.15832515774266742,
+            "reach_candidate": 0.19151070935443615
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8238051558990892,
+            "reach_candidate": 0.8292682434801102
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 0,
+              "candidate": 1
+            },
+            "changed": [
+              "no_heads"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8148647268026835,
+            "reach_candidate": 0.7746473066570115
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 18,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5799106736871337,
+            "reach_candidate": 0.5999967824113905
+          },
+          {
+            "push": 3,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.09976888143771251,
+            "reach_candidate": 0.09342483498354333
+          },
+          {
+            "push": 4,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 3,
+              "candidate": 4
+            },
+            "changed": [
+              "no_heads"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.16646492272416616,
+            "reach_candidate": 0.2211749632364342
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.01617614297757536,
+            "reach_candidate": 0.01572419274720317
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 19,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7287670890316096,
+            "reach_candidate": 0.7506693319631143
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8922400638798879,
+            "reach_candidate": 0.8879571091183086
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 20,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.29496386818867787,
+            "reach_candidate": 0.37888812326222077
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.42021055666206875,
+            "reach_candidate": 0.4414724883412356
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.36911992247387376,
+            "reach_candidate": 0.39508423940474874
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5880097212967329,
+            "reach_candidate": 0.5759367975864371
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 21,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8932453443558059,
+            "reach_candidate": 0.9120473035182021
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8881342764359088,
+            "reach_candidate": 0.9028719557081721
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9686162111746993,
+            "reach_candidate": 0.9680820075624731
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 22,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9376143299808741,
+            "reach_candidate": 0.9462278337861885
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 23,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.2831093554063309,
+            "reach_candidate": 0.3311996354343605
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.37532374507780186,
+            "reach_candidate": 0.45506713386364883
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3289553885741319,
+            "reach_candidate": 0.38479204454594046
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 1
+            },
+            "changed": [
+              "no_value",
+              "candidate"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5607530265239987,
+            "reach_candidate": 0.5166345077624385
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 24,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.05037024888190789,
+            "reach_candidate": 0.05451025625414032
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 25,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3496371240624106,
+            "reach_candidate": 0.39169876208645626
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.08122401383113878,
+            "reach_candidate": 0.14699095970221332
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.11669584792012193,
+            "reach_candidate": 0.13415570866079837
+          },
+          {
+            "push": 5,
+            "selected": 5,
+            "indices": {
+              "no_value": 5,
+              "no_policy": 5,
+              "no_reach": 5,
+              "no_heads": 5,
+              "candidate": 5
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.03002388700937712,
+            "reach_candidate": 0.027107362670697226
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 26,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.44675297839942013,
+            "reach_candidate": 0.4772199283397282
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6467738520385735,
+            "reach_candidate": 0.6529360190112439
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9290219958950671,
+            "reach_candidate": 0.9262681506319951
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7257913355031064,
+            "reach_candidate": 0.6644151280297862
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 0,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9646177647761228,
+            "reach_candidate": 0.9613359050323909
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9307484276620945,
+            "reach_candidate": 0.9089923589367817
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 1,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.931658139159903,
+            "reach_candidate": 0.93937199318488
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9532436949784341,
+            "reach_candidate": 0.9438374945064193
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 2,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.10488981704659679,
+            "reach_candidate": 0.11426376769315849
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.1721522959341641,
+            "reach_candidate": 0.15150795482362264
+          },
+          {
+            "push": 4,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.049942470238013896,
+            "reach_candidate": 0.05570907695270648
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.012146608282257405,
+            "reach_candidate": 0.014182432593918642
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 3,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9448960050973696,
+            "reach_candidate": 0.9463130539767604
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9427884248901247,
+            "reach_candidate": 0.9483062306586497
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 4,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9254784201680588,
+            "reach_candidate": 0.9310754916827467
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9725704712715713,
+            "reach_candidate": 0.9671410550560432
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 5,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.13751382643621957,
+            "reach_candidate": 0.1591804946386845
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.06833123393737395,
+            "reach_candidate": 0.07525983851917005
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 6,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.051954738061297,
+            "reach_candidate": 0.05619964974777635
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.16474034893140965,
+            "reach_candidate": 0.16858407816378507
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.029821776726666038,
+            "reach_candidate": 0.03007248911347332
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.023674857917500618,
+            "reach_candidate": 0.02060717111210806
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 7,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9641241601385033,
+            "reach_candidate": 0.9653747142023417
+          },
+          {
+            "push": 3,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9726495808659624,
+            "reach_candidate": 0.9738284944224974
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 8,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.40464835263739557,
+            "reach_candidate": 0.4089784273211994
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3524191867629133,
+            "reach_candidate": 0.3430497615463388
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.1446827104303259,
+            "reach_candidate": 0.15652099603538838
+          },
+          {
+            "push": 5,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.046859285397937774,
+            "reach_candidate": 0.041177415315269195
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 9,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9134977686194256,
+            "reach_candidate": 0.9223619015737846
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 10,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8569081454099509,
+            "reach_candidate": 0.8809717328015508
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.5921069499608607,
+            "reach_candidate": 0.6304455272950669
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.960590910337681,
+            "reach_candidate": 0.9484459547641995
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 11,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.180686293003514,
+            "reach_candidate": 0.21911493184858374
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.05109831869510861,
+            "reach_candidate": 0.07056970137131488
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.026504139892838577,
+            "reach_candidate": 0.03130353553238335
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.006218002466132788,
+            "reach_candidate": 0.0068715549294832345
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 12,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 0,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [
+              "no_policy"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.12072069409101308,
+            "reach_candidate": 0.12151560545786073
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.02628108501430093,
+            "reach_candidate": 0.027748882850876396
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.011083630469974324,
+            "reach_candidate": 0.012847235703960017
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.006065801056816584,
+            "reach_candidate": 0.0062206399879496934
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 13,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.0066509113189320125,
+            "reach_candidate": 0.008016849882895158
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.00913883843421039,
+            "reach_candidate": 0.014376546266434836
+          },
+          {
+            "push": 4,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.013230891829238374,
+            "reach_candidate": 0.01726946663950675
+          },
+          {
+            "push": 5,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.004479346926718507,
+            "reach_candidate": 0.0050799653499820395
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 14,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.691560113298877,
+            "reach_candidate": 0.703025728458314
+          },
+          {
+            "push": 3,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8951594919499303,
+            "reach_candidate": 0.8881038759949199
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9603449903925764,
+            "reach_candidate": 0.9480182149667019
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 15,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9573605475861634,
+            "reach_candidate": 0.957910785267048
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9675723544147584,
+            "reach_candidate": 0.9695775924810576
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 16,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9754030183013056,
+            "reach_candidate": 0.9721830523591549
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9754740168239625,
+            "reach_candidate": 0.9698981110464742
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 17,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8899855871699471,
+            "reach_candidate": 0.9057915647414961
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9629376331607603,
+            "reach_candidate": 0.9599140710505115
+          },
+          {
+            "push": 4,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9771876851883579,
+            "reach_candidate": 0.9752262811364613
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 18,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.0666967843441082,
+            "reach_candidate": 0.06938268185646526
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.06793219404697401,
+            "reach_candidate": 0.11467110977441262
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.02559385089161979,
+            "reach_candidate": 0.02972398252440218
+          },
+          {
+            "push": 5,
+            "selected": 6,
+            "indices": {
+              "no_value": 6,
+              "no_policy": 2,
+              "no_reach": 6,
+              "no_heads": 2,
+              "candidate": 6
+            },
+            "changed": [
+              "no_policy",
+              "no_heads"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.010609176747903643,
+            "reach_candidate": 0.012646953517548604
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 19,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8080557890722697,
+            "reach_candidate": 0.8101894048940914
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.905076314567232,
+            "reach_candidate": 0.8953227137690695
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 20,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.037831625781574195,
+            "reach_candidate": 0.04379051241026291
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 21,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.2901869073528868,
+            "reach_candidate": 0.31436615939558565
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7888133394654816,
+            "reach_candidate": 0.8676311469923887
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9715092090291797,
+            "reach_candidate": 0.968573548245491
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 22,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 3,
+              "no_reach": 2,
+              "no_heads": 3,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3169883839559048,
+            "reach_candidate": 0.3672346033033437
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.05295555144443732,
+            "reach_candidate": 0.058846709719489854
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 23,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.10226585026245806,
+            "reach_candidate": 0.1216648310416664
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.16746810260203285,
+            "reach_candidate": 0.2732679585465196
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.04811340724549868,
+            "reach_candidate": 0.06054562248947021
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.013805761329915824,
+            "reach_candidate": 0.013015763018185059
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 24,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3819436240637379,
+            "reach_candidate": 0.41253011462512357
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.47347640203607705,
+            "reach_candidate": 0.46389430503071105
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.3323428009521808,
+            "reach_candidate": 0.3060275113980087
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.503532370608915,
+            "reach_candidate": 0.42217469936514035
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 25,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.20600813686188454,
+            "reach_candidate": 0.23634311617552495
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 2,
+              "no_reach": 3,
+              "no_heads": 2,
+              "candidate": 3
+            },
+            "changed": [
+              "no_policy",
+              "no_heads"
+            ],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.11372951020971583,
+            "reach_candidate": 0.2005094022792525
+          },
+          {
+            "push": 4,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.04941605302559324,
+            "reach_candidate": 0.060066443786256474
+          },
+          {
+            "push": 5,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.011694256284627624,
+            "reach_candidate": 0.014123367911805889
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 26,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.10736868839363996,
+            "reach_candidate": 0.1556320353380084
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.06605674201635806,
+            "reach_candidate": 0.07190381639660208
+          }
+        ]
+      }
+    ]
+  },
+  "ablate": {
+    "total": {
+      "executed": 35,
+      "changed": {
+        "no_value": 0,
+        "no_policy": 0,
+        "no_reach": 0,
+        "no_heads": 0,
+        "candidate": 0
+      },
+      "candidate_switch_body": 0
+    },
+    "by_push": {
+      "2": {
+        "executed": 12,
+        "changed": {
+          "no_value": 0,
+          "no_policy": 0,
+          "no_reach": 0,
+          "no_heads": 0,
+          "candidate": 0
+        },
+        "candidate_switch_body": 0
+      },
+      "3": {
+        "executed": 10,
+        "changed": {
+          "no_value": 0,
+          "no_policy": 0,
+          "no_reach": 0,
+          "no_heads": 0,
+          "candidate": 0
+        },
+        "candidate_switch_body": 0
+      },
+      "4": {
+        "executed": 8,
+        "changed": {
+          "no_value": 0,
+          "no_policy": 0,
+          "no_reach": 0,
+          "no_heads": 0,
+          "candidate": 0
+        },
+        "candidate_switch_body": 0
+      },
+      "5": {
+        "executed": 5,
+        "changed": {
+          "no_value": 0,
+          "no_policy": 0,
+          "no_reach": 0,
+          "no_heads": 0,
+          "candidate": 0
+        },
+        "candidate_switch_body": 0
+      }
+    },
+    "affected_layouts": {
+      "no_value": 0,
+      "no_policy": 0,
+      "no_reach": 0,
+      "no_heads": 0,
+      "candidate": 0
+    },
+    "cases": [
+      {
+        "split": "low",
+        "case": 0,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6129267710960123,
+            "reach_candidate": 0.6049472605207854
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8955873097140421,
+            "reach_candidate": 0.8609003433500215
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 1,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7360140560243158,
+            "reach_candidate": 0.7807191865302224
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7809261776828248,
+            "reach_candidate": 0.8471068778929826
+          },
+          {
+            "push": 4,
+            "selected": 1,
+            "indices": {
+              "no_value": 1,
+              "no_policy": 1,
+              "no_reach": 1,
+              "no_heads": 1,
+              "candidate": 1
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9714277264026787,
+            "reach_candidate": 0.9682310704841265
+          },
+          {
+            "push": 5,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8785056352563525,
+            "reach_candidate": 0.8675762448355071
+          }
+        ]
+      },
+      {
+        "split": "low",
+        "case": 2,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9482822004963225,
+            "reach_candidate": 0.9475679930962567
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9721466031344791,
+            "reach_candidate": 0.9666550472122435
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 0,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.7774444093359005,
+            "reach_candidate": 0.8407928178413786
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 1,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.38919381052630325,
+            "reach_candidate": 0.47227573712223503
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8421098789409176,
+            "reach_candidate": 0.8612203887206697
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9716087546284492,
+            "reach_candidate": 0.9704944359365906
+          }
+        ]
+      },
+      {
+        "split": "high",
+        "case": 2,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.017981219273378545,
+            "reach_candidate": 0.02113781575700298
+          },
+          {
+            "push": 3,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.019828710121505246,
+            "reach_candidate": 0.019598742250527393
+          },
+          {
+            "push": 4,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.04149088316778577,
+            "reach_candidate": 0.058283487394209195
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.044121712230559836,
+            "reach_candidate": 0.05441438204832399
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 0,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9212131061356145,
+            "reach_candidate": 0.9227039826391149
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6014657059051752,
+            "reach_candidate": 0.6066038322055923
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9091472553597908,
+            "reach_candidate": 0.8937210492831683
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 1,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.984011062636045,
+            "reach_candidate": 0.9823817792642969
+          }
+        ]
+      },
+      {
+        "split": "west",
+        "case": 2,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8181260221824683,
+            "reach_candidate": 0.8297053619674449
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9017577216930903,
+            "reach_candidate": 0.908449639363224
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.9694213938055048,
+            "reach_candidate": 0.9677816643352175
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 0,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.4333917146278553,
+            "reach_candidate": 0.5169361266656215
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.33298442808824397,
+            "reach_candidate": 0.36853751907762355
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.10672831339927605,
+            "reach_candidate": 0.11863244675733013
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.03919569781722291,
+            "reach_candidate": 0.03494409864739909
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 1,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.09720712014458738,
+            "reach_candidate": 0.17121870230299505
+          },
+          {
+            "push": 3,
+            "selected": 2,
+            "indices": {
+              "no_value": 2,
+              "no_policy": 2,
+              "no_reach": 2,
+              "no_heads": 2,
+              "candidate": 2
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.059512840384480514,
+            "reach_candidate": 0.060683433708350915
+          },
+          {
+            "push": 4,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.6532736718025018,
+            "reach_candidate": 0.6476565160952099
+          },
+          {
+            "push": 5,
+            "selected": 4,
+            "indices": {
+              "no_value": 4,
+              "no_policy": 4,
+              "no_reach": 4,
+              "no_heads": 4,
+              "candidate": 4
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.8405208748192954,
+            "reach_candidate": 0.8168177389538478
+          }
+        ]
+      },
+      {
+        "split": "east",
+        "case": 2,
+        "decisions": [
+          {
+            "push": 2,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.010349868395349451,
+            "reach_candidate": 0.014121755527072028
+          },
+          {
+            "push": 3,
+            "selected": 3,
+            "indices": {
+              "no_value": 3,
+              "no_policy": 3,
+              "no_reach": 3,
+              "no_heads": 3,
+              "candidate": 3
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.013161348950877724,
+            "reach_candidate": 0.017143745649114805
+          },
+          {
+            "push": 4,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.01937732072569836,
+            "reach_candidate": 0.023626238871610705
+          },
+          {
+            "push": 5,
+            "selected": 0,
+            "indices": {
+              "no_value": 0,
+              "no_policy": 0,
+              "no_reach": 0,
+              "no_heads": 0,
+              "candidate": 0
+            },
+            "changed": [],
+            "candidate_switch_body": false,
+            "reach_deployed": 0.0046763908201634665,
+            "reach_candidate": 0.005502078839141877
+          }
+        ]
+      }
+    ]
+  }
+}
