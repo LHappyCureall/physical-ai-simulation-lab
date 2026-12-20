@@ -1,0 +1,76 @@
+{
+  "stages": {
+    "seed": {
+      "checkpoint": "230b81884e2c7e9a3a13d8153935306b362554c73758e7c20c570dd9616d1895",
+      "log": "c270bb2d514ef2284adc45d52002a1dfb91e99f33d73220c9ad694be5b54b80e",
+      "pairs": 11,
+      "preferred_by_value": 5,
+      "preferred_by_logit": 5
+    },
+    "round1": {
+      "checkpoint": "b37a6a0119258c6a6f905e027cc70075cf8df2bf5952eace99a01149ab03be73",
+      "log": "b2a8f81c06e8a58a5030799e1869d67dcd5f6e9f0accecd5dacdef98233415e1",
+      "pairs": 11,
+      "preferred_by_value": 4,
+      "preferred_by_logit": 5,
+      "before": {
+        "rows": 33,
+        "rmse": 0.5915142980957708,
+        "mae": 0.4073680888105937,
+        "mean_return": 0.07010409575376327,
+        "policy_nll": 0.8306777057443541,
+        "selected_score": 0.15746318601661113
+      },
+      "after": {
+        "rows": 33,
+        "rmse": 0.5549195728300261,
+        "mae": 0.38867254553405617,
+        "mean_return": 0.07010409575376327,
+        "policy_nll": 0.8791149550231909,
+        "selected_score": 0.1506067812100367
+      }
+    },
+    "round2": {
+      "checkpoint": "74d63f96b8688f9d45d960d8d991c9256be6691401aab01caa64a43e5a61981a",
+      "log": "1fdadbb11e07f9e1ebed93fdc1b8e1bf20f00eaa1b4e506662ba2042654dece9",
+      "pairs": 11,
+      "preferred_by_value": 4,
+      "preferred_by_logit": 5,
+      "before": {
+        "rows": 37,
+        "rmse": 0.44969128682347026,
+        "mae": 0.3398171502746256,
+        "mean_return": 0.3451403988185287,
+        "policy_nll": 0.9861576496043416,
+        "selected_score": 0.1844554840793628
+      },
+      "after": {
+        "rows": 37,
+        "rmse": 0.4208136916362263,
+        "mae": 0.3248046557459564,
+        "mean_return": 0.3451403988185287,
+        "policy_nll": 1.0119243450988096,
+        "selected_score": 0.20563788402517102
+      }
+    }
+  },
+  "matched": 12,
+  "original": {
+    "center_mm": 0.0,
+    "angle_deg": 6.389056940260397e-06,
+    "camera_mm": 0.23248935302090804,
+    "camera_deg": 0.19343405004540606,
+    "q": 0.0,
+    "tcp_mm": 0.00020861662181070884,
+    "twist": 0.0
+  },
+  "between_branches": {
+    "center_mm": 0.0,
+    "angle_deg": 2.4148365394514667e-06,
+    "camera_mm": 0.37799684619866303,
+    "camera_deg": 0.35469023424752927,
+    "q": 0.0,
+    "tcp_mm": 0.00011920833331569014,
+    "twist": 0.0
+  }
+}

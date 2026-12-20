@@ -1,0 +1,37 @@
+{
+  "round1": {
+    "policy": "seed",
+    "sha256": "230b81884e2c7e9a3a13d8153935306b362554c73758e7c20c570dd9616d1895",
+    "trials": 12,
+    "decisions": 52,
+    "strokes": 45,
+    "servo_updates": 90,
+    "physics_ticks": 28282,
+    "executed_after_probe": 33,
+    "mixed": 30,
+    "nongreedy_queue": 9,
+    "nongreedy_action": 7
+  },
+  "round2": {
+    "policy": "round1",
+    "sha256": "b37a6a0119258c6a6f905e027cc70075cf8df2bf5952eace99a01149ab03be73",
+    "trials": 12,
+    "decisions": 53,
+    "strokes": 49,
+    "servo_updates": 93,
+    "physics_ticks": 30794,
+    "executed_after_probe": 37,
+    "mixed": 34,
+    "nongreedy_queue": 13,
+    "nongreedy_action": 12
+  },
+  "qualify": {
+    "policy": "round2",
+    "sha256": "74d63f96b8688f9d45d960d8d991c9256be6691401aab01caa64a43e5a61981a",
+    "trials": 16,
+    "decisions": 71,
+    "strokes": 60,
+    "servo_updates": 112,
+    "physics_ticks": 37773
+  }
+}

@@ -8,11 +8,12 @@ import traceback
 
 
 def main(*, modes=('v20', 'neural', 'spatial', 'orient'), studio='orient',
-         runner='spatial_lab.arm', description=__doc__, model_help='Trained V21 world model NPZ'):
+         runner='spatial_lab.arm', description=__doc__, model_help='Trained V21 world model NPZ',
+         splits=('dev','low','high')):
     p = argparse.ArgumentParser(description=description)
     p.add_argument('--out', type=Path, required=True, help='New recording directory')
     p.add_argument('--model', type=Path, required=True, help=model_help)
-    p.add_argument('--split', choices=('dev', 'low', 'high'), default='dev')
+    p.add_argument('--split', choices=splits, default=splits[0])
     p.add_argument('--count', type=int, help='Run only this many cases from the beginning of the split')
     p.add_argument('--modes', nargs='+', choices=modes, default=list(modes))
     p.add_argument('--renders', type=int, default=6, choices=range(3, 13))
