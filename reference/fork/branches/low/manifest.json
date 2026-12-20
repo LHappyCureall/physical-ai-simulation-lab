@@ -1,0 +1,145 @@
+{
+  "split": "low",
+  "cases": [
+    {
+      "case": 3,
+      "fork_index": 3,
+      "push": 4,
+      "selected": 1,
+      "alternative": 2,
+      "order": [
+        "factual",
+        "alternative"
+      ],
+      "hashes": {
+        "json": "11a93009cebf8ba3d7594082ef8ceba009c12b629da54fa3a87918339c7ab8a6",
+        "npz": "ecfc287fef7a196638fa69c7f67a4403853f680f1c91ed5b9edd1ba88945d0cf"
+      }
+    },
+    {
+      "case": 4,
+      "fork_index": 3,
+      "push": 4,
+      "selected": 0,
+      "alternative": 1,
+      "order": [
+        "alternative",
+        "factual"
+      ],
+      "hashes": {
+        "json": "3d987150912a00d4f5cac6141b6972dc96df77784e14c012ea791793c7e3eae2",
+        "npz": "585afe5913acdf13353d137a21fcc11341c0bc6185bbffb7b558205a5a477bbf"
+      }
+    },
+    {
+      "case": 11,
+      "fork_index": 3,
+      "push": 4,
+      "selected": 0,
+      "alternative": 2,
+      "order": [
+        "factual",
+        "alternative"
+      ],
+      "hashes": {
+        "json": "21fd349631c38a0f53e2412de2a48bc642476f60930eff4ecb517a45a0f962ce",
+        "npz": "f4264ca631294b3dd9da3830ce0630e992db21445a41389f0d1e81f97610a919"
+      }
+    },
+    {
+      "case": 13,
+      "fork_index": 3,
+      "push": 4,
+      "selected": 3,
+      "alternative": 4,
+      "order": [
+        "alternative",
+        "factual"
+      ],
+      "hashes": {
+        "json": "d86cd96ac405997bae6cbf775ada29e76743eebaf2f9f377bf77675a55e41473",
+        "npz": "71c3459c4830a93efc2f162b527249580441208816948a29f47e719e899b22fc"
+      }
+    }
+  ],
+  "protocol": "V65",
+  "hz": 240,
+  "stroke_budget": 5,
+  "renders": 6,
+  "model": "c7ef284b5ec7227802becbea631a18cf177d92456d6afd37aca23afbe3f8fe19",
+  "onset": "0cccf9244e6fcac5582d77cb35f3330540c1254aeb55287e275bb40de9cd59f0",
+  "policy": "62673593c36e2e60c86f5c98c494d5f377fba2f5ae30da2552ed3979a2286ee0",
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "scan_sha256": "bb9b05befa02c38f1380322e0d62a68c416979289a3f42ab8892076e8e54786d",
+  "recordings": [
+    "factual-003",
+    "alternative-003",
+    "alternative-004",
+    "factual-004",
+    "factual-011",
+    "alternative-011",
+    "alternative-013",
+    "factual-013"
+  ],
+  "phases": [
+    "approach",
+    "descend",
+    "push",
+    "lift",
+    "park",
+    "settle"
+  ],
+  "joints": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "base_mass_kg": [
+    0.3179999887943268,
+    0.22099998593330383,
+    0.25600001215934753
+  ],
+  "base_inertia_kg_m2": [
+    [
+      0.00043318659299984574,
+      -9.554136340739205e-05,
+      0.0,
+      -9.554136340739205e-05,
+      9.282067912863567e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.00047173528582789004
+    ],
+    [
+      0.00011497009836602956,
+      1.79275175469229e-05,
+      0.0,
+      1.7927519365912303e-05,
+      6.716337520629168e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.00014441613166127354
+    ],
+    [
+      0.00024777953512966633,
+      -2.8842672691098414e-05,
+      0.0,
+      -2.8842674510087818e-05,
+      7.953067688504234e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0002836195635609329
+    ]
+  ],
+  "prefix": "V64 archive before fork tick. Restored sensor at fork. New physical suffix.",
+  "clock": "240 Hz. Fork planning time covers forced selection only."
+}
