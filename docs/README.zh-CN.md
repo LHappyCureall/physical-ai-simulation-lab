@@ -16,6 +16,14 @@ python labs.zip
 
 [英文讲义](../tutorials/README.md)串起了 V1–V48。先学物性辨识、RGB-D 重建和旋转误差，再比较[接触求解器的预条件](../tutorials/04-newton-krylov.md)、检查[隐式梯度](../tutorials/05-adjoint.md)，最后做闭环规划和配对评测。教学模型做了简化。最后一课用已记录的 Isaac Sim 数据，完整复算可用下面的轨迹包。
 
+## V49 · 自主探索与自我学习
+
+[主动探索](SELF_LEARNING.md) · [常规试推对照](ACQUISITION.md) · [阶段目标与验收条件](ROADMAP.md) · [配对数据](../reference/discovery/passive/comparison.json)
+
+在相同的 16 个探索布局上分别采集自主选动作和常规试推数据，另用 12 个新布局测试。共完成 44 局 Isaac Sim 仿真，覆盖 28 个不同布局。Franka 在 32 次可选机会中主动改选 15 次，用 40 次 RGB-D 观测更新模型，随后冻结权重。
+
+独立测试由 V46 执行。在同一批 35 次目标动作上，主动学习模型相对 V46 的平均位置误差从 3.94 降至 3.81 毫米，三维旋转误差从 6.26° 升至 6.36°。两项变化的置信区间都包含零。当前仍处于第三阶段自主探索，已能自动学习预测修正，尚未验证持续学习能提高闭环成功率。
+
 ## 第一次复现
 
 **[下载 1.6 MB 复算包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip)** · [V1–V48 版本索引](EXPERIMENTS.md) · [V43 权重](../reference/steer/learning/weights.npz) · [V44 配对结果](../reference/steer/scores/pilot.json)

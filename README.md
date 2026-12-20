@@ -28,6 +28,14 @@ Expect **V46 46/104** and **V48 33/104**. Unzip it and open `inspect.html` to st
 
 For a first contribution, [report a reproduction](https://github.com/LHappyCureall/physical-ai-simulation-lab/issues) with your Python version, command, result and any layout where the outcome surprised you. The [full study](docs/RETURN.md) includes policy replay and fresh simulation instructions.
 
+## V49 · Can a robot choose what to learn?
+
+[Autonomous exploration](docs/SELF_LEARNING.md) · [Ordinary-action control](docs/ACQUISITION.md) · [Roadmap](docs/ROADMAP.md) · [Paired scores](reference/discovery/passive/comparison.json)
+
+Franka chose a different push in 15 of 32 opportunities. It used 40 RGB-D observations to update its model, then froze the weights. An additional 16 runs used ordinary V46 actions to collect training data on the same layouts. Across both collections and the shared test we recorded **44 Isaac Sim episodes on 28 distinct layouts**.
+
+On 35 target pushes in 12 held-out layouts, the active model reduced mean position error from 3.94 to 3.81 mm against V46. Mean rotation error rose from 6.26° to 6.36°. Both intervals include zero. V46 still chooses the test actions. The next question is when a learned correction can improve control without disturbing more neighboring objects.
+
 ## V47–V48 · Faster planning, fewer successful placements
 
 [Franka results](docs/RETURN.md) · [V47 training](docs/RETURN_LEARNING.md) · [Physical alternatives](docs/RETURN_FORKS.md) · [Rotation memory](docs/RETURN_LONG.md) · [Scoring protocol](docs/RETURN_PROTOCOL.md)
