@@ -2,7 +2,7 @@
 
 function compareTrials({shapes, layouts, stats}, version, folder, movies, describe) {
   const root = document.getElementById(folder)
-  const prefix = {56:'',60:'b',64:'c'}[version]
+  const prefix = {56:'',60:'b',64:'c',68:'f'}[version]
   const $ = id => root.querySelector('#'+prefix+id.replace('56',String(version)))
   const names = ['V46','V'+version]
   const select = $('pairPick')

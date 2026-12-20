@@ -1,0 +1,174 @@
+'use strict'
+
+;(() => {
+  const $ = id => document.getElementById(id)
+  const labels = filmLabels(fork68,68)
+  $('ftrialCaption').textContent = labels.low[1]
+  const picker = $('foption')
+  const mm = x => x.toFixed(2)+' mm'
+  function projected(points) {
+    const map = $('fmap68').querySelector('g')
+    map.querySelector('.forecast')?.remove()
+    const el = (parent,tag,attrs) => {
+      const node = document.createElementNS('http://www.w3.org/2000/svg',tag)
+      for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value)
+      parent.append(node)
+      return node
+    }
+    const group = el(map,'g',{class:'forecast'})
+    const line = points.map(p=>p.join(',')).join(' ')
+    for(const [stroke,width] of [['#071929',4.2],['#6af6ff',2]]){
+      el(group,'polyline',{points:line,'stroke-width':width,'stroke-dasharray':'4 2',fill:'none',stroke})
+    }
+    for(const [cx,cy] of points.slice(1)) {
+      el(group,'circle',{cx,cy,r:4.3,stroke:'#081a31','stroke-width':1.6,fill:'#6af6ff'})
+    }
+  }
+  function show(row,stroke) {
+    const k = Math.min(stroke,Math.max(1,...Object.keys(row.forecasts).map(Number)))
+    const forecast = row.forecasts[k]
+    picker.replaceChildren()
+    picker.disabled = !forecast?.options.length
+    if (picker.disabled) {
+      picker.add(new Option(forecast?'No feasible contact':'No forecast'))
+      $('fsearch').textContent = forecast ? 'Push '+k+' · '+forecast.ms.toFixed(2)+' ms' : 'Before planning'
+      $('festimate').textContent = forecast ? 'The planner stopped.' : stroke<2 ?
+        'Franka measures the response to the first push before ranking alternatives.' :
+        'There was no further search in this trial.'
+      return
+    }
+    const {options,ms,branches} = forecast
+    $('fsearch').textContent = 'Push '+k+' · '+ms.toFixed(2)+' ms. '+options.length+
+      ' feasible '+(options.length===1?'plan':'plans')+(k===4?' from a search that expanded '+branches+' first actions.':'.')
+    options.forEach((plan,i)=>{
+      const tag = plan.chosen ? 'Chosen' : 'Option '+(i+1)
+      picker.add(new Option(tag+' · '+(plan.body?'neighbor':'target'),i,false,plan.chosen))
+    })
+    picker.onchange = () => {
+      const plan = options[picker.selectedIndex]
+      const start = row.arms[1].poses[k-1].slice(0,2)
+      projected([start,...plan.path])
+      const caption = plan.chosen ? 'Chosen first action.' : 'Alternative, unexecuted plan.'
+      $('festimate').textContent = caption+' Predicted error after '+plan.path.length+
+        (plan.path.length===1?' push was ':' pushes was ')+mm(plan.best)+
+        '. Yaw adjustment '+plan.yaw.toFixed(2)+'°.'+
+        (plan.rays===null?'':' '+plan.rays+' of 25 approaches cleared the geometry check for push five.')
+    }
+    picker.onchange()
+  }
+  const select = compareTrials(fork68,68,'fork',labels,show)
+  function cycle(id,test,k) {
+    const list = fork68.layouts.map((row,i)=>test(row)?i:-1).filter(i=>i>=0)
+    const btn = $(id)
+    if (!list.length) {btn.hidden=true; return}
+    btn.textContent += ' ('+list.length+')'
+    btn.onclick = () => select(list.find(i=>i>$('fpairPick').selectedIndex) ?? list[0],k)
+  }
+  cycle('fbranch',r=>r.forecasts[4]?.branches>0 && r.forecasts[4].options.length>1,4)
+  cycle('frescue',r=>r.finish==='recovered',5)
+  cycle('fmiss',r=>r.arms[1].actions.length===6 && !r.arms[1].ok,5)
+  const replay = $('freplay')
+  fork68.branches.forEach(({split,index},i)=>{
+    const tag = split[0].toUpperCase()+split.slice(1)+' '+String(index).padStart(3,'0')
+    replay.add(new Option(tag,i))
+  })
+const clock = $('fclock')
+  const run = $('frun')
+  let timer = 0
+  function pause(){
+    cancelAnimationFrame(timer)
+    timer = 0
+    run.textContent = 'Replay'
+  }
+  function drawPair(){
+    const {shapes,trials} = fork68.branches[replay.selectedIndex]
+    const t = Number(clock.value)
+    $('felapsed').textContent = (t/240).toFixed(2)+' s'
+    const extent = Math.max(...trials.flatMap(a=>a.frames.map(f=>Math.max(
+      ...[1,2,4,5,7,8].map(i=>Math.abs(f[i]))))))+78
+    const scale = 187/extent
+    trials.forEach((a,n)=>{
+      const ctx = $(n?'falternate':'foriginal').getContext('2d')
+      const end = a.frames.at(-1)[0]
+      const active = a.frames.filter(frame=>frame[0]<=t)
+      const frame = active.at(-1)
+      ctx.setTransform(1,0,0,1,0,0)
+      ctx.clearRect(0,0,500,440)
+      ctx.translate(250,197)
+      ctx.scale(scale,-scale)
+      ctx.strokeStyle='#1d354e'
+      ctx.lineWidth=1.25
+      ctx.beginPath()
+      for(let x=-250;x<=250;x+=50){
+        ctx.moveTo(x,-250);ctx.lineTo(x,250)
+        ctx.moveTo(-250,x);ctx.lineTo(250,x)
+      }
+      ctx.stroke()
+      shapes.forEach((cells,j)=>{
+        const i=1+j*3
+        ctx.save()
+        ctx.translate(frame[i],frame[i+1])
+        ctx.rotate(frame[i+2]*Math.PI/180)
+        ctx.fillStyle=['#ffcf55','#ff806f','#65dcb7'][j]
+        ctx.strokeStyle='#0a192d'
+        for(const [x,y] of cells){
+          ctx.fillRect(x-13,y-13,26,26)
+          ctx.strokeRect(x-13,y-13,26,26)
+        }
+        ctx.restore()
+      })
+      ctx.beginPath()
+      for(const p of active)ctx.lineTo(p[1],p[2])
+      ctx.lineWidth=4;ctx.strokeStyle='#0b223d';ctx.stroke()
+      ctx.lineWidth=1.7;ctx.strokeStyle='white';ctx.stroke()
+      ctx.beginPath();ctx.arc(0,0,10,0,2*Math.PI)
+      ctx.lineWidth=4;ctx.strokeStyle='#081427';ctx.stroke()
+      ctx.lineWidth=2;ctx.strokeStyle='white';ctx.stroke()
+      ctx.setTransform(1,0,0,1,0,0)
+      ctx.fillStyle='#0a192d';ctx.fillRect(0,390,500,50)
+      ctx.fillStyle='#eef5ff';ctx.font='25px monospace'
+      const step=t>=end?'Final':t<=a.boundary?'Push 4':'Push 5'
+      ctx.fillText(step+'  ·  '+mm(Math.hypot(frame[1],frame[2])),24,422)
+    })
+  }
+  clock.oninput = () => {pause();drawPair()}
+  run.onclick = () => {
+    if(timer){pause();return}
+    if(clock.value===clock.max)clock.value=0
+    const start=performance.now()-Number(clock.value)/.24
+    run.textContent='Pause'
+    function tick(now){
+      clock.value=Math.round(.24*(now-start))
+      drawPair()
+      if(clock.value===clock.max)pause()
+      else timer=requestAnimationFrame(tick)
+    }
+    timer=requestAnimationFrame(tick)
+  }
+
+  replay.onchange = () => {
+    const {split,trials} = fork68.branches[replay.selectedIndex]
+    pause()
+    clock.max=Math.max(...trials.map(a=>a.frames.at(-1)[0]))
+    clock.value=clock.max
+    drawPair()
+    const table = $('factuals')
+    table.replaceChildren()
+    trials.forEach((a,i)=>{
+      const line = table.insertRow()
+      for(const s of [i?'Alternative':'Original',mm(a.after),mm(a.final),mm(a.drift),a.reward.toFixed(3)]) {
+        line.insertCell().textContent = s
+      }
+    })
+    const gain = trials[0].final-trials[1].final
+    $('fgain').textContent = 'The alternative finished '+mm(Math.abs(gain))+
+      (gain>=0?' closer to':' farther from')+' the goal. '+
+      (trials.every(t=>t.fifth)?'Both branches used push five.':'At least one branch stopped before push five.')
+    $('fsource').href = 'https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/fork/branches/'+split
+  }
+  replay.onchange()
+  const film = new URLSearchParams(location.search).get('film')
+  for(const b of document.querySelectorAll('#fork [data-movie]')){
+    if (location.hash==='#fork' && b.dataset.movie===film) b.click()
+  }
+})()

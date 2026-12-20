@@ -25,7 +25,7 @@ and [reuse terms](https://github.com/LHappyCureall/physical-ai-simulation-lab/bl
 
 
 def archive(*,root=ROOT,version=60,checker=score_report,info=README,package='budget_lab'):
-    if version not in (60,64):
+    if version not in (60,64,68):
         raise ValueError('Unsupported review')
     checker.report(root)
     dest = REPO/f'examples/v{version}-review.zip'
@@ -37,7 +37,10 @@ def archive(*,root=ROOT,version=60,checker=score_report,info=README,package='bud
     if package!='budget_lab':
         key = package+'/score_protocol.py'
         members[key] = (REPO/key).read_bytes()
-    for package in dict.fromkeys((package,'budget_lab','terminal_lab','continual_lab')):
+    extra = ('clearance_lab',) if version==68 else ()
+    if extra:
+        members['clearance_lab/score_protocol.py'] = (REPO/'clearance_lab/score_protocol.py').read_bytes()
+    for package in dict.fromkeys((package,*extra,'budget_lab','terminal_lab','continual_lab')):
         members[package+'/__init__.py'] = b''
         name = package+'/score_report.py'
         members[name] = (REPO/name).read_bytes()

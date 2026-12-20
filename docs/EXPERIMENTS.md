@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V68](FORK_RESULTS.md) | [Fourth-push planning](FORK_CONTROL.md), time-limited terminal search, [films](FORK_VIDEO.md) and [reproduction](FORK_REPRODUCE.md) | [Scores](../reference/fork/scores/summary.json) · [Ablations](../reference/fork/scores/ablate.json) · [Same histories](../reference/fork/alternatives.json) | [fork](../reference/fork/) |
+| [V67](FORK_LEARNING.md) | Execution returns, replay, distillation and paired promotion | [Acquisition](../reference/fork/learning/acquisition.json) · [Gate](../reference/fork/qualify/promotion.json) · [Policy](../reference/fork/policy.json) | [learning](../reference/fork/learning/) |
+| [V66](FORK_ROTATION.md) | Target yaw residual and multi-contact open-loop forecast | [Fit](../reference/fork/rotation/fit.json) · [Rollout](../reference/fork/rollout.json) | [rotation](../reference/fork/rotation/) |
+| [V65](FORK_BRANCH.md) | Restored fourth-push alternatives with Franka | [Executed branches](../reference/fork/branches/scores.json) · [Returns](../reference/fork/branches/returns.json) | [branches](../reference/fork/branches/) |
 | [V64](CLEARANCE_RESULTS.md) | Franka MPC on four unseen shapes, [rollback diagnostic](CLEARANCE_SHADOW.md), [films](CLEARANCE_VIDEO.md) and [reproduction](CLEARANCE_REPRODUCE.md) | [Scores](../reference/clearance/scores/summary.json) · [Ablations](../reference/clearance/scores/ablate.json) | [clearance](../reference/clearance/) |
 | [V63](CLEARANCE_LEARNING.md) | [Restored failures](CLEARANCE_BRANCH.md), long-term returns, continued learning and promotion | [Branches](../reference/clearance/branches/scores.json) · [Gate](../reference/clearance/qualify/promotion.json) | [learning](../reference/clearance/learning/) |
 | [V62](CLEARANCE_CONTROL.md) | Terminal success prediction and adaptive contact generation | [Fixed inputs](../reference/clearance/opportunity.json) · [Ranking](../reference/clearance/ranking.json) | [paired](../reference/clearance/paired/) |

@@ -4,9 +4,17 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V68 evidence
+
+The [V68 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#fork) adds two different ways to inspect a fourth push. The decision viewer overlays a cyan forecast for a feasible plan on the measured motion. The replay below it uses two physical executions from the same saved state. The annotations and [video guide](FORK_VIDEO.md) distinguish the four original camera recordings from the two paired replays.
+
+Use `python -m tools.fork_site --studio` on the capture host to encode both hero clips. After the [audits](FORK_REPRODUCE.md) and films are ready, run `python -m tools.fork_site`. This checks the trajectories, exports `web/fork-data.js`, builds `examples/v68-review.zip` and copies the annotated films.
+
+On Low 000 the final V68 error is 8.65 mm. Use **Fourth-push branches** to inspect a different candidate. The white measured path must stay unchanged. In **Two attempts from one saved state**, check that 13 pairs are available, playback can pause and both targets return to the same starting pose at zero seconds. Low 003 should finish with 13.40 mm and 16.24 mm error. Direct links use `?film=action#fork` or `?film=regression#fork`. The earlier V64 player retains independent links at `#clearance`.
+
 ## V64 evidence
 
-The hero plays unannotated V64 side-camera footage from Low 000 and High 000. The [V64 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#clearance) links four camera recordings and two recorded-state comparisons to the 108 primary layouts. See the [film notes](CLEARANCE_VIDEO.md) and [reproduction guide](CLEARANCE_REPRODUCE.md).
+The archived hero clips show unannotated V64 side-camera footage from Low 000 and High 000. The [V64 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#clearance) links four camera recordings and two recorded-state comparisons to the 108 primary layouts. See the [film notes](CLEARANCE_VIDEO.md) and [reproduction guide](CLEARANCE_REPRODUCE.md).
 
 Run `python -m tools.clearance_site --studio` on the capture machine to encode the two raw clips. With the physical scores, decision replay, offline viewer and all six annotated films in place, run `python -m tools.clearance_site` to check outcomes against the checkpoints, export `web/clearance-data.js`, package the review ZIP and copy the annotated movies.
 

@@ -4,6 +4,25 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V65–V68 · What should Franka leave for the last push?
+
+**[Compare 108 layouts and replay 13 physical branches](https://lhappycureall.github.io/physical-ai-simulation-lab/#fork)** · [Results and ablations](docs/FORK_RESULTS.md) · [Controller](docs/FORK_CONTROL.md) · [Reproduce](docs/FORK_REPRODUCE.md) · [Offline review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v68-review.zip)
+
+Franka spends more computation on push four, testing how each action changes access to the target. On push five it reads the camera again and verifies a shorter list of contacts. The benchmark includes four new target shapes. A joint pass requires the target within 10 mm of its goal and each neighbor within 20 mm of its initial position throughout the trial.
+
+| Controller | Passes after 4 | Final passes | Neighbor breaches | Early probe contacts | Fifth search p95 | All searches p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| V46 | 47 | 60/108 | 14 | 4 | 117.84 ms | 118.65 ms |
+| V68 | 38 | 63/108 | 20 | 0 | **70.77 ms** | 109.39 ms |
+
+**All 49 V68 fifth searches finished within 100 ms.** Joint success reached 58.33%, eight passes short of 65%. The paired gain of 2.78 percentage points has a 95% interval of −5.56 to +11.11. The search clock excludes sensing and robot motion. Qualification kept V46 active.
+
+[![Franka executing the low-friction trial](reference/fork/low-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=low#fork)
+
+[Original camera](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=low#fork) · [West 005 gain](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#fork) · [High 002 loss](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#fork) · [How we selected the films](docs/FORK_VIDEO.md)
+
+The [13 physical interventions](docs/FORK_BRANCH.md) each replayed a failed fourth push and a different continuation. Neither arm rescued a layout. The [new angular model](docs/FORK_ROTATION.md) reduced mean one-step yaw error from 5.44° to 5.40° and increased four-step error from 13.40° to 14.20°. Two [continual learning updates](docs/FORK_LEARNING.md) passed the historical guard. On the test observations the updated network changed only one of 317 executed choices when the feasible candidates were held fixed.
+
 ## V61–V64 · Can a safer approach leave room to finish?
 
 **[Play the films and inspect 108 matched layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/#clearance)** · [Results and ablations](docs/CLEARANCE_RESULTS.md) · [Controller](docs/CLEARANCE_CONTROL.md) · [Reproduce](docs/CLEARANCE_REPRODUCE.md) · [Offline review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v64-review.zip)

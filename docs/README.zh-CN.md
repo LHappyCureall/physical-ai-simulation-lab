@@ -6,6 +6,23 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V65–V68 · 第四推如何给第五推留出空间？
+
+**[108 对逐推对比和 13 组实测分支](https://lhappycureall.github.io/physical-ai-simulation-lab/#fork)** · [评测和消融](FORK_RESULTS.md) · [控制器设计](FORK_CONTROL.md) · [复现步骤](FORK_REPRODUCE.md) · [离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v68-review.zip)
+
+Franka 在第四推预测不同接触方向会给第五推留下哪些选择，末推前重新读取 RGB-D，压缩候选并用隐式接触求解器复核。独立测试引入 4 种新目标形状。联合成功要求目标最终误差不超过 10 毫米，两个邻物分别在全程保持 20 毫米以内的位移。
+
+| 控制器 | 第四推后成功 | 最终成功 | 邻物越界 | 探测提前接触 | 第五推 P95 | 全部搜索 P95 |
+|---|---:|---:|---:|---:|---:|---:|
+| V46 | 47 | 60/108 | 14 | 4 | 117.84 毫秒 | 118.65 毫秒 |
+| V68 | 38 | 63/108 | 20 | 0 | **70.77 毫秒** | 109.39 毫秒 |
+
+V68 的 49 次第五推搜索全部低于 100 毫秒，耗时不含感知和机械臂执行。联合成功率 58.33%，距离 65% 差 8 对。配对差为 +2.78 个百分点，95% 区间为 −5.56 至 +11.11 个百分点。独立晋升检验继续保留 V46。
+
+[13 对历史失败分支](FORK_BRANCH.md)均未挽回成功。[旋转修正](FORK_ROTATION.md)使单步偏航误差从 5.44° 降至 5.40°，四步误差从 13.40° 增至 14.20°。[两轮持续学习](FORK_LEARNING.md)通过了历史保持检查，但固定候选后替换更新前后的权重，只改变了 317 次决策中的 1 次。
+
+[现场录像](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=low#fork) · [West 005 胜出](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#fork) · [High 002 退步](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#fork) · [选片依据](FORK_VIDEO.md)
+
 ## V61–V64 · 首推避开提前碰撞后，第五推还有解吗？
 
 **[六段视频与 108 对逐推回放](https://lhappycureall.github.io/physical-ai-simulation-lab/#clearance)** · [主测和消融](CLEARANCE_RESULTS.md) · [复现步骤](CLEARANCE_REPRODUCE.md) · [离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v64-review.zip)
