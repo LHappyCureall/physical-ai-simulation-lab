@@ -54,6 +54,8 @@ SPLITS = {
     'h40blind':(8,8,84,40408),
     # V42 hard-replay study, independent forces and initial states.
     'r42blind':(8,8,84,42408),
+    # V46 independent long-horizon test with the same held-out family.
+    'p46blind':(8,8,84,46408),
 }
 
 
