@@ -20,7 +20,7 @@ def render(root):
         _label(fig, .04, .947, 'PHYSICAL AI SIMULATION LAB     /     V50', 12, GREEN, True)
         _label(fig, .96, .947, 'Isaac Sim    •    8 bodies    •    84 seconds    •    10 Hz forecasts',
                12, SOFT, align='right')
-        _label(fig, .04, .865, 'Contact ranking improves, but the model often misses the onset', 24, bold=True)
+        _label(fig, .04, .865, 'The joint model ranks contact better than it ranks the onset', 24, bold=True)
         _line(fig, .04, .800, .96, INK, 1.2)
         _label(fig, .04, .749, 'A    Contact ranking on eight new worlds', 16, bold=True)
         _label(fig, .04, .693, 'Average precision over body and time bins. Higher is better.', 12, SOFT)
@@ -71,7 +71,53 @@ def render(root):
         plt.close(fig)
 
 
+def render_confirmation(root):
+    result = read(root/'onset.json')
+    if result['physics'] != _digest(root/'physics.json'):
+        raise ValueError('Recheck the independent physics paths before plotting')
+    fig = plt.figure(figsize=(16, 6.2), facecolor=PAPER)
+    try:
+        _label(fig, .04, .938, 'PHYSICAL AI SIMULATION LAB     /     V50', 12, GREEN, True)
+        _label(fig, .96, .938, 'Independent confirmation    •    8 new worlds    •    84 seconds',
+               12, SOFT, align='right')
+        _label(fig, .04, .833, 'How well does the frozen classifier rank collision onsets?', 23, bold=True)
+        _line(fig, .04, .769, .96, INK)
+        panels = (('all', .04, 'A    Entire forecast'), ('after_one', .533, 'B    Excluding the first second'))
+        ymax = max(max(v['average_precision']) for k, _, _ in panels
+                   for v in result['cohorts'][k]['per_world'].values())
+        for k, left, title in panels:
+            _label(fig, left, .708, title, 15, bold=True)
+            stats = result['summary'][k]
+            ax = _axes(fig, [left+.041, .224, .374, .34])
+            ax.set(xlim=(.5, 8.5), ylim=(0., ymax*1.15), xticks=range(1, 9))
+            rows = result['cohorts'][k]['per_world']
+            for i, (low, high) in enumerate(zip(rows['commands']['average_precision'],
+                                                rows['physics']['average_precision']), 1):
+                ax.plot([i, i], [low, high], color=SOFT, lw=1.9)
+            for key, color, dx, name in (('commands', RUST, 0., 'Commands'),
+                                         ('physics', GREEN, .170, '+ Probe and motion')):
+                ap = stats['means'][key]['average_precision']
+                _label(fig, left+dx, .638, f'{name}   {ap:.3f}', 12, color, True)
+                ax.scatter(range(1, 9), rows[key]['average_precision'], s=93, c=color, ec=PAPER, zorder=3)
+            gain = stats['physics_ap_gain']['commands']
+            a, b = gain['ci95']
+            _label(fig, left, .121, f"Paired AP change   {gain['mean']:+.3f}   [{a:+.3f}, {b:+.3f}]",
+                   12, INK, True)
+        _line(fig, .04, .080, .96)
+        _label(fig, .04, .039, 'Vertical scale shows average precision (AP). Each pair represents one world.',
+               11, SOFT)
+        _label(fig, .96, .039, '95% intervals use 10,000 paired resamples of worlds.', 11, SOFT, align='right')
+        fig.savefig(root/'onset.png', dpi=130, facecolor=PAPER)
+    finally:
+        plt.close(fig)
+
+
 if __name__ == '__main__':
     cli = ArgumentParser(description=__doc__)
     cli.add_argument('root', type=Path)
-    render(cli.parse_args().root)
+    cli.add_argument('--confirmation', action='store_true')
+    args = cli.parse_args()
+    if args.confirmation:
+        render_confirmation(args.root)
+    else:
+        render(args.root)

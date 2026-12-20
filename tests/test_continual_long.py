@@ -5,9 +5,11 @@ import unittest
 import numpy as np
 import torch
 
-from continual_lab.long_blind import KEY
-from continual_lab.long_diagnostic import command_key, onsets
+from continual_lab.long_blind import CONFIRM, KEY
+from continual_lab.long_confirm import locked
+from continual_lab.long_diagnostic import command_key, onsets, starts
 from continual_lab.long_events import average_precision, labels, measure
+from continual_lab.long_onset import N_COMMAND, N_PHYSICAL, features, mask
 from continual_lab.long_score import HISTORY, verify_splits
 from continual_lab.long_train import (FEATURES, MODES, SEEDS, STEPS, EventRotation,
                                        checkpoints, encode, weak_contacts)
@@ -56,6 +58,11 @@ class ContinuousRotation(unittest.TestCase):
         pair += pair.swapaxes(-2, -1).copy()
         expected = np.array([[1, 1, 0], [0, 0, 0], [1, 1, 0], [0, 0, 1], [0, 0, 0]])
         np.testing.assert_array_equal(onsets(pair)[0], expected)
+        hit = np.zeros((1, 18, 1), bool)
+        hit[0, [0, 6, 13]] = True
+        np.testing.assert_array_equal(starts(hit, 6).ravel(), [1, 0, 1])
+        with self.assertRaises(ValueError):
+            starts(hit[:, :-1], 6)
 
     def test_command_control_has_no_access_to_future_pulses(self):
         for hz in (60, 120):
@@ -66,6 +73,27 @@ class ContinuousRotation(unittest.TestCase):
             np.testing.assert_array_equal(key[:, :10], command_key(command[:, :hz], hz))
             with self.assertRaises(ValueError):
                 command_key(command[:, :-1], hz)
+
+    def test_onset_inputs_are_causal_and_equivariant(self):
+        rng = np.random.default_rng(50131)
+        state = rng.normal(size=(2, 3, 13))
+        z = rng.normal(size=(2, 3, 8))
+        command = np.zeros((2, 144, 3, 3))
+        command[:, 18:24, 2] = [1., .1, 2.]
+        heads = {key: rng.normal(size=(2, 12, 3, 7)) for key in ('v31', 'full')}
+        x, category = features(state, command, z, heads, 120)
+        self.assertEqual(x.shape, (2, 12, 3, N_PHYSICAL))
+        prefix, _ = features(state, command[:, :72], z, {k: v[:, :6] for k, v in heads.items()}, 120)
+        torch.testing.assert_close(x[:, :6], prefix)
+        index = [2, 0, 1]
+        permuted, prior = features(state[:, index], command[:, :, index], z[:, index],
+                                   {k: v[:, :, index] for k, v in heads.items()}, 120)
+        torch.testing.assert_close(x[:, :, index], permuted)
+        np.testing.assert_array_equal(category[:, :, index], prior)
+        commands = mask(x, 'commands')
+        self.assertFalse(commands[..., N_COMMAND:].any())
+        torch.testing.assert_close(commands[..., :N_COMMAND], x[..., :N_COMMAND])
+        torch.testing.assert_close(mask(x, 'physics'), x)
 
     def test_tied_probabilities_do_not_depend_on_object_order(self):
         y = np.array([1, 0, 1, 0, 1, 0], bool)
@@ -110,6 +138,11 @@ class ContinuousRotation(unittest.TestCase):
     def test_protocol_and_frozen_weights(self):
         verify_splits()
         self.assertEqual(SPLITS[KEY], (8, 8, 84, 50408))
+        self.assertEqual(SPLITS[CONFIRM], (8, 8, 84, 50508))
+        model, report = locked()
+        self.assertEqual(len(report['models']), 6)
+        self.assertEqual(len(model), 36)
+        self.assertEqual(report['steps_per_fit'], 1080)
         self.assertNotIn(KEY, HISTORY)
         self.assertEqual(sum(SPLITS[k][0] for k in HISTORY), 72)
         self.assertEqual(STEPS*len(SEEDS)*len(MODES), 6480)
