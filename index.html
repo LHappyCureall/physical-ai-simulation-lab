@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical AI Simulation Lab · Robot world models and differentiable contact</title>
+<meta name="description" content="Learn Newton–Krylov contact dynamics and robot world models in seven Python labs. Test a displacement limit on 208 recorded Isaac Sim trials.">
+<meta property="og:title" content="Physical AI Simulation Lab">
+<meta property="og:description" content="From a contact impulse to a closed-loop Franka push. Seven Python labs, robot recordings and paired results.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/high.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="trials.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="wrap">
+<a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Main"><a href="#research">Research</a><a href="#labs">Labs</a><a href="#results">Results</a><a href="#cite">Cite</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
+</header>
+<main id="main">
+<section class="hero wrap">
+<div>
+<p class="tag">Independent robotics research</p>
+<h1>Physical AI<br>Simulation Lab<span>.</span></h1>
+<p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
+<div class="actions"><a class="primary" href="#labs">Start the labs <span>↓</span></a><a href="#results">Explore results →</a></div>
+</div>
+<figure>
+<div class="feed"><video id="recording" aria-label="Franka moving an obstacle and pushing the target in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="high.jpg" src="high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V48 &nbsp;/&nbsp; ISAAC SIM</div></div>
+<figcaption>
+<div class="switch" aria-label="Recorded trial" role="group"><button data-clip="high" aria-pressed="true">High friction</button><button data-clip="low" aria-pressed="false">Low friction</button></div>
+<a id="annotated" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/return/high-pair.mp4">Annotated film ↗</a>
+</figcaption>
+<p id="caption" aria-live="polite">High 000 · The arm clears a path. The target finishes 3.93 mm from its goal.</p>
+</figure>
+</section>
+<section class="wrap panel" id="research">
+<div class="sect"><p class="tag">01 &nbsp; / &nbsp; Research</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/EXPERIMENTS.md">Experiment index ↗</a></div>
+<h2>From a contact to a decision</h2>
+<div class="methods">
+<article>
+<div class="formula" aria-label="Jacobian times delta j equals negative residual">J Δj = −F(j)</div>
+<h3>Newton–Krylov contact</h3>
+<p>How much does a tighter contact solve help? In 48-second rollouts, eight Newton steps reduced the residual 45-fold over two steps. Mean rotation error stayed near 96°.</p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/SPATIAL.md">Inspect the solver study ↗</a>
+</article>
+<article>
+<div class="formula" aria-label="Transposed Jacobian times lambda equals the loss gradient">Jᵀ λ = ∇<sub>j</sub>ℒ</div>
+<h3>Differentiable physics</h3>
+<p>Compute how a push changes a loss through the contact solution. Check the adjoint against finite differences, then look at what happens when contact switches.</p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/ADJOINT.md">Follow the gradients ↗</a>
+</article>
+<article>
+<div class="formula" aria-label="An observed state leads to an action and a predicted state">s<sub>t</sub> → a<sub>t</sub> → ŝ<sub>t+1</sub></div>
+<h3>Robot world models</h3>
+<p>Estimate unknown properties with a probe. Predict how several objects move, choose a short action sequence and replan from the next RGB-D observation.</p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RETURN.md">Read the robot study ↗</a>
+</article>
+</div>
+</section>
+<section id="labs" class="paper">
+<div class="wrap course">
+<div>
+<p class="tag">02 &nbsp; / &nbsp; Learning path</p>
+<h2>Seven labs.<br>Just Python.</h2>
+<p>Work through simplified physical models, then audit measured robot motion. Each lesson links back to the full experiments in V1–V48.</p>
+<p>Download the ZIP and run it in your downloads folder with Python 3.10 or later. The lessons use the standard library and run offline.</p>
+<div class="command"><code>python labs.zip</code><button data-copy="python labs.zip">Copy</button></div>
+<a class="primary" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/tutorials/labs.zip">Download labs.zip <span>↓</span></a>
+</div>
+<ol>
+<li><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/tutorials/01-identification.md"><span>01</span><strong>Identify mass and friction from a push</strong><small>V1–V4</small><span>↗</span></a></li>
+<li><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/tutorials/02-rgbd.md"><span>02</span><strong>Reconstruct a scene from RGB-D</strong><small>V5–V10</small><span>↗</span></a></li>
+<li><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/tutorials/03-rotation.md"><span>03</span><strong>Predict collisions and rotation</strong><small>V11–V18</small><span>↗</span></a></li>
+<li><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/tutorials/04-newton-krylov.md"><span>04</span><strong>Solve contact with Newton–Krylov</strong><small>V19–V24</small><span>↗</span></a></li>
+<li><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/tutorials/05-adjoint.md"><span>05</span><strong>Differentiate through a contact solve</strong><small>V25–V30</small><span>↗</span></a></li>
+<li><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/tutorials/06-mpc.md"><span>06</span><strong>Plan and replan a Franka push</strong><small>V31–V40</small><span>↗</span></a></li>
+<li><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/tutorials/07-paired-trials.md"><span>07</span><strong>Audit paired Franka trials</strong><small>V41–V48</small><span>↗</span></a></li>
+</ol>
+</div>
+</section>
+<section id="results" class="wrap panel">
+<div class="sect"><p class="tag">03 &nbsp; / &nbsp; Paired trials</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RETURN_PROTOCOL.md">Protocol ↗</a></div>
+<h2>Faster search, fewer successful pushes</h2>
+<p class="intro">Both controllers had five pushes on each of 104 layouts. V48 cut search p95 from 114.36 to 103.36 ms, yet passed 13 fewer layouts. We kept V46 as the baseline. Timings cover planner search on the capture machine.</p>
+<div class="explorer">
+<div>
+<h3>What counts as a pass?</h3>
+<p>The target must finish within 10 mm. Each neighbor must stay inside its own displacement limit at every 240 Hz sample. Try raising that limit by 1 mm.</p>
+<label for="limit">Neighbor limit <output id="value" for="limit">20 mm</output></label>
+<input id="limit" type="range" min="5" max="40" value="20" step="1">
+<div class="sect muted"><span>5 mm</span><button id="reset">Reset to 20 mm</button><span>40 mm</span></div>
+</div>
+<div id="plot">
+<div class="sect"><h3>Joint success</h3><span id="mode">Official limit</span></div>
+<div class="bar"><b>V46</b><div><i id="a" style="width:44.23%"></i></div><strong id="an">46 / 104</strong></div>
+<div class="bar"><b>V48</b><div><i id="b" style="width:31.73%"></i></div><strong id="bn">33 / 104</strong></div>
+<p id="counts" aria-live="polite">26 passed both · 20 V46 only · 7 V48 only · 51 neither</p>
+<p id="example">V48 Low 000 fails. Goal error was 6.43 mm, but a neighbor moved 20.20 mm.</p>
+</div>
+</div>
+<noscript>Enable JavaScript to adjust the limit or rescore the traces with the Python starter.</noscript>
+<div class="actions"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip">Download all 208 traces ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/examples/franka/README.md">Rescore with Python ↗</a></div>
+</section>
+</main>
+<footer id="cite">
+<div class="wrap">
+<p class="tag">04 &nbsp; / &nbsp; Open research</p>
+<h2>Cite or contribute</h2>
+<p>Cite the software and include your commit, layout set and thresholds. To report a reproduction, share the command, environment and observed score.</p>
+<div class="actions"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/CITATION.cff">Citation file ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/REUSE.md">BibTeX &amp; reuse ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/CONTRIBUTING.md">Contributing ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/issues/new?template=reproduction.md">Report a result ↗</a></div>
+<div class="end"><span>© 2026 LHappyCureall · <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/LICENSE">MIT for original code and documentation</a></span>
+<a lang="zh-CN" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/README.zh-CN.md">中文介绍 ↗</a><a href="#top">Back to top ↑</a></div>
+</div>
+</footer>
+</body>
+</html>
