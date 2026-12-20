@@ -58,6 +58,7 @@ SPLITS = {
     'p46blind':(8,8,84,46408),
     # V48 predeclared angular momentum transfer experiment.
     'r48blind':(8,8,84,48408),
+    'c50blind':(8,8,84,50408),  # V50 event-conditioned 84 s rotation test.
 }
 
 
