@@ -1,12 +1,24 @@
 # Physical AI Simulation Lab · 物理仿真实验室
 
-[项目主页](../README.md) · [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
+[英文展示站](../web/index.html) · [项目主页](../README.md) · [实验索引](EXPERIMENTS.md) · [贡献指南](../CONTRIBUTING.md) · [引用文件](../CITATION.cff) · [MIT 许可](../LICENSE) · [数据和模型的使用范围](REUSE.md)
 
-这套实验从两个问题出发。机器人能否试推一次就判断物体有多重、多难推动？学过少量物体之间的碰撞后，能否预测更多物体在未来几秒内的运动？
+机器人能否从一次试推估计物体有多重、多难推动？这套实验把 Newton–Krylov 接触求解、可微刚体动力学和机器人世界模型连起来，在 Isaac Sim 里由 Franka 执行并检验预测。
 
-**[下载 1.6 MB 复算包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip)** · [V1–V48 版本索引](EXPERIMENTS.md) · [V43 权重](../reference/steer/learning/weights.npz) · [V44 配对结果](../reference/steer/scores/pilot.json)
+[机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
+
+## 从七个实验入门
+
+[下载 labs.zip](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/tutorials/labs.zip)，在下载目录运行下面的命令。只需 Python 3.10 或更高版本。预期最后一行是 `PASS  7/7 labs`。
+
+```sh
+python labs.zip
+```
+
+[英文讲义](../tutorials/README.md)串起了 V1–V48。先学物性辨识、RGB-D 重建和旋转误差，再比较[接触求解器的预条件](../tutorials/04-newton-krylov.md)、检查[隐式梯度](../tutorials/05-adjoint.md)，最后做闭环规划和配对评测。教学模型做了简化。最后一课用已记录的 Isaac Sim 数据，完整复算可用下面的轨迹包。
 
 ## 第一次复现
+
+**[下载 1.6 MB 复算包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip)** · [V1–V48 版本索引](EXPERIMENTS.md) · [V43 权重](../reference/steer/learning/weights.npz) · [V44 配对结果](../reference/steer/scores/pilot.json)
 
 将压缩包下载到本地，在下载目录执行下面的命令。只需要普通 Python，无需克隆仓库或安装 Isaac Sim。
 

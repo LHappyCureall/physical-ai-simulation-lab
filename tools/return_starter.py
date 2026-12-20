@@ -40,6 +40,8 @@ def build(root, dst):
     data['motion_sha256'] = hashlib.sha256(trace).hexdigest()
     with ZipFile(dst,'w') as z:
         for name, content in [('__main__.py',(ROOT/'examples/franka/score.py').read_bytes()),
+                              ('LICENSE',(ROOT/'LICENSE').read_bytes()),
+                              ('REUSE.md',(ROOT/'docs/REUSE.md').read_bytes()),
                               ('README.md',(ROOT/'examples/franka/README.md').read_bytes()),
                               ('trials.json',json.dumps(data,allow_nan=False).encode()),
                               ('xy.bin',bytes(trace)), ('inspect.html',(root/'inspect.html').read_bytes())]:

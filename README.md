@@ -1,10 +1,22 @@
 # Physical AI Simulation Lab
 
-**Can a simulated object do what its shape suggests?** We build physical scenes, measure how they respond to contact and train models to predict what comes next. [中文说明](docs/README.zh-CN.md)
+**What can a robot learn from a push?** This lab connects Newton–Krylov contact solvers, differentiable rigid-body dynamics and robot world models. The experiments follow the same question from a single contact impulse to closed-loop Franka control in Isaac Sim.
 
-**[Start with the offline experiment](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip)** · [Walkthrough](examples/franka/README.md) · [Find any version, V1–V48](docs/EXPERIMENTS.md) · [Franka video](reference/return/high-pair.mp4)
+[English project site](web/index.html) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
+
+## Learn the methods in seven labs
+
+**[Download labs.zip](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/tutorials/labs.zip)** and run the command below in your downloads folder. Python 3.10+ is enough. You can skip the full repository download. Expect `PASS  7/7 labs`.
+
+```sh
+python labs.zip
+```
+
+Start with [mass and friction](tutorials/01-identification.md), [RGB-D reconstruction](tutorials/02-rgbd.md) and [rotation drift](tutorials/03-rotation.md). Compare preconditioners in [Newton–Krylov contact](tutorials/04-newton-krylov.md), check [implicit gradients](tutorials/05-adjoint.md), then [replan a push](tutorials/06-mpc.md) and [audit paired trials](tutorials/07-paired-trials.md). The [course guide](tutorials/README.md) maps the simplified exercises and recorded data to V1–V48.
 
 ## Reproduce a result with Python
+
+**[Download the Franka starter](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/franka-starter.zip)** · [Walkthrough](examples/franka/README.md) · [Franka video](reference/return/high-pair.mp4)
 
 Download the 1.6 MB ZIP above and run this command from the download folder. It uses the Python standard library. The package includes measured XY positions at 240 Hz and original search timings for 208 Isaac Sim trials.
 
