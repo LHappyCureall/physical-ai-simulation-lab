@@ -6,6 +6,20 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V57–V60 · 只剩两推时，先挪障碍物还是直接推目标？
+
+**[六段演示和 108 对逐推记录](https://lhappycureall.github.io/physical-ai-simulation-lab/#budget)** · [主测与消融](BUDGET_RESULTS.md) · [复现方法](BUDGET_REPRODUCE.md) · [离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v60-review.zip)
+
+在 Isaac Sim 中恢复 [12 条失败轨迹](BUDGET_BRANCH.md)，从同一状态分别执行原动作和备选动作。[价值与策略网络](BUDGET_LEARNING.md) 用实际回报训练，Franka 自主探索两轮后重新评估。固定观测和物理筛选结果，去掉这两项学习评分会改变 294 次探测后出手中的 25 次。
+
+四组未见目标形状共 108 对新布局。V60 联合成功 **62/108（57.41%）**，距 65% 还差 9 局，搜索 P95 为 **79.75 毫秒**，计时不含感知和机械臂运动。V46 成功 67 局，搜索 P95 为 109.54 毫秒。配对结果新增成功 7 局、丢失 12 局。独立资格测试保留 V46。
+
+两者第四推后都成功 51 局。V46 第五推救回 16 局，V60 救回 11 局。V60 实际执行的 35 次第五推中，有 20 次未越界却未命中，且通过物理筛选的候选里没有一个预计能命中。[逐推分析](BUDGET_CONTROL.md) 还区分了提前停止和执行偏差。[首推审计](BUDGET_PROBE.md) 发现 8 对布局在探测下压时提前接触，全数保留在主测中。
+
+另取 8 个独立布局做五组消融。完整策略成功 4 局，去掉预算项后成功 6 局，去掉策略评分或换回探索前的网络各成功 5 局，扩大搜索后成功 4 局且 P95 升至 116.24 毫秒。这组小样本尚未证明学习组件能提高闭环成功率。
+
+[高摩擦现场录像](../reference/budget/high-pair.mp4) · [West 018 改善回放](../reference/budget/action-pair.mp4) · [High 007 退步回放](../reference/budget/regression-pair.mp4) · [录像说明](BUDGET_VIDEO.md)
+
 ## V53–V56 · 第四推能否为第五推留出空间？
 
 **[观看实测和逐推对照](https://lhappycureall.github.io/physical-ai-simulation-lab/#terminal)** · [主测与消融](TERMINAL_RESULTS.md) · [训练与晋升](TERMINAL_LEARNING.md) · [复现方法](TERMINAL_REPRODUCE.md) · [下载离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v56-review.zip)

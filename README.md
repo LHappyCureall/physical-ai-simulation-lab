@@ -4,6 +4,25 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V57–V60 · Which push is worth spending?
+
+**[Watch six films and step through 108 paired layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/#budget)** · [Results and ablations](docs/BUDGET_RESULTS.md) · [Reproduce](docs/BUDGET_REPRODUCE.md) · [Offline review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v60-review.zip)
+
+We restored [12 failed trajectories](docs/BUDGET_BRANCH.md) in Isaac Sim and executed two continuations from each restart. A [value and policy network](docs/BUDGET_LEARNING.md) learned from measured returns and two rounds of Franka exploration. With observations and verified candidates held fixed, the two learned scores changed 25 of 294 post-probe commands. We tested four new target shapes on a tabletop with different friction and approach directions.
+
+| Controller | Passes by push 4 | Recovered on push 5 | Final passes | Neighbor breaches | Search p95 |
+|---|---:|---:|---:|---:|---:|
+| V46 | 51 | 16 | 67/108 | 14 | 109.54 ms |
+| V60 | 51 | 11 | 62/108 | 15 | 79.75 ms |
+
+**V60 reached 57.41% and met the 100 ms planning target.** It fell nine passes short of 65%. Search excludes sensing and arm motion. V60 gained seven passes and lost twelve on matched layouts. The separate qualification test retained V46. In [20 of 35 last pushes](docs/BUDGET_CONTROL.md) V60 failed within the neighbor limit and no feasible finalist predicted a hit. The [first-contact audit](docs/BUDGET_PROBE.md) found early contact on eight pairs. All layouts remain in the result.
+
+On eight separate ablation layouts the full controller passed four. Removing the budget term yielded six passes, removing the policy term or reverting to the seed model yielded five, and expanding the search yielded four with p95 of 116.24 ms. This small study does not establish a success benefit from the learned components.
+
+[![V60 high-friction fourth push with camera, return estimate and measured drift](reference/budget/high-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/#budget)
+
+[Original captures and replay notes](docs/BUDGET_VIDEO.md) · [V60 wins · West 018](reference/budget/action-pair.mp4) · [V46 wins · High 007](reference/budget/regression-pair.mp4) · [Check the 256 executions](examples/v60-review.zip)
+
 ## V53–V56 · Can the fourth push set up the fifth?
 
 **[Watch both outcomes and step through 108 paired layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/#terminal)** · [Results](docs/TERMINAL_RESULTS.md) · [Reproduce](docs/TERMINAL_REPRODUCE.md) · [Run the offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v56-review.zip)

@@ -154,6 +154,7 @@ def viewer(root, study):
     html = html.replace(marker, scene+marker).replace(
         'available=rows.filter(', "available=rows.filter(r=>r.name.startsWith(el('family').value)).filter(")
     html = html.replace('group.onchange=selectGroup;', "el('family').onchange=group.onchange=selectGroup;")
+    html = html.replace("if(!item){el('plots')", "if(!item){el('position').textContent='No pushes';el('plots')")
     (root/'inspect.html').write_text(html, encoding='utf8', newline='\n')
 
 

@@ -12,15 +12,15 @@ for (const button of choices) {
     const playing = !clip.paused
     for (const item of choices) item.setAttribute('aria-pressed', String(item === button))
     clip.pause()
-    clip.poster = 'v56-' + name + '.jpg'
-    clip.src = 'v56-' + name + '.mp4'
+    clip.poster = 'v60-' + name + '.jpg'
+    clip.src = 'v60-' + name + '.mp4'
     annotated.href = film.replace('low-pair', name + '-pair')
     clip.setAttribute('aria-label', name === 'high'
-      ? 'Franka falling short after five pushes in Isaac Sim'
-      : 'Franka completing a fifth push in Isaac Sim')
+      ? 'Franka reaching the goal in four pushes in Isaac Sim'
+      : 'Franka falling short on the fifth push in Isaac Sim')
     byId('caption').textContent = name === 'high'
-      ? 'High 000 · Peak neighbor drift stays at 19.32 mm. After five pushes the target still misses by 15.74 mm.'
-      : 'Low 000 · The fourth push stops 10.89 mm from the goal. The fifth brings the error down to 3.82 mm.'
+      ? 'High 000 · Franka reaches the goal in four pushes. The target finishes 6.49 mm from the center and peak drift stays at 15.42 mm.'
+      : 'Low 000 · The target barely moves during the probe. Franka cuts the error from 16.58 to 11.22 mm on the last push and falls short.'
     if (playing) clip.play().catch(() => {})
   })
 }

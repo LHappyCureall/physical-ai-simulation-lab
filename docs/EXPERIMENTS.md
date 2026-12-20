@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V60](BUDGET_RESULTS.md) | Four unseen shapes, [fourth and fifth pushes](BUDGET_CONTROL.md), [probe audit](BUDGET_PROBE.md) and [films](BUDGET_VIDEO.md) | [Scores](../reference/budget/scores/summary.json) · [Ablations](../reference/budget/scores/ablate.json) | [budget](../reference/budget/) |
+| [V59](BUDGET_LEARNING.md) | Two exploration rounds with execution rewards and a separate promotion test | [Acquisition](../reference/budget/learning/acquisition.json) · [Gate](../reference/budget/qualify/promotion.json) | [learning](../reference/budget/learning/) |
+| [V58](BUDGET_LEARNING.md) | Remaining-action value and policy learning | [Historical fit](../reference/budget/learning/seed/training.json) · [Checks](../reference/budget/learning/checks.json) | [seed](../reference/budget/learning/seed/) |
+| [V57](BUDGET_BRANCH.md) | Matched restarts of failed physical trajectories | [Scores](../reference/budget/branches/scores.json) | [branches](../reference/budget/branches/) |
 | [V56](TERMINAL_RESULTS.md) | Paired control, [friction exchange](TERMINAL_TRANSFER.md) and [films](TERMINAL_VIDEO.md) | [Scores](../reference/terminal/scores/summary.json) · [Ablations](../reference/terminal/scores/ablate.json) | [terminal](../reference/terminal/) |
 | [V55](TERMINAL_EXPLORE.md) | Two exploration rounds, replay and [automatic promotion](TERMINAL_LEARNING.md) | [Adaptation](../reference/terminal/learning/training.json) · [Qualification](../reference/terminal/qualify/promotion.json) | [learning](../reference/terminal/learning/) |
 | [V54](TERMINAL_ONSET.md) | Balanced contact-onset classification and [decision analysis](TERMINAL_CONTRIBUTION.md) | [Evaluation](../reference/terminal/onset/assessment.json) | [onset](../reference/terminal/onset/) |
