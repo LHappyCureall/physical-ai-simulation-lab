@@ -7,7 +7,7 @@
 <meta name="description" content="Learn Newton–Krylov contact dynamics in seven Python labs. Explore 108 paired Franka layouts and compare decisions on four new target shapes.">
 <meta property="og:title" content="Physical AI Simulation Lab">
 <meta property="og:description" content="From a contact impulse to a closed-loop Franka push. Seven Python labs, robot recordings and paired results.">
-<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v72-high-pair.png">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v76-high-pair.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="site.css">
@@ -23,13 +23,15 @@
 <script defer src="clearance.js"></script>
 <script defer src="fork-data.js"></script>
 <script defer src="cycle-data.js"></script>
+<script defer src="stage-data.js"></script>
+<script defer src="access.js"></script>
 <script defer src="fork.js"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
 <header class="wrap">
 <a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
-<nav aria-label="Main"><a href="#research">Research</a><a href="#labs">Labs</a><a href="#cycle">Results</a><a href="#cite">Cite</a></nav>
+<nav aria-label="Main"><a href="#research">Research</a><a href="#labs">Labs</a><a href="#stage">Results</a><a href="#cite">Cite</a></nav>
 <a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
 </header>
 <main id="main">
@@ -38,17 +40,108 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="#cycle">Watch V72 <span>↓</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="#stage">Watch V76 <span>↓</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
-<div class="feed"><video id="recording" aria-label="Franka reaching the goal on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v72-high.jpg" src="v72-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V72 &nbsp;/&nbsp; ISAAC SIM</div></div>
+<div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v76-high.jpg" src="v76-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V76 &nbsp;/&nbsp; ISAAC SIM</div></div>
 <figcaption>
 <div class="switch" aria-label="Recorded trial" role="group"><button data-clip="low" aria-pressed="false">Low friction</button><button data-clip="high" aria-pressed="true">High friction</button></div>
-<a id="annotated" href="v72-high-pair.mp4">Annotated film ↗</a>
+<a id="annotated" href="v76-high-pair.mp4">Annotated film ↗</a>
 </figcaption>
-<p id="caption" aria-live="polite">High 000 · V72 passes after two pushes with 4.06 mm of error and 5.90 mm of peak neighbor drift.</p>
+<p id="caption" aria-live="polite">High 000 · V76 stops after four pushes, 31.91 mm from the goal. Peak neighbor drift is 18.17 mm.</p>
 </figure>
 </section>
+<section id="stage" class="wrap panel">
+<div class="sect"><p class="tag">V73–V76 &nbsp; / &nbsp; Contact planning</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/STAGE_RESULTS.md">Results and protocol ↗</a></div>
+<h2>Will the next push still be possible?</h2>
+<p class="intro">Franka has five pushes to reach a goal between two movable obstacles. Explore how shifting a neighbor or changing the contact point on push three or four can open a path for the last push.</p>
+<div class="watch">
+<figure>
+<div class="feed"><video id="strialFilm" controls muted playsinline preload="none" width="1600" height="900" src="v76-low-pair.mp4" poster="v76-low-pair.png" aria-label="V76 Low 000, Isaac Sim camera and measured motion"></video></div>
+<figcaption><div class="switch" role="group" aria-label="V76 films">
+<button data-movie="low" aria-pressed="true">Low</button>
+<button data-movie="high" aria-pressed="false">High</button>
+<button data-movie="west" aria-pressed="false">West</button>
+<button data-movie="east" aria-pressed="false">East</button>
+<button data-movie="action" aria-pressed="false">V76 wins</button>
+<button data-movie="regression" aria-pressed="false">V46 wins</button>
+</div><a id="strialDownload" href="v76-low-pair.mp4" download>MP4 ↓</a></figcaption>
+<p id="strialCaption" aria-live="polite">Original camera · Low 000. V76 stops 1.45 mm outside the goal region.</p>
+</figure>
+<div class="overview">
+<h3>108 matched layouts</h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>All calls p95</th></tr></thead><tbody id="sterminalStats"></tbody></table>
+<p id="outcome76">V76 passed 64 of 108 layouts (59.26%). It recovered 20 on the last push, up from 15 for V46. Of the 32 layouts still pending for both, each rescued ten. Of 484 planning calls, 31 missed the 100 ms deadline.</p>
+<p>A pass requires a finish within 10 mm and at most 20 mm of neighbor motion at every physics tick. Planning time includes probes, rejected searches and early stops. The timer excludes sensing and arm motion.</p>
+<p>V46 remains the default after a separate 12-layout qualification. In the East 014 win, the paddle touched a neighbor while descending on push three. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/STAGE_CONTROL.md">Why the last push matters ↗</a></p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v76-review.zip">Audit all 276 runs offline ↓</a>
+<code>python v76-review.zip</code>
+</div>
+</div>
+<div class="bench56">
+<div class="sect"><h3>What changed the decision?</h3>
+<div class="stepper"><button id="spairBack" aria-label="Previous V76 pair">←</button><select id="spairPick" aria-label="Choose a V76 layout"></select><button id="spairNext" aria-label="Next V76 pair">→</button></div>
+</div>
+<div id="sfind" role="group" aria-label="Cycle through V76 cases">
+<button id="saccess3">Push 3 access</button>
+<button id="saccess4">Push 4 access</button>
+<button id="sblocked">Changed grid on push 4</button>
+<button id="smove">Pushed a neighbor</button>
+<button id="sbranch">Fourth-push branches</button>
+<button id="slong">Four-step forecasts</button>
+<button id="sshort">Short on push 5</button>
+<button id="smiss">Last-push miss</button>
+<button id="srescue">Last-push rescue</button>
+</div>
+<div id="strace76">
+<div class="view56"><h4>V46 <span id="saction46">Baseline</span></h4><svg role="img" aria-label="V46 top view" viewBox="0 0 370 306" id="smap46"></svg><div id="sread46"></div></div>
+<div class="view56"><h4>V76 <span id="saction76">Challenger</span></h4><svg role="img" aria-label="V76 top view" viewBox="0 0 370 306" id="smap76"></svg><div id="sread76"></div></div>
+<div id="swalk76">
+<p>Yellow is the target. Dashed rings mark the 10 mm goal and each neighbor’s 20 mm limit. Lines join the measured poses after each push. Peak drift includes all 240 Hz samples. Cyan dots show a forecast.</p>
+<label for="sstroke76">Push <output id="sat76" for="sstroke76">5 / 5</output></label>
+<input type="range" id="sstroke76" min="0" max="5" step="1" value="5">
+<div class="sect"><button id="sfourth76">After push 4</button><button id="send76">Final positions</button></div>
+<p aria-live="polite" id="snotes76"></p>
+<p id="sarrival" aria-live="polite" hidden></p>
+<a id="sdecisions76" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/stage/paired/low/full-000.json">V76 decision log ↗</a>
+</div>
+</div>
+<div id="sdiagnosis">
+<div><label for="soption">V76 forecast</label><select id="soption"></select><div class="forecast-toggles"><input type="checkbox" id="sguide"><label for="sguide">Show frozen guide</label></div></div>
+<div><strong>Contact search</strong><span id="ssearch"></span></div>
+<div aria-live="polite"><strong>Selected forecast</strong><span id="sestimate"></span></div>
+</div>
+</div>
+<div id="saccess" hidden>
+<div>
+<p class="tag" id="snext">After push 4</p>
+<h3>Which contacts remain open?</h3>
+<p>Choose a push above. Each grid tests seven headings and five paddle offsets relative to the goal line at that pose. Checks mark clear approaches. Amber outlines flag disagreements.</p>
+<p id="scomparison" aria-live="polite"></p>
+<p>All 49 pending layouts had a clear approach. Only 19 had a feasible forecast inside the goal.</p>
+</div>
+<div class="lane-read" id="spredicted"><h4>Prediction <output></output></h4><div class="lane-grid"></div></div>
+<div class="lane-read" id="sactual"><h4>Next RGB-D pose <output></output></h4><div class="lane-grid"></div></div>
+</div>
+<div class="errors">
+<div>
+<p class="tag">Open-loop test</p>
+<h3>One observation, up to four pushes</h3>
+<p>We start just after the probe and replay the commands Franka actually issued. The forecast sees no later measurements. The table shows 3D rotation and planar position errors. A dash means the arm stopped before that step.</p>
+<p id="rotation76">In 45 complete four-step forecasts, mean rotation error rose from 14.98° to 15.23°. The median was 8.20° and 28 of 45 were below 10°. Mean position error fell from 14.91 to 14.03 mm.</p>
+</div>
+<table id="serror" aria-label="Prediction errors from the first post-probe pose">
+<thead><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody>
+<tr><th scope="row">Guide</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">V76</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">V76 XY</th><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<div class="actions"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/STAGE_CONTROL.md">Contact access ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/STAGE_VIDEO.md">Camera recordings ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/STAGE_LEARNING.md">Learning from returns ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/STAGE_WORLD.md">Rotation forecast ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/STAGE_REPRODUCE.md">Reproduce ↗</a><a href="#cycle">Earlier V72 study ↓</a></div>
+</section>
+
 <section id="cycle" class="wrap panel">
 <div class="sect"><p class="tag">V69–V72 &nbsp; / &nbsp; Recurrent world model</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CYCLE_RESULTS.md">Results and protocol ↗</a></div>
 <h2>Can Franka predict four pushes ahead?</h2>

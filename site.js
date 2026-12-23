@@ -12,15 +12,15 @@ for (const button of choices) {
     const playing = !clip.paused
     for (const item of choices) item.setAttribute('aria-pressed', String(item === button))
     clip.pause()
-    clip.poster = 'v72-' + name + '.jpg'
-    clip.src = 'v72-' + name + '.mp4'
+    clip.poster = 'v76-' + name + '.jpg'
+    clip.src = 'v76-' + name + '.mp4'
     annotated.href = film.replace(/(low|high)-pair/, name + '-pair')
     clip.setAttribute('aria-label', name === 'high'
-      ? 'Franka reaching the goal on a high-friction surface in Isaac Sim'
+      ? 'Franka pushing the target on a high-friction surface in Isaac Sim'
       : 'Franka pushing the target on a low-friction surface in Isaac Sim')
     byId('caption').textContent = name === 'high'
-      ? 'High 000 · V72 passes after two pushes with 4.06 mm of error and 5.90 mm of peak neighbor drift.'
-      : 'Low 000 · V72 stops 24.76 mm from the goal. A neighbor moves 20.64 mm, just over the 20 mm limit.'
+      ? 'High 000 · V76 stops after four pushes, 31.91 mm from the goal. Peak neighbor drift is 18.17 mm.'
+      : 'Low 000 · V76 uses all five pushes and finishes 11.45 mm from the goal. Peak neighbor drift is 19.52 mm.'
     if (playing) clip.play().catch(() => {})
   })
 }
