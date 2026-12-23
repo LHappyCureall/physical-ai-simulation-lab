@@ -17,7 +17,8 @@ from reach_lab import contact
 from refine_lab.score_metrics import timing
 from unified_lab.arm_score import _scan, _scan_errors
 from . import backward, robot
-from .score_protocol import (DESIGN, FAMILIES, FIXED, LEVELS, TEST, last_push, shared_pending, staging,
+from .score_protocol import (DESIGN, FAMILIES, FIXED, LEVELS, TEST, last_push, post_probe_contacts,
+                             shared_pending, staging,
                              targets, verify_cases, verify_schedule)
 
 
@@ -99,12 +100,27 @@ def access(s, h, observed, goal, inferred):
                                if len(observed) > k+1 and np.isfinite(observed[k+1]).all() else None)
 
 
+def contact_history(ticks, phase, paddle):
+    """Read every actual push after the opening stroke at 240 Hz."""
+    result = []
+    for a, b in zip(ticks[1:-1], ticks[2:]):
+        impulse = paddle[a:b].astype(float)
+        step = phase[a:b]
+        descent = impulse[step == 1]
+        result.append(dict(early=bool((impulse[step < 2] > 1.e-7).any()),
+                           descent=bool((descent > 1.e-7).any()),
+                           neighbor=bool((descent[:, 1:] > 1.e-7).any()),
+                           descent_ns=float(descent.sum())))
+    return result
+
+
 def annotate(row, plans, mode, goal, archive, *, inferred, bank):
     # Keep the full scores for validating the minimum and every fixed-pool comparison.
     cycle.annotate(row, plans, mode, goal, archive, inferred=inferred, bank=bank, project=project)
-    if mode == 'v46':
-        return
     with np.load(archive, allow_pickle=False) as z:
+        row['post_probe'] = contact_history(z['ticks'], z['phase'], z['paddle'])
+        if mode == 'v46':
+            return
         observed = z['observed']
     for s in row['searches']:
         k = s['stroke']
@@ -132,6 +148,7 @@ def study(cases, modes):
         info = result[mode]
         rows = [c[mode] for c in cases]
         info['last_push'] = last_push(rows)
+        info['post_probe_contacts'] = post_probe_contacts(rows)
         if mode == 'v46':
             continue
         searches = [s for row in rows for s in row['searches']]

@@ -61,6 +61,19 @@ def shared_pending(cases, left, right):
                 right_recovered=sum(c[right]['success'] for c in both))
 
 
+def post_probe_contacts(rows):
+    """Separate later contacts from the opening-probe metric."""
+    strokes = [r['post_probe'] for r in rows]
+    if any(len(q) != max(0, len(r['strokes'])-1) for q, r in zip(strokes, rows)):
+        raise ValueError('Missing post-probe hand reading')
+    events = [event for group in strokes for event in group]
+    return dict(executed=len(events), early=sum(t['early'] for t in events),
+                descent=sum(t['descent'] for t in events),
+                descent_layouts=sum(any(t['descent'] for t in group) for group in strokes),
+                descent_neighbor=sum(t['neighbor'] for t in events),
+                max_descent_ns=max((t['descent_ns'] for t in events), default=None))
+
+
 def staging(searches):
     enabled = [s for s in searches if s['backward']]
     chosen = [s for s in enabled if s['queue_length']]

@@ -33,6 +33,21 @@ Three fits start from seed 74075 with the same 85 full-batch AdamW epochs and gr
 
 The last column is the mean Euclidean vector error in 10⁻³ kg m²/s at peak angular speed during push four. The 0.09° reduction from the guide to the coupled model is small. One-step error increased. These historical comparisons alone do not establish generalization to a new shape.
 
+## Transfer to new target shapes
+
+The [transient momentum audit](../stage_lab/momentum.py) reuses the saved joint model and refits both controls **only on the historical training split**. It checks the historical holdout values before evaluating the 108 new full-policy traces. All three models see the same V76 commands and the same initial sensor information. These are forecast comparisons on a common action sequence. Only the [component study](STAGE_RESULTS.md) executes a controller with the world correction switched off.
+
+| Model on 45 complete four-step windows | Mean SO(3) error | Momentum vector error at peak angular speed (10⁻³ kg m²/s) |
+|---|---:|---:|
+| Frozen guide | 14.98° | — |
+| Joint fit | 15.23° | 0.392 |
+| Without contact layer | 14.96° | 0.404 |
+| Without momentum loss | 15.34° | 0.950 |
+
+Momentum supervision lowered the transient vector error. The settled orientation still lagged the frozen guide, and removing the contact layer also reduced the rotation error slightly. Learning spin at one instant does not determine how long it lasts. In these same windows the joint model brought mean XY error from 14.91 to 14.03 mm. A useful next test would compare the duration and direction of spin through subsequent impacts.
+
+Run `python -m stage_lab.momentum` to recompute the [per-command vectors and four horizon summaries](../reference/stage/momentum.json). The script also compares the joint SO(3) means to the [independent rollout audit](../reference/stage/rollout.json).
+
 ## Verify the gradients
 
 Run from the repository root in the analysis environment with PyTorch and the C++17 verifier.

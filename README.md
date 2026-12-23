@@ -4,6 +4,29 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V73–V76 · A clear path can still leave Franka short
+
+**[Explore 108 layouts and compare the next contact with RGB-D](https://lhappycureall.github.io/physical-ai-simulation-lab/#stage)** · [Results](docs/STAGE_RESULTS.md) · [Reproduce](docs/STAGE_REPRODUCE.md) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v76-review.zip)
+
+Franka gets five pushes to place a target within 10 mm of the goal. Neither neighbor may drift beyond 20 mm at any physics tick. On pushes three and four, the controller [works backward from a final approach](docs/STAGE_CONTROL.md), proposes intermediate target poses and tries small moves of either neighbor. Every new observation lets it reconsider the remaining sequence.
+
+| Controller | Passes through push 4 | Final passes | Breaches | Early probe contacts | All calls P95 | Fifth search P95 |
+|---|---:|---:|---:|---:|---:|---:|
+| V46 | 51 | 66/108 | 16 | 15 | 117.13 ms | 117.08 ms |
+| V76 | 44 | 64/108 | 17 | 0 | 103.36 ms | 83.24 ms |
+
+**V76 reached 59.26%.** It recovered 20 layouts on the final push, compared with 15 for V46. The policies reached different states. On the 32 layouts where both still needed a fifth push without an earlier breach, each recovered ten. V76 won ten of the 22 discordant pairs. The paired difference was −1.85 percentage points (95% interval −10.19 to +6.48). A separate 12-layout qualification kept V46 as the default.
+
+[![Franka moving a neighbor in East 014](reference/stage/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#stage)
+
+[**Watch East 014**](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#stage) to see a third-push neighbor move and an 8.00 mm finish. The paddle touched the red neighbor during descent, before the intended sweep. The early-contact column above covers only the opening probe. In [**High 008**](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#stage), all 35 sampled approaches are clear after the fourth push, yet even the closest feasible forecast misses the goal. These outcome-selected films use recorded poses. The [other four videos](docs/STAGE_VIDEO.md) use the original simulation camera.
+
+**Where did the fifth push fail?** All 49 pending V76 layouts had a clear approach in RGB-D. Just 19 had a feasible forecast inside the goal. All [17 longitudinal misses](docs/STAGE_CONTROL.md#was-the-fifth-push-too-short) occurred on layouts without such a forecast. The 12-layout component test produced four passes with the full policy and the same four without the new backward search.
+
+The [contact layer](docs/STAGE_WORLD.md) learns from paddle and floor impulses and transient angular momentum. On 45 four-command windows, mean planar error fell from 14.91 to 14.03 mm while 3D rotation error rose from 14.98° to 15.23°. The median rotation error was 8.20°. [Two return-based policy updates](docs/STAGE_LEARNING.md) improved overall return forecasts but changed only two of 314 decisions on fixed candidate sets.
+
+The [review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v76-review.zip) covers 216 paired executions and 60 additional ablation runs. Use `python v76-review.zip --csv pairs.csv` with standard Python 3.10+ or extract it to open the offline viewer.
+
 ## V69–V72 · A faster planner that misses more final pushes
 
 **[Explore 108 matched layouts and 16 physical interventions](https://lhappycureall.github.io/physical-ai-simulation-lab/#cycle)** · [Full results](docs/CYCLE_RESULTS.md) · [Reproduce](docs/CYCLE_REPRODUCE.md) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v72-review.zip)

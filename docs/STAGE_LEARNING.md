@@ -2,7 +2,7 @@
 
 [Training](../stage_lab/train.py) · [Checkpoint format](../stage_lab/learn.py) · [Weights and logs](../reference/stage/learning/) · [Acquisition schedules](../stage_lab/robot.py)
 
-**Both online updates passed the retention checks.** Treating the fresh actions as ordinary historical replay caused both fitted controls to fail the intervention-return check. On the 97 exploration decisions, the retained updates changed no greedy first commands.
+**Both online updates passed the retention checks.** On [108 new layouts](#what-changed-on-108-new-v76-layouts), return and joint-pass forecasts improved overall. Pass forecasts on the last two pushes got worse. Replacing the seed with the final network changed only two of 314 first commands.
 
 ## Learning from actual commands
 
@@ -41,6 +41,8 @@ Each round covers eight low-friction and eight high-friction layouts. The first 
 | [Round 1](../reference/stage/round1/) | 9/16 | 2 | 45 | 33 | 5 |
 | [Round 2](../reference/stage/round2/) | 9/16 | 1 | 52 | 40 | 9 |
 
+The [acquisition audit](../reference/stage/learning/acquisition.json) replayed the recorded RGB-D observations and hand impulses from 32 exploration and 24 qualification runs. The audit covered 260 planner calls, 228 pushes, 451 visual updates and 143,161 physics ticks. Only the exploration runs were used for updates.
+
 | Fit on current experience | Replay decisions | Fresh decisions | Return RMSE before → after | Brier before → after |
 |---|---:|---:|---:|---:|
 | Round 1 | 1,888 | 45 | 0.31348 → 0.30415 | 0.02257 → 0.01988 |
@@ -73,6 +75,41 @@ The [offline control](../reference/stage/learning/behavior_control.json) fits ea
 Both control fits cleared the four historical error checks and failed the pair-return check. The acquisition-aware update gave higher pair return in both rounds, while the historical rule achieved lower action NLL and late Brier in both. The control tests how the algorithm uses the same experience. It provides no closed-loop outcome for either discarded model.
 
 
+## What changed on 108 new V76 layouts?
+
+The [independent policy audit](../stage_lab/policy_audit.py) freezes each observed state, feasible candidate pool and corrected path from the full controller. It reconstructs the world fee, checks the bound on the staging cost and preserves both while replacing the three network heads. With the deployed weights, the recomputed scores, fees, queue indices and first commands must match the saved planner and execution records. The [switch report](../reference/stage/policy.json) compares this result against the earlier checkpoints and against disabling the three V75 cost terms, which also removes an obstacle-move fee.
+
+| Comparison | Different queues | Different first commands | Changed object | Layouts with a command change |
+|---|---:|---:|---:|---:|
+| Seed → round 1 | 0 | 0 | 0 | 0 / 108 |
+| Round 1 → round 2 | 2 | 2 (0.64%) | 0 | 2 / 108 |
+| Seed → round 2 | 2 | 2 (0.64%) | 0 | 2 / 108 |
+| V75 costs off → round 2 | 14 | 12 (3.82%) | 3 | 11 / 108 |
+
+Two different queues can start with the same action. Only the following first commands would change with the same input observations and candidate pools.
+
+| Push | Executions | Seed → round 2 | V75 costs off → round 2 |
+|---|---:|---:|---:|
+| 2 | 108 | 0 | 2 |
+| 3 | 91 | 1 | 2 |
+| 4 | 70 | 0 | 6 |
+| 5 | 45 | 1 | 2 |
+
+On [High 025](../reference/stage/paired/high/full-025.json), the deployed third push finished 2.58 mm from the goal with 8.73 mm peak neighbor drift. On [East 019](../reference/stage/paired/east/full-019.json), the deployed fifth push finished 20.81 mm from the goal with 19.43 mm peak drift. Both alternatives would still have pushed the target. Their physical outcomes are unknown, so these switches cannot establish any gain in closed-loop success.
+
+### Predictive accuracy on the same executed commands
+
+Each network scores the same 314 actual post-probe commands, with outcomes taken from the deployed policy's subsequent execution. The late subset contains 115 actions at pushes four and five. Negative differences favor round two. The 95% percentile intervals use 5,000 paired bootstrap samples of whole layouts within each scene family. Each sample recomputes the decision-weighted errors.
+
+| Error | Seed | Round 1 | Round 2 | Round 2 minus seed [95% interval] |
+|---|---:|---:|---:|---:|
+| Return RMSE | 0.57238 | 0.56809 | 0.56106 | −0.01131 [−0.02221, −0.00046] |
+| Brier | 0.13942 | 0.13834 | 0.13505 | −0.00437 [−0.00757, −0.00129] |
+| Late Brier | 0.11837 | 0.11663 | 0.12095 | +0.00258 [+0.00078, +0.00447] |
+
+**The final network made better return and pass forecasts overall but worse forecasts of a pass on the last two pushes.** All three exploratory intervals exclude zero. These intervals condition on the deployed controller's choices and do not adjust for multiple comparisons. Better aggregate forecasts changed very few commands.
+
+
 ## Reproduce
 
 From the repository root with the [analysis dependencies](../requirements-world.txt), use a single BLAS thread. The training commands retrain in memory and compare weights and reports. Acquisition replay also requires a C++17 compiler on PATH.
@@ -86,6 +123,7 @@ python -m stage_lab.train --stage round2
 python -m stage_lab.train --audit
 python -m stage_lab.train --control
 python -m stage_lab.acquisition
+python -m stage_lab.policy_audit reference/stage
 python -m unittest discover -s tests -p 'test_stage_train.py'
 ```
 

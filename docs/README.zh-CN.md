@@ -6,6 +6,27 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V73–V76 · 明明能接触目标，为什么最后还是推不到位？
+
+[108 组配对与接触方向交互图](https://lhappycureall.github.io/physical-ai-simulation-lab/#stage) · [评测报告](STAGE_RESULTS.md) · [复现实验](STAGE_REPRODUCE.md) · [离线核验包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v76-review.zip)
+
+Franka 最多推五次，含第一次试探。目标终点误差不得超过 10 毫米，两个邻物在任一物理时刻的位移都不得超过 20 毫米。V73 从最后一推倒推第三、第四推的中间位置，允许先小幅移开邻物。V76 根据剩余动作、障碍物间距和摩擦估计调整搜索量，每推后重新观测。
+
+| 策略 | 前四推内通过 | 最终通过 | 邻物越界 | 提前接触 | 全部规划 P95 | 第五推搜索 P95 |
+|---|---:|---:|---:|---:|---:|---:|
+| V46 | 51 | 66/108 | 16 | 15 | 117.13 毫秒 | 117.08 毫秒 |
+| V76 | 44 | 64/108 | 17 | 0 | 103.36 毫秒 | 83.24 毫秒 |
+
+**V76 联合成功率为 59.26%。** 最后一推挽回 20 组，V46 挽回 15 组。两者的起点不同，若只看第四推结束时双方都未越界且仍需补救的 32 组，各自挽回 10 组。总体上 V76 独赢 10 组、独输 12 组，成功率差为 −1.85 个百分点，95% 区间为 −10.19 至 +6.48。独立资格测试未通过，默认控制器保留 V46。
+
+先看[第三推移开邻物后成功的 East 014](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#stage)，再看[第四推后 35 个方向与偏移组合都能接触、依然失败的 High 008](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#stage)。East 014 第三推下降阶段就碰到了红色邻物。表中的提前接触仅统计开局探测。这两段根据执行轨迹重渲染，[另四段](STAGE_VIDEO.md)来自仿真现场相机。在[接触分析页](STAGE_CONTROL.md)可核对每个接触方向的预测与后续 RGB-D 观测。
+
+**第五推的瓶颈在哪里？** V76 待补救的 49 组都存在几何上可接触的方向，但仅 19 组有可行轨迹预测能进入目标区。[17 组沿最后接近方向明显欠推的案例](STAGE_CONTROL.md#was-the-fifth-push-too-short)都没有这样的候选。另 12 组消融中，完整策略和移除新增反向规划的策略通过了相同的 4 组。
+
+[V74](STAGE_WORLD.md) 联合优化三维多点接触与角动量残差。45 个完整四步样本中，平面位置误差从 14.91 降至 14.03 毫米，三维旋转平均误差从 14.98° 升至 15.23°，中位数为 8.20°。[V75](STAGE_LEARNING.md) 的两轮策略更新改善了整体回报预测，在相同候选集上仅改变 314 次决策中的 2 次。
+
+下载离线核验包后，运行 `python v76-review.zip --csv pairs.csv` 可核对 216 次主测试和 60 次消融执行。解压后打开 `inspect.html` 可离线查看轨迹。
+
 ## V69–V72 · 规划更快，为什么第五推反而更难成功？
 
 [108 组配对与 16 组分支交互回放](https://lhappycureall.github.io/physical-ai-simulation-lab/#cycle) · [完整结果](CYCLE_RESULTS.md) · [复现实验](CYCLE_REPRODUCE.md) · [离线复核包](../examples/v72-review.zip)

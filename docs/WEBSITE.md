@@ -4,11 +4,19 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V76 evidence
+
+The [V76 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#stage) shows what the planner expected after a single action and which approaches remained on the next RGB-D observation. Use **Push 3 access** or **Push 4 access**. The angle rows and lateral offsets are local to each pose. Amber borders identify disagreements. Selecting an alternative hides the measured grid. **Show frozen guide** only changes the cyan path, leaving the recorded V76 decision and contact checks unchanged.
+
+[Film selection](STAGE_VIDEO.md) covers four studio trials and two outcome-selected replays. [V76 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#stage) and [V46 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#stage) should select the corresponding recorded layout as well as the video and download link. The hero uses High 000 and Low 000 from V76. The V72 viewer retains its independent controls.
+
+After [verifying the trial archives](STAGE_REPRODUCE.md), run `python -m tools.stage_site` to build the review ZIP, export `web/stage-data.js` and copy the six annotated films and posters. Use `python -S examples/v76-review.zip` from the repository root to verify the offline report. The two optional hero encodes use `python -m tools.stage_site --studio` on the capture host with FFmpeg and the original JPEG frames. Existing MP4s are included for readers without Isaac Sim.
+
 ## V72 evidence
 
 The [V72 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#cycle) separates online planning from open-loop prediction. Select **Four-step forecasts** and scrub the recorded actions. **Show frozen guide** switches only the cyan prediction for the selected plan. The table below holds the first observation fixed and reports errors under the whole executed command sequence. The two views can differ from the second predicted step onward.
 
-The [film guide](CYCLE_VIDEO.md) documents all six clips. High 000 starts the home page and Low 000 opens the benchmark. The toggles must change the video, download link and caption together. Low 000 shows a miss of 24.76 mm. The 16 replay pairs are separate development layouts. The [gain](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#cycle) and [loss](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#cycle) links must select the corresponding layout, without changing the older V68 controls.
+The [film guide](CYCLE_VIDEO.md) documents all six clips. High 000 was the previous hero clip and Low 000 opens the V72 benchmark. The toggles must change the video, download link and caption together. Low 000 shows a miss of 24.76 mm. The 16 replay pairs are separate development layouts. The [gain](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#cycle) and [loss](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#cycle) links must select the corresponding layout, without changing the older V68 controls.
 
 Use `python -m tools.cycle_site --studio` to encode the two unannotated hero clips from the capture folders on the host. After the [scoring and video checks](CYCLE_REPRODUCE.md), run `python -m tools.cycle_site` to export the viewer, copy the films and create the standard-library review archive. Verify the ZIP with `python -S examples/v72-review.zip`. The HTML summary and static captions should agree with the measured data.
 

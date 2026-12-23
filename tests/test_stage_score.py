@@ -180,6 +180,18 @@ class TestStageScore(unittest.TestCase):
         self.assertEqual((record['selected'], record['measured'], record['lanes_mae']), (3, 2, 4.))
         self.assertEqual((record['false_open'], record['false_blocked']), (1, 1))
 
+    def test_probe_and_later_descent_have_separate_counts(self):
+        from stage_lab.score_protocol import post_probe_contacts
+        phase = np.array([1,2,1,2,0,1,2])
+        impulses = np.zeros((7,3))
+        impulses[0,0], impulses[2,1], impulses[6,2] = 120., 2.3, 1.7
+        events = score.contact_history(np.array([0,2,4,7]), phase, impulses)
+        self.assertEqual(len(events), 2)
+        self.assertTrue(events[0]['neighbor'])
+        self.assertFalse(events[1]['descent'])
+        q = post_probe_contacts([dict(strokes=[{}]*3, post_probe=events)])
+        self.assertEqual((q['executed'], q['descent_layouts'], q['max_descent_ns']), (2, 1, 2.3))
+
     def test_pending_denominator(self):
         def row(issued, searched, ok, lost=False):
             after = dict(executed=True, breach=lost, passed=False, searched=searched,

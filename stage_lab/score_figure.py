@@ -26,6 +26,16 @@ def payload(root, study):
         q = case['full']
         if pending(q) and pending(case['v46']):
             row['tags'].append('shared')
+        for mode, trial in zip(('v46', 'full'), row['pair'], strict=True):
+            for j, event in enumerate(case[mode]['post_probe'], start=2):
+                if event['descent']:
+                    row['tags'].append('descent')
+                    frame = trial['frames'][j]
+                    frame['detail'] += f" · Contact on descent {event['descent_ns']:.4f} N·s"
+            if case[mode]['status'] == 'lost pose':
+                row['tags'].append('tracking')
+                frame = trial['frames'][-1]
+                frame['detail'] = frame.get('detail', '')+" · Stopped after RGB-D tracking loss"
         for s in q['searches']:
             if s['budget_level'] == 'deep' and 'deep' not in row['tags']:
                 row['tags'].append('deep')
@@ -57,6 +67,8 @@ def viewer(root, study):
                '<option value="moving">V76 aimed at a neighbor on push 3 or 4</option>'
                '<option value="blocked">V76 predicted access, observed none</option>'
                '<option value="via">V76 action matched a backward proposal</option>'
+               '<option value="tracking">Stopped after tracking loss</option>'
+               '<option value="descent">Contact on descent after probe</option>'
                '<option value="deep">V76 used a deep search</option>'
                '<option value="shared">Both pending after push 4</option>')
     cycle.viewer(root, study, data=payload(root, study), filters=filters)

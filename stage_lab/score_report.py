@@ -5,11 +5,16 @@ from pathlib import Path
 
 from cycle_lab import score_report as cycle
 from continual_lab.score_report import _require
-from .score_protocol import DESIGN, FIXED, LEVELS, last_push, shared_pending, staging, verify_cases
+from .score_protocol import (DESIGN, FIXED, LEVELS, last_push, post_probe_contacts,
+                             shared_pending, staging, verify_cases)
 
 
 def check(rows, summary):
     export = cycle.check(rows, summary)
+    _require(post_probe_contacts(rows) == summary['post_probe_contacts'], 'later hand contact')
+    for row, item in zip(rows, export, strict=True):
+        item['post_probe_descent_contacts'] = sum(r['descent'] for r in row['post_probe'])
+        item['max_post_probe_descent_ns'] = max((r['descent_ns'] for r in row['post_probe']), default=None)
     final = last_push(rows)
     _require(summary['last_push'] == final, 'fifth-call funnel')
     for a, b in [('pending', 'pending'), ('actions', 'fifth'), ('pending_with_hit', 'possible'),
