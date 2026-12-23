@@ -108,8 +108,8 @@ def library_matches(h, proposed):
                 library_selected=h['selected'] in ids)
 
 
-def annotate(row, plans, mode, goal, archive, *, inferred, bank):
-    projected, tag = legacy(plans, mode)
+def annotate(row, plans, mode, goal, archive, *, inferred, bank, project=legacy):
+    projected, tag = project(plans, mode)
     prior.annotate(row, projected, tag, goal, archive, inferred=inferred)
     # Older yaw-only corrections preserved position. V72 also changes XY, so the
     # terminal checkpoint and its feasibility diagnosis must use the deployed paths.

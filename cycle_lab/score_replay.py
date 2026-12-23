@@ -12,19 +12,19 @@ from . import robot
 from .score_protocol import DESIGN, FAMILIES, TEST, verify_schedule
 
 
-def jobs(root, block=None, split=None, case=None, mode=None):
+def jobs(root, block=None, split=None, case=None, mode=None, *, bench=robot, schedule=verify_schedule):
     """Support inspecting one finished JSON/NPZ pair during an ongoing split."""
     if block is None:
         if any(x is not None for x in (split, case, mode)):
             raise ValueError('Single case inspection requires --block --split --case')
         for name in TEST:
-            families, modes, source = verify_schedule(robot, name)
+            families, modes, source = schedule(bench, name)
             for level in families:
                 yield root/name/level, name, level, modes, enumerate(source(level))
         return
     if split is None or case is None:
         raise ValueError('Choose both a split and a case')
-    families, modes, source = verify_schedule(robot, block)
+    families, modes, source = schedule(bench, block)
     if split not in families:
         raise ValueError(f'No {split} family in {block}')
     layouts = list(source(split))
@@ -34,27 +34,29 @@ def jobs(root, block=None, split=None, case=None, mode=None):
     yield folder, block, split, (mode,) if mode else modes, [(case, layouts[case])]
 
 
-def replay(root, *, publish=False, workers=3, **selection):
+def replay(root, *, publish=False, workers=3, bench=robot, design=DESIGN, controller=None,
+           get_jobs=jobs, **selection):
     root = Path(root)
-    groups = list(jobs(root, **selection))
+    groups = list(get_jobs(root, **selection))
     single = selection.get('block') is not None
     target = root/'scores/replay.json'
     if single and publish:
         raise ValueError('Cannot publish a subset')
     if not single:
-        robot.independence()
+        bench.independence()
         if publish and target.exists():
             raise FileExistsError(target)
         prior = read(root/'scores/sources.json')
         compare(sources(root), prior, 'recordings')
-    from . import planner
-    models = planner.load_models(robot.MODEL)
+    if controller is None:
+        from . import planner as controller
+    models = controller.load_models(bench.MODEL)
     models[2]['engine'] = Verifier(V33_WEIGHTS, workers=workers)
     results = {}
     try:
         for job in groups:
             block, split = job[1:3]
-            results[f'{block}/{split}'] = _recordings(job, planner, models, inspect=single)
+            results[f'{block}/{split}'] = _recordings(job, controller, models, inspect=single)
     finally:
         models[2]['engine'].close()
     totals = {k: sum(r[k] for r in results.values())
@@ -62,7 +64,7 @@ def replay(root, *, publish=False, workers=3, **selection):
     record = dict(total=totals, blocks=results)
     if not single:
         for name in TEST:
-            families, n, modes = DESIGN[name]
+            families, n, modes = design[name]
             for s in families:
                 if results[f'{name}/{s}']['trials'] != n*len(modes):
                     raise ValueError(f'Incomplete replay for {name}/{s}')

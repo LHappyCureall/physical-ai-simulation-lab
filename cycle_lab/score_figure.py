@@ -29,7 +29,7 @@ def checked(study, block):
     return study['cases']
 
 
-def _families(fig, study):
+def _families(fig, study, policies=POLICIES):
     _label(fig, MID, .758, 'B    The final two pushes', 16, bold=True)
     _label(fig, RIGHT, .758, '27 layouts per family', 11.6, SOFT, align='right')
     columns = (.69, .766, .843, .925)
@@ -37,7 +37,7 @@ def _families(fig, study):
         _label(fig, x, .707, title, 11.4, SOFT, align='center')
     _label(fig, MID, .707, 'V46', 11.4, BLUE, True)
     _label(fig, MID+.034, .707, '/', 11.4, SOFT)
-    _label(fig, MID+.047, .707, 'V72', 11.4, GREEN, True)
+    _label(fig, MID+.047, .707, policies[1][1], 11.4, GREEN, True)
     _line(fig, MID, .686, RIGHT)
     for j, family in enumerate((*FAMILIES, 'total')):
         y = .663-.037*j
@@ -48,7 +48,7 @@ def _families(fig, study):
         info = study if total else study['cohorts'][family]
         for x in columns:
             _label(fig, x, y, '/', 10.9, SOFT, align='center')
-        for (mode, _, color), align, sign in zip(POLICIES, ('right', 'left'), (-1, 1)):
+        for (mode, _, color), align, sign in zip(policies, ('right', 'left'), (-1, 1)):
             stats = info[mode]
             values = [stats['terminal']['through_four'], stats['terminal']['pending'],
                       stats['terminal']['recovered'], stats['successes']]
@@ -57,14 +57,14 @@ def _families(fig, study):
     _label(fig, MID, .479, 'Pending means outside the goal after push four with no breach.', 10.7, SOFT)
 
 
-def _controls(fig, study):
+def _controls(fig, study, controls=CONTROLS, names=NAMES):
     _label(fig, LEFT, .398, 'C    Ablations', 16, bold=True)
     _label(fig, EDGE, .398, f"{study['layouts']} separate matched layouts", 11.6, SOFT, align='right')
     columns = [.24, .325, .407, .492]
     for x, name in zip(columns, ('Passes', 'Breaches', 'Calls', 'P95 ms')):
         _label(fig, x, .347, name, 11.2, SOFT, align='right')
     _line(fig, LEFT, .329, EDGE)
-    for j, (mode, name) in enumerate(zip(CONTROLS, NAMES, strict=True)):
+    for j, (mode, name) in enumerate(zip(controls, names, strict=True)):
         y, t = .302-.039*j, study[mode]
         if mode == 'full':
             _line(fig, LEFT, y+.020, EDGE)
@@ -78,13 +78,13 @@ def _controls(fig, study):
     _label(fig, LEFT, .093, 'P95 includes every recorded planner call in each arm.', 10.9, SOFT)
 
 
-def _deadline(fig, rows, primary):
+def _deadline(fig, rows, primary, policies=POLICIES):
     _label(fig, MID, .398, 'D    All planner calls (ms)', 15.6, bold=True)
     _label(fig, RIGHT, .398, 'P95 below 100 ms', 11.6, RUST, align='right')
     ax = _axes(fig, [.588, .166, .368, .173])
     ax.axhline(.95, ls='--', lw=1., color=SOFT)
     ax.axvline(100., ls='--', lw=1.5, color=RUST)
-    for j, (m, name, color) in enumerate(POLICIES):
+    for j, (m, name, color) in enumerate(policies):
         times = np.sort([ms for row in rows for ms in row[m]['planning_ms']])
         if len(times):
             p95 = np.percentile(times, 95)
@@ -99,12 +99,12 @@ def _deadline(fig, rows, primary):
     ax.yaxis.set_major_formatter(PercentFormatter(xmax=1., decimals=0))
 
 
-def rollout(report, output):
+def rollout(report, output, *, version='V72'):
     """Separate error accumulation from changes in which trials are still running."""
     fig = plt.figure(figsize=(15, 7), facecolor=PAPER)
     try:
-        _label(fig, LEFT, .937, 'PHYSICAL AI SIMULATION LAB   /   V72', 12, GREEN, True)
-        _label(fig, RIGHT, .937, '108 matched layouts    •    V72 actions only', 12, SOFT, align='right')
+        _label(fig, LEFT, .937, f'PHYSICAL AI SIMULATION LAB   /   {version}', 12, GREEN, True)
+        _label(fig, RIGHT, .937, f'108 matched layouts    •    {version} actions only', 12, SOFT, align='right')
         _label(fig, LEFT, .852, 'How fast does orientation error grow without new observations?', 24, bold=True)
         _label(fig, LEFT, .776, 'Mean target orientation error on SO(3). Each window starts from RGB-D and uses the commands Franka received.', 12.1, SOFT)
         _line(fig, LEFT, .73, RIGHT)
@@ -134,22 +134,22 @@ def rollout(report, output):
         plt.close(fig)
 
 
-def render(primary, ablation, output):
-    rows = checked(primary, 'paired')
-    checked(ablation, 'ablate')
+def render(primary, ablation, output, *, policies=POLICIES, controls=CONTROLS, names=NAMES, auditor=checked):
+    rows = auditor(primary, 'paired')
+    auditor(ablation, 'ablate')
     fig = plt.figure(figsize=(16, 10.5), facecolor=PAPER)
     try:
-        _label(fig, LEFT, .949, 'PHYSICAL AI SIMULATION LAB     /     V72', 12, GREEN, True)
+        _label(fig, LEFT, .949, 'PHYSICAL AI SIMULATION LAB     /     '+policies[1][1], 12, GREEN, True)
         _label(fig, RIGHT, .949, 'Isaac Sim    •    Franka Panda    •    RGB-D feedback', 12, SOFT, align='right')
         _label(fig, LEFT, .885, 'World-model planning across 108 matched Franka layouts', 26, bold=True)
         _label(fig, LEFT, .832, 'Four new target shapes. The target must finish within 10 mm. '
                'Both neighbors must stay within 20 mm of reset at every 240 Hz tick.', 12., SOFT)
         _line(fig, LEFT, .799, RIGHT, INK, 1.2)
-        _outcomes(fig, rows, primary, POLICIES, .65)
-        _families(fig, primary)
+        _outcomes(fig, rows, primary, policies, .65)
+        _families(fig, primary, policies)
         _line(fig, LEFT, .444, RIGHT)
-        _controls(fig, ablation)
-        _deadline(fig, rows, primary)
+        _controls(fig, ablation, controls, names)
+        _deadline(fig, rows, primary, policies)
         _line(fig, LEFT, .062, RIGHT)
         _label(fig, LEFT, .032, 'Paired intervals resample layouts within scene families.    pp = percentage points.',
                10.4, SOFT)
@@ -160,10 +160,10 @@ def render(primary, ablation, output):
         plt.close(fig)
 
 
-def payload(root, study):
+def payload(root, study, *, bench=robot, version='V72'):
     verify_cases(study, 'paired')
     hashes = read(root/'scores/sources.json')
-    shapes = {s.capitalize(): [(1000*c).round(3).tolist() for c in robot.arm_layout(s)] for s in FAMILIES}
+    shapes = {s.capitalize(): [(1000*c).round(3).tolist() for c in bench.arm_layout(s)] for s in FAMILIES}
     rows = []
     for case in study['cases']:
         s, i = case['split'], case['case']
@@ -224,12 +224,15 @@ def payload(root, study):
             tags.append('library')
         tags.append(finish(case['full']))
         rows.append(dict(name=f'{s.capitalize()}  {i:03d}', pair=pair, tags=tags))
-    return dict(rows=rows, shapes=shapes, cell=1000*CELL, versions=['V46', 'V72'], label=' · World model')
+    return dict(rows=rows, shapes=shapes, cell=1000*CELL, versions=['V46', version], label=' · World model')
 
 
-def viewer(root, study):
-    html = page(payload(root, study))
-    html = html.replace('Franka • Paired placements', 'V72 • World-model planning')
+def viewer(root, study, *, data=None, filters=''):
+    if data is None:
+        data = payload(root, study)
+    version = data['versions'][1]
+    html = page(data)
+    html = html.replace('Franka • Paired placements', version+' • World-model planning')
     html = html.replace('Where did the push go wrong?', 'Which prediction changed the move?')
     # Use the common renderer and filter before applying its outcome selector.
     marker = '<label for="group">Show</label>'
@@ -244,7 +247,7 @@ def viewer(root, study):
              '<option value="recovered">V72 rescued on push 5</option>'
              '<option value="no_forecast_hit">V72 missed, no predicted hit</option>')
     end = '<option value="neither">Neither passed</option>'
-    html = html.replace(marker, scene+marker).replace(end, end+extra)
+    html = html.replace(marker, scene+marker).replace(end, end+extra.replace('V72', version)+filters)
     html = html.replace('available=rows.filter(',
         "available=rows.filter(r=>r.name.startsWith(el('family').value)).filter(")
     html = html.replace("outcome(r)===group.value", "outcome(r)===group.value||r.tags.includes(group.value)")

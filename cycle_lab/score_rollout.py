@@ -26,9 +26,9 @@ from . import robot
 from .score_protocol import DESIGN, TEST, orientation_targets, verify_cases
 
 
-def project(cache, layout, observed, reset, goal, commands, posterior, mu, mass, impulse, body):
+def project(cache, layout, observed, reset, goal, commands, posterior, mu, mass, impulse, body, *,
+            correction=None):
     """One nominal lane. All observations and material estimates predate the first command."""
-    from . import world
     points = material._points(np.zeros((1, 3, 8)), np.asarray(posterior))[:1]
     u = np.asarray(commands, float)[None]
     raw, solver, _ = cache['engine'].predict(observed, u, layout, points, reset_xy=reset[:, :2])
@@ -38,7 +38,11 @@ def project(cache, layout, observed, reset, goal, commands, posterior, mu, mass,
         x, basis = response.features(observed, u[0, :1], path[:1], mu, mass, impulse)
         _, change = response.predict(cache['continual'], x, basis, 'full')
         path = trajectory(path, change[0])
-    after, delta = world.apply(cache['world'], observed, u[0], path, mu, mass, impulse)
+    if correction is None:
+        from . import world
+        after, delta = world.apply(cache['world'], observed, u[0], path, mu, mass, impulse)
+    else:
+        after, delta = correction(cache['world'], observed, u[0], path, mu, mass, impulse, layout)
     return path, after, delta, solver
 
 
@@ -51,7 +55,7 @@ def level_target(path):
     return q
 
 
-def trial(stem, layout, cache, expected):
+def trial(stem, layout, cache, expected, *, correction=None):
     log = read(stem.with_suffix('.json'))
     mode = log['mode']
     if (log['split'], log['case'], mode) != expected:
@@ -69,7 +73,8 @@ def trial(stem, layout, cache, expected):
         n = prefix(selected['commands'], u)
         impulse = float(paddle[ticks[k-1]:ticks[k]].sum(dtype=float))
         prior, after, delta, solver = project(cache, layout, observed[k], observed[0], goal, u,
-            plan['hypotheses'], plan['estimated_friction'], plan['estimated_mass'], impulse, selected['body'])
+            plan['hypotheses'], plan['estimated_friction'], plan['estimated_mass'], impulse, selected['body'],
+            correction=correction)
         # Verify every shared prefix against the actual plan. A later divergence is
         # deliberate since the physical run replanned and can choose a new command.
         np.testing.assert_allclose(prior[:n], selected['unrotated'][:n], rtol=0., atol=1.e-6)
@@ -129,12 +134,12 @@ def summary(cases, draws, horizon, *, repeated=False, complete=False):
     return result
 
 
-def analyze(root, block, mode, study, cache, layouts):
+def analyze(root, block, mode, study, cache, layouts, *, correction=None):
     cases = []
     for c in study['cases']:
         s, i = c['split'], c['case']
         stem = root/block/s/f'{mode}-{i:03d}'
-        windows = trial(stem, layouts[block, s], cache, (s, i, mode))
+        windows = trial(stem, layouts[block, s], cache, (s, i, mode), correction=correction)
         if len(windows) != sum(bool(t['queue_length']) for t in c[mode]['searches']):
             raise ValueError('Rollout coverage differs from physical scores')
         cases.append(dict(split=s, case=i, windows=windows))
@@ -151,31 +156,33 @@ def analyze(root, block, mode, study, cache, layouts):
     return result
 
 
-def audit(root, publish=False):
-    from . import world
+def audit(root, publish=False, *, bench=robot, design=DESIGN, verify=verify_cases, model=None):
+    correction = None if model is None else model.apply
+    if model is None:
+        from . import world as model
     root = Path(root)
     dest = root/'rollout.json'
     if publish and dest.exists():
         raise FileExistsError(dest)
     hashes = read(root/'scores/sources.json')
     compare(sources(root), hashes, 'recordings')
-    cache = planner.load_models(robot.TERMINAL)[2]
-    cache['world'] = world.load(robot.WORLD)
+    cache = planner.load_models(bench.TERMINAL)[2]
+    cache['world'] = model.load(bench.WORLD)
     cache['engine'] = Verifier(V33_WEIGHTS, workers=1)
     layouts = {}
-    data = dict(weights=digest(robot.WORLD), bootstrap=BOOTSTRAP, seed=SEED)
+    data = dict(weights=digest(bench.WORLD), bootstrap=BOOTSTRAP, seed=SEED)
     try:
         for block in TEST:
             study = read(root/'scores'/f'{block}.json')
-            verify_cases(study, block)
-            for s in DESIGN[block][0]:
+            verify(study, block)
+            for s in design[block][0]:
                 folder = root/block/s
                 meta = read(folder/'manifest.json')
                 if data['weights'] != meta['world_sha256']:
                     raise ValueError('Wrong world-model checkpoint')
                 layouts[block, s] = _scan(folder/'scan.npz', meta['scan_sha256'])[2]
-            data[block] = {mode: analyze(root, block, mode, study, cache, layouts)
-                           for mode in DESIGN[block][2] if mode != 'v46'}
+            data[block] = {mode: analyze(root, block, mode, study, cache, layouts, correction=correction)
+                           for mode in design[block][2] if mode != 'v46'}
     finally:
         cache['engine'].close()
     primary = data['paired']['full']

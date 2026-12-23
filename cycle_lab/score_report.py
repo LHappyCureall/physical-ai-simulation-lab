@@ -51,9 +51,9 @@ def check(rows, summary):
     return stages
 
 
-def block_report(block, data, totals):
-    verify_cases(data, block)
-    families, _, modes = DESIGN[block]
+def block_report(block, data, totals, *, design=DESIGN, verify=verify_cases, checker=check):
+    verify(data, block)
+    families, _, modes = design[block]
     rows = data['cases']
     _require(impulse_review(rows, modes) == data['impulse_review'], 'opening impulse review')
     export = [dict(family=r['split'], case=r['case']) for r in rows]
@@ -62,9 +62,9 @@ def block_report(block, data, totals):
         stats = data[mode]
         trials = [r[mode] for r in rows]
         passes[mode] = [r['success'] for r in trials]
-        checkpoints = check(trials, stats)
+        checkpoints = checker(trials, stats)
         for family in families:
-            check([r[mode] for r in rows if r['split'] == family], data['cohorts'][family][mode])
+            checker([r[mode] for r in rows if r['split'] == family], data['cohorts'][family][mode])
         if mode != 'v46':
             predictions(trials, stats['same_action'])
         for item, r, stages in zip(export, trials, checkpoints, strict=True):
@@ -149,14 +149,14 @@ def check_rollout(study, mode, report):
     return orientation_targets(four)
 
 
-def report(root, csv=None):
+def report(root, csv=None, *, design=DESIGN, audit_block=block_report):
     def read(key):
         return json.loads((root/'scores'/f'{key}.json').read_bytes())
     totals = Counter()
     main = read('paired')
-    pairs = block_report('paired', main, totals)
+    pairs = audit_block('paired', main, totals)
     controls = read('ablate')
-    block_report('ablate', controls, totals)
+    audit_block('ablate', controls, totals)
     _require(dict(totals) == read('replay')['total'], 'replay totals')
     summary = read('summary')
     for mode in ('v46', 'full'):
@@ -167,7 +167,7 @@ def report(root, csv=None):
     forecasts = json.loads((root/'rollout.json').read_bytes())
     metrics = check_rollout(main, 'full', forecasts['paired']['full'])
     _require(metrics == forecasts['targets'], 'four-step targets')
-    for mode in DESIGN['ablate'][2]:
+    for mode in design['ablate'][2]:
         check_rollout(controls, mode, forecasts['ablate'][mode])
     print('Four-step forecasts', metrics)
     if csv:
