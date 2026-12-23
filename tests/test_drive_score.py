@@ -164,6 +164,16 @@ class TestDriveScore(unittest.TestCase):
         with self.assertRaises(ValueError):
             changes(s)
 
+    def test_replacing_spin_differs_from_removing_all_pose_updates(self):
+        s = reviewed()
+        s['review'][3]['costs']['v74'] = -.5
+        effect = changes(s)
+        self.assertTrue(effect['v74']['command'])
+        self.assertFalse(effect['noworld']['command'])
+        del s['review'][0]['costs']['v74']
+        with self.assertRaises(ValueError):
+            changes(s)
+
     def test_empty_search_and_multiple_actions(self):
         s = reviewed()
         empty = dict(s, selected_index=None, issued=None, review=[], queue_length=0,
@@ -219,6 +229,19 @@ class TestDriveScore(unittest.TestCase):
         summary = cycle.summary([case], np.array([[0]]), 1, baseline='reference')
         self.assertEqual(summary['rotation_deg']['improvement'], -1.)
         self.assertEqual(summary['xy_mm']['improvement'], 0.)
+
+    def test_archive_checks_every_reference_endpoint(self):
+        step = dict(yaw_reference_deg=1., rotation_reference_deg=2., xy_reference_mm=3., xy_before_mm=5.)
+        window = dict(steps=[step])
+        forecasts = dict(reference={}, matching_prefix={}, cases=[dict(windows=[window])])
+        with patch.object(score_report.cycle, 'check_rollout') as check:
+            score_report.check_reference({}, forecasts)
+        replay = check.call_args.args[2]['cases'][0]['windows'][0]['steps'][0]
+        self.assertEqual(replay['xy_before_mm'], 3.)
+        self.assertEqual(step['xy_before_mm'], 5.)
+        del step['xy_reference_mm']
+        with self.assertRaises(ValueError):
+            score_report.check_reference({}, forecasts)
 
 
 if __name__ == '__main__':

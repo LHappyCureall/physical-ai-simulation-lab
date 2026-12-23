@@ -6,6 +6,27 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V77–V80 · 世界模型什么时候改变了 Franka 的动作？
+
+[视频与交互式动作对照](https://lhappycureall.github.io/physical-ai-simulation-lab/#drive) · [完整报告](DRIVE_RESULTS.md) · [复现步骤](DRIVE_REPRODUCE.md) · [离线核验包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v80-review.zip)
+
+五推包含试探动作。目标最终误差要在 10 毫米内，两件邻物在整个过程中都不能离初始位置超过 20 毫米。108 个全新布局中，**V80 通过 54 个，V46 通过 57 个**。V80 新增成功 13 个，失去 16 个，越界由 24 次减至 17 次。联合成功率没有达到 65%–70%。独立的 12 组资格测试未通过，默认策略保留 V46。
+
+| 阶段 | 结果 |
+|---|---|
+| [V77 最大有效推距与反向可达性](DRIVE_CONTROL.md) | 在 232 次符合条件的目标推送中，平均绝对误差从 13.81 降至 8.00 毫米。另用 [48 次匹配推送](DRIVE_CONTROL.md#physical-range-test) 检验距离上限。 |
+| [V78 碰撞角动量与旋转衰减](DRIVE_WORLD.md) | 28 段完整四步序列的平均旋转误差为 **14.80°**，V74 为 15.10°。差值的 95% 区间跨零，未达到低于 10° 的目标。 |
+| [V79 长期回报学习](DRIVE_LEARNING.md) | 20 对历史失败分支中，改推后有 12 对更接近目标，两组各成功 1 次。固定候选时，两轮在线更新均未改变首条指令。 |
+| [V80 风险约束 MPC](DRIVE_RESULTS.md) | 469 次规划调用的 P95 为 **93.33 毫秒**，仅统计搜索为 100.52 毫秒。最慢一次为 4.04 秒，不含感知与机械臂运动。 |
+
+将实际发出的 281 条试探后指令与相同候选集的重新评分结果比较，同时移除推距评分和学习得到的姿态修正会改变 34 条指令。单独移除姿态修正改变 20 条，只将 V78 换回 V74 则是 0 条。另在 12 个布局上实际运行五套控制器。完整策略通过 6 个，去掉姿态修正通过 7 个，去掉推距模块或 V79 各通过 6 个，去掉风险项通过 5 个。
+
+**最多能安全地推多远？** 额外试验中，模型预测最大推距的误差从 17.66 降至 7.24 毫米，但它选出的最远推法在 12 个起点中有 11 个导致邻物越界。闭环主测中，第四推后仍待完成的 40 个布局里，模型认为 39 个有机会到位，实际只救回 13 个。
+
+[West 026 · V80 成功](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#drive) · [East 005 · V80 退步](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#drive) · [六段视频与选择规则](DRIVE_VIDEO.md)
+
+两个案例按结果选取，由记录的仿真状态重渲染。West 026 的 V46 首推冲量异常，不能将这次胜负单独归因于第四推动作。
+
 ## V73–V76 · 明明能接触目标，为什么最后还是推不到位？
 
 [108 组配对与接触方向交互图](https://lhappycureall.github.io/physical-ai-simulation-lab/#stage) · [评测报告](STAGE_RESULTS.md) · [复现实验](STAGE_REPRODUCE.md) · [离线核验包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v76-review.zip)

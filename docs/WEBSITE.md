@@ -4,11 +4,19 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V80 evidence
+
+The [V80 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#drive) links the recorded command to the other plans that passed verification. Use **Model changed the push** to find a different first command. The dashed arrow shows a new ranking on the recorded candidate set. The restart explorer farther down shows both executed branches from each of 20 training states. The hero uses High 000 and Low 000 from V80.
+
+[Film selection](DRIVE_VIDEO.md) covers four studio trials and two outcome-selected replays. The [V80 win](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#drive) and [V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#drive) links should change the layout, film and download target together. Previous sections use their own hash fragments.
+
+After [running the audits](DRIVE_REPRODUCE.md), run `python -m tools.drive_site` to update `web/drive-data.js`, the films and the ZIP. Use `python -S examples/v80-review.zip` to check the bundle. On the capture host, `python -m tools.drive_site --studio` encodes the two hero clips from the original frame folders with FFmpeg.
+
 ## V76 evidence
 
 The [V76 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#stage) shows what the planner expected after a single action and which approaches remained on the next RGB-D observation. Use **Push 3 access** or **Push 4 access**. The angle rows and lateral offsets are local to each pose. Amber borders identify disagreements. Selecting an alternative hides the measured grid. **Show frozen guide** only changes the cyan path, leaving the recorded V76 decision and contact checks unchanged.
 
-[Film selection](STAGE_VIDEO.md) covers four studio trials and two outcome-selected replays. [V76 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#stage) and [V46 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#stage) should select the corresponding recorded layout as well as the video and download link. The hero uses High 000 and Low 000 from V76. The V72 viewer retains its independent controls.
+[Film selection](STAGE_VIDEO.md) covers four studio trials and two outcome-selected replays. [V76 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#stage) and [V46 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#stage) should select the corresponding recorded layout as well as the video and download link. The V72 viewer retains its independent controls.
 
 After [verifying the trial archives](STAGE_REPRODUCE.md), run `python -m tools.stage_site` to build the review ZIP, export `web/stage-data.js` and copy the six annotated films and posters. Use `python -S examples/v76-review.zip` from the repository root to verify the offline report. The two optional hero encodes use `python -m tools.stage_site --studio` on the capture host with FFmpeg and the original JPEG frames. Existing MP4s are included for readers without Isaac Sim.
 

@@ -29,17 +29,18 @@ function setupInspector(study,version,folder,prefix) {
       const cells = $('error').querySelectorAll('td')
       for (let i=0;i<4;i++) {
         const step = row.error[i]
-        for (let j=0;j<3;j++) {
+        for (let j=0;j<(version===80?4:3);j++) {
           const cell = cells[4*j+i]
-          cell.textContent = step ? step[j].toFixed(2)+(j===2?' mm':'°') : '—'
+          cell.textContent = step ? step[j].toFixed(2)+(j===(version===80?3:2)?' mm':'°') : '—'
           cell.classList.toggle('current',Boolean(step && stroke===i+2))
         }
       }
     }
     const k = Math.min(stroke,Math.max(1,...Object.keys(row.forecasts).map(Number)))
     const forecast = row.forecasts[k]
-    if (version===76) {
-      showAccess()
+    if (version>=76) {
+      if (version===76) showAccess()
+      if (version===80) renderRanking(k===stroke?forecast:null,k)
       const a = row.approach
       $('arrival').hidden = !a || stroke!==5
       if (a && stroke===5) {
@@ -100,6 +101,21 @@ function setupInspector(study,version,folder,prefix) {
     for (const k of [3,4]) cycle('access'+k,r=>r.forecasts[k]?.options.some(p=>p.actual),k)
     cycle('short',r=>r.approach?.outcome==='short',5)
     cycle('blocked',r=>r.forecasts[4]?.options.some(p=>p.actual && p.predicted!==p.actual),4)
+    cycle('move',r=>r.arms[1].actions.includes('Neighbor'),r=>r.arms[1].actions.indexOf('Neighbor'))
+  }
+  if (version===80) {
+    if (study.sweep) setupSweep(study.sweep,select)
+    function findChange(mode,row) {
+      return [4,3,5,2].find(k=>row.forecasts[k]?.changes?.includes(mode))
+    }
+    for (const [id,mode] of [['changed','bare'],['transfer','v74'],['return','nolearn'],['guard','norisk']]){
+      cycle(id,r=>findChange(mode,r),row=>{
+        $('without').value=mode
+        return findChange(mode,row)
+      })
+    }
+    cycle('limit',r=>r.forecasts[4]?.choices,4)
+    cycle('short',r=>r.approach?.outcome==='short',5)
     cycle('move',r=>r.arms[1].actions.includes('Neighbor'),r=>r.arms[1].actions.indexOf('Neighbor'))
   }
   cycle('branch',r=>r.forecasts[4]?.branches>0 && r.forecasts[4].options.length>1,4)
@@ -211,6 +227,16 @@ function setupInspector(study,version,folder,prefix) {
   }
   const film = new URLSearchParams(location.search).get('film')
   for(const b of document.querySelectorAll('#'+folder+' [data-movie]')){
+    if (version===80 && ['action','regression'].includes(b.dataset.movie)){
+      const i = study.movies[b.dataset.movie]
+      const row = study.layouts[i]
+      if(row) b.addEventListener('click',()=>{
+        const k=[4,5,3,2].find(k=>row.forecasts[k]?.changes?.length)
+        const toggles=row.forecasts[k]?.changes
+        if(toggles) $('without').value=toggles.includes('bare')?'bare':toggles[0]
+        select(i,k??(row.forecasts[4]?.choices?4:5))
+      })
+    }
     if (version===76 && ['action','regression'].includes(b.dataset.movie)) {
       const i = study.movies[b.dataset.movie]
       if (i===undefined) continue
@@ -227,3 +253,4 @@ if (typeof cycle72 !== 'undefined') setupInspector(cycle72,72,'cycle','y')
 
 
 if (typeof stage76 !== 'undefined') setupInspector(stage76,76,'stage','s')
+if (typeof drive80 !== 'undefined') setupInspector(drive80,80,'drive','d')

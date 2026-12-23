@@ -4,6 +4,29 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V77–V80 · Does a learned model change the push?
+
+**[Watch Franka and rescore its decisions](https://lhappycureall.github.io/physical-ai-simulation-lab/#drive)** · [Results](docs/DRIVE_RESULTS.md) · [Reproduce](docs/DRIVE_REPRODUCE.md) · [Standard Python review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v80-review.zip)
+
+Franka has five pushes, including the probe, to finish within 10 mm of the goal. Neither neighbor can move more than 20 mm at any physics tick. On 108 new layouts V80 recorded **54 passes against 57 for V46**. It gained 13, lost 16 and reduced drift breaches from 24 to 17. It missed the 65–70% target. V46 remains the default after a separate 12-layout qualification.
+
+| Test | What we measured |
+|---|---|
+| [V77 travel and reachability](docs/DRIVE_CONTROL.md) | On 232 eligible pushes, travel MAE fell from 13.81 to 8.00 mm. [48 extra physical trials](docs/DRIVE_CONTROL.md#physical-range-test) check the predicted maximum. |
+| [V78 angular transfer and decay](docs/DRIVE_WORLD.md) | Across 28 complete four-step sequences the mean rotation error was **14.80°**, compared with V74 at 15.10°. The 95% interval for the difference includes zero. The target was below 10°. |
+| [V79 long returns](docs/DRIVE_LEARNING.md) | A different fourth push brought 12 of 20 historical failures closer. Each branch passed once. Neither online update changed a first command in the fixed-pool test. |
+| [V80 risk-aware MPC](docs/DRIVE_RESULTS.md) | P95 was **93.33 ms** across 469 planning calls and 100.52 ms for searches alone. One call lasted 4.04 s. This excludes sensing and robot motion. |
+
+In **281 post-probe decisions**, removing travel scoring and learned pose correction together changed 34 first commands on the same candidate sets. Removing only pose correction changed 20. Reverting only V78 to V74 changed none. These counts show how the ranking responds. On 12 separate physical ablation layouts, the full policy passed 6, compared with 7 without the learned pose update, 6 without travel, 6 without V79 and 5 without the risk term.
+
+**How much travel is safe?** In the extra range test, the model reduced maximum-distance error from 17.66 to 7.24 mm. Yet its longest predicted push exceeded the neighbor limit in 11 of 12 starts. In closed-loop trials it predicted that 39 of 40 unfinished placements were within reach. Franka recovered 13.
+
+[![Franka executing a five-push placement in the West layout](reference/drive/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#drive)
+
+[West 026 · V80 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=action#drive) · [East 005 · V46 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/?film=regression#drive) · [All six films and selection rules](docs/DRIVE_VIDEO.md)
+
+Both examples use recorded-state replays selected by outcome. West 026 also had an abnormal V46 probe impulse. The films illustrate two failure modes. Use the paired data for the comparison.
+
 ## V73–V76 · A clear path can still leave Franka short
 
 **[Explore 108 layouts and compare the next contact with RGB-D](https://lhappycureall.github.io/physical-ai-simulation-lab/#stage)** · [Results](docs/STAGE_RESULTS.md) · [Reproduce](docs/STAGE_REPRODUCE.md) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v76-review.zip)

@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V80](DRIVE_RESULTS.md) | [Risk-aware MPC](DRIVE_CONTROL.md), [six films](DRIVE_VIDEO.md) and [reproduction](DRIVE_REPRODUCE.md) | [108 matched pairs](../reference/drive/scores/summary.json) · [Controls](../reference/drive/scores/ablate.json) · [Review ZIP](../examples/v80-review.zip) | [drive](../reference/drive/) |
+| [V79](DRIVE_LEARNING.md) | Physical restarts, long returns and qualification | [Branches](../reference/drive/branches/returns.json) · [Updates](../reference/drive/learning/acquisition.json) | [learning](../reference/drive/learning/) |
+| [V78](DRIVE_WORLD.md) | Angular transfer and decay in contact sequences | [Fit](../reference/drive/world/fit.json) · [Open-loop test](../reference/drive/rollout.json) | [world](../reference/drive/world/) |
+| [V77](DRIVE_CONTROL.md) | Effective travel and backward reachability | [Distance error](../reference/drive/travel_eval.json) | [travel](../reference/drive/travel/) |
 | [V76](STAGE_RESULTS.md) | [Adaptive MPC](STAGE_CONTROL.md), [six films](STAGE_VIDEO.md) and [reproduction](STAGE_REPRODUCE.md) | [108 matched pairs](../reference/stage/scores/summary.json) · [Controls](../reference/stage/scores/ablate.json) · [Review ZIP](../examples/v76-review.zip) | [stage](../reference/stage/) |
 | [V75](STAGE_LEARNING.md) | Two policy updates with executed returns and retention tests | [Acquisition](../reference/stage/learning/acquisition.json) · [Qualification](../reference/stage/qualify/promotion.json) · [Policy](../reference/stage/policy.json) | [learning](../reference/stage/learning/) |
 | [V74](STAGE_WORLD.md) | Differentiable spatial contact and angular momentum residuals | [Joint training](../reference/stage/world/fit.json) · [Four-step forecasts](../reference/stage/rollout.json) · [Angular momentum](../reference/stage/momentum.json) | [world](../reference/stage/world/) |

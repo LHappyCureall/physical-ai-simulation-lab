@@ -7,7 +7,7 @@
 <meta name="description" content="Learn Newton–Krylov contact dynamics in seven Python labs. Explore 108 paired Franka layouts and compare decisions on four new target shapes.">
 <meta property="og:title" content="Physical AI Simulation Lab">
 <meta property="og:description" content="From a contact impulse to a closed-loop Franka push. Seven Python labs, robot recordings and paired results.">
-<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v76-high-pair.png">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v80-high-pair.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="site.css">
@@ -25,13 +25,15 @@
 <script defer src="cycle-data.js"></script>
 <script defer src="stage-data.js"></script>
 <script defer src="access.js"></script>
+<script defer src="drive-data.js"></script>
+<script defer src="drive.js"></script>
 <script defer src="fork.js"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
 <header class="wrap">
 <a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
-<nav aria-label="Main"><a href="#research">Research</a><a href="#labs">Labs</a><a href="#stage">Results</a><a href="#cite">Cite</a></nav>
+<nav aria-label="Main"><a href="#research">Research</a><a href="#labs">Labs</a><a href="#drive">Results</a><a href="#cite">Cite</a></nav>
 <a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
 </header>
 <main id="main">
@@ -40,17 +42,171 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="#stage">Watch V76 <span>↓</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="#drive">Watch V80 <span>↓</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
-<div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v76-high.jpg" src="v76-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V76 &nbsp;/&nbsp; ISAAC SIM</div></div>
+<div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
 <figcaption>
 <div class="switch" aria-label="Recorded trial" role="group"><button data-clip="low" aria-pressed="false">Low friction</button><button data-clip="high" aria-pressed="true">High friction</button></div>
-<a id="annotated" href="v76-high-pair.mp4">Annotated film ↗</a>
+<a id="annotated" href="v80-high-pair.mp4">Annotated film ↗</a>
 </figcaption>
-<p id="caption" aria-live="polite">High 000 · V76 stops after four pushes, 31.91 mm from the goal. Peak neighbor drift is 18.17 mm.</p>
+<p id="caption" aria-live="polite">High 000 · V80 finishes in three pushes, 8.04 mm from the goal. Peak neighbor drift is 12.19 mm.</p>
 </figure>
 </section>
+<section id="drive" class="wrap panel">
+<div class="sect"><p class="tag">V77–V80 &nbsp; / &nbsp; World model decisions</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DRIVE_RESULTS.md">Results and protocol ↗</a></div>
+<h2>Does the model change the next push?</h2>
+<p class="intro">The robot can reach the block and still fall short of its goal. See how predicted travel, angular momentum and the cost of moving a neighbor affect Franka’s choice. Compare the command it sent with one it could have picked from the same plans.</p>
+<div class="watch">
+<figure>
+<div class="feed"><video id="dtrialFilm" controls muted playsinline preload="none" width="1600" height="900" src="v80-low-pair.mp4" poster="v80-low-pair.png" aria-label="V80 Low 000, Isaac Sim camera and measured motion"></video></div>
+<figcaption><div class="switch" role="group" aria-label="V80 films">
+<button data-movie="low" aria-pressed="true">Low</button>
+<button data-movie="high" aria-pressed="false">High</button>
+<button data-movie="west" aria-pressed="false">West</button>
+<button data-movie="east" aria-pressed="false">East</button>
+<button data-movie="action" aria-pressed="false">V80 wins</button>
+<button data-movie="regression" aria-pressed="false">V46 wins</button>
+</div><a id="dtrialDownload" href="v80-low-pair.mp4" download>MP4 ↓</a></figcaption>
+<p id="dtrialCaption" aria-live="polite">Original camera · Low 000. V80 finishes 20.59 mm from the goal.</p>
+</figure>
+<div class="overview">
+<h3>108 matched layouts</h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>All calls p95</th></tr></thead><tbody id="dterminalStats"></tbody></table>
+<p id="outcome80">V80 passed 13 layouts that V46 missed and lost 16 that V46 passed. It avoided all 17 early probe contacts seen under V46. Search alone took 100.52 ms at p95, with one 4.04 s call.</p>
+<p>A pass requires a finish within 10 mm and at most 20 mm of neighbor motion at every physics tick. Planning time includes probes, rejected searches and early stops. The timer excludes sensing and arm motion.</p>
+<p>V46 remains the default after a separate 12-layout qualification. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DRIVE_CONTROL.md">Why the last push matters ↗</a></p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v80-review.zip">Audit all 276 runs offline ↓</a>
+<code>python v80-review.zip</code>
+</div>
+</div>
+<div class="bench56">
+<div class="sect"><h3>What changed the decision?</h3>
+<div class="stepper"><button id="dpairBack" aria-label="Previous V80 pair">←</button><select id="dpairPick" aria-label="Choose a V80 layout"></select><button id="dpairNext" aria-label="Next V80 pair">→</button></div>
+</div>
+<div id="dfind" role="group" aria-label="Cycle through V80 cases">
+<button id="dchanged">Model changed the push</button>
+<button id="dtransfer">V78 changed the push</button>
+<button id="dreturn">V79 changed the push</button>
+<button id="dguard">Risk changed the push</button>
+<button id="dlimit">Fourth push forecast</button>
+<button id="dmove">Pushed a neighbor</button>
+<button id="dbranch">Fourth-push branches</button>
+<button id="dlong">Four-step forecasts</button>
+<button id="dshort">Short on push 5</button>
+<button id="dmiss">Last-push miss</button>
+<button id="drescue">Last-push rescue</button>
+</div>
+<div id="dtrace80">
+<div class="view56"><h4>V46 <span id="daction46">Baseline</span></h4><svg role="img" aria-label="V46 top view" viewBox="0 0 370 306" id="dmap46"></svg><div id="dread46"></div></div>
+<div class="view56"><h4>V80 <span id="daction80">Challenger</span></h4><svg role="img" aria-label="V80 top view" viewBox="0 0 370 306" id="dmap80"></svg><div id="dread80"></div></div>
+<div id="dwalk80">
+<p>Yellow is the target. Dashed rings mark the 10 mm goal and each neighbor’s 20 mm limit. Lines join the measured poses after each push. Peak drift includes all 240 Hz samples. Cyan dots show a forecast.</p>
+<label for="dstroke80">Push <output id="dat80" for="dstroke80">5 / 5</output></label>
+<input type="range" id="dstroke80" min="0" max="5" step="1" value="5">
+<div class="sect"><button id="dfourth80">After push 4</button><button id="dend80">Final positions</button></div>
+<p aria-live="polite" id="dnotes80"></p>
+<p id="darrival" aria-live="polite" hidden></p>
+<a id="ddecisions80" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/drive/paired/low/full-000.json">V80 decision log ↗</a>
+</div>
+</div>
+<div id="ddiagnosis">
+<div><label for="doption">V80 forecast</label><select id="doption"></select><div class="forecast-toggles"><input type="checkbox" id="dguide"><label for="dguide">Show frozen guide</label></div></div>
+<div><strong>Contact search</strong><span id="dsearch"></span></div>
+<div aria-live="polite"><strong>Selected forecast</strong><span id="destimate"></span></div>
+</div>
+</div>
+<div id="dranking" hidden>
+<div>
+<p class="tag" id="dpushId">Fixed candidates</p>
+<h3>Would the arm choose another action?</h3>
+<label for="dwithout">Rescore these same plans</label>
+<select id="dwithout">
+<option value="bare">Without travel and pose corrections</option>
+<option value="noreach">Without the travel score</option>
+<option value="noworld">Without the world correction</option>
+<option value="v74">Use the previous V74 model</option>
+<option value="nolearn">Without V79 return scores</option>
+<option value="norisk">Without the V80 risk penalty</option>
+</select>
+<p>Only the V80 command was executed in this run. This comparison keeps the verified plans fixed. A separate experiment reruns the full controller with each component disabled.</p>
+</div>
+<div class="motion80">
+<strong id="ddecision"></strong>
+<svg id="dcommands" viewBox="0 0 344 148" role="img">
+<defs>
+<marker id="issuedTip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#72eaca" d="M0 0L5 2.5 0 5Z"/></marker>
+<marker id="otherTip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#ffbd65" d="M0 0L5 2.5 0 5Z"/></marker>
+</defs>
+<circle fill="none" stroke="#fff" r="5" stroke-width="2"/>
+<line class="sent" stroke="#72eaca" stroke-width="4" stroke-linecap="round" marker-end="url(#issuedTip)"/>
+<line class="whatif" stroke="#ffbd65" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#otherTip)"/>
+</svg>
+<div class="keys80"><span>━ V80</span><span>┄ Alternative</span><span>○ Goal</span></div>
+<p id="drankNote" aria-live="polite"></p>
+</div>
+<div>
+<strong>Planner cost in mm · lower wins</strong>
+<table aria-label="Rescored plans"><thead><tr><th>Plan</th><th>V80</th><th>Rescored</th></tr></thead><tbody id="drankRows"></tbody></table>
+<p id="ddistance"></p>
+</div>
+</div>
+<div class="errors">
+<div>
+<p class="tag">Open-loop test</p>
+<h3>One observation, up to four pushes</h3>
+<p>We start just after the probe and replay the commands Franka actually issued. The forecast sees no later measurements. The table shows 3D rotation and planar position errors. A dash means the arm stopped before that step.</p>
+<p id="rotation80">Only 28 layouts ran four pushes after the probe. Mean rotation error there was 15.11° for the guide, 15.10° for V74 and 14.80° for V78. Thirteen V78 forecasts fell below 10°.</p>
+</div>
+<table id="derror" aria-label="Prediction errors from the first post-probe pose">
+<thead><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody>
+<tr><th scope="row">Guide</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">V74</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">V78</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">V78 XY</th><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<div class="errors" id="dsweepPanel">
+<div>
+<p class="tag">V77 &nbsp; / &nbsp; Physical range test</p>
+<h3>Which push travels farthest?</h3>
+<p>Franka starts four times from the same state after push three. The model picks A for range. The star marks the longest projected drive without the model. All four commands ran in Isaac Sim without feedback.</p>
+<label for="dsweep">Restart</label> <select id="dsweep"></select> <button id="dlocate">Show start ↑</button>
+<p id="drangeNote" aria-live="polite"></p>
+</div>
+<div>
+<table aria-label="Commanded drive, forward progress and peak neighbor displacement in millimeters">
+<thead><tr><th>Push</th><th>Drive</th><th>Predicted</th><th>Actual</th><th>Drift</th></tr></thead>
+<tbody id="dranges"></tbody>
+</table>
+<p>All values in mm. Drive is paddle travel after expected contact. Predicted and actual distances are measured along the goal direction, including overshoot. ✓ marks the best of four. ↑ flags drift above 20 mm.</p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DRIVE_CONTROL.md#physical-range-test">See all 48 test results ↗</a>
+</div>
+</div>
+<div class="branch68">
+<div>
+<p class="tag">V79 &nbsp; / &nbsp; Physical branch replay</p>
+<h3>Two attempts from one saved state</h3>
+<p>We restored 20 failed V76 layouts in Isaac Sim. A different fourth push brought the target closer at the end in 12 cases. Only High 011 passed, and both actions passed there. Check how the short-term gain, peak drift and discounted return differ.</p>
+<label for="dreplay">Earlier V76 layout</label> <select id="dreplay"></select>
+<p>The top views use measured poses at 15 frames per second. Both start just before the fourth push. A shorter trial holds its final pose. Table values use the full 240 Hz trace.</p>
+</div>
+<div class="branchTable">
+<div class="forkMap">
+<div><strong>Original</strong><canvas id="doriginal" width="500" height="440" aria-label="Original fourth action from the saved state"></canvas></div>
+<div><strong>Alternative</strong><canvas id="dalternate" width="500" height="440" aria-label="Alternate fourth action from the saved state"></canvas></div>
+</div>
+<div class="forkTime"><button type="button" id="drun">Replay</button><input type="range" min="0" max="1" step="1" value="1" id="dclock" aria-label="Elapsed physics ticks from the restart"><output for="dclock" id="delapsed"></output></div>
+<table><thead><tr><th>Command</th><th>After 4</th><th>Final</th><th>Peak drift</th><th>Return</th></tr></thead><tbody id="dactuals"></tbody></table>
+<p id="dgain" aria-live="polite"></p>
+<a id="dsource" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/drive/branches/">Both recorded trajectories ↗</a>
+</div>
+</div>
+<div class="actions"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DRIVE_CONTROL.md">Effective travel ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DRIVE_VIDEO.md">Camera recordings ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DRIVE_LEARNING.md">Learning from returns ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DRIVE_WORLD.md">Rotation forecast ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DRIVE_REPRODUCE.md">Reproduce ↗</a><a href="#stage">Earlier V76 study ↓</a></div>
+</section>
+
 <section id="stage" class="wrap panel">
 <div class="sect"><p class="tag">V73–V76 &nbsp; / &nbsp; Contact planning</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/STAGE_RESULTS.md">Results and protocol ↗</a></div>
 <h2>Will the next push still be possible?</h2>

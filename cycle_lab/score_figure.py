@@ -78,7 +78,7 @@ def _controls(fig, study, controls=CONTROLS, names=NAMES):
     _label(fig, LEFT, .093, 'P95 includes every recorded planner call in each arm.', 10.9, SOFT)
 
 
-def _deadline(fig, rows, primary, policies=POLICIES):
+def _deadline(fig, rows, primary, policies=POLICIES, *, long_tail=False):
     _label(fig, MID, .398, 'D    All planner calls (ms)', 15.6, bold=True)
     _label(fig, RIGHT, .398, 'P95 below 100 ms', 11.6, RUST, align='right')
     ax = _axes(fig, [.588, .166, .368, .173])
@@ -96,6 +96,15 @@ def _deadline(fig, rows, primary, policies=POLICIES):
             caption = name+'   No calls'
         _label(fig, MID+.215*j, .093, caption, 11.4, color, True)
     ax.set(xlim=(0., max(112., ax.get_xlim()[1])), ylim=(0., 1.05), yticks=[0., .5, .95])
+    if long_tail and ax.get_xlim()[1] > 450.:
+        maximum = max(primary[m]['all_calls']['max_ms'] for m, _, _ in policies)
+        ax.set_xscale('symlog', linthresh=150., linscale=2.5)
+        ticks = [i for i in (0, 25, 50, 75, 100, 125, 150, 500, 1500, 4000) if i <= maximum]
+        ax.set_xticks(ticks, labels=list(map(str, ticks)))
+        ax.set_xlim(0., maximum*1.34)
+        ax.text(.975, .14, f'Log scale above 150 ms    •    Max {maximum:,.1f} ms',
+                transform=ax.transAxes, ha='right', fontsize=10.8, color=SOFT,
+                bbox=dict(facecolor=PAPER, edgecolor='none', pad=2.))
     ax.yaxis.set_major_formatter(PercentFormatter(xmax=1., decimals=0))
 
 
@@ -134,7 +143,8 @@ def rollout(report, output, *, version='V72'):
         plt.close(fig)
 
 
-def render(primary, ablation, output, *, policies=POLICIES, controls=CONTROLS, names=NAMES, auditor=checked):
+def render(primary, ablation, output, *, policies=POLICIES, controls=CONTROLS, names=NAMES, auditor=checked,
+           long_tail=False):
     rows = auditor(primary, 'paired')
     auditor(ablation, 'ablate')
     fig = plt.figure(figsize=(16, 10.5), facecolor=PAPER)
@@ -149,7 +159,7 @@ def render(primary, ablation, output, *, policies=POLICIES, controls=CONTROLS, n
         _families(fig, primary, policies)
         _line(fig, LEFT, .444, RIGHT)
         _controls(fig, ablation, controls, names)
-        _deadline(fig, rows, primary, policies)
+        _deadline(fig, rows, primary, policies, long_tail=long_tail)
         _line(fig, LEFT, .062, RIGHT)
         _label(fig, LEFT, .032, 'Paired intervals resample layouts within scene families.    pp = percentage points.',
                10.4, SOFT)

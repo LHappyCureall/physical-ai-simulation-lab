@@ -19,9 +19,9 @@ def checked(study, block):
     return study['cases']
 
 
-def payload(root, study):
+def payload(root, study, *, bench=robot, version='V76'):
     verify_cases(study, 'paired')
-    data = cycle.payload(root, study, bench=robot, version='V76')
+    data = cycle.payload(root, study, bench=bench, version=version)
     for row, case in zip(data['rows'], study['cases'], strict=True):
         q = case['full']
         if pending(q) and pending(case['v46']):
@@ -62,7 +62,7 @@ def payload(root, study):
     return data
 
 
-def viewer(root, study):
+def viewer(root, study, *, version='V76', data=None, extra=''):
     filters = ('<option value="stage">V76 access cost changed the action</option>'
                '<option value="moving">V76 aimed at a neighbor on push 3 or 4</option>'
                '<option value="blocked">V76 predicted access, observed none</option>'
@@ -71,7 +71,8 @@ def viewer(root, study):
                '<option value="descent">Contact on descent after probe</option>'
                '<option value="deep">V76 used a deep search</option>'
                '<option value="shared">Both pending after push 4</option>')
-    cycle.viewer(root, study, data=payload(root, study), filters=filters)
+    cycle.viewer(root, study, data=payload(root, study) if data is None else data,
+                 filters=extra+filters.replace('V76', version))
 
 
 def render(primary, ablation, output):

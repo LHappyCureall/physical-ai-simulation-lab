@@ -41,7 +41,7 @@ def positions(split,case,arm,result,root=ROOT):
     return dict(frames=frames.round(3).tolist(),boundary=int(ticks[1]-ticks[0]))
 
 
-def branches(root=ROOT,source=previous,count=13):
+def branches(root=ROOT,source=previous,count=13,*,fifth_key='final_push'):
     scores = read(root/'branches/scores.json')
     returns = read(root/'branches/returns.json')
     out = []
@@ -56,7 +56,7 @@ def branches(root=ROOT,source=previous,count=13):
             trials.append(dict(**positions(c['split'],c['case'],arm,result,root),
                                after=result['immediate_mm'],final=result['final_mm'],
                                drift=result['peak_mm'],reward=experience['realized'],
-                               fifth=experience['final_push']))
+                               fifth=experience[fifth_key]))
         shapes = [(a*1000).round(4).tolist() for a in source.arm_layout(c['split'])]
         out.append(dict(split=c['split'],index=c['case'],trials=trials,shapes=shapes))
     if len(out)!=count:
