@@ -41,23 +41,30 @@ def prepare(stage):
     pairs,details = paired.historical_pairs(files,replay)
     latest,details['v71'] = paired.branches(files,replay)
     pairs.extend(latest)
+    return assemble(stage,files,replay,held,pairs,details)
+
+
+def assemble(stage,files,replay,held,pairs,details,*,dest=DEST,collect=exploration):
+    """Attach acquisition data after checking the incoming checkpoint and prior input hashes."""
+    if stage not in STAGES:
+        raise ValueError('Unknown learning stage')
     replay.extend(arm for pair in pairs for arm in pair)
     source,fresh = critic.initialize(),[]
     if stage!='seed':
         previous = STAGES[STAGES.index(stage)-1]
-        path = DEST/previous
+        path = dest/previous
         report = read(path/'training.json')
         if report['stage']!=previous or report['hashes']['weights']!=digest(path/'weights.npz'):
             raise ValueError('Changed acquisition checkpoint')
         source = learn.load(path)
         if previous!='seed':
-            older,_ = exploration(previous,files)
+            older,_ = collect(previous,files)
             for row in older:
                 row.behavior = np.empty(0)
             replay.extend(older)
         if report['inputs']!=files:
             raise ValueError('Replay population changed since previous update')
-        fresh,stats = exploration(stage,files)
+        fresh,stats = collect(stage,files)
         details.update(previous=previous,warm_start=report['hashes']['weights'],acquisition=stats)
     return source,replay,held,fresh,pairs,details,files
 
@@ -76,13 +83,13 @@ def evaluate(stage,batch,candidate):
     return scores,kept
 
 
-def train(stage,publish=False):
+def train(stage,publish=False,*,dest=DEST,population=prepare,label='V75'):
     if stage not in STAGES:
         raise ValueError('Unknown learning stage')
-    folder = DEST/stage
+    folder = dest/stage
     if publish and folder.exists():
         raise FileExistsError(folder)
-    batch = prepare(stage)
+    batch = population(stage)
     source,replay,_,fresh,pairs,_,_ = batch
     candidate,trace = paired.fit(stage,source,replay,fresh,pairs)
     report,kept = evaluate(stage,batch,candidate)
@@ -99,18 +106,18 @@ def train(stage,publish=False):
     if publish:
         save(folder/'training.json',report)
     else:
-        compare(report,read(folder/'training.json'),'V75 optimization')
+        compare(report,read(folder/'training.json'),label+' optimization')
     print(stage,len(replay),len(fresh),'rollback',report['rollback'],report['deployed'],
           report['preferences'],flush=True)
     return report
 
 
-def audit():
+def audit(*,dest=DEST,population=prepare,terms=('world_cost_m','stage_cost_m')):
     """Recheck deployment versus the candidate and incoming weights without retraining."""
     for stage in STAGES:
-        folder = DEST/stage
+        folder = dest/stage
         saved = read(folder/'training.json')
-        batch = prepare(stage)
+        batch = population(stage)
         source,replay,_,fresh,pairs,_,files = batch
         candidate = learn.load(folder/'candidate.npz')
         expected,kept = evaluate(stage,batch,candidate)
@@ -124,22 +131,21 @@ def audit():
         if fresh:
             compare(critic.assessment(candidate,fresh),last['new'],'final acquisition errors')
             for name,model in [('candidate',candidate),('retained',kept)]:
-                changes = archive.greedy_changes(stage,source,model,root=ROOT,
-                                                 extra_terms=('world_cost_m','stage_cost_m'))
+                changes = archive.greedy_changes(stage,source,model,root=dest.parent,extra_terms=terms)
                 print(stage,name,'changed greedy first commands',changes)
         print(stage,'checked',len(files),'recordings, rollback',expected['rollback'],flush=True)
 
 
-def control(publish=False):
+def control(publish=False,*,dest=DEST,population=prepare,label='V75'):
     """Use identical trajectories and batches, changing how the new actions enter the policy loss."""
     from dataclasses import replace
-    path = DEST/'behavior_control.json'
+    path = dest/'behavior_control.json'
     if publish and path.exists():
         raise FileExistsError(path)
     results = {}
     for stage in STAGES[1:]:
-        source,replay,held,fresh,pairs,details,files = prepare(stage)
-        log = DEST/stage/'training.json'
+        source,replay,held,fresh,pairs,details,files = population(stage)
+        log = dest/stage/'training.json'
         report = read(log)
         compare(files,report['inputs'],'same control population')
         before = paired.assessment(source,held,pairs)
@@ -159,7 +165,7 @@ def control(publish=False):
     if publish:
         save(path,results)
     else:
-        compare(results,read(path),'V75 behavior control')
+        compare(results,read(path),label+' behavior control')
     return results
 
 
