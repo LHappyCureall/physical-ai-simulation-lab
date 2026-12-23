@@ -55,7 +55,7 @@ def level_target(path):
     return q
 
 
-def trial(stem, layout, cache, expected, *, correction=None):
+def trial(stem, layout, cache, expected, *, correction=None, reference=None):
     log = read(stem.with_suffix('.json'))
     mode = log['mode']
     if (log['split'], log['case'], mode) != expected:
@@ -82,6 +82,9 @@ def trial(stem, layout, cache, expected, *, correction=None):
         np.testing.assert_allclose(logged[:n], selected['path'][:n], rtol=0., atol=1.e-6)
         expected_delta = np.zeros(n) if mode == 'noworld' else delta[:n]
         np.testing.assert_allclose(expected_delta, selected['yaw_delta'][:n], rtol=0., atol=1.e-6)
+        if reference is not None:
+            frozen = reference(cache['world'], observed[k], u, prior, plan['estimated_friction'],
+                               plan['estimated_mass'], impulse, layout)
         # The measured states and contact events enter only the error analysis.
         base = errors(prior[:, 0], truth[k+1:])
         corrected = errors(after[:, 0], truth[k+1:])
@@ -95,12 +98,18 @@ def trial(stem, layout, cache, expected, *, correction=None):
                       xy_before_mm=float(planar[0][j]), xy_after_mm=float(planar[1][j]),
                       level_deg=float(level[j]), yaw_delta_rad=float(delta[j]))
                  for j, (x, y) in enumerate(zip(base, corrected))]
+        if reference is not None:
+            old = errors(frozen[:, 0], truth[k+1:])
+            xy = 1000.*np.linalg.norm(frozen[:, 0, :2]-truth[k+1:, :2], axis=1)
+            for step, (a, b), d in zip(steps, old, xy, strict=True):
+                step.update(yaw_reference_deg=float(a), rotation_reference_deg=float(b),
+                            xy_reference_mm=float(d))
         windows.append(dict(push=k+1, commanded_body=selected['body'], matching_prefix=n,
                             solver=solver, steps=steps))
     return windows
 
 
-def summary(cases, draws, horizon, *, repeated=False, complete=False):
+def summary(cases, draws, horizon, *, repeated=False, complete=False, baseline='before'):
     """A layout is the sampling unit even when its windows overlap."""
     rows = [[w['steps'][horizon-1] for w in case['windows'] if len(w['steps']) >= horizon
              and (not complete or len(w['steps']) == 4)
@@ -113,7 +122,7 @@ def summary(cases, draws, horizon, *, repeated=False, complete=False):
     valid = den > 0
     for label, unit in [('yaw', 'deg'), ('rotation', 'deg'), ('xy', 'mm')]:
         before, after = [np.array([sum(x[f'{label}_{key}_{unit}'] for x in row) for row in rows])
-                         for key in ('before', 'after')]
+                         for key in (baseline, 'after')]
         first, second = [v[draws].sum(axis=1)[valid]/den[valid] for v in (before, after)]
         values = np.array([x[f'{label}_after_{unit}'] for row in rows for x in row])
 
@@ -134,19 +143,24 @@ def summary(cases, draws, horizon, *, repeated=False, complete=False):
     return result
 
 
-def analyze(root, block, mode, study, cache, layouts, *, correction=None):
+def analyze(root, block, mode, study, cache, layouts, *, correction=None, reference=None):
     cases = []
     for c in study['cases']:
         s, i = c['split'], c['case']
         stem = root/block/s/f'{mode}-{i:03d}'
-        windows = trial(stem, layouts[block, s], cache, (s, i, mode), correction=correction)
+        windows = trial(stem, layouts[block, s], cache, (s, i, mode), correction=correction,
+                        reference=reference)
         if len(windows) != sum(bool(t['queue_length']) for t in c[mode]['searches']):
             raise ValueError('Rollout coverage differs from physical scores')
         cases.append(dict(split=s, case=i, windows=windows))
     draws = indices(cases)
-    result = {name: {str(h): summary(cases, draws, h, **kw) for h in range(1, 5)}
-              for name, kw in [('all', {}), ('repeat_contact', dict(repeated=True)),
-                               ('four_steps', dict(complete=True))]}
+    def comparisons(baseline):
+        return {name: {str(h): summary(cases, draws, h, baseline=baseline, **kw) for h in range(1, 5)}
+                for name, kw in [('all', {}), ('repeat_contact', dict(repeated=True)),
+                                 ('four_steps', dict(complete=True))]}
+    result = comparisons('before')
+    if reference is not None:
+        result['reference'] = comparisons('reference')
     records = [w for c in cases for w in c['windows']]
     result['solver'] = {key: sum(w['solver'][key] for w in records)
                         for key in ('ticks', 'fallback', 'unconverged')}
@@ -156,7 +170,8 @@ def analyze(root, block, mode, study, cache, layouts, *, correction=None):
     return result
 
 
-def audit(root, publish=False, *, bench=robot, design=DESIGN, verify=verify_cases, model=None):
+def audit(root, publish=False, *, bench=robot, design=DESIGN, verify=verify_cases, model=None,
+          reference=None):
     correction = None if model is None else model.apply
     if model is None:
         from . import world as model
@@ -181,7 +196,8 @@ def audit(root, publish=False, *, bench=robot, design=DESIGN, verify=verify_case
                 if data['weights'] != meta['world_sha256']:
                     raise ValueError('Wrong world-model checkpoint')
                 layouts[block, s] = _scan(folder/'scan.npz', meta['scan_sha256'])[2]
-            data[block] = {mode: analyze(root, block, mode, study, cache, layouts, correction=correction)
+            data[block] = {mode: analyze(root, block, mode, study, cache, layouts, correction=correction,
+                                         reference=reference if block == 'paired' else None)
                            for mode in design[block][2] if mode != 'v46'}
     finally:
         cache['engine'].close()

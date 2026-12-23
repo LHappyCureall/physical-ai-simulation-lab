@@ -38,8 +38,25 @@ def train(stage,publish=False):
     return prior.train(stage,publish,dest=DEST,population=prepare,label='V79')
 
 
+def recent_scores():
+    """Report new V79 intervention rankings separately from the 76-pair selection criterion."""
+    parents = []
+    for split,items in branch.DESIGN.items():
+        for i,k in items:
+            rows,ok,_ = prior.returns.read_trial(branch.source(split,i),{})
+            parents.append(prior.critic.label(rows[k-2],ok))
+    pairs,_ = prior.archive.branches({},parents,root=ROOT,branch=branch)
+    scores = {}
+    for stage in STAGES:
+        net = learn.load(DEST/stage)
+        scores[stage] = dict(expected_return=prior.paired.pair_return(net,pairs),
+                             **prior.critic.preferences(net,pairs))
+    return scores
+
+
 def audit():
-    return prior.audit(dest=DEST,population=prepare,terms=TERMS)
+    prior.audit(dest=DEST,population=prepare,terms=TERMS)
+    print('V79 subset',recent_scores())
 
 
 def control(publish=False):

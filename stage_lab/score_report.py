@@ -42,9 +42,9 @@ def check(rows, summary):
     return export
 
 
-def block_report(block, data, totals):
-    result = cycle.block_report(block, data, totals, design=DESIGN, verify=verify_cases, checker=check)
-    for mode in DESIGN[block][2]:
+def block_report(block, data, totals, *, design=DESIGN, verify=verify_cases, checker=check):
+    result = cycle.block_report(block, data, totals, design=design, verify=verify, checker=checker)
+    for mode in design[block][2]:
         if mode == 'v46':
             continue
         for case in data['cases']:
@@ -56,7 +56,7 @@ def block_report(block, data, totals):
                 if not active:
                     _require(not (s['staging_rays'] or s['move_rays'] or s.get('selected_lanes')
                                   or s.get('stage_changed')), 'staging in an inactive decision')
-    for a, b in combinations(DESIGN[block][2], 2):
+    for a, b in combinations(design[block][2], 2):
         _require(shared_pending(data['cases'], a, b) == data['paired'][f'{a}_vs_{b}']['both_pending'],
                  'pending layouts common to both arms')
     return result

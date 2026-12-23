@@ -114,9 +114,9 @@ def contact_history(ticks, phase, paddle):
     return result
 
 
-def annotate(row, plans, mode, goal, archive, *, inferred, bank):
+def annotate(row, plans, mode, goal, archive, *, inferred, bank, projector=project):
     # Keep the full scores for validating the minimum and every fixed-pool comparison.
-    cycle.annotate(row, plans, mode, goal, archive, inferred=inferred, bank=bank, project=project)
+    cycle.annotate(row, plans, mode, goal, archive, inferred=inferred, bank=bank, project=projector)
     with np.load(archive, allow_pickle=False) as z:
         row['post_probe'] = contact_history(z['ticks'], z['phase'], z['paddle'])
         if mode == 'v46':
@@ -165,26 +165,28 @@ def study(cases, modes):
     return result
 
 
-def scene(inferred, block, split):
-    _, _, friction, ids = robot.protocol(block)[1][split]
-    stats = _scan_errors(inferred, robot.arm_layout(split, block))
+def scene(inferred, block, split, *, bench=robot):
+    _, _, friction, ids = bench.protocol(block)[1][split]
+    stats = _scan_errors(inferred, bench.arm_layout(split, block))
     if (len(inferred) != 3 or stats['inferred_tiles'] != stats['reference_tiles']
             or not np.all(np.asarray(stats['hausdorff_mm']) <= 1.e-4)):
         raise ValueError(f'Unexpected footprint in {block}/{split}')
     return dict(target_friction=friction, footprint_ids=list(ids), **stats)
 
 
-def evaluate(src, block, split, *, partial=False):
-    if split not in verify_schedule(robot, block)[0]:
+def evaluate(src, block, split, *, partial=False, bench=robot, schedule=verify_schedule,
+             annotator=annotate, aggregate=study, assets=None):
+    if split not in schedule(bench, block)[0]:
         raise ValueError('Scene outside requested block')
     src = Path(src)
-    extra = dict(policy=robot.POLICY, onset=robot.ONSET, v51=v51.MODEL,
-                 terminal=robot.TERMINAL, budget=robot.PREVIOUS, seed=robot.SEED,
-                 world=robot.WORLD, library=robot.LIBRARY)
+    extra = dict(policy=bench.POLICY, onset=bench.ONSET, v51=v51.MODEL,
+                 terminal=bench.TERMINAL, budget=bench.PREVIOUS, seed=bench.SEED,
+                 world=bench.WORLD, library=bench.LIBRARY, **(assets or {}))
     inferred = _scan(src/'scan.npz', read(src/'manifest.json')['scan_sha256'])[2]
-    cases, modes, seed = common.collect(src, block, split, partial=partial, bench=robot,
-        select=servo.select, extra=extra, annotate=bind(annotate, inferred=inferred, bank=library.load()))
-    return dict(**study(cases, modes), seed=seed, cases=cases, scene=scene(inferred, block, split))
+    cases, modes, seed = common.collect(src, block, split, partial=partial, bench=bench,
+        select=servo.select, extra=extra, annotate=bind(annotator, inferred=inferred, bank=library.load()))
+    return dict(**aggregate(cases, modes), seed=seed, cases=cases,
+                scene=scene(inferred, block, split, bench=bench))
 
 
 def evaluate_both(root, block):
@@ -197,17 +199,17 @@ def evaluate_both(root, block):
     return result
 
 
-def summarize(studies):
+def summarize(studies, *, bench=robot, design=DESIGN):
     primary = studies['paired']
-    total = common.telemetry(studies, robot)
-    rows = [c[m] for block in TEST for c in studies[block]['cases'] for m in DESIGN[block][2]]
+    total = common.telemetry(studies, bench)
+    rows = [c[m] for block in TEST for c in studies[block]['cases'] for m in design[block][2]]
     metrics.timings(total, rows)
     total['call_types'] = cycle.partition(rows)
     return dict(layouts=primary['layouts'], ablation_layouts=studies['ablate']['layouts'],
                 bootstrap=BOOTSTRAP, seed=SEED, v46=primary['v46'], full=primary['full'],
                 paired=primary['paired'], targets=targets(primary['full']),
                 impulse_review=primary['impulse_review'],
-                all_runs=total, unique_layouts=robot.independence(),
+                all_runs=total, unique_layouts=bench.independence(),
                 scenes={s: g['scene'] for s, g in primary['cohorts'].items()})
 
 

@@ -55,6 +55,21 @@ class DriveTraining(TestCase):
             with self.assertRaises(ValueError):
                 train.exploration(name,{})
 
+    def test_recent_pairs_and_online_lineage(self):
+        recent = train.recent_scores()
+        previous = read(train.DEST/'seed/training.json')
+        keys = set(previous['inputs'])
+        for stage in train.STAGES[1:]:
+            current = read(train.DEST/stage/'training.json')
+            keys.update(f'drive/{stage}/{s}/explore-{i:03d}' for s in ('low','high') for i in range(8))
+            self.assertEqual(keys,set(current['inputs']))
+            self.assertEqual(current['details']['warm_start'],previous['hashes']['weights'])
+            self.assertEqual(current['before'],previous['deployed'])
+            self.assertEqual(recent[stage]['pairs'],20)
+            self.assertTrue(np.isfinite(recent[stage]['expected_return']))
+            self.assertEqual(recent[stage]['discordant_passes'],0)
+            previous = current
+
     def test_ranking_projection_preserves_new_costs(self):
         row = dict(stage_cost_m=.003,world_cost_m=-.0086,fork_cost_m=0.,
                    guard_cost_m=.00095,drive_cost_m=-.005,clearance_mm=9.,
