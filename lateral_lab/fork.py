@@ -18,6 +18,7 @@ from .promotion import assets
 DESIGN = robot.FAMILIES
 MODES = ('factual','alternative')
 SWAP = ('updated','seed')
+CONTROL = ('trained','control')
 ROOT = robot.ROOT/'forks'
 
 
@@ -64,8 +65,8 @@ def select(logs):
     yield from unique(choices)
 
 
-def policy_changes(split,logs):
-    """Exhaust all executed late choices that change when the two updates are undone."""
+def policy_changes(split,logs,checkpoint='seed'):
+    """Enumerate the commands changed by swapping one frozen checkpoint."""
     from .learn_audit import load,rerank
     nets,_ = load()
     for i,plans in enumerate(logs):
@@ -75,9 +76,18 @@ def policy_changes(split,logs):
             if not p['commands']:
                 continue
             picks = rerank(nets,p,observed[k],observed[0],goal,5-k)
-            a,b = (picks[name] for name in ('weights','seed'))
+            a,b = (picks[name] for name in ('weights',checkpoint))
             if a['command']!=b['command']:
                 yield i,k,a['index'],b['index']
+
+
+def first_per_layout(changes):
+    """Supplementary no-gradient contrast, earliest disputed command per layout."""
+    used = set()
+    for item in changes:
+        if item[0] not in used:
+            used.add(item[0])
+            yield item
 
 
 def schedule(split):
@@ -87,6 +97,7 @@ def schedule(split):
     logs = [read(source(split,i).with_suffix('.json'))['plans'] for i in range(robot.BLOCKS['paired'][1])]
     cases = []
     choices = [(MODES,*r) for r in select(logs)]+[(SWAP,*r) for r in unique(list(policy_changes(split,logs)))]
+    choices.extend((CONTROL,*r) for r in first_per_layout(policy_changes(split,logs,'control')))
     for modes,i,k,x,y in choices:
         order = list(modes)
         if (len(cases)+DESIGN.index(split))%2:
@@ -95,13 +106,14 @@ def schedule(split):
         cases.append(dict(case=i,fork_index=k,selected=x,alternative=y,order=order,hashes=hashes))
     if len({(r['case'],m) for r in cases for m in r['order']})!=2*len(cases):
         raise ValueError('Fork file collision')
-    return dict(split=split,models=assets(),seed_sha256=digest(robot.MODEL.with_name('seed.npz')),cases=cases)
+    return dict(split=split,models=assets(),seed_sha256=digest(robot.MODEL.with_name('seed.npz')),
+                control_sha256=digest(robot.MODEL.with_name('control.npz')),cases=cases)
 
 
 def intervene(plan,mode,spec,start,goal):
     if mode not in spec['order']:
         raise ValueError('Unknown intervention')
-    if mode in SWAP:
+    if mode in SWAP+CONTROL:
         h = plan['horizon']
         x,y = spec['selected'],spec['alternative']
         a,b = (h['finalists'][j] for j in (x,y))
@@ -111,7 +123,7 @@ def intervene(plan,mode,spec,start,goal):
     elif mode not in MODES or changed(plan)!=(spec['selected'],spec['alternative']):
         raise ValueError('Not a valid disagreement')
     p = deepcopy(plan)
-    if mode in ('alternative','seed'):
+    if mode in ('alternative','seed','control'):
         h = p['horizon']
         pick = spec['alternative']
         f = h['finalists'][pick]
@@ -145,7 +157,8 @@ def pair(folder,meta,spec,scan,models,archive):
     physical,_ = measurements(src)
     result = dict(split=split,case=i,push=k+1,archived_pass=physical['success'])
     restored = []
-    for mode in (SWAP if 'seed' in spec['order'] else MODES):
+    modes = CONTROL if 'control' in spec['order'] else SWAP if 'seed' in spec['order'] else MODES
+    for mode in modes:
         summary,z = run_one(folder,spec,mode,src,original,meta,scan,models,
                             branch=sys.modules[__name__],robot=robot,planner=planner)
         from .learn import frame
@@ -155,7 +168,7 @@ def pair(folder,meta,spec,scan,models,archive):
         summary['before_mm'] = float(abs((x0-src['goal'])@across)*1000.)
         summary['after_mm'] = float(abs((x1-src['goal'])@across)*1000.)
         pool = original['plans'][k]['horizon']['finalists']
-        j = spec['selected' if mode in ('factual','updated') else 'alternative']
+        j = spec['selected' if mode in ('factual','updated','trained') else 'alternative']
         summary['side'] = pool[j]['side']
         summary['index'] = j
         result[mode] = summary
@@ -177,7 +190,7 @@ def audit(root=ROOT,publish=False):
     archive = read(robot.ROOT/'scores/sources.json')
     models = planner.load_models()
     planner.warmup(models,None,gpu=False)
-    cases,swaps,files = [],[],{}
+    cases,swaps,controls,files = [],[],[],{}
     try:
         for s in DESIGN:
             folder = root/s
@@ -190,7 +203,8 @@ def audit(root=ROOT,publish=False):
                 raise ValueError('Fork roster mismatch')
             scan = _scan(folder/'scan.npz',meta['scan_sha256'])
             for item in design['cases']:
-                group = swaps if 'seed' in item['order'] else cases
+                group = (controls if 'control' in item['order'] else
+                         swaps if 'seed' in item['order'] else cases)
                 group.append(pair(folder,meta,item,scan,models,archive))
             files.update({s+'/'+p.name:digest(p) for p in sorted(folder.iterdir())
                           if p.suffix in ('.npz','.json')})
@@ -213,7 +227,8 @@ def audit(root=ROOT,publish=False):
                               breaches=sum(r['peak_mm']>20 for r in runs),
                               reduced=sum(r['before_mm']>r['after_mm'] for r in runs),
                               mean_after_mm=float(np.mean([r['after_mm'] for r in runs])) if runs else None)
-    result = dict(cases=cases,policy_swaps=swaps,by_source=by_source,summary=stats,files=files)
+    result = dict(cases=cases,policy_swaps=swaps,control_swaps=controls,
+                  by_source=by_source,summary=stats,files=files)
     if publish:
         save(path,result)
     else:

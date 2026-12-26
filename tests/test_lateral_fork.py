@@ -26,3 +26,8 @@ class Selection(TestCase):
         items = [[{},{},sample(i==2),sample(False),sample(False)] for i in range(4)]
         self.assertEqual(list(fork.select(items)),[(2,2,0,1),(0,3,0,1),(1,4,0,1)])
         self.assertEqual(list(fork.unique([])),[])
+
+    def test_supplement_uses_first_command_only(self):
+        rows = [(1,2,2,0),(1,3,1,0),(3,4,7,2)]
+        self.assertEqual(list(fork.first_per_layout(rows)),[rows[0],rows[2]])
+        self.assertFalse(set(fork.SWAP+fork.MODES).intersection(fork.CONTROL))
