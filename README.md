@@ -4,6 +4,21 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V97–V100 · Which object should Franka push next?
+
+**[Watch a V100 win](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#trials) · [Physical restarts](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#forks) · [Results](docs/TANDEM_RESULTS.md) · [Reproduce](docs/TANDEM_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v100-review.zip)
+
+[![Side-by-side Franka control in Isaac Sim](reference/tandem/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html?film=action#film)
+
+After one probe, Franka decides whether to move a neighbor or push the target. The V100 controller predicts the final outcome of each second contact using experience from executed simulator branches. It also scores angular risk, target placement and neighbor motion on a shared physical model.
+
+| Isaac Sim · 108 paired layouts | Joint passes | Drift breaches | Planning P95 |
+|---|---:|---:|---:|
+| V46 | 67/108 (62.0%) | 21 | 97.71 ms |
+| V100 | 65/108 (60.2%) | 18 | 103.58 ms |
+
+A pass requires final target error ≤10 mm and both neighbors within 20 mm of reset at every physics tick. P95 includes rejected searches and early stops, excluding camera acquisition and execution. Four-step rotation error averaged **12.63°** on 41 complete windows (95% interval 9.15–16.44°). The 90% angular radius covered 38/41 outcomes, up from 34/41 with V95. Peak neighbor drift fell by 1.39 mm on average. V100 gained eight layouts and lost ten. The 95% interval for the success-rate change spans −9.26 to +5.56 percentage points. V46 stays active.
+
 ## V93–V96 · Can a side push save the placement?
 
 **[Watch a V96 win](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html#trials) · [Physical restarts](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html#forks) · [Results](docs/LATERAL_RESULTS.md) · [Reproduce](docs/LATERAL_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v96-review.zip)

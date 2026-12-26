@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V100](TANDEM_RESULTS.md) | [Continual learning](TANDEM_LEARNING.md) and [policy selection](TANDEM_CONTROL.md#automatic-promotion) · [Films](TANDEM_VIDEO.md) | [108 pairs](../reference/tandem/scores/paired.json) · [60 ablations](../reference/tandem/scores/ablate.json) · [Review ZIP](../examples/v100-review.zip) | [tandem](../reference/tandem/) |
+| [V99](TANDEM_CONTROL.md#joint-position-and-drift-cost) | Joint goal and drift costs | [Held-out restarts](../reference/tandem/forks/results.json) | [forks](../reference/tandem/forks/) |
+| [V98](TANDEM_WORLD.md) | Angular impulse transfer and risk calibration | [Uncertainty](../reference/tandem/uncertainty.json) · [Forecasts](../reference/tandem/rollout.json) | [world](../reference/tandem/world/) |
+| [V97](TANDEM_CONTROL.md#physical-restarts) | Explore the second push from a restored probe | [32 pairs](../reference/tandem/explore/results.json) · [Controllability](../reference/tandem/policy.json) | [explore](../reference/tandem/explore/) |
 | [V96](LATERAL_RESULTS.md) | [Branch returns](LATERAL_LEARNING.md) and [policy selection](LATERAL_CONTROL.md#automatic-promotion) · [Films](LATERAL_VIDEO.md) | [108 pairs](../reference/lateral/scores/paired.json) · [60 ablations](../reference/lateral/scores/ablate.json) · [Review ZIP](../examples/v96-review.zip) | [lateral](../reference/lateral/) |
 | [V95](LATERAL_WORLD.md) | Extreme rotation errors and uncertainty by horizon | [Coverage and tail risk](../reference/lateral/uncertainty.json) | [world](../reference/lateral/world/) |
 | [V94](LATERAL_CONTROL.md#from-observation-to-action) | Directional contacts and physical restarts | [Restored states](../reference/lateral/forks/results.json) | [forks](../reference/lateral/forks/) |

@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V100 evidence
+
+In the [V100 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#trials), choose **Second command changed** to inspect the effect of ranking within a verified pool. The **Second push** menu compares predicted terminal errors and drift with actual measurements for the executed action. **Try the other contact** switches between 32 training pairs and 12 held-out physical restarts. Each population is counted separately.
+
+After [verification](TANDEM_CONTROL.md#reproduction) and [video export](TANDEM_VIDEO.md), run `python -m tools.tandem_site`. The command creates the [standalone review](../examples/v100-review.zip), rebuilds `web/tandem-data.js` and copies the six films and posters. The V96 and V100 pages share `web/pair-view.js` and `web/lateral.css`. Check both pages after changes to the paired viewer.
+
 ## V96 evidence
 
 Open [Low 001 at push four](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?layout=low-1&push=4&term=base#trials). Move the slider to compare signed lateral errors on the two trajectories. The bars below the decision table compare absolute errors before and after the contact with the physical and learned forecasts. The **Directional contact** filter finds first commands from the new proposal generator. **Link to this push** preserves the chosen layout, push and scoring term in the URL.

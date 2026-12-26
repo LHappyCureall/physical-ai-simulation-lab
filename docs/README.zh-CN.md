@@ -6,6 +6,19 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V97–V100 · 第二推应该先推哪个物体？
+
+**[看 V100 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html?film=action#film)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html?film=regression#film) · [查看 108 个配对布局](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#trials) · [同状态分支重演](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#forks) · [实验报告](TANDEM_RESULTS.md) · [复现步骤](TANDEM_CONTROL.md#reproduction) · [离线复核包](../examples/v100-review.zip)
+
+第一推探测后，Franka 需要决定先移开邻物还是直接推目标。V100 利用仿真分支执行经验预测第二推之后的任务结果，结合角动量传递与旋转风险，联合优化横纵向误差及邻物全程位移。
+
+| Isaac Sim · 108 个配对布局 | 联合成功 | 邻物越限 | 规划 P95 |
+|---|---:|---:|---:|
+| V46 | 67/108（62.0%） | 21 | 97.71 毫秒 |
+| V100 | 65/108（60.2%） | 18 | 103.58 毫秒 |
+
+联合成功要求最终目标误差不超过 10 毫米，两个邻物全程偏移均不超过 20 毫米。计时包含拒绝和提前停止，不含相机采集与机械臂执行。四步旋转误差在 41 个完整窗口上的均值为 **12.63°**，95% 区间为 9.15°–16.44°。旋转预测的 90% 区间覆盖了 38/41 个结果，V95 覆盖 34/41 个。邻物最大位移平均下降 1.39 毫米。V100 独有 8 次成功，V46 独有 10 次成功，成功率变化的 95% 区间为 −9.26 至 +5.56 个百分点。默认策略仍为 V46。
+
 ## V93–V96 · 侧推能否纠正横向偏差？
 
 **[看 V96 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?film=action#film)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?film=regression#film) · [查看 108 个配对布局](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html#trials) · [同状态分支重演](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html#forks) · [实验报告](LATERAL_RESULTS.md) · [复现步骤](LATERAL_CONTROL.md#reproduction) · [离线复核包](../examples/v96-review.zip)

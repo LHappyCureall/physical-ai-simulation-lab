@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V100 · A second push · Physical AI Simulation Lab</title>
+<meta name="description" content="Explore Franka approaching the same 108 layouts with two controllers. Inspect verified costs and physical outcomes for each push.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v100-action-pair.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lateral.css">
+<script defer src="tandem-data.js"></script>
+<link rel="stylesheet" href="tandem.css">
+<script defer src="pair-view.js"></script>
+<script defer src="tandem.js"></script>
+</head>
+<body id="cross">
+<a class="skip" href="#trials">Skip to the trials</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#film">Films</a><a href="#trials">Decisions</a><a href="#forks">Restarts</a><a href="#checks">Validation</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V97–V100 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>Which object should <span>Franka push next?</span></h1>
+<p class="intro">Franka gets five pushes to place a target among two neighbors. After probing, should it advance the yellow target or move a neighbor first? Inspect the predicted chance of success, then compare it with what happened.</p>
+<div class="lead96">
+<figure>
+<div class="feed"><video id="movie" width="1920" height="1080" preload="none" muted controls playsinline poster="v100-action-pair.png" src="v100-action-pair.mp4" aria-label="Franka trial"></video></div>
+<figcaption><div class="switch" aria-label="Film" role="group">
+<button data-film="action">V100 win</button><button data-film="regression">V46 win</button><button data-film="low">Low</button><button data-film="high">High</button><button data-film="west">West</button><button data-film="east">East</button>
+</div><a id="direct" href="v100-action-pair.mp4">MP4 ↗</a></figcaption>
+<p id="filmNote" aria-live="polite"></p>
+</figure>
+<div class="box96">
+<p class="tag">108 paired starts</p>
+<h3 id="compare"></h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="primary"></tbody></table>
+<p id="delta"></p>
+<p>A pass needs ≤10 mm final error and ≤20 mm neighbor drift throughout. Drift is measured at 240 Hz. Planning includes failed calls and recovery searches. It excludes cameras and arm motion.</p>
+<div class="actions"><a id="toCase" href="#trials">Inspect this trial ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/TANDEM_RESULTS.md">Read results ↗</a></div>
+</div>
+</div>
+</section>
+<section class="panel" id="trials">
+<div class="sect"><p class="tag">01 &nbsp; / &nbsp; Measured trajectories</p><a id="source" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/tandem/paired">Raw decision log ↗</a></div>
+<h2>Follow the target to the goal</h2>
+<p id="effect" class="intro"></p>
+<div class="bar96">
+<label>Layout <select id="trial"></select></label>
+<label>Find <select id="filter"></select></label>
+<button id="next">Next match →</button><a id="linkTrial" href="#trials">Link to this push ↗</a></div>
+<div id="grid" aria-label="All paired layouts by family"></div>
+<div class="legend96" id="legend"></div>
+<div class="twins96">
+<figure><div class="sect"><strong>V46 · Baseline</strong><span id="verdict0"></span></div><svg id="scene0" role="img" viewBox="0 0 440 308" aria-label="V46 planar target trajectory"></svg><figcaption id="metric0"></figcaption></figure>
+<figure><div class="sect"><strong>V100 · Challenger</strong><span id="verdict1"></span></div><svg id="scene1" role="img" viewBox="0 0 440 308" aria-label="V100 planar target trajectory"></svg><figcaption id="metric1"></figcaption></figure>
+</div>
+<div class="scrub96"><button id="back" aria-label="Previous push">←</button><label for="stroke">Push <output id="number" for="stroke">5</output> / 5</label><input type="range" min="0" max="5" id="stroke" value="5"><button id="forward" aria-label="Next push">→</button></div>
+<p class="aside96">Top view in millimeters. The cross marks the goal. Each dashed circle shows a neighbor’s 20 mm allowance from its starting center. Paths show the measured target center. The blue dashed line runs from the start to the goal. Lateral error is positive to its left. A stopped arm holds its last pose.</p>
+<p class="note96" id="explain" aria-live="polite"></p>
+<p class="aside96" id="lateral"></p>
+<div class="columns96">
+<div><p class="tag">02 &nbsp; / &nbsp; Action selection</p><h3>Would the decision change?</h3>
+<p>Keep the verified plans fixed and remove one part of the score. The table marks the winning queue in each column. Two queues can start with the same command.</p>
+<p><a href="tandem.html?layout=east-10&amp;push=2&amp;term=base#trials">Inspect the object switch on East 010 ↗</a> · <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/tandem/second-push.png">View cost breakdown ↗</a></p>
+<label>Rescore <select id="term"><option value="base">Original costs</option><option value="prior">Before joint scoring</option><option value="nosecond">Without push-two changes</option><option value="nojoint">Without joint costs</option><option value="noworld">Without rotation risk</option><option value="nolearn">Without new return cost</option></select></label>
+<p id="choice"></p></div>
+<div><table id="costs"><caption>Feasible plans · cost in mm · lower wins</caption><thead><tr><th>Plan</th><th>Object</th><th>V100</th><th>Rescored</th></tr></thead><tbody id="pool"></tbody></table>
+<p class="aside96" id="fees"></p><p class="aside96" id="risk"></p></div>
+</div>
+<div class="columns96" id="forecast">
+<div><p class="tag">03 &nbsp; / &nbsp; Long-term control</p><h3>What did Franka expect after the probe?</h3>
+<p>Choose a verified queue at push two. Each forecast covers the rest of the episode. Franka sends only the first command before taking a fresh observation.</p>
+<label>Second push <select id="candidate"></select></label><button id="jump">Show push two ↑</button>
+<p class="aside96" id="confidence"></p></div>
+<div><figure id="forecastBars"><figcaption>Final errors and peak neighbor drift · mm</figcaption>
+<div id="bars"></div><div class="key100"><span>Forecast</span><span>Measured</span><span>Reference</span></div></figure>
+<p id="return"></p><p class="aside96">The markers show 10 mm on each axis and the 20 mm drift limit. Placement requires √(Along² + Across²) ≤ 10 mm.</p></div></div>
+<div class="columns96"><div><p class="tag">04 &nbsp; / &nbsp; Angular uncertainty</p><h3>How quickly does rotation drift?</h3><p id="rotation"></p></div>
+<div><table><caption>SO(3) error on the chosen layout · degrees</caption><thead><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody id="spin"></tbody></table>
+<p class="aside96">Both models start from the post-probe observation and use issued commands without later images. Orange cells fall outside the V98 radius. A dash means the arm stopped earlier.</p></div></div>
+</section>
+<section class="panel" id="forks">
+<div class="sect"><p class="tag">05 &nbsp; / &nbsp; Physical restarts</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/TANDEM_CONTROL.md#physical-restarts">Sampling and resets ↗</a></div>
+<h2>Try the other contact</h2>
+<p class="intro">Restore the arm and the three bodies at the end of the probe. Force one command, then replan from fresh RGB-D observations. The held-out restarts never enter training or the 108-pair count.</p>
+<div class="columns96">
+<div><label>Source <select id="set"><option value="forks">V100 · independent follow-ups</option><option value="training">V97 · training branches</option></select></label>
+<label>Restart <select id="restart"></select></label>
+<p id="outcomes"></p><p id="why" class="aside96"></p><div class="actions"><a id="goFork" href="#trials">Inspect the original decision ↑</a></div></div>
+<div><table><caption>Two continuations from the same restored pose</caption><thead><tr><th>Measurement</th><th>Selected</th><th>Alternative</th></tr></thead><tbody id="observed"></tbody></table><p class="aside96" id="repeat"></p></div></div>
+<div class="columns96"><div><h3>Did learning change the action?</h3><p id="changed"></p>
+<p class="aside96">These comparisons change the model weights on the saved candidate pool. They preserve the angular fees that were computed online. For the end-to-end comparison see the separate ablations below.</p></div>
+<div><table><caption>Second-push forecasts · all previously unseen starts with a second command</caption><thead><tr><th>Quantity</th><th>Measured</th><th>Predicted</th></tr></thead><tbody id="measured"></tbody></table><p id="brier" class="aside96"></p></div></div>
+</section>
+<section class="panel" id="checks">
+<p class="tag">06 &nbsp; / &nbsp; Independent validation</p>
+<h2>Which controller gets the next task?</h2>
+<p id="decision" class="intro"></p>
+<div class="twins96">
+<div><table><caption>Physical ablations · 12 other layouts</caption><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="controls"></tbody></table>
+<p class="aside96">Each row represents 12 new executions on the same starts. One component changes at a time. Small differences need confirmation on more layouts.</p></div>
+<div><table><caption>Frozen promotion rules</caption><thead><tr><th>Requirement</th><th>Status</th></tr></thead><tbody id="rules"></tbody></table></div></div>
+<div class="actions"><a class="primary" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v100-review.zip">Verify 276 runs ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/TANDEM_CONTROL.md">Reproduce ↗</a><a href="lateral.html#film">Previous V96 study →</a></div>
+</section>
+</main>
+<footer class="wrap end"><a href="index.html">Physical AI Simulation Lab</a><a href="#cross">Back to top ↑</a></footer>
+</body>
+</html>
