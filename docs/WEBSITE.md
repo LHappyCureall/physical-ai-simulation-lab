@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V96 evidence
+
+Open [Low 001 at push four](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?layout=low-1&push=4&term=base#trials). Move the slider to compare signed lateral errors on the two trajectories. The bars below the decision table compare absolute errors before and after the contact with the physical and learned forecasts. The **Directional contact** filter finds first commands from the new proposal generator. **Link to this push** preserves the chosen layout, push and scoring term in the URL.
+
+After the [full audit](LATERAL_CONTROL.md#reproduction) and [film export](LATERAL_VIDEO.md), run `python -m tools.lateral_site` from the repository root. This packages the [offline recount](../examples/v96-review.zip), exports the data to `web/lateral-data.js` and copies six MP4 files with posters. The ZIP covers 276 executions. Run `python -S examples/v96-review.zip` to verify the stored counts.
+
 ## V92 evidence
 
 The [V92 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#trials) compares two runs per layout. Use **Find** to cycle through changes in the selected action. **Link to this push** saves the layout, push and cost comparison in a URL. For example, inspect the two largest four-step errors in [West 026](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?layout=west-26&push=5&term=noworld#trials) and [East 021](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?layout=east-21&push=5&term=noworld#trials). Costs are in millimeters. The two physical paths stay fixed as the cost display changes. The [physical restarts](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#forks) are separate executions.

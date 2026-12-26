@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V96](LATERAL_RESULTS.md) | [Branch returns](LATERAL_LEARNING.md) and [policy selection](LATERAL_CONTROL.md#automatic-promotion) · [Films](LATERAL_VIDEO.md) | [108 pairs](../reference/lateral/scores/paired.json) · [60 ablations](../reference/lateral/scores/ablate.json) · [Review ZIP](../examples/v96-review.zip) | [lateral](../reference/lateral/) |
+| [V95](LATERAL_WORLD.md) | Extreme rotation errors and uncertainty by horizon | [Coverage and tail risk](../reference/lateral/uncertainty.json) | [world](../reference/lateral/world/) |
+| [V94](LATERAL_CONTROL.md#from-observation-to-action) | Directional contacts and physical restarts | [Restored states](../reference/lateral/forks/results.json) | [forks](../reference/lateral/forks/) |
+| [V93](LATERAL_LEARNING.md) | Predict lateral error after push two | [Checkpoint comparison](../reference/lateral/policy.json) | [learning](../reference/lateral/learning/) |
 | [V92](RELAY_RESULTS.md) | [Continual learning](RELAY_LEARNING.md) and [policy selection](RELAY_CONTROL.md#automatic-promotion) · [Films](RELAY_VIDEO.md) | [108 pairs](../reference/relay/scores/paired.json) · [72 ablations](../reference/relay/scores/ablate.json) · [Review ZIP](../examples/v92-review.zip) | [relay](../reference/relay/) |
 | [V91](RELAY_CONTROL.md) | Fourth-to-fifth push handoff and secondary contact search | [Execution returns](../reference/relay/learning/training.json) · [Physical restarts](../reference/relay/forks/results.json) | [learning](../reference/relay/learning/) |
 | [V90](RELAY_WORLD.md) | Recurrent spin reversal and angular impulse prediction | [Momentum](../reference/relay/momentum.json) · [Forecasts](../reference/relay/rollout.json) | [world](../reference/relay/world/) |

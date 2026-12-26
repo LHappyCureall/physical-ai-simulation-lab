@@ -6,6 +6,19 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V93–V96 · 侧推能否纠正横向偏差？
+
+**[看 V96 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?film=action#film)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?film=regression#film) · [查看 108 个配对布局](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html#trials) · [同状态分支重演](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html#forks) · [实验报告](LATERAL_RESULTS.md) · [复现步骤](LATERAL_CONTROL.md#reproduction) · [离线复核包](../examples/v96-review.zip)
+
+V96 从第三推开始增加侧推与斜推动作。通过五组物理参数验证的候选，由预测横偏、旋转不确定性和仿真分支执行回报共同评分。
+
+| Isaac Sim · 108 个配对布局 | 联合成功 | 邻物越限 | 规划 P95 |
+|---|---:|---:|---:|
+| V46 | 66/108（61.1%） | 16 | 83.24 毫秒 |
+| V96 | 71/108（65.7%） | 16 | 89.99 毫秒 |
+
+联合成功要求最终目标误差不超过 10 毫米，两个邻物全程偏移均不超过 20 毫米。计时包含拒绝和提前停止，不含相机采集与机械臂执行。四步旋转误差在 37 个完整窗口上的均值为 **12.57°**，95% 区间为 8.66°–16.65°。平均绝对横偏由 9.35 降到 7.26 毫米。V96 单独通过 12 个布局，V46 单独通过 7 个。成功率变化的 95% 区间为 −2.78 至 +12.04 个百分点。默认策略仍为 V46。
+
 ## V89–V92 · 第四推能否为第五推留下可达的终点？
 
 **[看 V92 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?film=action#film)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?film=regression#film) · [查看 108 个配对布局](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#trials) · [同状态分支重演](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#forks) · [实验报告](RELAY_RESULTS.md) · [复现步骤](RELAY_CONTROL.md#reproduction) · [离线复核包](../examples/v92-review.zip)

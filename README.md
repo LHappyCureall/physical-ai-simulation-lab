@@ -4,6 +4,21 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V93–V96 · Can a side push save the placement?
+
+**[Watch a V96 win](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html#trials) · [Physical restarts](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html#forks) · [Results](docs/LATERAL_RESULTS.md) · [Reproduce](docs/LATERAL_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v96-review.zip)
+
+[![Side-by-side Franka control in Isaac Sim](reference/lateral/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/lateral.html?film=action#film)
+
+After two pushes, V96 generates new lateral and oblique contacts. It uses predicted lateral error, rotation uncertainty and returns from paired simulator branches to rank the actions that pass five physical checks.
+
+| Isaac Sim · 108 paired layouts | Joint passes | Drift breaches | Planning P95 |
+|---|---:|---:|---:|
+| V46 | 66/108 (61.1%) | 16 | 83.24 ms |
+| V96 | 71/108 (65.7%) | 16 | 89.99 ms |
+
+A pass requires final target error ≤10 mm and both neighbors within 20 mm of reset at every physics tick. P95 includes rejected searches and early stops, excluding camera acquisition and execution. Four-step rotation error averaged **12.57°** on 37 complete windows (95% interval 8.66–16.65°). Mean absolute lateral error fell from 9.35 to 7.26 mm. V96 gained 12 layouts and lost seven. The 95% interval for the success-rate change spans −2.78 to +12.04 percentage points. V46 remains active.
+
 ## V89–V92 · Can push four set up push five?
 
 **[Watch a V92 win](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#trials) · [Physical restarts](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#forks) · [Results](docs/RELAY_RESULTS.md) · [Reproduce](docs/RELAY_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v92-review.zip)
