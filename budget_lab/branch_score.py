@@ -77,7 +77,13 @@ def verify_prefix(src,z,k,log):
         np.testing.assert_array_equal(src[key][:n],z[key][:n])
     for name in ('ticks','rgb','depth','pose','delta'):
         key = 'servo_'+name
-        np.testing.assert_array_equal(src[key][src['servo_ticks']<t],z[key][z['servo_ticks']<t])
+        original = src[key][src['servo_ticks']<t]
+        restored = z[key][z['servo_ticks']<t]
+        # A suffix without any servo sample serializes an empty list as (0,).
+        # The original run can have an empty prefix and later camera frames.
+        if len(original)==0 and z[key].shape==(0,) and not len(z['servo_ticks']):
+            continue
+        np.testing.assert_array_equal(original,restored)
     np.testing.assert_allclose(z['q'][t],src['q'][t],rtol=0.,atol=2.e-6)
     np.testing.assert_allclose(log['fork_velocity'],240.*(src['q'][t]-src['q'][t-1]),atol=1.e-5)
     body = delta(src['state'][t,:,:7],z['state'][t,:,:7])
