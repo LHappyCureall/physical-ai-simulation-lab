@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V92](RELAY_RESULTS.md) | [Continual learning](RELAY_LEARNING.md) and [policy selection](RELAY_CONTROL.md#automatic-promotion) · [Films](RELAY_VIDEO.md) | [108 pairs](../reference/relay/scores/paired.json) · [72 ablations](../reference/relay/scores/ablate.json) · [Review ZIP](../examples/v92-review.zip) | [relay](../reference/relay/) |
+| [V91](RELAY_CONTROL.md) | Fourth-to-fifth push handoff and secondary contact search | [Execution returns](../reference/relay/learning/training.json) · [Physical restarts](../reference/relay/forks/results.json) | [learning](../reference/relay/learning/) |
+| [V90](RELAY_WORLD.md) | Recurrent spin reversal and angular impulse prediction | [Momentum](../reference/relay/momentum.json) · [Forecasts](../reference/relay/rollout.json) | [world](../reference/relay/world/) |
+| [V89](RELAY_CONTROL.md#v89--contact-and-consequences) | Predicting peak drift conditional on contact | [Historical evaluation](../reference/relay/risk/fit.json) · [Decision review](../reference/relay/scores/summary.json) | [risk](../reference/relay/risk/) |
 | [V88](RECOVERY_RESULTS.md) | [Closed-loop recovery](RECOVERY_CONTROL.md), [six films](RECOVERY_VIDEO.md) and [reproduction](RECOVERY_REPRODUCE.md) | [108 pairs](../reference/recovery/scores/summary.json) · [Promotion](../reference/recovery/promotion.json) · [Review ZIP](../examples/v88-review.zip) | [recovery](../reference/recovery/) |
 | [V87](RECOVERY_LEARNING.md) | Alternative actions at early stops and updates from measured returns | [Branches](../reference/recovery/branches/returns.json) · [Policy audit](../reference/recovery/policy.json) | [learning](../reference/recovery/learning/) |
 | [V86](RECOVERY_WORLD.md) | Spin reversal and angular momentum balance | [Momentum](../reference/recovery/momentum.json) · [Rollouts](../reference/recovery/rollout.json) | [world](../reference/recovery/world/) |

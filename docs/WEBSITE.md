@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V92 evidence
+
+The [V92 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#trials) compares two runs per layout. Use **Find** to cycle through changes in the selected action. **Link to this push** saves the layout, push and cost comparison in a URL. For example, inspect the two largest four-step errors in [West 026](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?layout=west-26&push=5&term=noworld#trials) and [East 021](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?layout=east-21&push=5&term=noworld#trials). Costs are in millimeters. The two physical paths stay fixed as the cost display changes. The [physical restarts](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#forks) are separate executions.
+
+After the [full audit](RELAY_CONTROL.md#reproduction) and [film export](RELAY_VIDEO.md), run `python -m tools.relay_site` from the repository root. This writes `web/relay-data.js`, copies six videos and posters and packages `examples/v92-review.zip`. Run `python -S examples/v92-review.zip` to recount the primary and ablation panels.
+
 ## V88 evidence
 
 The [V88 atlas](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html#atlas88) shows 108 paired starts. Switch between paired outcome, online drift risk, offline contact probability and first breach. Select a square to inspect one decision. **Separate retry** shows the result of a single additional search at a recorded stop. The diagram always shows the primary run. The two featured films show [a V88 win](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=action#recovery) and [a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=regression#recovery).

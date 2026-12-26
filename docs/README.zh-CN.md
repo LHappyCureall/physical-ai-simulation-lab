@@ -6,6 +6,19 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V89–V92 · 第四推能否为第五推留下可达的终点？
+
+**[看 V92 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?film=action#film)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?film=regression#film) · [查看 108 个配对布局](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#trials) · [同状态分支重演](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#forks) · [实验报告](RELAY_RESULTS.md) · [复现步骤](RELAY_CONTROL.md#reproduction) · [离线复核包](../examples/v92-review.zip)
+
+V92 沿用 V46 的试探动作和接触求解器，预测接触后邻物的位移、目标的旋转和最后一推的可达性，并从执行回报中学习动作评分。所有候选都没通过验证时，Franka 会在原有五推预算内搜索更短的动作。
+
+| Isaac Sim · 108 个配对布局 | 联合成功 | 邻物越限 | 规划 P95 |
+|---|---:|---:|---:|
+| V46 | 73/108（67.6%） | 14 | 79.64 毫秒 |
+| V92 | 67/108（62.0%） | 18 | 91.42 毫秒 |
+
+联合成功要求最终目标误差不超过 10 毫米，两个邻物全程偏移均不超过 20 毫米。计时包含拒绝和补搜，不含相机采集与机械臂执行。四步旋转误差在 29 个完整窗口上的均值为 **16.10°**，95% 区间为 9.85°–23.86°。V92 单独通过 6 个布局，V46 单独通过 12 个。四步旋转误差中位数为 7.53°，但最差两个布局都超过 69°。默认策略仍为 V46。
+
 ## V85–V88 · 第二推会带动邻物吗？提前停车后还能补救吗？
 
 **[看 V88 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=action#recovery)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=regression#recovery) · [查看 108 个配对布局](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html#atlas88) · [实验结果](RECOVERY_RESULTS.md) · [复现步骤](RECOVERY_REPRODUCE.md) · [离线复核包](../examples/v88-review.zip)

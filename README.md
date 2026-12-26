@@ -4,6 +4,21 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V89–V92 · Can push four set up push five?
+
+**[Watch a V92 win](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#trials) · [Physical restarts](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html#forks) · [Results](docs/RELAY_RESULTS.md) · [Reproduce](docs/RELAY_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v92-review.zip)
+
+[![Side-by-side Franka control in Isaac Sim](reference/relay/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/relay.html?film=action#film)
+
+V92 keeps V46's probe and contact solver. A learned model estimates the effect of contact on nearby objects, forecasts spin and scores whether the fourth push leaves a reachable finish. If all plans fail verification, Franka searches for a shorter contact within the original five-push limit.
+
+| Isaac Sim · 108 paired layouts | Joint passes | Drift breaches | Planning P95 |
+|---|---:|---:|---:|
+| V46 | 73/108 (67.6%) | 14 | 79.64 ms |
+| V92 | 67/108 (62.0%) | 18 | 91.42 ms |
+
+A pass requires final target error ≤10 mm and both neighbors within 20 mm of reset at every physics tick. P95 includes rejected searches and retries, excluding camera acquisition and execution. Four-step rotation error averaged **16.10°** on 29 complete windows (95% interval 9.85–23.86°). V92 gained six layouts and lost 12. Its median rotation error was 7.53°, but the worst two cases exceeded 69°. V46 remains active.
+
 ## V85–V88 · Can Franka recover from a risky push?
 
 **[Watch a V88 win](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=action#recovery)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=regression#recovery) · [Explore 108 layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html#atlas88) · [Results](docs/RECOVERY_RESULTS.md) · [Reproduce](docs/RECOVERY_REPRODUCE.md) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v88-review.zip)
