@@ -28,14 +28,15 @@ from . import robot,spin
 from .score_protocol import DESIGN,TEST,compare_live,stability,uncertainty,verify_cases
 
 
-def setup():
-    if digest(robot.FROZEN)!=digest(spin.PARENT):
+def setup(*,bench=robot,model=spin,reference=world):
+    if digest(bench.FROZEN)!=digest(model.PARENT):
         raise ValueError('Wrong reference model')
-    net = spin.load(robot.WORLD)
-    prior = world.load(robot.FROZEN)
-    cache = planner.load_models(robot.POLICY)[2]
+    net = model.load(bench.WORLD)
+    prior = reference.load(bench.FROZEN)
+    cache = planner.load_models(bench.POLICY)[2]
     cache.update(engine=Verifier(V33_WEIGHTS,workers=1),world=net,prior=prior,
-                 guide=response.load(robot.TERMINAL)['full'])
+                 forecast=model.forecast,reference=reference,
+                 guide=response.load(bench.TERMINAL)['full'])
     return cache
 
 
@@ -56,13 +57,19 @@ def paths(plan,start,origin,goal,u,hand,layout,cache):
         x,basis = response.features(start,u[:1],nominal[:1],mu,mass,hand)
         _,change = response.predict(cache['guide'],x,basis,'full')
         guide = trajectory(nominal,change[0])
-    args = start,u,guide,mu,mass,hand,layout
-    before,_ = world.apply(cache['prior'],*args)
-    after,delta,radius,tail = spin.forecast(cache['world'],start,[u],[guide],mu,mass,hand,layout)[0]
+    args = start,[u],[guide],mu,mass,hand,layout
+    reference = cache['reference']
+    intervals = None
+    if reference is world:
+        before,_ = world.apply(cache['prior'],start,u,guide,mu,mass,hand,layout)
+    else:
+        before,_,prior_radius,prior_tail = reference.forecast(cache['prior'],*args)[0]
+        intervals = prior_radius,prior_tail
+    after,delta,radius,tail = cache['forecast'](cache['world'],*args)[0]
     paths = dict(before=guide,reference=before,after=after)
     if not all(np.shape(x)==(len(u),3,7) and np.isfinite(x).all() for x in paths.values()):
         raise ValueError('Nonfinite or truncated open-loop forecast')
-    return paths,delta,radius,tail,dict(commanded_body=f['body'],matching_prefix=shared,solver=stats)
+    return paths,delta,radius,tail,intervals,dict(commanded_body=f['body'],matching_prefix=shared,solver=stats)
 
 
 def trial(stem,layout,cache,expected):
@@ -76,7 +83,7 @@ def trial(stem,layout,cache,expected):
     windows = []
     for k in range(1,len(actions)):
         impulse = float(hand[ticks[k-1]:ticks[k]].sum(dtype=float))
-        predicted,delta,radius,tail,meta = paths(log['plans'][k],poses[k],poses[0],goal,actions[k:],
+        predicted,delta,radius,tail,intervals,meta = paths(log['plans'][k],poses[k],poses[0],goal,actions[k:],
                                      impulse,layout,cache)
         truth = actual[k+1:]
         level = errors(cycle.level_target(predicted['before'][:,0]),truth)
@@ -89,6 +96,9 @@ def trial(stem,layout,cache,expected):
             steps.append(dict(horizon=j+1,onsets=onsets,contact_strokes=count,
                               level_deg=float(level[j,1]),yaw_delta_rad=float(delta[j]),
                               radius_deg=float(radius[j]),tail_prob=float(tail[j])))
+            if intervals is not None:
+                steps[-1].update(radius_reference_deg=float(intervals[0][j]),
+                                 tail_reference_prob=float(intervals[1][j]))
         for label,x in predicted.items():
             angles = errors(x[:,0],truth)
             distance = np.linalg.norm(x[:,0,:2]-truth[:,:2],axis=1)
@@ -100,7 +110,7 @@ def trial(stem,layout,cache,expected):
     return windows
 
 
-def analyze(root,block,mode,study,cache,layouts):
+def analyze(root,block,mode,study,cache,layouts,*,compare_live=compare_live):
     cases = []
     for row in study['cases']:
         s,i = row['split'],row['case']

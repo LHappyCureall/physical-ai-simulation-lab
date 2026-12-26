@@ -104,29 +104,34 @@ def viewer(root,study):
     path.write_text(text,encoding='utf8',newline='\n')
 
 
-def heading(fig,title,note,caption):
-    _label(fig,LEFT,.945,'PHYSICAL AI SIMULATION LAB    /    V96',12,GREEN,True)
+def heading(fig,title,note,caption,*,version='V96'):
+    _label(fig,LEFT,.945,'PHYSICAL AI SIMULATION LAB    /    '+version,12,GREEN,True)
     _label(fig,RIGHT,.945,caption,12,SOFT,align='right')
     _label(fig,LEFT,.862,title,24,bold=True)
     _label(fig,LEFT,.795,note,12,SOFT)
     _line(fig,LEFT,.755,RIGHT,INK,1.1)
 
 
-def main_figure(study,controls,path):
+def main_figure(study,controls,path,*,policies=POLICIES,modes=CONTROLS,names=NAMES,
+                title='Do lateral corrections help Franka reach the goal?'):
     rows = study['cases']
     fig = plt.figure(figsize=(16,10.5),facecolor=PAPER)
     try:
-        _label(fig,LEFT,.95,'PHYSICAL AI SIMULATION LAB    /    V96',12,GREEN,True)
+        _label(fig,LEFT,.95,'PHYSICAL AI SIMULATION LAB    /    '+policies[1][1],12,GREEN,True)
         _label(fig,RIGHT,.95,'Isaac Sim    •    Franka Panda    •    RGB-D',12,SOFT,align='right')
-        _label(fig,LEFT,.89,'Do lateral corrections help Franka reach the goal?',25,bold=True)
+        _label(fig,LEFT,.89,title,25,bold=True)
         _label(fig,LEFT,.837,'108 matched layouts across four unseen target shapes. '
                'Final target error ≤10 mm. Neither neighbor may move more than 20 mm at any tick.',12,SOFT)
         _line(fig,LEFT,.8,RIGHT,INK,1.2)
-        cycle._outcomes(fig,rows,study,POLICIES,.70)
-        cycle._families(fig,study,POLICIES)
+        cycle._outcomes(fig,rows,study,policies,.70)
+        cycle._families(fig,study,policies)
         _line(fig,LEFT,.444,RIGHT)
-        cycle._controls(fig,controls,CONTROLS,NAMES)
-        cycle._deadline(fig,rows,study,POLICIES,long_tail=True)
+        cycle._controls(fig,controls,modes,names)
+        cycle._deadline(fig,rows,study,policies,long_tail=True)
+        if not study['full']['all_calls']['p95_under_100_ms']:
+            for label in fig.texts:
+                if label.get_text()=='P95 below 100 ms':
+                    label.set_text('Target missed · P95 ≥100 ms')
         _line(fig,LEFT,.064,RIGHT)
         _label(fig,LEFT,.033,'Paired intervals resample layouts within scene families. Timing excludes camera acquisition and arm motion.',11.,SOFT)
         fig.savefig(path,dpi=150,facecolor=PAPER)
@@ -183,12 +188,13 @@ def lateral_figure(study,path):
         plt.close(fig)
 
 
-def forecast_figure(study,path):
+def forecast_figure(study,path,*,version='V96',prior='V90',model='V95'):
     fig = plt.figure(figsize=(15,7.3),facecolor=PAPER)
     try:
         heading(fig,'How does orientation error grow over four pushes?',
-                'Mean target orientation error on SO(3). V90 and V95 start with the same RGB-D observation '
-                'and replay the same V96 actions without new measurements.','V95    /    Open-loop forecasts')
+                f'Mean target orientation error on SO(3). {prior} and {model} start with the same RGB-D observation '
+                f'and replay the same {version} actions without new measurements.',
+                model+'    /    Open-loop forecasts',version=version)
         groups = (('all','All available windows'),('four_steps','Only complete four-push sequences'))
         high = max([10.]+[r['rotation_deg'][k+'_ci95'][1] for g,_ in groups for r in study[g].values()
                          if r['windows'] for k in ('before','after')])
@@ -207,8 +213,8 @@ def forecast_figure(study,path):
             ax.set(xlim=(.8,4.2),ylim=(0.,1.09*high),xticks=range(1,5),xticklabels=counts)
             ax.yaxis.set_major_formatter('{x:g}°')
         _line(fig,LEFT,.147,RIGHT)
-        _label(fig,LEFT,.102,'●   V90',12.,cycle.BLUE,True)
-        _label(fig,LEFT+.1,.102,'■   V95',12.,GREEN,True)
+        _label(fig,LEFT,.102,'●   '+prior,12.,cycle.BLUE,True)
+        _label(fig,LEFT+.1,.102,'■   '+model,12.,GREEN,True)
         _label(fig,LEFT+.2,.102,'4-step target <10°',11.5,RUST,True)
         _label(fig,RIGHT,.102,'Whiskers show 95% bootstrap intervals from resampling layouts within each family.',11.3,SOFT,align='right')
         _label(fig,LEFT,.046,'Replay uses later commands recorded during closed-loop control. The original planner could revise its queue before each push.',11.,SOFT)

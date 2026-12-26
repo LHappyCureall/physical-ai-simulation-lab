@@ -27,7 +27,7 @@ from .score_protocol import (DESIGN, FAMILIES, TERMS, TEST, changes,
                              sensitivity, shared_pending, targets, terminal, verify_cases, verify_schedule)
 
 
-def review(search,plan,mode):
+def review(search,plan,mode,*,world_from=3):
     h = plan['horizon']
     pool,choice = h['finalists'],h['selected']
     search['proposed'] = sum(level['proposed'] for level in h['levels'])
@@ -56,7 +56,7 @@ def review(search,plan,mode):
     if rank['mode']!=mode:
         raise ValueError('Recorded the wrong ranking policy')
     bids = []
-    use_world = mode!='noworld' and search['stroke']>=2 and sum(f['feasible'] for f in pool)>1
+    use_world = mode!='noworld' and search['stroke']+1>=world_from and sum(f['feasible'] for f in pool)>1
     for f,r in zip(pool,rank['rows'],strict=True):
         price = f['base_cost_m']+sum(r[t] for t in TERMS.values())
         if (not isclose(price,r['total_m'],abs_tol=1.e-12) or r['total_m']!=f['cost_m']
@@ -66,14 +66,14 @@ def review(search,plan,mode):
                 or (r['radius_deg'] is not None)!=(use_world and f['feasible'])):
             raise ValueError('Incorrect score intervention or proposal provenance')
         if search['stroke']==1:
-            if r['lateral_mm'] is not None or r['return_value'] is not None or any(r[t] for t in TERMS.values()):
+            if r['lateral_mm'] is not None or r['return_value'] is not None or r['lateral_m'] or r['learn_m']:
                 raise ValueError('Learned correction before push three')
         elif not (0.<=r['lateral_mm']<float('inf') and isfinite(r['return_value'])):
             raise ValueError('Missing lateral estimate')
         if r['radius_deg'] is None:
             if r['tail_prob'] is not None or r['world_m']:
                 raise ValueError('Incomplete uncertainty record')
-        elif (mode=='noworld' or search['stroke']==1 or not 0.<=r['tail_prob']<=1.
+        elif (not use_world or not 0.<=r['tail_prob']<=1.
               or not 0.<=r['radius_deg']<=180.):
             raise ValueError('Invalid world-model decision')
         costs = {m:f['cost_m']-r[t] for m,t in TERMS.items()}
@@ -85,7 +85,8 @@ def review(search,plan,mode):
     changes(search)
 
 
-def annotate(row,plans,mode,goal,archive,*,net):
+def annotate(row,plans,mode,goal,archive,*,net,inspect=None):
+    """Read the common telemetry once. A successor can audit its own extra ranking layer."""
     with np.load(archive,allow_pickle=False) as data:
         z = {k:data[k] for k in ('state','ticks','actions','observed','paddle','phase','contact','command_id')}
     ticks = z['ticks']
@@ -105,7 +106,10 @@ def annotate(row,plans,mode,goal,archive,*,net):
     for s in row['searches']:
         k = s['stroke']
         p = plans[k]
-        review(s,p,mode)
+        if inspect is None:
+            review(s,p,mode)
+        else:
+            inspect(s,p,mode,obs,goal)
         if mode=='v46' or k<2 or not s['queue_length']:
             continue
         h = p['horizon']
@@ -115,7 +119,7 @@ def annotate(row,plans,mode,goal,archive,*,net):
         for m,name,values in [('nolateral','lateral_m',fees[:,0]),('nolearn','learn_m',fees[:,1]),
                               (None,'lateral_mm',errors),(None,'return_value',returns)]:
             logged = [r[name] for r in h['lateral']['rows']]
-            np.testing.assert_allclose(logged,0. if mode==m else values,atol=1.e-7,rtol=0.)
+            np.testing.assert_allclose(logged,0. if h['lateral']['mode']==m else values,atol=1.e-7,rtol=0.)
         _,across = learn.frame(obs[0],goal)
         predicted = np.asarray(pool[h['selected']]['path'][0][0][:2])
         s['nominal_mm'] = float(1000*abs((predicted-goal)@across))
@@ -136,7 +140,7 @@ def offset_effect(cases,a,b,draws):
     return effect
 
 
-def study(cases,modes):
+def study(cases,modes,*,sensitivity=sensitivity,interventions=interventions):
     out = previous.study(cases,modes)
     out['impulse_review'] = impulse_review(cases,modes)
     draws = indices(cases)
@@ -167,9 +171,10 @@ def study(cases,modes):
     return out
 
 
-def evaluate(src,block,split,*,partial=False,schedule=verify_schedule):
+def evaluate(src,block,split,*,partial=False,schedule=verify_schedule,bench=robot,
+             measure=study,inspect=None,extra=None):
     src = Path(src)
-    if split not in schedule(robot,block)[0]:
+    if split not in schedule(bench,block)[0]:
         raise ValueError('Unknown split')
     if (src/'failed.txt').exists() or (src/'complete.txt').read_text().strip()!='OK':
         raise ValueError('Capture is not complete')
@@ -177,14 +182,16 @@ def evaluate(src,block,split,*,partial=False,schedule=verify_schedule):
     if tuple(meta['phases'])!=PHASES:
         raise ValueError('Unexpected schedule of arm phases')
     inferred = _scan(src/'scan.npz',meta['scan_sha256'])[2]
-    assets = dict(policy=robot.POLICY,world=robot.WORLD,frozen=robot.FROZEN)
-    cases,modes,seed = common.collect(src,block,split,partial=partial,bench=robot,
-        select=servo.select,extra=assets,annotate=bind(annotate,net=learn.load()))
+    assets = dict(policy=bench.POLICY,world=bench.WORLD,frozen=bench.FROZEN,**(extra or {}))
+    if inspect is None:
+        inspect = bind(annotate,net=learn.load())
+    cases,modes,seed = common.collect(src,block,split,partial=partial,bench=bench,
+        select=servo.select,extra=assets,annotate=inspect)
     expected = {'manifest','scan'} | {f"{m}-{r['case']:03d}" for r in cases for m in modes}
     for ext,excluded in (('json','scan'),('npz','manifest')):
         if {p.stem for p in src.glob('*.'+ext)}!=expected-{excluded}:
             raise ValueError(f'Capture includes missing or unregistered {ext} files')
-    return dict(**study(cases,modes),seed=seed,cases=cases,scene=scene(inferred,block,split,bench=robot))
+    return dict(**measure(cases,modes),seed=seed,cases=cases,scene=scene(inferred,block,split,bench=bench))
 
 
 def evaluate_both(root,block):
@@ -203,16 +210,16 @@ def independent():
     return counts
 
 
-def summarize(studies):
+def summarize(studies,*,bench=robot,design=DESIGN,counts=independent):
     main = studies['paired']
-    total = common.telemetry(studies,robot)
-    rows = [r[m] for b in TEST for r in studies[b]['cases'] for m in DESIGN[b][2]]
+    total = common.telemetry(studies,bench)
+    rows = [r[m] for b in TEST for r in studies[b]['cases'] for m in design[b][2]]
     metrics.timings(total,rows)
     total['call_types'] = cycle.partition(rows)
     return dict(layouts=main['layouts'],ablation_layouts=studies['ablate']['layouts'],
                 bootstrap=BOOTSTRAP,seed=SEED,v46=main['v46'],full=main['full'],
                 paired=main['paired'],targets=targets(main['full'],main['v46']),
-                impulse_review=main['impulse_review'],all_runs=total,unique_layouts=independent(),
+                impulse_review=main['impulse_review'],all_runs=total,unique_layouts=counts(),
                 scenes={s:g['scene'] for s,g in main['cohorts'].items()})
 
 
