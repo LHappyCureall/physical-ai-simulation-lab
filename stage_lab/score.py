@@ -114,9 +114,9 @@ def contact_history(ticks, phase, paddle):
     return result
 
 
-def annotate(row, plans, mode, goal, archive, *, inferred, bank, projector=project):
+def annotate(row, plans, mode, goal, archive, *, inferred, bank, projector=project, fee=cycle.world_fee):
     # Keep the full scores for validating the minimum and every fixed-pool comparison.
-    cycle.annotate(row, plans, mode, goal, archive, inferred=inferred, bank=bank, project=projector)
+    cycle.annotate(row, plans, mode, goal, archive, inferred=inferred, bank=bank, project=projector, fee=fee)
     with np.load(archive, allow_pickle=False) as z:
         row['post_probe'] = contact_history(z['ticks'], z['phase'], z['paddle'])
         if mode == 'v46':

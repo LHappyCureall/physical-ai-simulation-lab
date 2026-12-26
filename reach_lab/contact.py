@@ -78,7 +78,7 @@ def screen(geometry, commands, margin=.003):
             & (commands[:, 4] >= .32) & (commands[:, 4] <= .56))
 
 
-def rays(geometry, p, angle, offset, travel):
+def rays(geometry, p, angle, offset, travel, *, margin=.003):
     """Anchor the stroke at first contact, independently of object yaw and shape."""
     u = np.stack((np.cos(angle), np.sin(angle)), axis=1)
     side = np.column_stack((-u[:, 1], u[:, 0]))
@@ -97,7 +97,7 @@ def rays(geometry, p, angle, offset, travel):
     # Keep stroke end between two 240 Hz servo ticks.
     duration = (np.floor(240*np.clip(.33+.95*(lead+travel), .35, .52))+.5)/240.
     cmd = np.column_stack((start, end, duration))
-    mask = ok & screen(geometry, cmd)
+    mask = ok & screen(geometry, cmd, margin=margin)
     return cmd, mask
 
 

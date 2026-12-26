@@ -108,7 +108,7 @@ def library_matches(h, proposed):
                 library_selected=h['selected'] in ids)
 
 
-def annotate(row, plans, mode, goal, archive, *, inferred, bank, project=legacy):
+def annotate(row, plans, mode, goal, archive, *, inferred, bank, project=legacy, fee=world_fee):
     projected, tag = project(plans, mode)
     prior.annotate(row, projected, tag, goal, archive, inferred=inferred)
     # Older yaw-only corrections preserved position. V72 also changes XY, so the
@@ -139,7 +139,7 @@ def annotate(row, plans, mode, goal, archive, *, inferred, bank, project=legacy)
                                        frame, last=k == 4)
         s.update(library_matches(h, proposed))
         for f in h['finalists']:
-            if not np.isclose(f['world_cost_m'], world_fee(f, goal), rtol=0., atol=1.e-10):
+            if not np.isclose(f['world_cost_m'], fee(f, goal), rtol=0., atol=1.e-10):
                 raise ValueError('World score disagrees with corrected endpoint')
         s.update({key: h[key] for key in ('gpu', 'generated', 'screened', 'kept')})
         changes = previous.switches(h, robot.BUDGET-s['stroke'], goal, mode)
