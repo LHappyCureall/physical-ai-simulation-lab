@@ -24,9 +24,9 @@ and [reuse terms](https://github.com/LHappyCureall/physical-ai-simulation-lab/bl
 """
 
 
-def annotated(split,index,case):
-    trial = layout(split,index,case,ROOT)
-    folder = ROOT/'paired'/split
+def annotated(split,index,case,*,root=ROOT,winner=winners,compare=changes):
+    trial = layout(split,index,case,root)
+    folder = root/'paired'/split
     with np.load(folder/f'full-{index:03d}.npz',allow_pickle=False) as z:
         goal = z['goal']
     plans = read(folder/f'full-{index:03d}.json')['plans']
@@ -40,8 +40,8 @@ def annotated(split,index,case):
             if view['options']:
                 raise ValueError('Inconsistent contact veto')
             continue
-        selected = winners(review)
-        different = changes(search)
+        selected = winner(review)
+        different = compare(search)
         view.update(removed=h['unsafe_removed'],inverted=h['drive_rays'],
                     observed=search.get('observed_residual_mm'),
                     choices={k:eligible.index(j) for k,j in selected.items()},

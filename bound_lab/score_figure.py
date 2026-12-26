@@ -121,6 +121,63 @@ def ranking(study, forecasts, output):
         plt.close(fig)
 
 
+def handoff(study, output):
+    """Keep one column per primary layout, sorted by forecast and outcome."""
+    from matplotlib.patches import Rectangle
+    from stage_lab.score_protocol import pending
+    cases = checked(study, 'paired')
+    points = []
+    for case in cases:
+        row = case['full']
+        if not pending(row):
+            continue
+        fourth, = [s for s in row['searches'] if s['stroke']==3 and s['queue_length']]
+        best = row['after']['4']['best_queue_mm']
+        points.append((fourth['v77_residual_mm']<=10., fourth['adjustments']['residual_mm']<=10.,
+                       best is not None and best<=10., row['success']))
+    points.sort(key=lambda p:(p[1], p[2], p[3], p[0]), reverse=True)
+    count = len(points)
+    fig = plt.figure(figsize=(14.6, 8.1), facecolor=PAPER)
+    try:
+        left, right = .037, .963
+        _label(fig, left, .94, 'PHYSICAL AI SIMULATION LAB   /   V84', 12, GREEN, True)
+        _label(fig, right, .94, f'{count} unfinished placements after push four', 12, SOFT, align='right')
+        _label(fig, left, .852, 'Can the fifth push still finish the task?', 25, bold=True)
+        _label(fig, left, .783, 'Each column is one V84 layout. A colored cell means yes. '
+               'Columns are sorted by forecast and outcome.', 12.6, SOFT)
+        _line(fig, left, .741, right, INK)
+        start, end = .254, .87
+        dx, dy = (end-start)/max(1, count), .041
+        labels = ['V77 predicts reach', 'V81 predicts reach', 'Verified hit available', 'Franka passed']
+        for i, (label, color) in enumerate(zip(labels, (SOFT, cycle.BLUE, INK, GREEN))):
+            y = .676-.067*i
+            _label(fig, left, y, label, 13.2, color, True)
+            _label(fig, right, y, str(sum(p[i] for p in points)), 14.5, color, True, 'right')
+            for j, p in enumerate(points):
+                fig.add_artist(Rectangle((start+(j+.064)*dx, y-dy/2), .872*dx, dy,
+                                         transform=fig.transFigure, facecolor=color if p[i] else '#e2e7e1',
+                                         edgecolor='none'))
+        _line(fig, left, .413, right)
+        stats = study['full']['handoffs']
+        _label(fig, left, .355, 'V81 assessment', 12.5, SOFT, True)
+        columns = (.392, .578, .775, right)
+        for x, title in zip(columns, ('Layouts', 'Fifth strokes', 'Verified hits', 'Passes')):
+            _label(fig, x, .355, title, 12.5, SOFT, True, 'right')
+        for j, (key, title) in enumerate([('within', 'Within reach'), ('beyond', 'Outside reach')]):
+            y = .295-.058*j
+            _label(fig, left, y, title, 13.4, INK)
+            for x, k in zip(columns, ('layouts', 'issued', 'forecast_hit', 'recovered')):
+                _label(fig, x, y, str(stats[key][k]), 13.4, INK, True, 'right')
+        _line(fig, left, .183, right, INK)
+        _label(fig, left, .127, 'Both models use the same forecast of the pose after push four. '
+               'The fifth search uses a fresh observation.', 12, SOFT)
+        _label(fig, left, .072, 'A verified hit is a feasible forecast within 10 mm. '
+               'A pass also requires both neighbors to stay within 20 mm throughout.', 12, SOFT)
+        fig.savefig(output, dpi=150, facecolor=PAPER)
+    finally:
+        plt.close(fig)
+
+
 def render(primary, ablation, output):
     cycle.render(primary, ablation, output, policies=POLICIES, controls=CONTROLS, names=NAMES,
                  auditor=checked, long_tail=True)
@@ -140,4 +197,5 @@ if __name__ == '__main__':
     viewer(args.root, primary)
     rollout(forecast, args.root/'rollout.png')
     ranking(primary, forecast, args.root/'ranking.png')
-    print('Wrote franka.png, rollout.png, ranking.png and inspect.html')
+    handoff(primary, args.root/'handoff.png')
+    print('Wrote franka.png, rollout.png, ranking.png, handoff.png and inspect.html')

@@ -83,7 +83,7 @@ def schedule(root, split):
     return dict(split=split, at=K, rows=rows, model=digest(robot.DRIVE), source_scan=digest(scan))
 
 
-def run(args):
+def run(args, *, robot=robot, schedule=schedule):
     import os
     from budget_lab.branch_arm import restore
     from object_lab.arm import PropertyBench
@@ -91,7 +91,7 @@ def run(args):
     from pose_lab.geometry import FLOOR, HEIGHT
     if (args.studio or args.count is not None or args.renders != 6
             or digest(args.model) != digest(robot.DRIVE)):
-        raise ValueError('Require six renders and frozen V77 weights')
+        raise ValueError('Require six renders and frozen travel weights')
     root = args.out.parent.parent
     s = args.split
     design = schedule(root, s)
@@ -111,16 +111,17 @@ def run(args):
             z = dict(source)
         for j in spec['order']:
             properties = b.configure(start, goal, props)
-            trace, velocity = restore(b, z, K)
+            at = spec.get('at', K)
+            trace, velocity = restore(b, z, at)
             trace.stroke(spec['commands'][j])
             trace.measure()
             # Keep the new physical suffix. The unmodified prefix is already archived.
             f = trace.frames
-            t = int(z['ticks'][K])
+            t = int(z['ticks'][at])
             data = {k:np.asarray(f[k][t:]) for k in ('state', 'q', 'tcp', 'paddle', 'contact', 'phase')}
             for k in ('rgb', 'depth', 'observed'):
                 data[k] = np.asarray(f[k][-2:])
-            name = f'trial-{i:03d}-{j}.npz'
+            name = spec.get('tag', f'trial-{i:03d}')+f'-{j}.npz'
             np.savez_compressed(args.out/name, **data, cmd=f['actions'][-1], velocity=velocity)
             records.append(dict(file=name, sha256=digest(args.out/name), properties=properties))
             print(f'[Travel] {s} {name}', flush=True)
@@ -134,7 +135,7 @@ def trial(data, archive, spec, j):
     from budget_lab.branch_score import delta
     cmd = spec['commands'][j]
     np.testing.assert_array_equal(data['cmd'], cmd)
-    t = int(archive['ticks'][K])
+    t = int(archive['ticks'][spec.get('at', K)])
     state = data['state']
     steps = sum(round(sec*240)+24 for sec in (.55, .30, .7))+round((cmd[4]+.16)*240)+48
     if (state.shape != (steps+1, 3, 13) or data['paddle'].shape != (steps, 3)
