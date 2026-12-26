@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V84 evidence
+
+The [V84 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html#bound) is a separate static page. Try **First drift breach** to inspect the first violation in a V84 run. It reports the physics tick, arm phase and maximum first-action prediction over the verified hypotheses. Drag the slider back by one action to see the preceding state. **V82 changed the push** compares the same candidate set with the V78 model substituted. Only the recorded choice ran in the main trial.
+
+Follow [the reproduction guide](BOUND_REPRODUCE.md) including the 48 additional [range measurements](BOUND_CONTROL.md#physical-range-test) and [six annotated films](BOUND_VIDEO.md). Run `python -m tools.bound_site` from the repository root. It exports `web/bound-data.js`, copies the six movies and their posters and builds `examples/v84-review.zip`. Use `python examples/v84-review.zip` for the standard Python check. The two featured outcomes can be opened directly using [V84 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=action#bound) and [V46 wins](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=regression#bound).
+
 ## V80 evidence
 
 The [V80 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/#drive) links the recorded command to the other plans that passed verification. Use **Model changed the push** to find a different first command. The dashed arrow shows a new ranking on the recorded candidate set. The restart explorer farther down shows both executed branches from each of 20 training states. The hero uses High 000 and Low 000 from V80.

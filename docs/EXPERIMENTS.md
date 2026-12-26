@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V84](BOUND_RESULTS.md) | [Risk-aware MPC](BOUND_CONTROL.md), [six films](BOUND_VIDEO.md) and [reproduction](BOUND_REPRODUCE.md) | [108 pairs](../reference/bound/scores/summary.json) · [First crossings](../reference/bound/crossing.json) · [Review ZIP](../examples/v84-review.zip) | [bound](../reference/bound/) |
+| [V83](BOUND_LEARNING.md) | Failure replays, return learning and policy retention | [Branches](../reference/bound/branches/returns.json) · [Policy audit](../reference/bound/policy.json) | [learning](../reference/bound/learning/) |
+| [V82](BOUND_WORLD.md) | Contact memory and angular momentum transfer | [Momentum](../reference/bound/momentum.json) · [Rollouts](../reference/bound/rollout.json) | [world](../reference/bound/world/) |
+| [V81](BOUND_CONTROL.md) | Constrained travel and differentiable contact screening | [Risk fit](../reference/bound/travel/bound.json) · [48 physical interventions](../reference/bound/sweep/results.json) | [travel](../reference/bound/travel/) |
 | [V80](DRIVE_RESULTS.md) | [Risk-aware MPC](DRIVE_CONTROL.md), [six films](DRIVE_VIDEO.md) and [reproduction](DRIVE_REPRODUCE.md) | [108 matched pairs](../reference/drive/scores/summary.json) · [Controls](../reference/drive/scores/ablate.json) · [Review ZIP](../examples/v80-review.zip) | [drive](../reference/drive/) |
 | [V79](DRIVE_LEARNING.md) | Physical restarts, long returns and qualification | [Branches](../reference/drive/branches/returns.json) · [Updates](../reference/drive/learning/acquisition.json) | [learning](../reference/drive/learning/) |
 | [V78](DRIVE_WORLD.md) | Angular transfer and decay in contact sequences | [Fit](../reference/drive/world/fit.json) · [Open-loop test](../reference/drive/rollout.json) | [world](../reference/drive/world/) |

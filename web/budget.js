@@ -17,7 +17,7 @@ function filmLabels({movies,layouts},version) {
   return videos
 }
 
-;(() => {
+if (typeof budget60 !== 'undefined') (() => {
   const videos = filmLabels(budget60,60)
   document.getElementById('btrialCaption').textContent = videos.low[1]
   compareTrials(budget60,60,'budget',videos)

@@ -4,6 +4,23 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V81–V84 · When should Franka shorten a push?
+
+**[Watch a V84 win](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=action#bound)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=regression#bound) · [Explore 108 layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html#bound) · [Reproduce](docs/BOUND_REPRODUCE.md) · [Audit with standard Python](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v84-review.zip)
+
+[![Franka pushing in the High 004 trial](reference/bound/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=action#bound)
+
+Franka gets five pushes, including a probe, on four unseen target shapes in Isaac Sim. A pass requires a finish within 10 mm and both neighbors within 20 mm of reset at every physics tick.
+
+| [108 paired layouts](docs/BOUND_RESULTS.md) | Passes | Drift breaches | Planning P95 |
+|---|---:|---:|---:|
+| V46 baseline | 46/108 | 20 | 110.42 ms |
+| V84 experimental | 36/108 | 24 | 89.45 ms |
+
+**V46 remains the default.** V84 was faster, won 10 layouts the baseline missed and lost 20 that it passed. The timer includes probes and stops and excludes sensing and motion. [Fifteen of 24 breaches](docs/BOUND_CONTROL.md) began on the second push. Of the 52 layouts still needing progress after four pushes, the new model rejected 29 finishes the old model considered reachable. None of those 29 passed.
+
+The [V82 rotation model](docs/BOUND_WORLD.md) changed six of 284 commands compared with V78 on the same verified candidates. Four-step rotation error was 9.52° versus 9.55° on 39 complete windows. The [V83 policy](docs/BOUND_LEARNING.md) changed one command compared with V79. [See both choices executed](docs/BOUND_CONTROL.md#checkpoint-interventions) and the [48 travel tests](docs/BOUND_CONTROL.md#physical-range-test).
+
 ## V77–V80 · Does a learned model change the push?
 
 **[Watch Franka and rescore its decisions](https://lhappycureall.github.io/physical-ai-simulation-lab/#drive)** · [Results](docs/DRIVE_RESULTS.md) · [Reproduce](docs/DRIVE_REPRODUCE.md) · [Standard Python review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v80-review.zip)

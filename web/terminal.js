@@ -2,7 +2,7 @@
 
 function compareTrials({shapes, layouts, stats}, version, folder, movies, describe) {
   const root = document.getElementById(folder)
-  const prefix = {56:'',60:'b',64:'c',68:'f',72:'y',76:'s',80:'d'}[version]
+  const prefix = {56:'',60:'b',64:'c',68:'f',72:'y',76:'s',80:'d',84:'d'}[version]
   const $ = id => root.querySelector('#'+prefix+id.replace('56',String(version)))
   const names = ['V46','V'+version]
   const select = $('pairPick')
@@ -126,7 +126,7 @@ function compareTrials({shapes, layouts, stats}, version, folder, movies, descri
   return change
 }
 
-compareTrials(terminal56,56,'terminal',{
+if(typeof terminal56!=='undefined') compareTrials(terminal56,56,'terminal',{
     low: ['Low 000', 'Original camera · Low 000. Both policies pass. V56 uses one more push and limits peak drift to 10.94 mm.'],
     high: ['High 000', 'Original camera · High 000. V46 moves a neighbor too far. V56 stays inside the limit and falls short of the goal.'],
     action: ['Low 013', 'Recorded-state replay · Low 013. V56 changes its final approach and passes. V46 misses.'],

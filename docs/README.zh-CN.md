@@ -6,6 +6,21 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V81–V84 · 推多远才不会带动旁边的物体？
+
+**[看 V84 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=action#bound)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=regression#bound) · [逐推对比](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html#bound) · [复现步骤](BOUND_REPRODUCE.md) · [离线复核包](../examples/v84-review.zip)
+
+在四种全新目标形状、108 个配对布局上，Franka 最多推五次，含第一次试探。联合成功要求目标距终点不超过 10 毫米，两个邻物在整个过程中都不偏离初始位置超过 20 毫米。仿真以 240 Hz 记录运动。
+
+| [配对测试](BOUND_RESULTS.md) | 联合成功 | 邻物超限 | 全部规划调用 P95 |
+|---|---:|---:|---:|
+| V46 基线 | 46/108 | 20 | 110.42 毫秒 |
+| V84 实验组 | 36/108 | 24 | 89.45 毫秒 |
+
+**保留 V46 为默认控制器。** V84 挽回了 10 个布局，也失去了 20 个原本成功的布局。计时包含试探和停车决策，不含视觉采集和机械臂执行。[24 次超限中有 15 次始于第二推](BOUND_CONTROL.md)。第四推后仍需推进的 52 个布局中，新模型筛掉了旧模型认为可以完成的 29 个，这 29 个在实际闭环中均未成功。
+
+对同一批候选重新打分，[V82 旋转模型](BOUND_WORLD.md) 相对 V78 改变了 284 条指令中的 6 条，39 个完整四步窗口的旋转误差为 9.52°，V78 为 9.55°。[V83 回报模型](BOUND_LEARNING.md) 相对 V79 改变了 1 条指令。可查看[新旧指令的配对重演](BOUND_CONTROL.md#checkpoint-interventions)和[48 次推距实验](BOUND_CONTROL.md#physical-range-test)。
+
 ## V77–V80 · 世界模型什么时候改变了 Franka 的动作？
 
 [视频与交互式动作对照](https://lhappycureall.github.io/physical-ai-simulation-lab/#drive) · [完整报告](DRIVE_RESULTS.md) · [复现步骤](DRIVE_REPRODUCE.md) · [离线核验包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v80-review.zip)
