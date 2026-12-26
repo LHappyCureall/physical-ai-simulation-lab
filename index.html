@@ -42,7 +42,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="bound.html?film=action#bound">Watch V84 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="recovery.html?film=action#recovery">Watch V88 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -54,7 +54,16 @@
 </figure>
 </section>
 <section class="wrap panel" id="latest">
-<div class="sect"><p class="tag">V81–V84 &nbsp; / &nbsp; Latest experiment</p><a href="bound.html#bound">Explore 108 matched layouts ↗</a></div>
+<div class="sect"><p class="tag">V85–V88 &nbsp; / &nbsp; Latest experiment</p><a href="recovery.html#atlas88">Explore 108 paired layouts ↗</a></div>
+<h2>Can Franka avoid a collision and still finish the task?</h2>
+<p class="intro" id="latest88">Franka passed 52 of 108 layouts with V88 and 66 with V46. Follow one win for each controller, then inspect where the second push first moved a neighbor too far.</p>
+<div class="boundFeature">
+<a href="recovery.html?film=action#recovery"><img alt="Recorded Franka trial on a layout where only V88 passes" src="v88-action-pair.png" width="1600" height="900" loading="lazy">Watch a V88 win ↗</a>
+<a href="recovery.html?film=regression#recovery"><img alt="Recorded Franka trial on a layout where only V46 passes" src="v88-regression-pair.png" width="1600" height="900" loading="lazy">Watch a V46 win ↗</a>
+</div>
+</section>
+<section class="wrap panel" id="previous84">
+<div class="sect"><p class="tag">V81–V84 &nbsp; / &nbsp; Earlier experiment</p><a href="bound.html#bound">Explore 108 matched layouts ↗</a></div>
 <h2>When does a longer push move a neighbor too far?</h2>
 <p class="intro" id="latest84">Franka planned faster with V84, but passed 36 of 108 layouts against 46 for V46. Watch a win for each controller, then compare their forecasts with the measured motion.</p>
 <div class="boundFeature">
