@@ -1,6 +1,6 @@
 'use strict'
 
-function renderRanking(forecast,stroke) {
+function renderRanking(forecast,stroke,version) {
   const root = document.getElementById('dranking')
   root.hidden = !forecast?.choices
   if(root.hidden) return
@@ -42,7 +42,7 @@ function renderRanking(forecast,stroke) {
       }
     }
     $('rankNote').textContent = (different ?
-      'V80 sent '+line(real,choices.full)+'. The comparison favors '+line(other,index)+'.' :
+      'V'+version+' sent '+line(real,choices.full)+'. The comparison favors '+line(other,index)+'.' :
       'Both scores favor the same initial paddle stroke.')+
       ' The search rejected '+forecast.removed+' starts for clearance and generated '+forecast.inverted+' inverse proposals.'
     $('distance').textContent = stroke===4 ?
@@ -72,7 +72,7 @@ function renderRanking(forecast,stroke) {
   paint()
 }
 
-function setupSweep(panel, select) {
+function setupSweep(panel, select, version) {
   const pick = document.getElementById('dsweep')
   const table = document.getElementById('dranges')
   const link = document.getElementById('dlocate')
@@ -85,13 +85,13 @@ function setupSweep(panel, select) {
     const row = panel[pick.selectedIndex]
     link.onclick = () => {
       select(row.layout,3)
-      document.getElementById('dtrace80').scrollIntoView({block:'center'})
+      document.getElementById('dtrace'+version).scrollIntoView({block:'center'})
     }
     table.replaceChildren()
     row.trials.forEach((shot,j) => {
       const tr = table.insertRow()
       const hit = shot.measured_mm===row.max_mm
-      const values = [String.fromCharCode(65+j)+(j===row.nominal?' *':''),
+      const values = [String.fromCharCode(65+j)+(j===(version===84?row.guarded:row.nominal)?' *':''),
         row.drive[j].toFixed(0),row.predicted[j].toFixed(1),
         shot.measured_mm.toFixed(1),shot.peak_mm.toFixed(1)]
       values.forEach((x,i) => {
@@ -107,6 +107,18 @@ function setupSweep(panel, select) {
         }
       })
     })
+    if (version===84) {
+      const j = row.guarded
+      const selected = j==null?'No command passed.':
+        'The screen selected '+String.fromCharCode(65+j)+', which advanced '+
+        row.trials[j].measured_mm.toFixed(2)+' mm and '+(row.trials[j].breach?
+        'exceeded the limit.':'stayed within the limit.')
+      note.textContent = row.available+' of 245 candidates cleared the geometry screen. '+
+        row.admitted+' also met the estimated drift and risk limits. '+selected+
+        (row.max_within_mm==null?' None of the four executions respected the drift limit.':
+        ' Best compliant advance among the four was '+row.max_within_mm.toFixed(2)+' mm.')
+      return
+    }
     note.textContent = (row.learned_gap_mm===0?'A moved the target farthest.':
       'A fell '+row.learned_gap_mm.toFixed(2)+' mm short of the largest measured advance.')+
       ' The geometry screen admitted '+row.available+' of 140 strokes. '+(row.trials[0].breach?

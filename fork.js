@@ -29,9 +29,9 @@ function setupInspector(study,version,folder,prefix) {
       const cells = $('error').querySelectorAll('td')
       for (let i=0;i<4;i++) {
         const step = row.error[i]
-        for (let j=0;j<(version===80?4:3);j++) {
+        for (let j=0;j<(version>=80?4:3);j++) {
           const cell = cells[4*j+i]
-          cell.textContent = step ? step[j].toFixed(2)+(j===(version===80?3:2)?' mm':'°') : '—'
+          cell.textContent = step ? step[j].toFixed(2)+(j===(version>=80?3:2)?' mm':'°') : '—'
           cell.classList.toggle('current',Boolean(step && stroke===i+2))
         }
       }
@@ -40,12 +40,23 @@ function setupInspector(study,version,folder,prefix) {
     const forecast = row.forecasts[k]
     if (version>=76) {
       if (version===76) showAccess()
-      if (version===80) renderRanking(k===stroke?forecast:null,k)
+      if (version>=80) renderRanking(k===stroke?forecast:null,k,version)
+      if (version===84) {
+        const event = row.crossing
+        const note = $('crossing')
+        note.hidden = !event || stroke<event.push
+        if (!note.hidden) {
+          const prediction = event.forecast_mm===null ? 'The probe had no verified prediction.' :
+            'The largest first-action prediction was '+mm(event.forecast_mm)+'.'
+          note.textContent = 'V84 first crossed 20 mm on push '+event.push+
+            ' (tick '+event.tick+', '+event.phase+'). Peak for this push was '+mm(event.peak_mm)+'. '+prediction
+        }
+      }
       const a = row.approach
       $('arrival').hidden = !a || stroke!==5
       if (a && stroke===5) {
         const err = a.forward_mm===undefined ? 'No fifth push.' :
-          'After push 5, V76 ended '+mm(Math.abs(a.forward_mm))+(a.forward_mm<0?' beyond':' short of')+
+          'After push 5, V'+version+' ended '+mm(Math.abs(a.forward_mm))+(a.forward_mm<0?' beyond':' short of')+
           ' the goal along the last approach, with '+mm(Math.abs(a.lateral_mm))+' lateral error.'
         const best = a.best_mm===null ? '' : ' Best feasible forecast was '+mm(a.best_mm)+' from the goal.'
         $('arrival').textContent = err+best
@@ -103,18 +114,37 @@ function setupInspector(study,version,folder,prefix) {
     cycle('blocked',r=>r.forecasts[4]?.options.some(p=>p.actual && p.predicted!==p.actual),4)
     cycle('move',r=>r.arms[1].actions.includes('Neighbor'),r=>r.arms[1].actions.indexOf('Neighbor'))
   }
-  if (version===80) {
-    if (study.sweep) setupSweep(study.sweep,select)
+  if (version>=80) {
+    if (study.sweep) setupSweep(study.sweep,select,version)
+    if (version===84 && study.interventions) {
+      for (const row of study.interventions) {
+        const tr = $('interventions').insertRow()
+        const btn = document.createElement('button')
+        btn.textContent = row.split[0].toUpperCase()+row.split.slice(1)+' '+String(row.case).padStart(3,'0')+' · '+row.push
+        btn.onclick = () => {
+          $('without').value = row.prior==='v78'?'v78':'nolearn'
+          select(row.layout,row.push)
+          $('trace68').scrollIntoView({block:'center'})
+        }
+        tr.insertCell().append(btn)
+        for (const shot of [row.deployed,row.previous]) {
+          const cell = tr.insertCell()
+          cell.textContent = shot.miss_mm.toFixed(1)+' / '+shot.peak_mm.toFixed(1)+(shot.breach?' ↑':'')
+          if(shot.breach) cell.className='excess'
+        }
+      }
+    }
     function findChange(mode,row) {
       return [4,3,5,2].find(k=>row.forecasts[k]?.changes?.includes(mode))
     }
-    for (const [id,mode] of [['changed','bare'],['transfer','v74'],['return','nolearn'],['guard','norisk']]){
+    for (const [id,mode] of [['changed','bare'],['transfer',version===84?'v78':'v74'],['return','nolearn'],['guard','norisk']]){
       cycle(id,r=>findChange(mode,r),row=>{
         $('without').value=mode
         return findChange(mode,row)
       })
     }
     cycle('limit',r=>r.forecasts[4]?.choices,4)
+    if (version===84) cycle('breach',r=>r.crossing,r=>r.crossing.push)
     cycle('short',r=>r.approach?.outcome==='short',5)
     cycle('move',r=>r.arms[1].actions.includes('Neighbor'),r=>r.arms[1].actions.indexOf('Neighbor'))
   }
@@ -227,7 +257,7 @@ function setupInspector(study,version,folder,prefix) {
   }
   const film = new URLSearchParams(location.search).get('film')
   for(const b of document.querySelectorAll('#'+folder+' [data-movie]')){
-    if (version===80 && ['action','regression'].includes(b.dataset.movie)){
+    if (version>=80 && ['action','regression'].includes(b.dataset.movie)){
       const i = study.movies[b.dataset.movie]
       const row = study.layouts[i]
       if(row) b.addEventListener('click',()=>{
@@ -248,9 +278,10 @@ function setupInspector(study,version,folder,prefix) {
   }
 }
 
-setupInspector(fork68,68,'fork','f')
+if(typeof fork68!=='undefined') setupInspector(fork68,68,'fork','f')
 if (typeof cycle72 !== 'undefined') setupInspector(cycle72,72,'cycle','y')
 
 
 if (typeof stage76 !== 'undefined') setupInspector(stage76,76,'stage','s')
 if (typeof drive80 !== 'undefined') setupInspector(drive80,80,'drive','d')
+if (typeof bound84 !== 'undefined') setupInspector(bound84,84,'bound','d')

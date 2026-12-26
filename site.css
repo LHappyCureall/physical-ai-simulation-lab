@@ -110,7 +110,7 @@ footer .tag,footer .actions a{color:#a9c1ff}
 footer p,.end{color:#ced6e1;max-width:650px}
 .end{border-top:1px solid #394357;margin-top:60px;padding-top:22px;font-size:14px;gap:16px;max-width:none;flex-wrap:wrap}
 .end span{margin-right:auto}
-:is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) a,:is(#walk56,#bwalk60,#cwalk64,#fwalk68,#ywalk72,#swalk76,#dwalk80) button{color:var(--blue);font-size:15px;font-weight:600}
+:is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) a,:is(#walk56,#bwalk60,#cwalk64,#fwalk68,#ywalk72,#swalk76,#dwalk80,#dwalk84) button{color:var(--blue);font-size:15px;font-weight:600}
 :is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) .watch p{font-size:15px;margin:14px 0}
 :is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin:18px 0}
 :is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) td,:is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) th{border-bottom:1px solid var(--line);padding:10px 0}
@@ -119,28 +119,28 @@ footer p,.end{color:#ced6e1;max-width:650px}
 #trialCaption{min-height:3em}
 .bench56{border-top:1px solid var(--line);padding-top:28px;margin-top:24px}
 :is(#pairPick,#bpairPick,#cpairPick,#fpairPick,#ypairPick,#spairPick,#dpairPick){font:600 14px var(--mono);border:1px solid var(--line);background:white;color:var(--ink);border-radius:6px;padding:4px}
-:is(#trace56,#btrace60,#ctrace64,#ftrace68,#ytrace72,#strace76,#dtrace80){display:grid;grid-template-columns:1fr 1fr .85fr;gap:18px;align-items:center;margin-top:22px}
+:is(#trace56,#btrace60,#ctrace64,#ftrace68,#ytrace72,#strace76,#dtrace80,#dtrace84){display:grid;grid-template-columns:1fr 1fr .85fr;gap:18px;align-items:center;margin-top:22px}
 .view56{border-radius:10px;background:var(--ink);color:white;overflow:hidden}
 .view56 h4,.view56 div{margin:0;display:flex;justify-content:space-between;align-items:center;font:600 16px var(--mono);padding:12px 16px}
 .view56 h4 span{color:#c4d4e9;font:14px system-ui}
 .view56 svg{display:block;width:100%;background:#0c1729}
 .view56 div{font-size:clamp(12px,1.03vw,15px);flex-wrap:wrap;gap:4px 9px}
 .view56 div span{white-space:nowrap}
-:is(#walk56,#bwalk60,#cwalk64,#fwalk68,#ywalk72,#swalk76,#dwalk80){padding-left:12px;font-size:15px}
-:is(#notes56,#bnotes60,#cnotes64,#fnotes68,#ynotes72,#snotes76,#dnotes80){margin:20px 0 12px}
+:is(#walk56,#bwalk60,#cwalk64,#fwalk68,#ywalk72,#swalk76,#dwalk80,#dwalk84){padding-left:12px;font-size:15px}
+:is(#notes56,#bnotes60,#cnotes64,#fnotes68,#ynotes72,#snotes76,#dnotes80,#dnotes84){margin:20px 0 12px}
 @media(max-width:1030px){
-:is(#trace56,#btrace60,#ctrace64,#ftrace68,#ytrace72,#strace76,#dtrace80){grid-template-columns:1fr 1fr}
-:is(#walk56,#bwalk60,#cwalk64,#fwalk68,#ywalk72,#swalk76,#dwalk80){grid-column:1/-1;padding:0}
+:is(#trace56,#btrace60,#ctrace64,#ftrace68,#ytrace72,#strace76,#dtrace80,#dtrace84){grid-template-columns:1fr 1fr}
+:is(#walk56,#bwalk60,#cwalk64,#fwalk68,#ywalk72,#swalk76,#dwalk80,#dwalk84){grid-column:1/-1;padding:0}
 }
 @media(max-width:590px){
-:is(#trace56,#btrace60,#ctrace64,#ftrace68,#ytrace72,#strace76,#dtrace80){grid-template-columns:1fr 1fr;gap:8px}
+:is(#trace56,#btrace60,#ctrace64,#ftrace68,#ytrace72,#strace76,#dtrace80,#dtrace84){grid-template-columns:1fr 1fr;gap:8px}
 .view56 h4,.view56 div{padding:8px;font-size:12px}
 .view56 h4 span{font-size:11px}
 :is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) .switch{flex-wrap:wrap}
 :is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) .switch button{padding:6px;font-size:12px}
 :is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) table,:is(#terminal,#budget,#clearance,#fork,#cycle,#stage,#drive) thead{font-size:12px}
 :is(#pairPick,#bpairPick,#cpairPick,#fpairPick,#ypairPick,#spairPick,#dpairPick){font-size:13px}
-:is(#walk56,#bwalk60,#cwalk64,#fwalk68,#ywalk72,#swalk76,#dwalk80){margin-top:6px}
+:is(#walk56,#bwalk60,#cwalk64,#fwalk68,#ywalk72,#swalk76,#dwalk80,#dwalk84){margin-top:6px}
 }
 @media(max-width:1020px){
 .wrap{width:92%}
@@ -284,3 +284,10 @@ h1{font-size:11.7vw}
 #dsweepPanel>div{min-width:0}
 #dsweepPanel a{font-size:14px}
 #dranges td{white-space:nowrap}
+.boundFeature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.5rem}
+.boundFeature img{display:block;width:100%;height:auto;border:1px solid #365170;border-radius:12px;margin-bottom:.7rem}
+.boundFeature a:is(:focus-visible,:hover) img{border-color:#72eaca}
+@media(max-width:700px){.boundFeature{grid-template-columns:1fr}}
+.boundTitle{max-width:1000px;font-size:clamp(2rem,4.8vw,4.3rem);line-height:1.05;letter-spacing:-.045em;margin:1.25rem 0}
+main#drive .panel{margin-top:2rem}
+main#drive .intro{max-width:800px}
