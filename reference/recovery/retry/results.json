@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "split": "low",
+      "case": 11,
+      "push": 4,
+      "before_mm": 28.0449974962905,
+      "prior_drift_mm": 7.67385620724982,
+      "eligible": true,
+      "reason": "issued",
+      "executed": true,
+      "retry_ms": 102.40110009908676,
+      "combined_ms": 182.67700006254017,
+      "measured_mm": 14.785822135468155,
+      "peak_mm": 13.966655171521948,
+      "breach": false,
+      "impulse_Ns": 0.1316436380147934,
+      "reset": {
+        "mm": 0.0,
+        "degrees": 2.094696443549842e-06
+      },
+      "final_mm": 13.360189016798602,
+      "closer": true,
+      "success": false
+    },
+    {
+      "split": "low",
+      "case": 16,
+      "push": 3,
+      "before_mm": 17.675191918028105,
+      "prior_drift_mm": 15.880554642229416,
+      "eligible": true,
+      "reason": "issued",
+      "executed": true,
+      "retry_ms": 109.45520002860576,
+      "combined_ms": 205.96239995211363,
+      "measured_mm": 6.205816516834687,
+      "peak_mm": 19.849284800761435,
+      "breach": false,
+      "impulse_Ns": 0.11605222523212433,
+      "reset": {
+        "mm": 0.0,
+        "degrees": 6.304628538560434e-06
+      },
+      "final_mm": 11.54057338870973,
+      "closer": true,
+      "success": false
+    },
+    {
+      "split": "high",
+      "case": 3,
+      "push": 2,
+      "before_mm": 92.3263863705853,
+      "prior_drift_mm": 6.006850114687196e-05,
+      "eligible": true,
+      "reason": "no verified trajectory within drift limit",
+      "executed": false,
+      "retry_ms": 33.966399962082505,
+      "combined_ms": 113.60049992799759
+    },
+    {
+      "split": "high",
+      "case": 23,
+      "push": 2,
+      "before_mm": 106.30710268737994,
+      "prior_drift_mm": 0.0,
+      "eligible": true,
+      "reason": "issued",
+      "executed": true,
+      "retry_ms": 29.765999992378056,
+      "combined_ms": 68.2890999596566,
+      "measured_mm": 12.884919912843971,
+      "peak_mm": 0.0001273155770498146,
+      "breach": false,
+      "impulse_Ns": 0.09176340699195862,
+      "reset": {
+        "mm": 0.0,
+        "degrees": 2.549037496630564e-06
+      },
+      "final_mm": 93.43728774027977,
+      "closer": true,
+      "success": false
+    },
+    {
+      "split": "east",
+      "case": 19,
+      "push": 2,
+      "before_mm": 92.25135188316993,
+      "prior_drift_mm": 6.143906154658885e-05,
+      "eligible": true,
+      "reason": "issued",
+      "executed": true,
+      "retry_ms": 49.47189998347312,
+      "combined_ms": 125.12250000145286,
+      "measured_mm": 90.23461198914421,
+      "peak_mm": 18.72979493396437,
+      "breach": false,
+      "impulse_Ns": 0.2775316536426544,
+      "reset": {
+        "mm": 0.0,
+        "degrees": 2.36648817396613e-06
+      },
+      "final_mm": 10.29736626185622,
+      "closer": true,
+      "success": false
+    }
+  ],
+  "attempts": 5,
+  "executed": 4,
+  "closer": 4,
+  "breaches": 0,
+  "new_passes": 0,
+  "combined_p95_ms": 201.30531997419894
+}
