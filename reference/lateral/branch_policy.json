@@ -1,0 +1,1217 @@
+{
+  "inputs": {
+    "policy.json": "7dd757647d815c6643445dc8062dabe9f9b527d9580c06a93c4c0081adc3bb2a",
+    "forks/results.json": "475d7e0bf6978de69fadf30bea8637ae8b6c8e19e1de9b193b287a34b45786bf"
+  },
+  "models": {
+    "seed": "2fc6ff50a4a3d5793a0e08df26919fe208e505820372f71d773b7e64d8979484",
+    "control": "d087cf6847fcc9c1d01e4d10b94c3b6b4d6110c561b7b2e7ceda8bc421ea5507",
+    "weights": "9b44afcfb20066a20331103a1ce0db3048d21d7b21eea048e78002c635e2baae"
+  },
+  "gaps": {
+    "lateral_mm": 1.0,
+    "value": 0.1
+  },
+  "panels": {
+    "cases": {
+      "summary": {
+        "pairs": 12,
+        "lateral_mm": {
+          "separated": 10,
+          "mean_first_minus_second": -0.7000206496576542,
+          "solver": {
+            "mae": 2.5428803953460233,
+            "rmse": 3.0383031096189983,
+            "correct": 8
+          },
+          "seed": {
+            "mae": 2.5318095446449194,
+            "rmse": 2.9049206405712558,
+            "correct": 8
+          },
+          "control": {
+            "mae": 2.430652066514768,
+            "rmse": 2.833207563340914,
+            "correct": 8
+          },
+          "weights": {
+            "mae": 2.4107009604281884,
+            "rmse": 2.80902406622693,
+            "correct": 8
+          }
+        },
+        "value": {
+          "separated": 1,
+          "mean_first_minus_second": 0.13774379282719904,
+          "seed": {
+            "mae": 0.4532658848436008,
+            "rmse": 0.5327312473403654,
+            "correct": 1
+          },
+          "control": {
+            "mae": 0.3640329543791265,
+            "rmse": 0.46573184321368805,
+            "correct": 1
+          },
+          "weights": {
+            "mae": 0.36730892281426986,
+            "rmse": 0.46925119653921715,
+            "correct": 1
+          }
+        }
+      },
+      "cases": [
+        {
+          "split": "low",
+          "case": 5,
+          "push": 3,
+          "picks": {
+            "seed": 0,
+            "control": 0,
+            "weights": 0,
+            "off": 0
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 0,
+              "side": true,
+              "truth": {
+                "lateral_mm": 5.611321034002197,
+                "value": 1.097272223096648,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 3.603108821261114
+                },
+                "seed": {
+                  "lateral_mm": 4.373332471769794,
+                  "value": 0.7866247779485782,
+                  "cost_mm": -38.27563232511818
+                },
+                "control": {
+                  "lateral_mm": 4.236356977164976,
+                  "value": 0.9015972006280748,
+                  "cost_mm": -38.273663520667945
+                },
+                "weights": {
+                  "lateral_mm": 4.374727616892283,
+                  "value": 0.8935314885398157,
+                  "cost_mm": -38.266472903457505
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 1,
+              "side": false,
+              "truth": {
+                "lateral_mm": 6.070696501523337,
+                "value": 1.0184890388407895,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 2.7015625244260146
+                },
+                "seed": {
+                  "lateral_mm": 3.924878195829933,
+                  "value": 0.8945963425101361,
+                  "cost_mm": -36.51810305937842
+                },
+                "control": {
+                  "lateral_mm": 3.676667118367447,
+                  "value": 1.0031949009255376,
+                  "cost_mm": -36.52007186382865
+                },
+                "weights": {
+                  "lateral_mm": 3.758649446297835,
+                  "value": 0.998090682662951,
+                  "cost_mm": -36.527262481039095
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "low",
+          "case": 1,
+          "push": 4,
+          "picks": {
+            "seed": 2,
+            "control": 2,
+            "weights": 2,
+            "off": 2
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 2,
+              "side": true,
+              "truth": {
+                "lateral_mm": 16.47799864066471,
+                "value": 0.9702609636013028,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 17.7735219266946
+                },
+                "seed": {
+                  "lateral_mm": 17.950989439857818,
+                  "value": 0.6746981517581193,
+                  "cost_mm": -29.769043821660883
+                },
+                "control": {
+                  "lateral_mm": 18.220918893045976,
+                  "value": 0.7883512989744421,
+                  "cost_mm": -29.823120307477968
+                },
+                "weights": {
+                  "lateral_mm": 18.00580567596997,
+                  "value": 0.7964816758778919,
+                  "cost_mm": -29.857130868022523
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 4,
+              "side": false,
+              "truth": {
+                "lateral_mm": 20.677923271613913,
+                "value": 0.9682243472620912,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 18.804294138311313
+                },
+                "seed": {
+                  "lateral_mm": 18.714268160555708,
+                  "value": 0.7702071468643933,
+                  "cost_mm": -25.89791827008931
+                },
+                "control": {
+                  "lateral_mm": 18.914978148890484,
+                  "value": 0.8713054176986017,
+                  "cost_mm": -25.937267922870177
+                },
+                "weights": {
+                  "lateral_mm": 18.727795311052354,
+                  "value": 0.8798566989951595,
+                  "cost_mm": -25.967930735315267
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "low",
+          "case": 11,
+          "push": 5,
+          "picks": {
+            "seed": 0,
+            "control": 0,
+            "weights": 0,
+            "off": 0
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 0,
+              "side": false,
+              "truth": {
+                "lateral_mm": 5.805302635572897,
+                "value": 0.9714744164844688,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 5.276636096147271
+                },
+                "seed": {
+                  "lateral_mm": 5.251819838278994,
+                  "value": 0.6660337546260691,
+                  "cost_mm": -31.402932644328445
+                },
+                "control": {
+                  "lateral_mm": 5.525890651411367,
+                  "value": 0.7915579180849495,
+                  "cost_mm": -31.408051310976973
+                },
+                "weights": {
+                  "lateral_mm": 5.471162330222339,
+                  "value": 0.7929975819511323,
+                  "cost_mm": -31.42170247435276
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 4,
+              "side": true,
+              "truth": {
+                "lateral_mm": 8.10385939989741,
+                "value": -0.3361988098191635,
+                "pass_joint": false,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 5.6260777704585525
+                },
+                "seed": {
+                  "lateral_mm": 5.621506912263047,
+                  "value": 0.6470589043355249,
+                  "cost_mm": -30.82659879447784
+                },
+                "control": {
+                  "lateral_mm": 5.900418032570309,
+                  "value": 0.7747283360018407,
+                  "cost_mm": -30.835281951465003
+                },
+                "weights": {
+                  "lateral_mm": 5.87403464799181,
+                  "value": 0.7749467033546434,
+                  "cost_mm": -30.842238781322454
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "high",
+          "case": 11,
+          "push": 3,
+          "picks": {
+            "seed": 2,
+            "control": 2,
+            "weights": 2,
+            "off": 2
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 2,
+              "side": true,
+              "truth": {
+                "lateral_mm": 9.233037230805657,
+                "value": 1.039563861873034,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 12.135483711747701
+                },
+                "seed": {
+                  "lateral_mm": 12.407882433742696,
+                  "value": 0.6775446688168614,
+                  "cost_mm": -23.63704452273834
+                },
+                "control": {
+                  "lateral_mm": 12.664088460929497,
+                  "value": 0.8122922238300008,
+                  "cost_mm": -23.685335702447464
+                },
+                "weights": {
+                  "lateral_mm": 12.590049108657821,
+                  "value": 0.8141825695828337,
+                  "cost_mm": -23.729898323879095
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 0,
+              "side": false,
+              "truth": {
+                "lateral_mm": 12.600275615030172,
+                "value": 1.0442649651328157,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 15.071892141963732
+                },
+                "seed": {
+                  "lateral_mm": 15.397705234949402,
+                  "value": 0.10537319577093407,
+                  "cost_mm": -4.928911064183069
+                },
+                "control": {
+                  "lateral_mm": 15.663439971053297,
+                  "value": 0.20038568428075038,
+                  "cost_mm": -4.896302804547984
+                },
+                "weights": {
+                  "lateral_mm": 15.944034480537859,
+                  "value": 0.1893519155348174,
+                  "cost_mm": -4.861822117718646
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "high",
+          "case": 0,
+          "push": 4,
+          "picks": {
+            "seed": 0,
+            "control": 0,
+            "weights": 0,
+            "off": 0
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 0,
+              "side": true,
+              "truth": {
+                "lateral_mm": 9.059242671615893,
+                "value": 1.079201962262295,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 3.815242337486194
+                },
+                "seed": {
+                  "lateral_mm": 4.566025944493971,
+                  "value": 0.848471513237815,
+                  "cost_mm": -41.93794490721328
+                },
+                "control": {
+                  "lateral_mm": 4.669387653283351,
+                  "value": 0.9173179033912986,
+                  "cost_mm": -41.94879095273409
+                },
+                "weights": {
+                  "lateral_mm": 4.70744138175676,
+                  "value": 0.9124320005837904,
+                  "cost_mm": -41.952217546703295
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 1,
+              "side": false,
+              "truth": {
+                "lateral_mm": 10.577375807462381,
+                "value": 0.9900648632743201,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 6.403946136581988
+                },
+                "seed": {
+                  "lateral_mm": 7.03599709722491,
+                  "value": 0.745863907091856,
+                  "cost_mm": -37.886304246114875
+                },
+                "control": {
+                  "lateral_mm": 7.209681348001055,
+                  "value": 0.8091384423735324,
+                  "cost_mm": -37.87545820059406
+                },
+                "weights": {
+                  "lateral_mm": 7.270285614575204,
+                  "value": 0.8025172359543802,
+                  "cost_mm": -37.87203160662486
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "high",
+          "case": 6,
+          "push": 5,
+          "picks": {
+            "seed": 1,
+            "control": 1,
+            "weights": 1,
+            "off": 1
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 1,
+              "side": false,
+              "truth": {
+                "lateral_mm": 10.021035818576332,
+                "value": -0.36188657193676715,
+                "pass_joint": false,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 7.165962175272251
+                },
+                "seed": {
+                  "lateral_mm": 6.936116898431742,
+                  "value": -0.3969167113751413,
+                  "cost_mm": 15.590774362486762
+                },
+                "control": {
+                  "lateral_mm": 7.41198300391897,
+                  "value": -0.26917310546936396,
+                  "cost_mm": 15.591687610375622
+                },
+                "weights": {
+                  "lateral_mm": 7.316553272699751,
+                  "value": -0.2654390408593376,
+                  "cost_mm": 15.592715115479171
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 4,
+              "side": true,
+              "truth": {
+                "lateral_mm": 7.602605136135275,
+                "value": -0.35429994985626007,
+                "pass_joint": false,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 7.2134499505937155
+                },
+                "seed": {
+                  "lateral_mm": 7.046217755543903,
+                  "value": -0.4299152673428034,
+                  "cost_mm": 19.020456343568444
+                },
+                "control": {
+                  "lateral_mm": 7.498784299656947,
+                  "value": -0.3016211104878573,
+                  "cost_mm": 19.016773555352838
+                },
+                "weights": {
+                  "lateral_mm": 7.407745247156466,
+                  "value": -0.2982588243023036,
+                  "cost_mm": 19.01920321911314
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "west",
+          "case": 1,
+          "push": 3,
+          "picks": {
+            "seed": 0,
+            "control": 0,
+            "weights": 0,
+            "off": 0
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 0,
+              "side": true,
+              "truth": {
+                "lateral_mm": 17.35616020463624,
+                "value": 1.0355358407863822,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 9.574024890073453
+                },
+                "seed": {
+                  "lateral_mm": 10.245007088391635,
+                  "value": 0.5089244767618553,
+                  "cost_mm": -20.30158740586666
+                },
+                "control": {
+                  "lateral_mm": 10.294314914147947,
+                  "value": 0.631752769418207,
+                  "cost_mm": -20.328451467398814
+                },
+                "weights": {
+                  "lateral_mm": 10.377753830990477,
+                  "value": 0.6230373665158561,
+                  "cost_mm": -20.328943147291803
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 1,
+              "side": false,
+              "truth": {
+                "lateral_mm": 18.762836944240686,
+                "value": 1.0173991299570981,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 13.347129592484915
+                },
+                "seed": {
+                  "lateral_mm": 13.887754244603162,
+                  "value": 0.07929501118286045,
+                  "cost_mm": -4.963813152166254
+                },
+                "control": {
+                  "lateral_mm": 13.893938791065954,
+                  "value": 0.17202499636004412,
+                  "cost_mm": -4.9369490906341
+                },
+                "weights": {
+                  "lateral_mm": 14.015847630908173,
+                  "value": 0.1657031577896823,
+                  "cost_mm": -4.936457410741112
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "west",
+          "case": 2,
+          "push": 4,
+          "picks": {
+            "seed": 0,
+            "control": 0,
+            "weights": 0,
+            "off": 0
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 0,
+              "side": true,
+              "truth": {
+                "lateral_mm": 9.390911006298985,
+                "value": 1.009686622769714,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 7.463521442778738
+                },
+                "seed": {
+                  "lateral_mm": 7.182192747006971,
+                  "value": 0.5936723952291535,
+                  "cost_mm": -20.066534090037358
+                },
+                "control": {
+                  "lateral_mm": 7.602326737532366,
+                  "value": 0.7095784740790168,
+                  "cost_mm": -20.10971040600508
+                },
+                "weights": {
+                  "lateral_mm": 7.778643612576902,
+                  "value": 0.700756222221971,
+                  "cost_mm": -20.08029735352538
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 2,
+              "side": false,
+              "truth": {
+                "lateral_mm": 12.167817382864882,
+                "value": 0.9188243714515337,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 9.5053338634786
+                },
+                "seed": {
+                  "lateral_mm": 8.837084739335836,
+                  "value": 0.6930711068540052,
+                  "cost_mm": -17.666507599252515
+                },
+                "control": {
+                  "lateral_mm": 9.498135447547384,
+                  "value": 0.8062333400337354,
+                  "cost_mm": -17.668058716227055
+                },
+                "weights": {
+                  "lateral_mm": 9.462440978066441,
+                  "value": 0.8062528775905767,
+                  "cost_mm": -17.68813094425395
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "west",
+          "case": 9,
+          "push": 5,
+          "picks": {
+            "seed": 0,
+            "control": 0,
+            "weights": 0,
+            "off": 0
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 0,
+              "side": true,
+              "truth": {
+                "lateral_mm": 8.414649342351101,
+                "value": 1.0421471656030976,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 6.18395254512056
+                },
+                "seed": {
+                  "lateral_mm": 7.015180702613999,
+                  "value": 0.4827459277254649,
+                  "cost_mm": -26.171646823508194
+                },
+                "control": {
+                  "lateral_mm": 6.935460337529054,
+                  "value": 0.5841824185722804,
+                  "cost_mm": -26.172161427320862
+                },
+                "weights": {
+                  "lateral_mm": 7.000409098949492,
+                  "value": 0.5774044877043942,
+                  "cost_mm": -26.171761220684004
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 1,
+              "side": false,
+              "truth": {
+                "lateral_mm": 5.224410820322464,
+                "value": 1.0517483060028199,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 7.006390115961134
+                },
+                "seed": {
+                  "lateral_mm": 7.7985614681034,
+                  "value": 0.5130737641965268,
+                  "cost_mm": -25.910192542695786
+                },
+                "control": {
+                  "lateral_mm": 7.739652760038863,
+                  "value": 0.6101584752878917,
+                  "cost_mm": -25.89888183844449
+                },
+                "weights": {
+                  "lateral_mm": 7.807264121340164,
+                  "value": 0.6038281139091723,
+                  "cost_mm": -25.898977380803835
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "east",
+          "case": 2,
+          "push": 3,
+          "picks": {
+            "seed": 0,
+            "control": 0,
+            "weights": 0,
+            "off": 0
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 0,
+              "side": true,
+              "truth": {
+                "lateral_mm": 7.302534412908381,
+                "value": 1.0956089552319532,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 8.772265535499976
+                },
+                "seed": {
+                  "lateral_mm": 9.561266978896914,
+                  "value": 0.45334538441172323,
+                  "cost_mm": -1.1824781813045504
+                },
+                "control": {
+                  "lateral_mm": 9.565944034315244,
+                  "value": 0.5619818150506599,
+                  "cost_mm": -1.2000531428219747
+                },
+                "weights": {
+                  "lateral_mm": 9.691824599570522,
+                  "value": 0.5519066060885373,
+                  "cost_mm": -1.1505464158107346
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 5,
+              "side": false,
+              "truth": {
+                "lateral_mm": 10.487617197655448,
+                "value": 1.0060887244525163,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 12.860959761253197
+                },
+                "seed": {
+                  "lateral_mm": 13.105448467638412,
+                  "value": 0.5834743396032174,
+                  "cost_mm": -0.07792037269382994
+                },
+                "control": {
+                  "lateral_mm": 13.239752453348114,
+                  "value": 0.7049566726892904,
+                  "cost_mm": -0.10174309956182087
+                },
+                "weights": {
+                  "lateral_mm": 13.023177678108038,
+                  "value": 0.710782774159403,
+                  "cost_mm": -0.1354072944893546
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "east",
+          "case": 5,
+          "push": 4,
+          "picks": {
+            "seed": 2,
+            "control": 2,
+            "weights": 2,
+            "off": 2
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 2,
+              "side": false,
+              "truth": {
+                "lateral_mm": 16.305512827961312,
+                "value": 0.9700494505526133,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 13.887146987862359
+                },
+                "seed": {
+                  "lateral_mm": 13.96561170615903,
+                  "value": 0.11913827395039572,
+                  "cost_mm": -9.784079876430496
+                },
+                "control": {
+                  "lateral_mm": 14.15490687258107,
+                  "value": 0.23867121519731718,
+                  "cost_mm": -9.818010485583285
+                },
+                "weights": {
+                  "lateral_mm": 14.222620311229532,
+                  "value": 0.2385280147065716,
+                  "cost_mm": -9.840185263279825
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 0,
+              "side": true,
+              "truth": {
+                "lateral_mm": 11.24793766994388,
+                "value": 0.970498551058346,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 9.560068081004673
+                },
+                "seed": {
+                  "lateral_mm": 9.412450271029703,
+                  "value": 0.08473783490202783,
+                  "cost_mm": -1.3753860228128916
+                },
+                "control": {
+                  "lateral_mm": 9.720616471661478,
+                  "value": 0.1903452006754544,
+                  "cost_mm": -1.3636348258872308
+                },
+                "weights": {
+                  "lateral_mm": 9.928703511152225,
+                  "value": 0.18352336718879822,
+                  "cost_mm": -1.351396297465605
+                }
+              }
+            }
+          ]
+        },
+        {
+          "split": "east",
+          "case": 16,
+          "push": 5,
+          "picks": {
+            "seed": 0,
+            "control": 0,
+            "weights": 0,
+            "off": 0
+          },
+          "arms": [
+            {
+              "mode": "factual",
+              "index": 0,
+              "side": false,
+              "truth": {
+                "lateral_mm": 4.0317705232328365,
+                "value": 1.0209059027266256,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 4.735947715611686
+                },
+                "seed": {
+                  "lateral_mm": 5.191194831171496,
+                  "value": 0.652053210514071,
+                  "cost_mm": -31.355207916607363
+                },
+                "control": {
+                  "lateral_mm": 5.105990832158579,
+                  "value": 0.7894691116915502,
+                  "cost_mm": -31.344434910093423
+                },
+                "weights": {
+                  "lateral_mm": 5.154294055511022,
+                  "value": 0.7862004446746179,
+                  "cost_mm": -31.353332083546654
+                }
+              }
+            },
+            {
+              "mode": "alternative",
+              "index": 4,
+              "side": true,
+              "truth": {
+                "lateral_mm": 3.886368397828541,
+                "value": 1.0217917413680722,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 4.872951116665729
+                },
+                "seed": {
+                  "lateral_mm": 5.434650174401754,
+                  "value": 0.621678154665661,
+                  "cost_mm": -30.97387977513805
+                },
+                "control": {
+                  "lateral_mm": 5.348534180546513,
+                  "value": 0.7641344711036753,
+                  "cost_mm": -30.973324398371528
+                },
+                "weights": {
+                  "lateral_mm": 5.404012356850654,
+                  "value": 0.759956143818902,
+                  "cost_mm": -30.97932600834632
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "policy_swaps": {
+      "summary": {
+        "pairs": 1,
+        "lateral_mm": {
+          "separated": 0,
+          "mean_first_minus_second": 0.135166835543723,
+          "solver": {
+            "mae": 2.910578113055893,
+            "rmse": 2.9141779752227226,
+            "correct": 0
+          },
+          "seed": {
+            "mae": 3.299224077058076,
+            "rmse": 3.3029970727654363,
+            "correct": 0
+          },
+          "control": {
+            "mae": 2.733520230370432,
+            "rmse": 2.738193929189172,
+            "correct": 0
+          },
+          "weights": {
+            "mae": 2.729356899411362,
+            "rmse": 2.7349963529497674,
+            "correct": 0
+          }
+        },
+        "value": {
+          "separated": 0,
+          "mean_first_minus_second": 0.0004032216313909487,
+          "seed": {
+            "mae": 0.06906448287970152,
+            "rmse": 0.06909439839772563,
+            "correct": 0
+          },
+          "control": {
+            "mae": 0.013917137744373087,
+            "rmse": 0.013923756516519975,
+            "correct": 0
+          },
+          "weights": {
+            "mae": 0.013091565356427415,
+            "rmse": 0.013092508659234142,
+            "correct": 0
+          }
+        }
+      },
+      "cases": [
+        {
+          "split": "low",
+          "case": 15,
+          "push": 3,
+          "picks": {
+            "seed": 1,
+            "control": 5,
+            "weights": 5,
+            "off": 1
+          },
+          "arms": [
+            {
+              "mode": "updated",
+              "index": 5,
+              "side": false,
+              "truth": {
+                "lateral_mm": 8.030430184877407,
+                "value": 0.9734856532143209,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 4.975047655199638
+                },
+                "seed": {
+                  "lateral_mm": 4.57337660469229,
+                  "value": 0.90238816898119,
+                  "cost_mm": -39.07350198620839
+                },
+                "control": {
+                  "lateral_mm": 5.136993901516611,
+                  "value": 0.9869735211886443,
+                  "cost_mm": -39.078899567450904
+                },
+                "weights": {
+                  "lateral_mm": 5.12552851543821,
+                  "value": 0.9867343793499221,
+                  "cost_mm": -39.0843558391595
+                }
+              }
+            },
+            {
+              "mode": "seed",
+              "index": 1,
+              "side": false,
+              "truth": {
+                "lateral_mm": 7.895263349333684,
+                "value": 0.97308243158293,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 5.129489652899666
+                },
+                "seed": {
+                  "lateral_mm": 4.7538687754026485,
+                  "value": 0.9060509500566578,
+                  "cost_mm": -39.07820186207369
+                },
+                "control": {
+                  "lateral_mm": 5.321659171953615,
+                  "value": 0.9874288390973527,
+                  "cost_mm": -39.0765585520237
+                },
+                "weights": {
+                  "lateral_mm": 5.341451219950156,
+                  "value": 0.9860168361601835,
+                  "cost_mm": -39.07498048642415
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "control_swaps": {
+      "summary": {
+        "pairs": 1,
+        "lateral_mm": {
+          "separated": 1,
+          "mean_first_minus_second": -9.008053847937692,
+          "solver": {
+            "mae": 3.5751975498533373,
+            "rmse": 3.903794158601145,
+            "correct": 1
+          },
+          "seed": {
+            "mae": 3.4982115128601663,
+            "rmse": 3.9160685593191564,
+            "correct": 1
+          },
+          "control": {
+            "mae": 3.485567392586806,
+            "rmse": 3.9264102080698935,
+            "correct": 1
+          },
+          "weights": {
+            "mae": 3.5482632642557705,
+            "rmse": 3.9877201463690035,
+            "correct": 1
+          }
+        },
+        "value": {
+          "separated": 0,
+          "mean_first_minus_second": 0.09980549404053407,
+          "seed": {
+            "mae": 0.06604249829131653,
+            "rmse": 0.07764567116422115,
+            "correct": 0
+          },
+          "control": {
+            "mae": 0.07513641901816775,
+            "rmse": 0.09889522464907416,
+            "correct": 0
+          },
+          "weights": {
+            "mae": 0.07476236637458672,
+            "rmse": 0.09684488613851022,
+            "correct": 0
+          }
+        }
+      },
+      "cases": [
+        {
+          "split": "low",
+          "case": 20,
+          "push": 3,
+          "picks": {
+            "seed": 2,
+            "control": 2,
+            "weights": 3,
+            "off": 2
+          },
+          "arms": [
+            {
+              "mode": "trained",
+              "index": 3,
+              "side": false,
+              "truth": {
+                "lateral_mm": 2.6033997596317606,
+                "value": 1.0863787161382918,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 0.5958664953482365
+                },
+                "seed": {
+                  "lateral_mm": 0.8653328921290726,
+                  "value": 0.9795043838202773,
+                  "cost_mm": -37.52824307465093
+                },
+                "control": {
+                  "lateral_mm": 0.9254598380054622,
+                  "value": 1.097212849073326,
+                  "cost_mm": -37.54998535582072
+                },
+                "weights": {
+                  "lateral_mm": 0.8749551053726585,
+                  "value": 1.099582000768159,
+                  "cost_mm": -37.57951976280833
+                }
+              }
+            },
+            {
+              "mode": "control",
+              "index": 2,
+              "side": false,
+              "truth": {
+                "lateral_mm": 11.611453607569452,
+                "value": 0.9865732220977578,
+                "pass_joint": true,
+                "breach": false
+              },
+              "pred": {
+                "solver": {
+                  "lateral_mm": 16.754315442992603
+                },
+                "seed": {
+                  "lateral_mm": 16.869809765787096,
+                  "value": 1.0117838863623763,
+                  "cost_mm": -37.54446875685
+                },
+                "control": {
+                  "lateral_mm": 16.904648471116765,
+                  "value": 1.1260119271990592,
+                  "cost_mm": -37.563043425269065
+                },
+                "weights": {
+                  "lateral_mm": 16.97953548182189,
+                  "value": 1.1228946702170641,
+                  "cost_mm": -37.56279625340233
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
