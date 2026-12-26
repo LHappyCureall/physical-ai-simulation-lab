@@ -62,7 +62,7 @@ def protocol(block):
     return modes,splits,generate
 
 
-def independence():
+def independence(*successors):
     from terminal_lab import robot as old
     from passage_lab.score import independence as check
     from return_lab import robot as v48
@@ -100,4 +100,6 @@ def independence():
                  ('v88',SimpleNamespace(protocol=lambda b:packed(b,v88)),v88.BLOCKS),
                  ('v92_gate',SimpleNamespace(protocol=lambda b:packed(b,v92)),v92.QUALIFY),
                  ('v92',SimpleNamespace(protocol=lambda b:packed(b,v92)),v92.BLOCKS),
-                 ('v96_gate',current,QUALIFY),('v96',current,BLOCKS))
+                 ('v96_gate',current,QUALIFY),('v96',current,BLOCKS),
+                 *((name,SimpleNamespace(protocol=lambda b,p=p:packed(b,SimpleNamespace(protocol=p))),blocks)
+                   for name,p,blocks in successors))

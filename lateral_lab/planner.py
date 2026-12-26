@@ -18,7 +18,7 @@ def load_models(path=robot.MODEL):
     return models
 
 
-def rotation(cache,pool,observed,goal,mu,mass,impulse,layout):
+def rotation(cache,pool,observed,goal,mu,mass,impulse,layout,*,forecast=None):
     """Use only verified candidates. Temper orientation corrections at low confidence."""
     valid = [i for i,f in enumerate(pool) if f['feasible']]
     if len(valid)<2:
@@ -32,7 +32,8 @@ def rotation(cache,pool,observed,goal,mu,mass,impulse,layout):
         _,change = response.predict(cache['guide'],x,basis,'full')
         for j,d in zip(idx,change):
             guides[j] = trajectory(guides[j],d)
-    predicted = spin.forecast(cache['spin'],observed,cmds,guides,mu,mass,impulse,layout)
+    predict = spin.forecast if forecast is None else forecast
+    predicted = predict(cache['spin'],observed,cmds,guides,mu,mass,impulse,layout)
     estimates = {}
     for i,g,(path,_,radius,tail) in zip(valid,guides,predicted,strict=True):
         radius0,prob = float(radius[0]),float(tail[0])
@@ -43,7 +44,7 @@ def rotation(cache,pool,observed,goal,mu,mass,impulse,layout):
     return estimates
 
 
-def revise(result,observed,origin,goal,remaining,mode,cache,impulse,layout):
+def rescore(result,observed,origin,goal,remaining,mode,cache,impulse,layout):
     h = result['horizon']
     pool,old = h['finalists'],h['selected']
     mu,mass = result['estimated_friction'],result['estimated_mass']
@@ -64,6 +65,13 @@ def revise(result,observed,origin,goal,remaining,mode,cache,impulse,layout):
                          lateral_mm=None if error is None else float(error[j]),
                          return_value=None if returns is None else float(returns[j]),**fees))
         f.update(base_cost_m=f['cost_m'],cost_m=total)
+    h['lateral'] = dict(prior=old,mode=mode,rows=rows)
+
+
+def select(result,observed,goal,remaining,cache):
+    """Commit exactly once so the stateful planner follows the executed command."""
+    h = result['horizon']
+    pool,old = h['finalists'],h['selected']
     pick = min((j for j,f in enumerate(pool) if f['feasible']),key=lambda j:pool[j]['cost_m'])
     chosen = pool[pick]
     if bool(chosen['body'])!=bool(pool[old]['body']):
@@ -78,9 +86,14 @@ def revise(result,observed,origin,goal,remaining,mode,cache,impulse,layout):
     cache['follow'] = np.array(u[1]) if len(u)>1 else None
     bend = base.reach._routes(np.array(chosen['path'][:1]),observed,goal)[0]
     route = 'move' if chosen['body'] else ('detour' if len(u)>1 and bend>.010 else 'direct')
-    h.update(selected=pick,route=route,lateral=dict(prior=old,mode=mode,rows=rows),
+    h.update(selected=pick,route=route,
              **{k:chosen[k] for k in ('body','q','risk','peak_mm')})
     result.update(commands=u,predicted=chosen['path'],cost_m=chosen['cost_m'],sigma_mm=chosen['sigma_mm'])
+
+
+def revise(result,observed,origin,goal,remaining,mode,cache,impulse,layout):
+    rescore(result,observed,origin,goal,remaining,mode,cache,impulse,layout)
+    select(result,observed,goal,remaining,cache)
 
 
 def plan(observed,goal,remaining,models,inferred,mode,history):
