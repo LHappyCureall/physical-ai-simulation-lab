@@ -1,0 +1,53 @@
+{
+  "train": {
+    "actions": 1490,
+    "contacts": 1099,
+    "breaches": 104,
+    "contact_brier": 0.09113299792517571,
+    "drift_mae_mm": 3.339622306148314,
+    "v85": {
+      "brier": 0.05677977251917327,
+      "warnings": 96,
+      "caught": 30,
+      "missed": 74
+    },
+    "v89": {
+      "brier": 0.05665170464537325,
+      "warnings": 131,
+      "caught": 40,
+      "missed": 64
+    }
+  },
+  "hold": {
+    "actions": 210,
+    "contacts": 136,
+    "breaches": 11,
+    "contact_brier": 0.07777041120677868,
+    "drift_mae_mm": 3.314224736477824,
+    "v85": {
+      "brier": 0.04809320938323,
+      "warnings": 1,
+      "caught": 0,
+      "missed": 11
+    },
+    "v89": {
+      "brier": 0.04779623383752349,
+      "warnings": 7,
+      "caught": 1,
+      "missed": 10
+    }
+  },
+  "source": {
+    "budget": "034e923ace74f0f38431d8b5c0693ab4e13305b63e02b2402d8c8e7dcede4257",
+    "clearance": "fd9475a44eb84b3d1823312e239cede45c0ff7eb24208e8cab2a8fb578e39ad7",
+    "fork": "821d73d1c203cb16bb7fd33ee4c6330f993890809929944e970298a647032561",
+    "cycle": "4b767fab3d3b124ba10a68be76192ba5ed77abd46d3f2b6f58f641baadc55b7e",
+    "stage": "df4ceb024b89606ef4b442bd1ac9499955f71b1f1aa1345a05f31fb5dafd7f8c",
+    "drive": "d3369b06554546e7dec6558f6842d4850f33a83092f87c7cf652cc7761d8e6b8",
+    "bound": "9e621a0d4f0af304b9f7040675a24a4a07d4b63c61acd37900ecf722b26e1414",
+    "recovery": "42fc025a2c6ee8b4a72c475ccc79fc47d0b3aec9b3b4399171863b6d7fed89fa"
+  },
+  "checkpoint": "64112fcca67639e5a10f2e54eef17ad6c2d10f588a43349d1f81ce9c36ed5c5d",
+  "holdout": "V88",
+  "warning": 0.2
+}
