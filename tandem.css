@@ -1,0 +1,23 @@
+#cross #forecastBars{background:#10283d;color:white;padding:clamp(12px,2vw,24px);border-radius:12px}
+#forecastBars figcaption{font-weight:600;font-size:15px}
+#forecastBars #bars div{grid-template-columns:80px 1fr 46px;gap:9px;margin:12px 0}
+#forecastBars #bars .bar{height:12px}
+#forecastBars #bars .bar:after{border-color:#fbf5bd}
+#forecastBars #bars .measured{background:#24c69e}
+#forecastBars #bars span:last-child{font-size:12px}
+#forecastBars .key100{display:flex;gap:12px 18px;flex-wrap:wrap;margin-top:21px;font:12px var(--mono)}
+.key100 span{padding-left:7px;border-left:8px solid #f7c860}
+.key100 span:nth-child(2){border-color:#4ce5bd}
+.key100 span:nth-child(3){border-color:#fbf5bd;border-width:2px}
+#cross #jump{padding:7px 13px;background:var(--blue);border-radius:6px;color:white;font-weight:600}
+#cross #film h1{max-width:970px}
+#cross #forks label{flex-wrap:wrap}
+#cross #pool tr td:nth-child(2){white-space:nowrap}
+#cross #candidate{max-width:min(100%,305px)}
+#cross .tag{line-height:1.55}
+#cross #forecast [hidden]{display:none}
+@media(max-width:440px){
+ #forecastBars #bars div{font-size:11px;grid-template-columns:70px 1fr 42px;gap:4px}
+ #cross #measured td:first-child{max-width:100px}
+ #cross #film .sect{flex-wrap:wrap}
+}
