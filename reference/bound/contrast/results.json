@@ -1,0 +1,247 @@
+{
+  "summary": {
+    "v78": {
+      "restarts": 6,
+      "closer": 4,
+      "deployed": {
+        "breaches": 0,
+        "passes": 2
+      },
+      "previous": {
+        "breaches": 1,
+        "passes": 1
+      }
+    },
+    "v79": {
+      "restarts": 1,
+      "closer": 1,
+      "deployed": {
+        "breaches": 0,
+        "passes": 1
+      },
+      "previous": {
+        "breaches": 0,
+        "passes": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "split": "low",
+      "case": 25,
+      "push": 2,
+      "prior": "v78",
+      "start_mm": 112.20586435643514,
+      "deployed": {
+        "measured_mm": 97.17907254249556,
+        "peak_mm": 18.173404274739347,
+        "breach": false,
+        "impulse_Ns": 0.3750038743019104,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 3.2334402004571115e-06
+        },
+        "miss_mm": 24.4373044065732,
+        "pass_after_push": false
+      },
+      "previous": {
+        "measured_mm": 91.42535438969954,
+        "peak_mm": 10.584152157961348,
+        "breach": false,
+        "impulse_Ns": 0.36164236068725586,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 3.2334402004571115e-06
+        },
+        "miss_mm": 34.25038063875583,
+        "pass_after_push": false
+      }
+    },
+    {
+      "split": "high",
+      "case": 11,
+      "push": 4,
+      "prior": "v78",
+      "start_mm": 27.53799166894023,
+      "deployed": {
+        "measured_mm": 29.495927759270838,
+        "peak_mm": 14.799247042671658,
+        "breach": false,
+        "impulse_Ns": 0.21194233000278473,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 8.952664450928318e-06
+        },
+        "miss_mm": 2.805363743065593,
+        "pass_after_push": true
+      },
+      "previous": {
+        "measured_mm": 24.412687133794414,
+        "peak_mm": 13.981222867687851,
+        "breach": false,
+        "impulse_Ns": 0.21182024478912354,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 8.952664450928318e-06
+        },
+        "miss_mm": 4.046224544242593,
+        "pass_after_push": true
+      }
+    },
+    {
+      "split": "high",
+      "case": 15,
+      "push": 5,
+      "prior": "v78",
+      "start_mm": 27.052778172003926,
+      "deployed": {
+        "measured_mm": 8.600911817354302,
+        "peak_mm": 15.91335638669255,
+        "breach": false,
+        "impulse_Ns": 0.14533944427967072,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 1.2303593069096807e-06
+        },
+        "miss_mm": 18.455276475850287,
+        "pass_after_push": false
+      },
+      "previous": {
+        "measured_mm": 8.473668786782184,
+        "peak_mm": 15.8106333918898,
+        "breach": false,
+        "impulse_Ns": 0.1502639800310135,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 1.2303593069096807e-06
+        },
+        "miss_mm": 18.579300708914655,
+        "pass_after_push": false
+      }
+    },
+    {
+      "split": "high",
+      "case": 24,
+      "push": 3,
+      "prior": "v79",
+      "start_mm": 11.491546820216207,
+      "deployed": {
+        "measured_mm": 10.085495238573372,
+        "peak_mm": 17.835017527880535,
+        "breach": false,
+        "impulse_Ns": 0.1572038233280182,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 5.4226328064815985e-06
+        },
+        "miss_mm": 1.578709706409234,
+        "pass_after_push": true
+      },
+      "previous": {
+        "measured_mm": 9.951093109883578,
+        "peak_mm": 17.485938897613654,
+        "breach": false,
+        "impulse_Ns": 0.14930200576782227,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 5.4226328064815985e-06
+        },
+        "miss_mm": 2.5152199621395464,
+        "pass_after_push": true
+      }
+    },
+    {
+      "split": "west",
+      "case": 2,
+      "push": 2,
+      "prior": "v78",
+      "start_mm": 99.4352197150915,
+      "deployed": {
+        "measured_mm": 97.51906394698047,
+        "peak_mm": 6.507465168447749,
+        "breach": false,
+        "impulse_Ns": 0.3193301260471344,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 1.9552627519528963e-07
+        },
+        "miss_mm": 3.499388515618353,
+        "pass_after_push": true
+      },
+      "previous": {
+        "measured_mm": 100.3345804760749,
+        "peak_mm": 26.205576633811706,
+        "breach": true,
+        "impulse_Ns": 0.3929658532142639,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 1.9552627519528963e-07
+        },
+        "miss_mm": 11.739471514975856,
+        "pass_after_push": false
+      }
+    },
+    {
+      "split": "west",
+      "case": 20,
+      "push": 2,
+      "prior": "v78",
+      "start_mm": 113.56522623220967,
+      "deployed": {
+        "measured_mm": 56.057781467249086,
+        "peak_mm": 6.100495579543915,
+        "breach": false,
+        "impulse_Ns": 0.2300165593624115,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 1.436844649211263e-06
+        },
+        "miss_mm": 60.81984804041315,
+        "pass_after_push": false
+      },
+      "previous": {
+        "measured_mm": 78.69763170342416,
+        "peak_mm": 10.556740942032738,
+        "breach": false,
+        "impulse_Ns": 0.2961365282535553,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 1.436844649211263e-06
+        },
+        "miss_mm": 35.418586647044805,
+        "pass_after_push": false
+      }
+    },
+    {
+      "split": "east",
+      "case": 20,
+      "push": 5,
+      "prior": "v78",
+      "start_mm": 46.041761218009505,
+      "deployed": {
+        "measured_mm": 21.71964380734604,
+        "peak_mm": 16.07779701016937,
+        "breach": false,
+        "impulse_Ns": 0.18139293789863586,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 2.6550355848748058e-06
+        },
+        "miss_mm": 27.275542249425552,
+        "pass_after_push": false
+      },
+      "previous": {
+        "measured_mm": 24.79212400379245,
+        "peak_mm": 17.087115201813067,
+        "breach": false,
+        "impulse_Ns": 0.20095327496528625,
+        "reset": {
+          "mm": 0.0,
+          "degrees": 2.6550355848748058e-06
+        },
+        "miss_mm": 26.663885442134372,
+        "pass_after_push": false
+      }
+    }
+  ]
+}
