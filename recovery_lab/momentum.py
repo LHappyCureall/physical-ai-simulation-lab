@@ -55,11 +55,23 @@ def average_precision(labels,scores):
     return float(precision@np.diff(np.r_[0.,tp])/tp[-1])
 
 
+def push_numbers(keys,horizons):
+    """Number the recorded post-probe commands even when an episode ends early."""
+    counts = {}
+    for key in keys:
+        counts[key] = 1+counts.get(key,0)
+    pushes = [counts[key]-int(h)+2 for key,h in zip(keys,horizons,strict=True)]
+    if (any(p<2 or p>5 for p in pushes) or len(set(zip(keys,pushes)))!=len(keys)):
+        raise ValueError('Inconsistent executed windows')
+    return pushes
+
+
 def motion_records(keys,data,truth,peaks,tails,expected,estimate,scores):
     result = []
+    pushes = push_numbers(keys,data['h'])
     for i,key in enumerate(keys):
         n = int(data['h'][i])
-        result.append(dict(layout=key,push=6-n,
+        result.append(dict(layout=key,push=pushes[i],onsets=data['trace'][i,:n,1].long().tolist(),
                            measured_peak=(data['momentum'][i,:n,2]*1000.).tolist(),
                            measured_tail=truth[i,:n].tolist(),measured_changes=expected[i,:n].tolist(),
                            estimated_changes=estimate[i,:n].tolist(),scores=scores[i,:n].tolist(),
@@ -88,6 +100,7 @@ def score(data,keys,model):
     angles = {k:fit.degrees(v[:,:,2:6],data['actual'][:,:,0,3:]).numpy() for k,v in outputs.items()}
     diagnostic = []
     scores = aux['score'].numpy()
+    contact_strokes = (data['trace'][:,:,1].numpy()>0).cumsum(1)
     for j in range(4):
         use = data['h'].numpy()>j
         keys_j = np.asarray(keys)[use]
@@ -110,7 +123,22 @@ def score(data,keys,model):
         s = scores[use,j]
         classifier = dict(average_precision=average_precision(target,s),positive_fraction=float(target.mean()),
                           **reversals(target,s>=float(model.threshold)))
+        # Count distinct contact-bearing pushes, including the predicted one.
+        # Multiple onsets within one push do not satisfy the repeat condition.
+        active = contact_strokes[use,j]>=2
+        repeated = dict(n=int(active.sum()))
+        if active.any():
+            occurred = target[active]
+            decision = s[active]>=float(model.threshold)
+            repeated['classifier'] = reversals(occurred,decision)
+            idx = use & (contact_strokes[:,j]>=2)
+            for k in tails:
+                event = reverse(peaks[k][idx,j],tails[k][idx,j,-1])
+                repeated[k] = dict(so3_deg=float(angles[k][idx,j].mean()),
+                                   tail_mae=float(err[k][idx,j].mean()),
+                                   **reversals(occurred,event))
         diagnostic.append(dict(n=int(use.sum()),models=details,classifier=classifier,
+            repeat_contact=repeated,
             raw_defect_mae=float(np.abs(pred[...,0]+pred[...,1]-pred[...,2]).mean()),
             max_defect=float(defect.max()),increment_mae=np.abs(inc-label).mean((0,1)).tolist(),
             zero_mae=np.abs(label).mean((0,1)).tolist(),
@@ -146,14 +174,28 @@ def audit(root=robot.ROOT,publish=False,historical=False):
     else:
         data,keys,hashes = executions(root)
         result = score(data,keys,world.load())
-        rollout = read(root/'rollout.json')['paired']['full']['reference']['all']
+        full = read(root/'rollout.json')['paired']['full']
+        rollout = full['reference']['all']
+        expected = {(c['split'],c['case'],w['push']):[s['onsets'] for s in w['steps']]
+                    for c in full['cases'] for w in c['windows']}
+        observed = {}
+        for r in result['records']:
+            _,family,i = r['layout'].split('/')
+            observed[family,int(i),r['push']] = np.cumsum(r['onsets']).tolist()
+        if expected!=observed:
+            raise ValueError('Different pushes or contact events')
         for j,row in enumerate(result['metrics']['joint'],1):
             same = rollout[str(j)]
-            if row['n']!=same['windows']:
+            repeat = result['diagnostic'][j-1]['repeat_contact']
+            reference = full['reference']['repeat_contact'][str(j)]
+            if row['n']!=same['windows'] or repeat['n']!=reference['windows']:
                 raise ValueError('Mismatched test population')
             for variant,key in [('joint','after'),('v82','before')]:
                 err = result['metrics'][variant][j-1]['so3_deg']['mean']
                 np.testing.assert_allclose(err,same['rotation_deg'][key],rtol=0.,atol=1.e-4)
+                if repeat['n']:
+                    np.testing.assert_allclose(repeat[variant]['so3_deg'],
+                        reference['rotation_deg'][key],rtol=0.,atol=1.e-4)
         result.update(rollout=digest(root/'rollout.json'),sources=hashes)
     result.update(training=digest(windows.DIR/'fit.json'),bootstrap=BOOTSTRAP,seed=fit.SEED,
                   units='Momentum in 0.001 kg m²/s, angles in degrees. Increments ordered target, rest, net.')

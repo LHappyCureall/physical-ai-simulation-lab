@@ -25,11 +25,11 @@ and [reuse terms](https://github.com/LHappyCureall/physical-ai-simulation-lab/bl
 """
 
 
-def positions(split,case,arm,result,root=ROOT):
+def positions(split,case,arm,result,root=ROOT,*,push=4):
     """Read real ticks since the common restart. Keep exact boundary samples."""
     with np.load(root/f'branches/{split}/{arm}-{case:03d}.npz',allow_pickle=False) as z:
-        states,ticks,goal = z['state'].astype(float),z['ticks'][3:],z['goal']
-        if float(z['hz'].item())!=240. or len(ticks) not in (2,3):
+        states,ticks,goal = z['state'].astype(float),z['ticks'][push-1:],z['goal']
+        if float(z['hz'].item())!=240. or not 2<=len(ticks)<=7-push:
             raise ValueError('Unrecognized branch timing')
     ids = np.unique(np.r_[np.arange(ticks[0],ticks[-1],16),ticks])
     xy = (states[ids,:,:2]-goal)*1000.
@@ -38,7 +38,8 @@ def positions(split,case,arm,result,root=ROOT):
                                expected,rtol=0.,atol=.001)
     angle = np.rad2deg(yaw(states[ids]))
     frames = np.column_stack((ids-ticks[0],np.dstack((xy,angle)).reshape(len(ids),-1)))
-    return dict(frames=frames.round(3).tolist(),boundary=int(ticks[1]-ticks[0]))
+    return dict(frames=frames.round(3).tolist(),boundary=int(ticks[1]-ticks[0]),
+                **(dict(push=push,bounds=(ticks[1:]-ticks[0]).tolist()) if push!=4 else {}))
 
 
 def branches(root=ROOT,source=previous,count=13,*,fifth_key='final_push'):
@@ -53,12 +54,15 @@ def branches(root=ROOT,source=previous,count=13,*,fifth_key='final_push'):
             result,experience = c[arm],d[arm]
             if result['joint']!=experience['success']:
                 raise ValueError('Inconsistent branch outcome')
-            trials.append(dict(**positions(c['split'],c['case'],arm,result,root),
+            trials.append(dict(**positions(c['split'],c['case'],arm,result,root,
+                                           push=c['push'] if fifth_key is None else 4),
                                after=result['immediate_mm'],final=result['final_mm'],
                                drift=result['peak_mm'],reward=experience['realized'],
-                               fifth=experience[fifth_key]))
+                               fifth=(c['push']+experience['later_pushes']==5 if fifth_key is None
+                                      else experience[fifth_key])))
         shapes = [(a*1000).round(4).tolist() for a in source.arm_layout(c['split'])]
-        out.append(dict(split=c['split'],index=c['case'],trials=trials,shapes=shapes))
+        out.append(dict(split=c['split'],index=c['case'],trials=trials,shapes=shapes,
+                        **({'push':c['push']} if fifth_key is None else {})))
     if len(out)!=count:
         raise ValueError('Missing physical branches')
     return out

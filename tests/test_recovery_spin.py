@@ -87,6 +87,26 @@ class ReversalTests(unittest.TestCase):
         b = torch.tensor([-.0001,-.0001,-.0001,.0])
         np.testing.assert_array_equal(self.fit.reverse(a,b).numpy(),[True,False,False,False])
 
+    def test_early_stop_push_index(self):
+        positions = self.audit.push_numbers
+        self.assertEqual(positions(['a','a','b','c','a'],[3,2,1,1,1]),[2,3,2,2,4])
+        with self.assertRaises(ValueError):
+            positions(['a','a'],[1,1])
+
+    def test_component_switches(self):
+        with torch.no_grad():
+            base,old = self.old(*self.x,details=True)
+            inputs = self.world.features(self.x,base,old)
+            _,all_on = self.net.evolve(base,inputs)
+            _,no_event = self.net.evolve(base,inputs,event=False)
+            _,no_projection = self.net.evolve(base,inputs,balance=False)
+        self.assertTrue((all_on['gate']>0.).all())
+        self.assertTrue((no_event['gate']==0.).all())
+        torch.testing.assert_close(no_projection['inc'],all_on['raw'])
+        self.assertGreater(float((no_event['raw']-all_on['raw']).abs().max()),1.e-9)
+        defect = all_on['raw'][...,0]+all_on['raw'][...,1]-all_on['raw'][...,2]
+        self.assertGreater(float(defect.abs().max()),1.e-9)
+
     def test_variable_queue_batch(self):
         observed,u,paths,props,tiles,count = [v[0].numpy() for v in self.x]
         args = (*props,[tiles[:int(count)]])
