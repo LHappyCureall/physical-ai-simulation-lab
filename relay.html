@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V92 · The last two pushes · Physical AI Simulation Lab</title>
+<meta name="description" content="Watch Franka approach the same 108 layouts with two controllers. Inspect verified costs and physical outcomes for each push.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v92-action-pair.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="relay.css">
+<script defer src="relay-data.js"></script>
+<script defer src="relay.js"></script>
+</head>
+<body id="relay">
+<a class="skip" href="#trials">Skip to the trials</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#film">Films</a><a href="#trials">Decisions</a><a href="#checks">Validation</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V89–V92 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>Can push four set up <span>push five?</span></h1>
+<p class="intro">Franka gets five pushes to place a target among two neighbors. Watch the last approach, then check which decisions changed when the controller learned from earlier attempts.</p>
+<div class="lead92">
+<figure>
+<div class="feed"><video id="movie" width="1920" height="1080" preload="none" muted controls playsinline poster="v92-action-pair.png" src="v92-action-pair.mp4" aria-label="Franka trial"></video></div>
+<figcaption><div class="switch" aria-label="Film" role="group">
+<button data-film="action">V92 win</button><button data-film="regression">V46 win</button><button data-film="low">Low</button><button data-film="high">High</button><button data-film="west">West</button><button data-film="east">East</button>
+</div><a id="direct" href="v92-action-pair.mp4">MP4 ↗</a></figcaption>
+<p id="filmNote" aria-live="polite"></p>
+</figure>
+<div class="box92">
+<p class="tag">108 paired starts</p>
+<h3 id="compare"></h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="primary"></tbody></table>
+<p>A pass needs ≤10 mm final error and ≤20 mm neighbor drift throughout. Drift is measured at 240 Hz. Planning includes failed calls and recovery searches. It excludes cameras and arm motion.</p>
+<div class="actions"><a id="toCase" href="#trials">Inspect this trial ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RELAY_RESULTS.md">Read results ↗</a></div>
+</div>
+</div>
+</section>
+<section class="panel" id="trials">
+<div class="sect"><p class="tag">01 &nbsp; / &nbsp; Measured trajectories</p><a id="source" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/relay/paired">Raw decision log ↗</a></div>
+<h2>Follow the target to the goal</h2>
+<div class="bar92">
+<label>Layout <select id="trial"></select></label>
+<label>Find <select id="filter"></select></label>
+<button id="next">Next match →</button><a id="linkTrial" href="#trials">Link to this push ↗</a></div>
+<div id="grid" aria-label="All paired layouts by family"></div>
+<div class="legend92" id="legend"></div>
+<div class="twins92">
+<figure><div class="sect"><strong>V46 · Baseline</strong><span id="verdict0"></span></div><svg id="scene0" role="img" viewBox="0 0 440 308" aria-label="V46 planar target trajectory"></svg><figcaption id="metric0"></figcaption></figure>
+<figure><div class="sect"><strong>V92 · Challenger</strong><span id="verdict1"></span></div><svg id="scene1" role="img" viewBox="0 0 440 308" aria-label="V92 planar target trajectory"></svg><figcaption id="metric1"></figcaption></figure>
+</div>
+<div class="scrub92"><button id="back" aria-label="Previous push">←</button><label for="stroke">Push <output id="number" for="stroke">5</output> / 5</label><input type="range" min="0" max="5" id="stroke" value="5"><button id="forward" aria-label="Next push">→</button></div>
+<p class="aside92">Top view in millimeters. The cross marks the goal. Each dashed circle shows a neighbor’s 20 mm allowance from its starting center. Paths show the measured target center. The blue dashed line runs from the start to the goal. Lateral error is positive to its left. A stopped arm holds its last pose.</p>
+<p class="note92" id="explain" aria-live="polite"></p>
+<p class="aside92" id="lateral"></p>
+<div class="columns92">
+<div><p class="tag">02 &nbsp; / &nbsp; Decision costs</p><h3>Would a different action win?</h3>
+<p>Hold the verified candidates fixed. Compare the executed plan with the choice after removing one score. Only the original command was executed here. The physical ablations below use separate layouts.</p>
+<label>Rescore <select id="term"><option value="base">Original costs</option><option value="norisk">Without risk</option><option value="noworld">Without rotation</option><option value="nohandoff">Without handoff</option><option value="nolearn">Without return learning</option></select></label>
+<p id="choice"></p></div>
+<div><table id="costs"><caption>Feasible plans · cost in mm · lower wins</caption><thead><tr><th>Plan</th><th>Object</th><th>V92</th><th>Rescored</th></tr></thead><tbody id="pool"></tbody></table>
+<p class="aside92" id="fees"></p></div>
+</div>
+<div class="columns92"><div><p class="tag">03 &nbsp; / &nbsp; Contact and drift</p><h3>What happened on push two?</h3><p id="risk"></p></div>
+<div><table><caption>Second push · predicted vs measured</caption><thead><tr><th>Event</th><th>Predicted</th><th>Actual</th></tr></thead><tbody id="hazard"></tbody></table></div></div>
+<div class="columns92"><div><p class="tag">04 &nbsp; / &nbsp; Open loop</p><h3>How quickly does rotation drift?</h3><p id="rotation"></p></div>
+<div><table><caption>SO(3) error on the chosen layout · degrees</caption><thead><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody id="spin"></tbody></table>
+<p class="aside92">Given the pose after the probe and the issued commands, both models forecast without later observations. Missing steps mean the arm stopped earlier.</p></div></div>
+</section>
+<section class="panel" id="forks">
+<div class="sect"><p class="tag">05 &nbsp; / &nbsp; Physical restarts</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RELAY_CONTROL.md#restoring-a-decision">Sampling and reset checks ↗</a></div>
+<h2>What if the arm had kept its first choice?</h2>
+<p class="intro">We restored the arm and all three bodies twice at each selected disagreement. One run repeated the V92 choice. The other used the original cost winner. Both ran the remaining pushes with V92 and fresh camera frames.</p>
+<div class="columns92">
+<div><label>Restart <select id="restart"></select></label><p id="outcomes"></p><p class="aside92">These are selected follow-ups outside the primary success count. Later commands can differ. The repeat may also differ from the archived run.</p>
+<div class="actions"><a id="goFork" href="#trials">See the original decision ↑</a></div></div>
+<div><table><caption>Two continuations from one restored state</caption><thead><tr><th>Measurement</th><th>V92 pick</th><th>Original pick</th></tr></thead><tbody id="observed"></tbody></table><p class="aside92" id="repeat"></p></div>
+</div>
+<div class="columns92" id="updates">
+<div><h3>Did learning change the outcome?</h3>
+<p id="changed"></p>
+<p class="aside92">Only the disputed push uses the older weights. Both arms continue with V92. These diagnostics can revisit layouts above and do not count toward promotion.</p></div>
+<div><table><caption>After two learning rounds · final error and outcome</caption><thead><tr><th>Layout · push</th><th>Updated</th><th>Before</th></tr></thead><tbody id="swaps"></tbody></table></div>
+</div>
+</section>
+<section class="panel" id="checks">
+<p class="tag">06 &nbsp; / &nbsp; Independent validation</p>
+<h2>Which controller gets the next task?</h2>
+<p id="decision" class="intro"></p>
+<div class="twins92">
+<div><table><caption>Physical ablations · 12 other layouts</caption><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="controls"></tbody></table>
+<p class="aside92">Each row represents 12 new executions on the same starts. One component changes at a time. Small differences need confirmation on more layouts.</p></div>
+<div><table><caption>Frozen promotion rules</caption><thead><tr><th>Requirement</th><th>Status</th></tr></thead><tbody id="rules"></tbody></table></div></div>
+<div class="actions"><a class="primary" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v92-review.zip">Verify 288 runs ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RELAY_CONTROL.md">Reproduce ↗</a><a href="recovery.html#recovery">Previous V88 study →</a></div>
+</section>
+</main>
+<footer class="wrap end"><a href="index.html">Physical AI Simulation Lab</a><a href="#relay">Back to top ↑</a></footer>
+</body>
+</html>
