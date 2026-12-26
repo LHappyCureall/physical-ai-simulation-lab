@@ -41,14 +41,15 @@ function setupInspector(study,version,folder,prefix) {
     if (version>=76) {
       if (version===76) showAccess()
       if (version>=80) renderRanking(k===stroke?forecast:null,k,version)
-      if (version===84) {
+      if (version>=84) {
+        if (version===88) updateStudy88(row,stroke)
         const event = row.crossing
         const note = $('crossing')
         note.hidden = !event || stroke<event.push
         if (!note.hidden) {
           const prediction = event.forecast_mm===null ? 'The probe had no verified prediction.' :
             'The largest first-action prediction was '+mm(event.forecast_mm)+'.'
-          note.textContent = 'V84 first crossed 20 mm on push '+event.push+
+          note.textContent = 'V'+version+' first crossed 20 mm on push '+event.push+
             ' (tick '+event.tick+', '+event.phase+'). Peak for this push was '+mm(event.peak_mm)+'. '+prediction
         }
       }
@@ -137,14 +138,24 @@ function setupInspector(study,version,folder,prefix) {
     function findChange(mode,row) {
       return [4,3,5,2].find(k=>row.forecasts[k]?.changes?.includes(mode))
     }
-    for (const [id,mode] of [['changed','bare'],['transfer',version===84?'v78':'v74'],['return','nolearn'],['guard','norisk']]){
+    const modes=version===88?
+      [['changed','norecover'],['transfer','v82'],['return','nolearn'],['guard','nosafe']]:
+      [['changed','bare'],['transfer',version===84?'v78':'v74'],['return','nolearn'],['guard','norisk']]
+    for (const [id,mode] of modes){
       cycle(id,r=>findChange(mode,r),row=>{
         $('without').value=mode
         return findChange(mode,row)
       })
     }
     cycle('limit',r=>r.forecasts[4]?.choices,4)
-    if (version===84) cycle('breach',r=>r.crossing,r=>r.crossing.push)
+    if (version===88) {
+      atlas88(study,select)
+      cycle('stopped',r=>r.stop,r=>r.stopPush)
+      cycle('retry',r=>r.retry,r=>r.retry.push)
+      const reserved=r=>[2,3,4,5].find(k=>r.forecasts[k]?.options.some(o=>o.chosen && o.reserved))
+      cycle('reserved',reserved,reserved)
+    }
+    if (version>=84) cycle('breach',r=>r.crossing,r=>r.crossing.push)
     cycle('short',r=>r.approach?.outcome==='short',5)
     cycle('move',r=>r.arms[1].actions.includes('Neighbor'),r=>r.arms[1].actions.indexOf('Neighbor'))
   }
@@ -155,9 +166,9 @@ function setupInspector(study,version,folder,prefix) {
   if (study.branches) setupReplay()
   function setupReplay() {
     const replay = $('replay')
-    study.branches.forEach(({split,index},i)=>{
+    study.branches.forEach(({split,index,push},i)=>{
       const tag = split[0].toUpperCase()+split.slice(1)+' '+String(index).padStart(3,'0')
-      replay.add(new Option(tag,i))
+      replay.add(new Option(tag+(push?' · Push '+push:''),i))
     })
     const clock = $('clock')
     const run = $('run')
@@ -214,7 +225,7 @@ function setupInspector(study,version,folder,prefix) {
         ctx.setTransform(1,0,0,1,0,0)
         ctx.fillStyle='#0a192d';ctx.fillRect(0,390,500,50)
         ctx.fillStyle='#eef5ff';ctx.font='25px monospace'
-        const step=t>=end?'Final':t<=a.boundary?'Push 4':'Push 5'
+        const step=t>=end?'Final':a.bounds?'Push '+(a.push+a.bounds.filter(b=>b<t).length):t<=a.boundary?'Push 4':'Push 5'
         ctx.fillText(step+'  ·  '+mm(Math.hypot(frame[1],frame[2])),24,422)
       })
     }
@@ -285,3 +296,4 @@ if (typeof cycle72 !== 'undefined') setupInspector(cycle72,72,'cycle','y')
 if (typeof stage76 !== 'undefined') setupInspector(stage76,76,'stage','s')
 if (typeof drive80 !== 'undefined') setupInspector(drive80,80,'drive','d')
 if (typeof bound84 !== 'undefined') setupInspector(bound84,84,'bound','d')
+if (typeof recovery88 !== 'undefined') setupInspector(recovery88,88,'recovery','d')

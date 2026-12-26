@@ -4,6 +4,21 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V85–V88 · Can Franka recover from a risky push?
+
+**[Watch a V88 win](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=action#recovery)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=regression#recovery) · [Explore 108 layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html#atlas88) · [Results](docs/RECOVERY_RESULTS.md) · [Reproduce](docs/RECOVERY_REPRODUCE.md) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v88-review.zip)
+
+[![A recorded Isaac Sim trial where V88 alone passes](reference/recovery/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=action#recovery)
+
+Franka has five pushes, including a probe, to place an unfamiliar object within 10 mm of the goal. Neither neighbor may move more than 20 mm from its starting position at any physics tick. V85 estimates drift risk before push two. V86 predicts spin reversals and balances angular impulses. V87 learns from 13 pairs of physical restarts. V88 tests the resulting controller on four unseen shapes.
+
+| Isaac Sim · 108 matched layouts | Joint passes | Drift breaches | Planning P95 |
+|---|---:|---:|---:|
+| V46 | 66/108 (61.1%) | 9 | 92.67 ms |
+| V88 | 52/108 (48.1%) | 14 | 87.57 ms |
+
+V88 gained five layouts and lost 19 against V46. At the 20% warning threshold, the online risk estimate missed all six second-push breaches. The [separate contact model](docs/RECOVERY_LEARNING.md#second-push-contact) detected 70 of 73 contacts. Most contacts stayed within bounds. The four-step mean rotation error was **10.17°** across 50 complete windows (95% interval 7.16–13.91°). Both controllers passed 5 of 12 separate qualification layouts. The [promotion rules](docs/RECOVERY_CONTROL.md#promotion) kept V46 active. Planning includes rejected calls and stops, excluding camera acquisition and arm motion.
+
 ## V81–V84 · When should Franka shorten a push?
 
 **[Watch a V84 win](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=action#bound)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=regression#bound) · [Explore 108 layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html#bound) · [Reproduce](docs/BOUND_REPRODUCE.md) · [Audit with standard Python](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v84-review.zip)

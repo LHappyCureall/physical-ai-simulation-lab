@@ -6,6 +6,19 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V85–V88 · 第二推会带动邻物吗？提前停车后还能补救吗？
+
+**[看 V88 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=action#recovery)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=regression#recovery) · [查看 108 个配对布局](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html#atlas88) · [实验结果](RECOVERY_RESULTS.md) · [复现步骤](RECOVERY_REPRODUCE.md) · [离线复核包](../examples/v88-review.zip)
+
+Franka 最多推五次，含第一次试探。联合成功要求目标最终误差不超过 10 毫米，两个邻物全过程偏移都不超过 20 毫米。V85 在第二推前估计越限风险，V86 学习旋转反转并修正角冲量平衡，V87 从 13 对仿真重演中学习实际回报，V88 在四种未见目标形状上测试闭环控制。
+
+| Isaac Sim · 108 个配对布局 | 联合成功 | 邻物越限 | 规划 P95 |
+|---|---:|---:|---:|
+| V46 | 66/108（61.1%） | 9 | 92.67 毫秒 |
+| V88 | 52/108（48.1%） | 14 | 87.57 毫秒 |
+
+V88 新赢 5 个布局，丢掉 19 个。在线风险模型按 20% 阈值预警时，漏掉了全部 6 次第二推越限。单独评测的[物体碰撞模型](RECOVERY_LEARNING.md#second-push-contact)检出 73 次接触中的 70 次，其中多数接触未导致越限。四步旋转误差在 50 个完整窗口上的均值为 **10.17°**，95% 区间为 7.16°–13.91°。两种策略在单独的 12 个晋升布局上均通过 5 个，[自动晋升规则](RECOVERY_CONTROL.md#promotion)保留 V46。计时包含拒绝动作和停车决策，不含图像采集与机械臂执行。
+
 ## V81–V84 · 推多远才不会带动旁边的物体？
 
 **[看 V84 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=action#bound)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html?film=regression#bound) · [逐推对比](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html#bound) · [复现步骤](BOUND_REPRODUCE.md) · [离线复核包](../examples/v84-review.zip)

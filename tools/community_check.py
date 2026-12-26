@@ -84,8 +84,9 @@ def check_links(root):
     for folder in ('docs', 'examples', 'tutorials', '.github'):
         pages.extend((root/folder).rglob('*.md'))
     pages.append(root/'web/index.html')
-    if (root/'web/bound.html').is_file():
-        pages.append(root/'web/bound.html')
+    for page in ('bound.html','recovery.html'):
+        if (root/'web'/page).is_file():
+            pages.append(root/'web'/page)
     errors = []
     checked = 0
     for page in sorted(pages):

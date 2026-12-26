@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V88](RECOVERY_RESULTS.md) | [Closed-loop recovery](RECOVERY_CONTROL.md), [six films](RECOVERY_VIDEO.md) and [reproduction](RECOVERY_REPRODUCE.md) | [108 pairs](../reference/recovery/scores/summary.json) · [Promotion](../reference/recovery/promotion.json) · [Review ZIP](../examples/v88-review.zip) | [recovery](../reference/recovery/) |
+| [V87](RECOVERY_LEARNING.md) | Alternative actions at early stops and updates from measured returns | [Branches](../reference/recovery/branches/returns.json) · [Policy audit](../reference/recovery/policy.json) | [learning](../reference/recovery/learning/) |
+| [V86](RECOVERY_WORLD.md) | Spin reversal and angular momentum balance | [Momentum](../reference/recovery/momentum.json) · [Rollouts](../reference/recovery/rollout.json) | [world](../reference/recovery/world/) |
+| [V85](RECOVERY_CONTROL.md) | Second-push drift risk and active contact proposals | [Risk fit](../reference/recovery/risk/fit.json) · [Restarts](../reference/recovery/retry/results.json) | [risk](../reference/recovery/risk/) |
 | [V84](BOUND_RESULTS.md) | [Risk-aware MPC](BOUND_CONTROL.md), [six films](BOUND_VIDEO.md) and [reproduction](BOUND_REPRODUCE.md) | [108 pairs](../reference/bound/scores/summary.json) · [First crossings](../reference/bound/crossing.json) · [Review ZIP](../examples/v84-review.zip) | [bound](../reference/bound/) |
 | [V83](BOUND_LEARNING.md) | Failure replays, return learning and policy retention | [Branches](../reference/bound/branches/returns.json) · [Policy audit](../reference/bound/policy.json) | [learning](../reference/bound/learning/) |
 | [V82](BOUND_WORLD.md) | Contact memory and angular momentum transfer | [Momentum](../reference/bound/momentum.json) · [Rollouts](../reference/bound/rollout.json) | [world](../reference/bound/world/) |

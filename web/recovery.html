@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical AI Simulation Lab · V88 · Can Franka recover after a risky push?</title>
+<meta name="description" content="Compare 108 pairs of Franka trials, physical restarts and rotation predictions in Isaac Sim.">
+<meta property="og:title" content="Physical AI Simulation Lab">
+<meta property="og:description" content="From a contact impulse to a closed-loop Franka push. Seven Python labs, robot recordings and paired results.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v88-action-pair.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="terminal.js"></script>
+<script defer src="budget.js"></script>
+<script defer src="recovery-data.js"></script>
+<script defer src="drive.js"></script>
+<script defer src="recovery.js"></script>
+<script defer src="fork.js"></script>
+</head>
+<body id="top">
+<a href="#recovery" class="skip">Skip to experiments</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Main"><a href="#recovery">Films</a><a href="#dtrace88">Decisions</a><a href="#atlas88">Layouts</a><a href="#dreplay">Restarts</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
+</header>
+<main id="drive">
+<section id="recovery" class="wrap panel">
+<div class="sect"><p class="tag">V85–V88 &nbsp; / &nbsp; Second-push risk and recovery</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RECOVERY_RESULTS.md">Results and protocol ↗</a></div>
+<h1 class="boundTitle">Can Franka avoid a collision and still finish the task?</h1>
+<p class="intro">The arm gets five pushes, including a probe. Check whether the risk estimate changes the second push, then follow the last few millimeters to the goal.</p>
+<div class="watch">
+<figure>
+<div class="feed"><video id="dtrialFilm" controls muted playsinline preload="none" width="1600" height="900" src="v88-low-pair.mp4" poster="v88-low-pair.png" aria-label="V88 Low 000, Isaac Sim camera and measured motion"></video></div>
+<figcaption><div class="switch" role="group" aria-label="V88 films">
+<button data-movie="low" aria-pressed="true">Low</button>
+<button data-movie="high" aria-pressed="false">High</button>
+<button data-movie="west" aria-pressed="false">West</button>
+<button data-movie="east" aria-pressed="false">East</button>
+<button data-movie="action" aria-pressed="false">V88 wins</button>
+<button data-movie="regression" aria-pressed="false">V46 wins</button>
+</div><a id="dtrialDownload" href="v88-low-pair.mp4" download>MP4 ↓</a></figcaption>
+<p id="dtrialCaption" aria-live="polite">Original camera · Low 000</p>
+</figure>
+<div class="overview">
+<h3>108 matched layouts</h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>All calls p95</th></tr></thead><tbody id="dterminalStats"></tbody></table>
+<p id="outcome88"></p>
+<p>A pass requires a finish within 10 mm and at most 20 mm of neighbor motion at every physics tick. Planning time includes probes, rejected searches and early stops. The timer excludes sensing and arm motion.</p>
+<p id="selection88"></p>
+<p id="retry88"></p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v88-review.zip">Audit all 276 runs offline ↓</a>
+<code>python v88-review.zip</code>
+</div>
+</div>
+<div id="atlas88">
+<div class="sect"><p class="tag">108 pairs &nbsp; / &nbsp; Outcome by layout</p>
+<label for="color88">Color by <select id="color88"><option value="result">Paired outcome</option><option value="risk">V85 risk estimate</option><option value="impact">Contact estimate</option><option value="drift">First drift breach</option></select></label></div>
+<p>Each square is a matched layout. Choose one to inspect the same start under both controllers. Compare the online risk of moving a neighbor over 20 mm with the offline estimate of any contact between objects. Both refer to the second push.</p>
+<div id="grid88"></div>
+<div id="legend88"></div>
+<p id="calibration88" hidden></p>
+<div id="readout88" aria-live="polite"></div>
+</div>
+<div class="bench56">
+<div class="sect"><h3>What changed the decision?</h3>
+<div class="stepper"><button id="dpairBack" aria-label="Previous V88 pair">←</button><select id="dpairPick" aria-label="Choose a V88 layout"></select><button id="dpairNext" aria-label="Next V88 pair">→</button></div>
+</div>
+<div id="dfind" role="group" aria-label="Cycle through V88 cases">
+<button id="dchanged">Recovery changed the push</button>
+<button id="dtransfer">V86 changed the push</button>
+<button id="dreturn">Return scores changed the push</button>
+<button id="dguard">Safety changed push 2</button>
+<button id="dlimit">Fourth push forecast</button>
+<button id="dbreach">First drift breach</button>
+<button id="dstopped">Stopped early</button>
+<button id="dretry">Separate retry</button>
+<button id="dreserved">Used a reserve stroke</button>
+<button id="dmove">Pushed a neighbor</button>
+<button id="dbranch">Fourth-push branches</button>
+<button id="dlong">Four-step forecasts</button>
+<button id="dshort">Short on push 5</button>
+<button id="dmiss">Last-push miss</button>
+<button id="drescue">Last-push rescue</button>
+</div>
+<div id="dtrace88">
+<div class="view56"><h4>V46 <span id="daction46">Baseline</span></h4><svg role="img" aria-label="V46 top view" viewBox="0 0 370 306" id="dmap46"></svg><div id="dread46"></div></div>
+<div class="view56"><h4>V88 <span id="daction88">Challenger</span></h4><svg role="img" aria-label="V88 top view" viewBox="0 0 370 306" id="dmap88"></svg><div id="dread88"></div></div>
+<div id="dwalk88">
+<p>Yellow is the target. Dashed rings mark the 10 mm goal and each neighbor’s 20 mm limit. Lines join the measured poses after each push. Peak drift includes all 240 Hz samples. Cyan dots show a forecast.</p>
+<label for="dstroke88">Push <output id="dat88" for="dstroke88">5 / 5</output></label>
+<input type="range" id="dstroke88" min="0" max="5" step="1" value="5">
+<div class="sect"><button id="dfourth88">After push 4</button><button id="dend88">Final positions</button></div>
+<p aria-live="polite" id="dnotes88"></p>
+<p id="danticipate" aria-live="polite"></p>
+<p aria-live="polite" id="dcrossing" hidden></p>
+<p id="darrival" aria-live="polite" hidden></p>
+<a id="ddecisions88" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/recovery/paired/low/full-000.json">V88 decision log ↗</a>
+</div>
+</div>
+<div id="ddiagnosis">
+<div><label for="doption">V88 forecast</label><select id="doption"></select><div class="forecast-toggles"><input type="checkbox" id="dguide"><label for="dguide">Show frozen guide</label></div></div>
+<div><strong>Contact search</strong><span id="dsearch"></span></div>
+<div aria-live="polite"><strong>Selected forecast</strong><span id="destimate"></span></div>
+</div>
+</div>
+<div id="dranking" hidden>
+<div>
+<p class="tag" id="dpushId">Fixed candidates</p>
+<h3>Would the arm choose another action?</h3>
+<label for="dwithout">Rescore these same plans</label>
+<select id="dwithout">
+<option value="nosafe">Without the second-push risk cost</option>
+<option value="norecover">Without the recovery cost</option>
+<option value="noworld">Without the rotation and XY correction</option>
+<option value="v82">Use the V82 rotation model</option>
+<option value="nolearn">Without learned return and policy scores</option>
+</select>
+<p>Only the V88 command ran in the original trial. This comparison keeps the verified plans fixed. A separate 12-layout experiment disables risk, recovery, world correction or learned scores one at a time.</p>
+</div>
+<div class="motion80">
+<strong id="ddecision"></strong>
+<svg id="dcommands" viewBox="0 0 344 148" role="img">
+<defs>
+<marker id="issuedTip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#72eaca" d="M0 0L5 2.5 0 5Z"/></marker>
+<marker id="otherTip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#ffbd65" d="M0 0L5 2.5 0 5Z"/></marker>
+</defs>
+<circle fill="none" stroke="#fff" r="5" stroke-width="2"/>
+<line class="sent" stroke="#72eaca" stroke-width="4" stroke-linecap="round" marker-end="url(#issuedTip)"/>
+<line class="whatif" stroke="#ffbd65" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#otherTip)"/>
+</svg>
+<div class="keys80"><span>━ V88</span><span>┄ Alternative</span><span>○ Goal</span></div>
+<p id="drankNote" aria-live="polite"></p>
+</div>
+<div>
+<strong>Planner cost in mm · lower wins</strong>
+<table aria-label="Rescored plans"><thead><tr><th>Plan</th><th>V88</th><th>Rescored</th></tr></thead><tbody id="drankRows"></tbody></table>
+<p id="ddistance"></p>
+</div>
+</div>
+<div class="errors">
+<div>
+<p class="tag">Open-loop test</p>
+<h3>One observation, up to four pushes</h3>
+<p>We start just after the probe and replay the commands Franka actually issued. The forecast sees no later measurements. The table shows 3D rotation and planar position errors. A dash means the arm stopped before that step.</p>
+<p id="rotation88"></p>
+</div>
+<table id="derror" aria-label="Prediction errors from the first post-probe pose">
+<thead><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody>
+<tr><th scope="row">Guide</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">V82</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">V86</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">V86 XY</th><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<div class="errors" id="resume88">
+<div>
+<p class="tag">Follow-up &nbsp; / &nbsp; Five early stops</p>
+<h3>Is one more push enough?</h3>
+<p>Select a layout to revisit the stop. The table shows target error in millimeters. One extra push helped four times. Only the runs with visual feedback and replanning reached the goal, both with less than 1.2 mm of drift margin.</p>
+<p>The original decision plus a second search took 201.31 ms at P95 across five stops. These restarts were excluded from the main result.</p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RECOVERY_CONTROL.md#a-second-search-after-a-stop">Read the restart protocol ↗</a>
+</div>
+<div><table aria-label="Target error at the stop, after one push and after replanning in millimeters"><thead><tr><th>Layout</th><th>Stop</th><th>One push</th><th>Replan</th></tr></thead><tbody id="resumes88"></tbody></table></div>
+</div>
+<div class="errors" id="qualify88">
+<div>
+<p class="tag">V88 &nbsp; / &nbsp; Automatic promotion</p>
+<h3>Which policy gets the next task?</h3>
+<p>We compared both controllers on 12 fresh layouts of familiar shapes before the independent study. An update must pass both checks to replace the baseline. The 108 independent layouts never enter training.</p>
+<p id="policy88"></p>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RECOVERY_CONTROL.md#promotion">Read the promotion rules ↗</a>
+</div>
+<div><table aria-label="Predefined qualification and independent test criteria"><thead><tr><th>Criterion</th><th>Verdict</th></tr></thead><tbody id="checks88"></tbody></table></div>
+</div>
+<div class="branch68">
+<div>
+<p class="tag">V87 &nbsp; / &nbsp; Physical branch replay</p>
+<h3>Two attempts from one saved state</h3>
+<p>We revisited 13 V84 failures that ended in an early stop. Each restart precedes push three or four. Replaying the original choice produced no passes. A different first command led to three passes. These training branches are separate from the independent benchmark.</p>
+<label for="dreplay">Earlier V84 layout</label> <select id="dreplay"></select>
+<p>The top views use measured poses at 15 frames per second. Both start at the same recorded decision. A shorter trial holds its final pose. Table values use the full 240 Hz trace.</p>
+</div>
+<div class="branchTable">
+<div class="forkMap">
+<div><strong>Original</strong><canvas id="doriginal" width="500" height="440" aria-label="Original action from the saved state"></canvas></div>
+<div><strong>Alternative</strong><canvas id="dalternate" width="500" height="440" aria-label="Alternate action from the saved state"></canvas></div>
+</div>
+<div class="forkTime"><button type="button" id="drun">Replay</button><input type="range" min="0" max="1" step="1" value="1" id="dclock" aria-label="Elapsed physics ticks from the restart"><output for="dclock" id="delapsed"></output></div>
+<table><thead><tr><th>Command</th><th>After push</th><th>Final</th><th>Peak drift</th><th>Return</th></tr></thead><tbody id="dactuals"></tbody></table>
+<p id="dgain" aria-live="polite"></p>
+<a id="dsource" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/recovery/branches/">Both recorded trajectories ↗</a>
+</div>
+</div>
+<div class="actions"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RECOVERY_CONTROL.md">Early risk ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RECOVERY_VIDEO.md">Camera recordings ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RECOVERY_LEARNING.md">Learning from returns ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RECOVERY_WORLD.md">Rotation forecast ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/RECOVERY_REPRODUCE.md">Reproduce ↗</a><a href="bound.html#bound">Earlier V84 study →</a></div>
+</section>
+
+</main>
+<footer class="wrap"><div class="end"><a href="index.html">All experiments ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

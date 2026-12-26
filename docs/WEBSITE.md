@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V88 evidence
+
+The [V88 atlas](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html#atlas88) shows 108 paired starts. Switch between paired outcome, online drift risk, offline contact probability and first breach. Select a square to inspect one decision. **Separate retry** shows the result of a single additional search at a recorded stop. The diagram always shows the primary run. The two featured films show [a V88 win](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=action#recovery) and [a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/recovery.html?film=regression#recovery).
+
+Follow [the reproduction guide](RECOVERY_REPRODUCE.md) including the promotion receipt, offline contact predictions, retry test and [six films](RECOVERY_VIDEO.md). Run `python -m tools.recovery_site` to export `web/recovery-data.js`, the videos and their posters and `examples/v88-review.zip`. Check the review package using `python -S examples/v88-review.zip`. Keep the preceding studies accessible through their existing page links.
+
 ## V84 evidence
 
 The [V84 viewer](https://lhappycureall.github.io/physical-ai-simulation-lab/bound.html#bound) is a separate static page. Try **First drift breach** to inspect the first violation in a V84 run. It reports the physics tick, arm phase and maximum first-action prediction over the verified hypotheses. Drag the slider back by one action to see the preceding state. **V82 changed the push** compares the same candidate set with the V78 model substituted. Only the recorded choice ran in the main trial.
