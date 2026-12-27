@@ -47,8 +47,11 @@ def fields(row):
     values = previous.fields(row)
     by_push = {q['stroke']+1:q.get('vector',{}) for q in row['searches']}
     for k in range(2,6):
-        for name in ('generated','kept','selected','device','cap','candidates','retained','hypotheses'):
+        for name in ('generated','kept','selected','device','cap','candidates','retained','hypotheses','uncertain'):
             values[f'push{k}_{name}'] = by_push.get(k,{}).get(name)
+    neighbors = [q for q in by_push.get(2,{}).get('proposals',[]) if q['body']!=0]
+    values['push2_neighbor_proposals'] = len(neighbors)
+    values['push2_neighbor_kept'] = sum(q['kept'] for q in neighbors)
     return values
 
 

@@ -85,6 +85,7 @@ class VectorAudit(TestCase):
         report = screening([group],'full')
         a = report['all']
         self.assertEqual((a['generated'],a['kept'],a['reviewed'],a['selected']),(1,1,2,1))
+        self.assertEqual((a['neighbor_proposals'],a['neighbor_kept'],a['neighbor_feasible']),(1,1,2))
         self.assertEqual((a['neighbor'],a['reranked'],a['alternative']),(1,1,1))
         self.assertAlmostEqual(a['median_gap_mm'],3.)
         self.assertEqual(report['by_push']['3']['calls'],0)

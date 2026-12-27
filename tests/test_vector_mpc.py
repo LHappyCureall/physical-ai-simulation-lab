@@ -34,6 +34,15 @@ class Queries(TestCase):
             self.assertTrue(ids<=set(range(22))-{r['case'] for r in used})
             self.assertEqual(sum(r['order'][0]=='alternative' for r in cases),3)
 
+    def test_fixed_budget_preserves_adaptive_camera(self):
+        from passage_lab import servo
+        h = dict(stage='align',selected=0,body=0,finalists=[dict(raw_peaks_mm=[[5.,6.]])])
+        p = dict(commands=[[.4,0.,.5,0.,.4]],horizon=h,sigma_mm=1.)
+        self.assertIs(servo.select('fixed',1,p),servo.Feedback)
+        h['vector'] = dict(mode='fixed')
+        self.assertIs(servo.select('fixed',1,p),servo.Sparse)
+        self.assertIs(servo.select('fixed',1,p),servo.select('full',1,p))
+
     def test_disjoint_reset_streams(self):
         from vector_lab.robot import independence
         counts = independence()

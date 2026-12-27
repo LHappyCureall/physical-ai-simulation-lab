@@ -134,6 +134,7 @@ def screening(rows,mode):
         data = [s['vector'] for _,s in items]
         issued = [(r,s) for r,s in items if s['vector']['selected']]
         reviewed = [f for _,s in items for f in s['review'] if f['generated']]
+        neighbors = [q for v in data for q in v['proposals'] if q['body']!=0]
         gaps = []
         for _,s in issued:
             substitutes = [f['costs']['full'] for f in s['review'] if f['feasible'] and not f['generated']]
@@ -149,6 +150,8 @@ def screening(rows,mode):
                     **{k:sum(v[k] for v in data) for k in ('candidates','retained','generated','kept')},
                     proposed_calls=sum(v['generated']>0 for v in data),
                     retained_calls=sum(v['kept']>0 for v in data),
+                    neighbor_proposals=len(neighbors),neighbor_kept=sum(q['kept'] for q in neighbors),
+                    neighbor_feasible=sum(f['body']!=0 and f['feasible'] for f in reviewed),
                     reviewed=len(reviewed),feasible=sum(f['feasible'] for f in reviewed),
                     feasible_calls=sum(any(f['generated'] and f['feasible'] for f in s['review']) for _,s in items),
                     selected=len(issued),neighbor=sum(s['body']!=0 for _,s in issued),

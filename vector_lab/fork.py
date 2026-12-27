@@ -5,7 +5,7 @@ from budget_lab.branch import advance, history
 from object_lab.observations import digest
 from pose_lab.audit import read
 from . import robot
-from tandem_lab.explore import MODES,DESIGN,intervene
+from tandem_lab.explore import MODES,DESIGN,intervene as restore
 from .promotion import assets
 
 ROOT = robot.ROOT/'forks'
@@ -13,6 +13,13 @@ ROOT = robot.ROOT/'forks'
 
 def source(split,i):
     return robot.ROOT/'paired'/split/f'full-{i:03d}'
+
+
+def intervene(plan,mode,spec,start,goal):
+    result = restore(plan,mode,spec,start,goal)
+    h = result['horizon']
+    h['vector']['selected'] = h['finalists'][h['selected']]['generated']
+    return result
 
 
 def choices(plan):
