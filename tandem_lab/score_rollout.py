@@ -25,29 +25,30 @@ def analyze(root,block,mode,study,cache,layouts):
     return result
 
 
-def audit(root,publish=False):
+def audit(root,publish=False,*,bench=robot,design=DESIGN,verify=verify_cases,initialize=setup,
+          parent='v95',measure=analyze):
     root = Path(root)
     target = root/'rollout.json'
     if publish and target.exists():
         raise FileExistsError(target)
     archive = read(root/'scores/sources.json')
     compare(sources(root),archive,'Recordings')
-    result = dict(weights=digest(robot.WORLD),v95=digest(robot.FROZEN),
-                  guide=digest(robot.TERMINAL),bootstrap=BOOTSTRAP,seed=SEED)
-    cache = setup()
+    result = dict(weights=digest(bench.WORLD),**{parent:digest(bench.FROZEN)},
+                  guide=digest(bench.TERMINAL),bootstrap=BOOTSTRAP,seed=SEED)
+    cache = initialize()
     try:
         layouts = {}
         for block in TEST:
             study = read(root/'scores'/f'{block}.json')
-            verify_cases(study,block)
-            families,_,modes = DESIGN[block]
+            verify(study,block)
+            families,_,modes = design[block]
             for s in families:
                 folder = root/block/s
                 meta = read(folder/'manifest.json')
-                if meta['world_sha256']!=result['weights'] or meta['frozen_sha256']!=result['v95']:
-                    raise ValueError('Wrong V98 or parent checkpoint')
+                if meta['world_sha256']!=result['weights'] or meta['frozen_sha256']!=result[parent]:
+                    raise ValueError('Wrong model or parent checkpoint')
                 layouts[block,s] = _scan(folder/'scan.npz',meta['scan_sha256'])[2]
-            result[block] = {m:analyze(root,block,m,study,cache,layouts) for m in modes if m!='v46'}
+            result[block] = {m:measure(root,block,m,study,cache,layouts) for m in modes if m!='v46'}
     finally:
         cache['engine'].close()
     primary = result['paired']['full']

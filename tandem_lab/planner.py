@@ -57,7 +57,7 @@ def separated(pool,rows,base_costs):
     return bool(np.all(second-first>.00200000001))
 
 
-def revise(result,observed,origin,goal,remaining,mode,cache,impulse,layout):
+def revise(result,observed,origin,goal,remaining,mode,cache,impulse,layout,*,forecast=spin.forecast):
     """Record both rankings. The selected branch receives fresh feedback at the next step."""
     skip = mode=='nosecond' and remaining==4
     h = result['horizon']
@@ -82,7 +82,7 @@ def revise(result,observed,origin,goal,remaining,mode,cache,impulse,layout):
     if mode!='noworld' and not skip and not shortcut:
         previous['mode'] = 'full'
         risk = lateral.rotation(cache,pool,observed,goal,result['estimated_friction'],
-                                result['estimated_mass'],impulse,layout,forecast=spin.forecast)
+                                result['estimated_mass'],impulse,layout,forecast=forecast)
         for j,(cost,radius,prob) in risk.items():
             if abs(cost)>.001:
                 raise ValueError('Angular fee exceeds its decision bound')

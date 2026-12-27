@@ -57,7 +57,7 @@ def initial(state, goal, geometry, cache, depth, direct):
     return cmd, labels
 
 
-def extend(layer, paths, safe, rank, state, goal, origin, layout, depth, mode):
+def extend(layer, paths, safe, rank, state, goal, origin, layout, depth, mode, *, parent_limit=None):
     end = paths[:, 0, -1]
     dist = np.linalg.norm(end[:, 0, :2]-goal, axis=1)
     bend = reach._routes(end, state, goal)
@@ -65,7 +65,7 @@ def extend(layer, paths, safe, rank, state, goal, origin, layout, depth, mode):
     gap = reach._goal_depth(end, goal+.007*contact.away_from_neighbor(state, goal), layout)
     approach = (1.18*gap+.85*np.maximum(drift-.010, 0.)+.18*abs(bend-.020)
                 +.28*abs(dist-.5*np.linalg.norm(goal-state[0, :2]))+.14*rank)
-    count = {2: 6, 3: 3, 4: 2}[depth]
+    count = {2: 6, 3: 3, 4: 2}[depth] if parent_limit is None else parent_limit
     ix = np.flatnonzero(safe & (dist > .006))
     if not len(ix):
         return None

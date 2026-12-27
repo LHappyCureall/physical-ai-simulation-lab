@@ -113,14 +113,15 @@ def heading(fig,title,note,caption,*,version='V96'):
 
 
 def main_figure(study,controls,path,*,policies=POLICIES,modes=CONTROLS,names=NAMES,
-                title='Do lateral corrections help Franka reach the goal?'):
+                title='Do lateral corrections help Franka reach the goal?',
+                population='108 matched layouts across four unseen target shapes.'):
     rows = study['cases']
     fig = plt.figure(figsize=(16,10.5),facecolor=PAPER)
     try:
         _label(fig,LEFT,.95,'PHYSICAL AI SIMULATION LAB    /    '+policies[1][1],12,GREEN,True)
         _label(fig,RIGHT,.95,'Isaac Sim    •    Franka Panda    •    RGB-D',12,SOFT,align='right')
         _label(fig,LEFT,.89,title,25,bold=True)
-        _label(fig,LEFT,.837,'108 matched layouts across four unseen target shapes. '
+        _label(fig,LEFT,.837,population+' '
                'Final target error ≤10 mm. Neither neighbor may move more than 20 mm at any tick.',12,SOFT)
         _line(fig,LEFT,.8,RIGHT,INK,1.2)
         cycle._outcomes(fig,rows,study,policies,.70)
