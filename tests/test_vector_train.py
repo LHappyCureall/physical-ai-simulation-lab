@@ -1,5 +1,6 @@
 """CPU tests for conditional rays, paired returns, analytic gradients and retention."""
 from pathlib import Path
+import json
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
@@ -86,6 +87,26 @@ class ContactPolicy(TestCase):
         self.assertEqual(result['summary']['weights']['opposite'],1)
         p = result['cases'][0]['weights']['p_alternative']
         self.assertAlmostEqual(result['summary']['weights']['mean_return'],.7-1.1*p)
+
+    def test_reorient_generated_branch(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cases,plans = [],{}
+            for j,s in enumerate(learn_audit.robot.FAMILIES):
+                folder = root/'forks'/s
+                folder.mkdir(parents=True)
+                case = dict(case=0,selected=0,alternative=1,generation_contrast=j!=3)
+                (folder/'schedule.json').write_text(json.dumps(dict(cases=[case])),encoding='utf8')
+                flags = [j==0,j in (1,2)]
+                plans[(root.name,s,0)] = dict(horizon=dict(finalists=[dict(generated=f) for f in flags]))
+                cases.append(dict(split=s,case=0,factual_generated=flags[0],
+                                  passes=[False,True],reward=[-1.,1.]))
+            stats = learn_audit.contrasts(dict(cases=cases),root,plans)
+            self.assertEqual(stats['pairs'],3)
+            self.assertEqual(stats['generated_selected'],1)
+            self.assertEqual(stats['generated_only'],2)
+            self.assertEqual(stats['conventional_only'],1)
+            self.assertAlmostEqual(stats['generated']['mean_return'],1./3)
 
     def test_all_gradients(self):
         rng = np.random.default_rng(14)

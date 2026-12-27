@@ -141,6 +141,34 @@ def measured(pairs,plans,models):
     return dict(summary=summary,cases=table)
 
 
+def contrasts(result,root,plans):
+    """Orient each physical comparison by provenance, independent of who won the ranking."""
+    schedule = {(s,r['case']):r for s in robot.FAMILIES
+                for r in read(root/'forks'/s/'schedule.json')['cases']}
+    indices = []
+    for row in result['cases']:
+        key = row['split'],row['case']
+        h = plans[(root.name,*key)]['horizon']
+        c = schedule[key]
+        flags = [h['finalists'][c[m]]['generated'] for m in ('selected','alternative')]
+        if flags[0]!=row['factual_generated'] or (flags[0]!=flags[1])!=c['generation_contrast']:
+            raise ValueError('Incorrect proposal provenance')
+        row['alternative_generated'] = flags[1]
+        if flags[0]!=flags[1]:
+            indices.append((row,flags.index(True)))
+    if not indices:
+        return dict(pairs=0)
+    def stats(rows):
+        return dict(passes=sum(r['passes'][i] for r,i in rows),
+                    mean_return=float(np.mean([r['reward'][i] for r,i in rows])))
+    return dict(pairs=len(indices),generated=stats(indices),
+                conventional=stats([(r,1-i) for r,i in indices]),
+                generated_selected=sum(i==0 for _,i in indices),
+                generated_higher=sum(r['reward'][i]>r['reward'][1-i] for r,i in indices),
+                generated_only=sum(r['passes'][i] and not r['passes'][1-i] for r,i in indices),
+                conventional_only=sum(r['passes'][1-i] and not r['passes'][i] for r,i in indices))
+
+
 def audit(root=robot.ROOT,*,forks=False,publish=False):
     path = root/('branch_policy.json' if forks else 'policy.json')
     if publish and path.exists():
@@ -150,6 +178,7 @@ def audit(root=robot.ROOT,*,forks=False,publish=False):
     if forks:
         pairs = learn_data.branches(files,contexts,root/'forks',root,'v104',3)
         result = measured(pairs,plans,models)
+        result['summary']['contrasts'] = contrasts(result,root,plans)
         result.update(temperature=train.TEMPERATURE,source=digest(root/'forks/results.json'))
     result.update(models=hashes,inputs=files)
     if publish:

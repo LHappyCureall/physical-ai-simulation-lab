@@ -104,7 +104,7 @@ def generator_figure(study,path):
             _line(fig,.228,y,.434,'#dfE6E3',11.)
             if n:
                 _line(fig,.228,y,.228+.206*n/study['layouts'],color,11.)
-            _label(fig,.46,y,str(n),12.,color,True,align='right')
+            _label(fig,.474,y,str(n),12.,color,True,align='right')
         columns = [x,.63,.701,.767,.833,RIGHT]
         for row,items in enumerate([['Push','Calls','28','36','44','P95 ms']]+[
                 [k,d['calls'],*(d['caps'].get(str(n),0) for n in (28,36,44)),
