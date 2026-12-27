@@ -1,8 +1,53 @@
 """Test predicted peak sign and the two angular profiles against recorded states."""
 import numpy as np
+from scipy.spatial.transform import Rotation
 
-from tandem_lab.spin_impulse import records,interpolate,KNOTS
-from . import spin,spin_fit
+from pose_lab.audit import read
+from stage_lab import windows as base
+from tandem_lab.spin_impulse import interpolate,KNOTS,TICKS
+from . import spin,spin_fit,robot
+
+
+def traces(stem):
+    """Never borrow a sample from the next stroke to complete a late peak."""
+    props = read(stem.with_suffix('.json'))['properties']
+    inertia = np.asarray(props['inertias_kg_m2'][0]).reshape(3,3)
+    with np.load(stem.with_suffix('.npz'),allow_pickle=False) as z:
+        frames,t = z['state'][:,0].astype(float),z['ticks']
+        if int(z['hz'])!=240 or t[0]!=0 or t[-1]!=len(frames)-1 or np.any(np.diff(t)<=0):
+            raise ValueError('Unexpected physics clock')
+    curves = np.full((len(t)-1,len(TICKS)),np.nan)
+    for i,(a,b) in enumerate(zip(t[:-1],t[1:],strict=True)):
+        start = a+np.linalg.norm(frames[a:b,10:13],axis=1).argmax()
+        f = frames[start:min(b,start+len(TICKS))]
+        R = Rotation.from_quat(f[:,3:7]).as_matrix()
+        curves[i,:len(f)] = (R@inertia@R.swapaxes(-1,-2)@f[:,10:13,None])[:,2,0]
+    return curves
+
+
+def records(root,cases):
+    cache = base.planner.load_models(robot.TERMINAL)[2]
+    cache.update(rotation=base.rotation.load(),engine=base.Verifier(base.V33_WEIGHTS,workers=1))
+    rows,layouts = [],{}
+    try:
+        for i,c in enumerate(cases):
+            s = c['split']
+            folder = root/'paired'/s
+            if s not in layouts:
+                manifest = read(folder/'manifest.json')
+                layouts[s] = base._scan(folder/'scan.npz',manifest['scan_sha256'])[2]
+            stem = folder/f"full-{c['case']:03d}"
+            curve = traces(stem)
+            for sample,window in zip(base.examples(stem,layouts[s],cache),c['windows'],strict=True):
+                k,n = window['push']-1,sample['h']
+                pos = k+np.minimum(np.arange(4),n-1)
+                if n!=len(window['steps']) or k+n!=len(curve):
+                    raise ValueError('Mismatched momentum and pose horizons')
+                np.testing.assert_allclose(curve[pos,0],sample['momentum'][:,2],atol=1.e-12,rtol=0.)
+                rows.append(dict(**sample,index=i,windows=window['steps'],curve=curve[pos]))
+    finally:
+        cache['engine'].close()
+    return rows
 
 
 def predict(rows,net):
@@ -46,8 +91,11 @@ def predict(rows,net):
                      negative=float(z['peak'][i,k,1]*1000.),errors=errors,
                      closure_si=float(defect[i,k].max()),v98_mse=float(old_mse[i,k]),
                      v102_mse=float(new_mse[i,k]))
+            x['samples'] = int(np.isfinite(observed[i,k]).sum())
+            if x['samples']<len(TICKS):
+                x['v98_mse'] = x['v102_mse'] = None
             if k==3:
-                x['trace'] = dict(measured=(observed[i,k]*1000.).tolist(),
+                x['trace'] = dict(measured=(observed[i,k,:x['samples']]*1000.).tolist(),
                                   positive=(profiles[i,k,0]*1000.).tolist(),
                                   negative=(profiles[i,k,1]*1000.).tolist(),
                                   mixture=(blended[i,k]*1000.).tolist())
@@ -62,19 +110,26 @@ def stats(rows,draws):
         return np.array([r[k] for r in rows])
     index = field('index')
     n = draws.shape[1]
-    def average(x):
-        sums = np.bincount(index,weights=x,minlength=n)[draws].sum(1)
-        counts = np.bincount(index,minlength=n)[draws].sum(1)
+    def average(x,ids):
+        sums = np.bincount(ids,weights=x,minlength=n)[draws].sum(1)
+        counts = np.bincount(ids,minlength=n)[draws].sum(1)
         return sums[counts>0]/counts[counts>0]
-    def contrast(a,b,root=False):
+    def contrast(a,b,root=False,ids=None):
+        if ids is None:
+            ids = index
         convert = np.sqrt if root else np.asarray
-        paired = convert(average(a))-convert(average(b))
+        paired = convert(average(a,ids))-convert(average(b,ids))
         return dict(first=float(convert(a.mean())),second=float(convert(b.mean())),
                     gain_ci95=np.percentile(paired,[2.5,97.5]).tolist())
     errors = {tag:np.array([r['errors'][tag] for r in rows]) for tag in rows[0]['errors']}
-    report = dict(windows=len(rows),layouts=len(set(index.tolist())),
+    complete = np.array([r.get('samples',len(TICKS))==len(TICKS) for r in rows])
+    curves = [np.array([r[key] for r,good in zip(rows,complete,strict=True) if good])
+              for key in ('v98_mse','v102_mse')]
+    report = dict(windows=len(rows),layouts=len(set(index.tolist())),profiles=int(complete.sum()),
+                  incomplete=[dict(index=r['index'],samples=r['samples']) for r,good in
+                              zip(rows,complete,strict=True) if not good],
                   closure_si=float(field('closure_si').max()),
-                  profile_rmse=contrast(field('v98_mse'),field('v102_mse'),root=True),
+                  profile_rmse=contrast(*curves,root=True,ids=index[complete]) if complete.any() else None,
                   alternatives={k:contrast(v,errors['v102']) for k,v in errors.items() if k!='v102'})
     active = abs(field('measured'))>=spin.MIN_SPIN
     p = field('positive_prob')

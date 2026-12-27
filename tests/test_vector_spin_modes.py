@@ -50,6 +50,44 @@ class DirectionEvidence(TestCase):
         x = self.stats([wrong,resolved],self.draws)
         self.assertEqual(x['oracle'],dict(extreme=1,below_ten=1,still_extreme=1,mixture_better=1))
 
+    def test_late_peak_retains_orientation_and_direction(self):
+        late = dict(self.row,index=1,samples=2,v98_mse=None,v102_mse=None)
+        x = self.stats([late,self.row],self.draws)
+        self.assertEqual((x['windows'],x['profiles'],x['resolved']),(2,1,2))
+        self.assertEqual(x['incomplete'],[dict(index=1,samples=2)])
+        self.assertEqual(x['profile_rmse']['second'],2.)
+        self.assertIsNone(self.stats([late],self.draws)['profile_rmse'])
+
+    def test_late_peak_never_borrows_the_following_stroke(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from vector_lab.spin_modes import traces
+        with TemporaryDirectory() as tmp:
+            stem = Path(tmp)/'trial'
+            stem.with_suffix('.json').write_text('{"properties":{"inertias_kg_m2":[[1,0,0,0,1,0,0,0,1]]}}')
+            frames = np.zeros((61,1,13))
+            frames[:,:,6] = 1.
+            frames[28:31,0,12] = [1.,.5,-3.]
+            np.savez(stem.with_suffix('.npz'),state=frames,ticks=[0,30,60],hz=240)
+            first,second = traces(stem)
+            np.testing.assert_array_equal(first[:2],[1.,.5])
+            self.assertTrue(np.isnan(first[2:]).all())
+            self.assertEqual(second[0],-3.)
+            self.assertTrue(np.isfinite(second).all())
+
+    def test_restarting_holds_the_endpoint_fixed(self):
+        from vector_lab.spin_audit import refresh
+        windows = [dict(push=j+2,steps=[dict(rotation_after_deg=q) for q in [0.]*(3-j)+[x]])
+                   for j,x in enumerate([50.,20.,10.,3.])]
+        cases = [dict(split='low',case=0,windows=windows),dict(windows=[])]
+        d = refresh(cases,self.draws)
+        self.assertEqual(d['layouts'],1)
+        self.assertEqual([r['mean_deg'] for r in d['by_start']],[50.,20.,10.,3.])
+        self.assertEqual(d['by_start'][3]['gain_ci95'],[47.,47.])
+        windows[0]['steps'].pop()
+        with self.assertRaises(ValueError):
+            refresh(cases,self.draws)
+
     def test_nonphysical_branch(self):
         for bad in (dict(positive=0.),dict(negative=.001),dict(positive_prob=1.1)):
             with self.assertRaises(ValueError):

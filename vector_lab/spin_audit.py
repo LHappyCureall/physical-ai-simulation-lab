@@ -2,6 +2,8 @@
 from argparse import ArgumentParser
 from pathlib import Path
 
+import numpy as np
+
 from lateral_lab.spin_audit import by_action
 from object_lab.observations import digest
 from object_lab.score import save
@@ -33,6 +35,34 @@ def annotate(report):
             q['v102_bins'] = q.pop('v98_bins')
 
 
+def refresh(cases,draws):
+    """Hold the last measured pose and issued commands fixed while moving the start."""
+    rows = []
+    for i,c in enumerate(cases):
+        windows = c['windows']
+        if len(windows)!=4:
+            continue
+        if [(w['push'],len(w['steps'])) for w in windows]!=[(2,4),(3,3),(4,2),(5,1)]:
+            raise ValueError('Unmatched command suffixes')
+        rows.append(dict(index=i,split=c['split'],case=c['case'],
+                         forecasts_deg=[w['steps'][-1]['rotation_after_deg'] for w in windows]))
+    if not rows:
+        return dict(layouts=0)
+    values = np.array([r['forecasts_deg'] for r in rows])
+    n = draws.shape[1]
+    ids = np.array([r['index'] for r in rows])
+    counts = np.bincount(ids,minlength=n)[draws].sum(1)
+    summaries = []
+    for j,y in enumerate(values.T):
+        gain = values[:,0]-y
+        totals = np.bincount(ids,weights=gain,minlength=n)[draws].sum(1)
+        sample = totals[counts>0]/counts[counts>0]
+        summaries.append(dict(start_push=2+j,mean_deg=float(y.mean()),below_ten=int((y<10.).sum()),
+                              extreme=int((y>spin.TAIL).sum()),gain_deg=float(gain.mean()),
+                              gain_ci95=np.percentile(sample,[2.5,97.5]).tolist()))
+    return dict(layouts=len(rows),by_start=summaries,rows=rows)
+
+
 def score(root):
     rollout = read(root/'rollout.json')
     archive = read(root/'scores/sources.json')
@@ -55,14 +85,16 @@ def score(root):
                 result['four_steps'] = last
                 result['by_action'] = by_action(root,last)
                 cases = source['cases']
-                result['momentum'] = spin_modes.audit(root,cases,indices(cases))
+                draws = indices(cases)
+                result['momentum'] = spin_modes.audit(root,cases,draws)
+                result['refresh'] = refresh(cases,draws)
                 for m,r in zip(result['momentum']['all'],report['all'],strict=True):
                     if m['windows']!=r['windows']:
                         raise ValueError('Missing momentum measurements')
     return result
 
 
-def main(root=robot.ROOT,publish=False,figure=None):
+def main(root=robot.ROOT,publish=False,figure=None,refresh_figure=None):
     target = root/'uncertainty.json'
     if publish and target.exists():
         raise FileExistsError(target)
@@ -77,6 +109,9 @@ def main(root=robot.ROOT,publish=False,figure=None):
     if figure:
         from .spin_figure import draw
         draw(result,figure)
+    if refresh_figure:
+        from .spin_figure import refresh as draw_refresh
+        draw_refresh(result,refresh_figure)
 
 
 if __name__=='__main__':
@@ -84,4 +119,5 @@ if __name__=='__main__':
     parser.add_argument('--root',type=Path,default=robot.ROOT)
     parser.add_argument('--publish',action='store_true')
     parser.add_argument('--figure',type=Path)
+    parser.add_argument('--refresh-figure',type=Path)
     main(**vars(parser.parse_args()))
