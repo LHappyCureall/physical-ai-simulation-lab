@@ -6,6 +6,21 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V101–V104 · Franka 能从执行结果中学会推哪里吗？
+
+**[看学习动作成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html?film=action#film)** · [看退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html?film=regression#film) · [逐步查看 108 对实验](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html#trials) · [评测报告](VECTOR_RESULTS.md) · [复现流程](VECTOR_CONTROL.md#reproduction) · [离线复核包](../examples/v104-review.zip)
+
+探测后，策略为目标物和邻物生成第二推。GPU 对每个动作并行预测 5 种响应，接触求解器复核候选轨迹，Franka 执行第一条命令，再依据 RGB-D 反馈重新规划。四类场景采用独立布局和已有形状的新组合。
+
+| Isaac Sim · 108 个配对布局 | 联合成功 | 邻物越界 | 规划 P95 |
+|---|---:|---:|---:|
+| V46 | 64/108（59.3%） | 16 | 90.10 ms |
+| V104 | 59/108（54.6%） | 22 | 68.03 ms |
+
+V104 的 470 次规划全部低于 100 毫秒。Franka 在 46 个布局执行了生成的第二推。相对 V46，13 个布局由失败转为成功，18 个由成功转为失败。联合成功率变化的配对 95% 区间为 −14.81 至 +5.56 个百分点。默认策略保留 V46。
+
+[正负角动量双假设模型](VECTOR_WORLD.md)在 29 条完整四步轨迹上的平均旋转误差为 14.15°，高于 10°，样本量也少于稳定性检验要求的 30 条。[训练分支](VECTOR_LEARNING.md)和[独立复演](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html#forks)单独统计。
+
 ## V97–V100 · 第二推应该先推哪个物体？
 
 **[看 V100 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html?film=action#film)** · [看 V46 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html?film=regression#film) · [查看 108 个配对布局](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#trials) · [同状态分支重演](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#forks) · [实验报告](TANDEM_RESULTS.md) · [复现步骤](TANDEM_CONTROL.md#reproduction) · [离线复核包](../examples/v100-review.zip)

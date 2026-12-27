@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V104](VECTOR_RESULTS.md) | [Closed-loop Franka MPC](VECTOR_CONTROL.md) and [films](VECTOR_VIDEO.md) | [108 pairs](../reference/vector/scores/paired.json) · [60 ablations](../reference/vector/scores/ablate.json) · [Review ZIP](../examples/v104-review.zip) | [vector](../reference/vector/) |
+| [V103](VECTOR_LEARNING.md) | Paired return gradients, replay and [adaptive GPU screening](VECTOR_CONTROL.md#what-the-gpu-predicts) | [Training](../reference/vector/learning/training.json) · [Generated actions](../reference/vector/policy.json) | [learning](../reference/vector/learning/) |
+| [V102](VECTOR_WORLD.md) | Positive and negative angular momentum hypotheses | [Open loop](../reference/vector/rollout.json) · [Uncertainty](../reference/vector/uncertainty.json) | [world](../reference/vector/world/) |
+| [V101](VECTOR_CONTROL.md#physical-restarts) | Active contact exploration after a probe | [24 training pairs](../reference/vector/explore/results.json) · [12 independent follow-ups](../reference/vector/forks/results.json) | [explore](../reference/vector/explore/) |
 | [V100](TANDEM_RESULTS.md) | [Continual learning](TANDEM_LEARNING.md) and [policy selection](TANDEM_CONTROL.md#automatic-promotion) · [Films](TANDEM_VIDEO.md) | [108 pairs](../reference/tandem/scores/paired.json) · [60 ablations](../reference/tandem/scores/ablate.json) · [Review ZIP](../examples/v100-review.zip) | [tandem](../reference/tandem/) |
 | [V99](TANDEM_CONTROL.md#joint-position-and-drift-cost) | Joint goal and drift costs | [Held-out restarts](../reference/tandem/forks/results.json) | [forks](../reference/tandem/forks/) |
 | [V98](TANDEM_WORLD.md) | Angular impulse transfer and risk calibration | [Uncertainty](../reference/tandem/uncertainty.json) · [Forecasts](../reference/tandem/rollout.json) | [world](../reference/tandem/world/) |

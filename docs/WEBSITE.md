@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V104 evidence
+
+Open the [V104 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html#trials) and select **Learned contact executed**. Each layout shows the recorded target paths, the generated post-probe strokes and the issued command. The ranking controls apply to a fixed pool. The five physical ablations below the viewer use separate executions. The restart menu includes 24 training and 12 held-out contrasts.
+
+After [reproduction](VECTOR_CONTROL.md#reproduction) and [film export](VECTOR_VIDEO.md), run `python -m tools.vector_site`. This builds the offline review, exports the per-layout action evidence and copies six films and posters. Test `web/vector.html` with JavaScript enabled, including the case links, blank search states and narrow layouts. The V96, V100 and V104 viewers share `web/pair-view.js` and `web/lateral.css`. V104 also uses `web/tandem.css`.
+
 ## V100 evidence
 
 In the [V100 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#trials), choose **Second command changed** to inspect the effect of ranking within a verified pool. The **Second push** menu compares predicted terminal errors and drift with actual measurements for the executed action. **Try the other contact** switches between 32 training pairs and 12 held-out physical restarts. Each population is counted separately.

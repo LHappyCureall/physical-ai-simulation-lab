@@ -88,7 +88,7 @@ def block_report(block,data,totals,logs=None):
             _require(entry['manifest_available'] and all(entry[k]==v for k,v in local.items()),'replay counts')
     for m in modes:
         t = data[m]
-        print(f"{block:6s} {m:9s} {t['successes']}/{len(rows)} joint passes, {t['breaches']} breaches, "
+        print(f"{block:6s} {m:9s} {t['successes']}/{len(rows)} joint passes, {t['breaches']} drift {'breach' if t['breaches']==1 else 'breaches'}, "
               f"P95 {t['all_calls']['p95_ms']:.2f} ms")
     return output
 
@@ -115,8 +115,8 @@ def report(root,csv=None):
             q = forecasts[block][m]
             actual = check_rollout(study,m,q)
             _require(check_reference(study,m,q)==actual,'shared forecast windows')
-            _require(uncertainty(q['cases'])==q['uncertainty'],'V98 coverage')
-            _require(reference_uncertainty(q['cases'])==q['uncertainty_reference'],'V95 coverage')
+            _require(uncertainty(q['cases'])==q['uncertainty'],'V102 coverage')
+            _require(reference_uncertainty(q['cases'])==q['uncertainty_reference'],'V98 coverage')
             _require(compare_live(study,m,q['cases'])==q['online_estimates'],'online estimates')
             if block=='paired':
                 _require(actual==forecasts['targets'],'rotation target')

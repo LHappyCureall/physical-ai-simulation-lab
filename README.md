@@ -4,6 +4,23 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V101–V104 · Can Franka learn where to push?
+
+**[Watch a learned contact](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html?film=action#film)** · [See a failure](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html#trials) · [Results](docs/VECTOR_RESULTS.md) · [Reproduce](docs/VECTOR_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v104-review.zip)
+
+[![Franka executes a learned second push in Isaac Sim](reference/vector/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html?film=action#film)
+
+After a probe, a learned policy proposes strokes for the target and a nearby object. A batched GPU model screens each stroke under five response hypotheses. The contact solver checks shortlisted plans and the controller uses RGB-D feedback to replan. The [interactive view](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html#trials) shows which contacts survived screening and which one the arm executed.
+
+| Isaac Sim · 108 paired layouts | Joint passes | Drift breaches | Planning P95 |
+|---|---:|---:|---:|
+| V46 | 64/108 (59.3%) | 16 | 90.10 ms |
+| V104 | 59/108 (54.6%) | 22 | 68.03 ms |
+
+All 470 V104 planning calls finished in under 100 ms. Franka used a generated second push on 46 starts. V104 gained 13 passes and lost 18 relative to V46. The paired 95% interval for the change was −14.81 to +5.56 percentage points. V46 remains the default.
+
+[Four-step rotation error](docs/VECTOR_WORLD.md) averaged 14.15° over 29 complete windows. This misses the 10° goal and the minimum of 30 windows for the stability check. The four scenes use independent resets and new combinations of familiar shapes. [Training branches](docs/VECTOR_LEARNING.md) and [12 held-out restarts](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html#forks) are separate from the primary counts.
+
 ## V97–V100 · Which object should Franka push next?
 
 **[Watch a V100 win](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#trials) · [Physical restarts](https://lhappycureall.github.io/physical-ai-simulation-lab/tandem.html#forks) · [Results](docs/TANDEM_RESULTS.md) · [Reproduce](docs/TANDEM_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v100-review.zip)
