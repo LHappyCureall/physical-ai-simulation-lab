@@ -69,8 +69,9 @@ def momentum(result,output):
         ax.axhline(0,lw=1.,color=MUTED)
         ax.axvline(0,lw=.9,ls='--',color=GRID)
         clipped = np.where(r['profile_valid'],r['profile_measured'],np.nan)
-        for line,p,mode,color in zip(r['mode_profile'],r['mode_prob'],('−','0','+'),(ORANGE,MUTED,BLUE),strict=True):
-            ax.plot(timeline,line,lw=1.6,ls='--',color=color,label=f"{mode}  {p:.0%}")
+        for line,p,mode,color in zip(r['mode_profile'],r['mode_prob'],('Neg.','Weak','Pos.'),(ORANGE,MUTED,BLUE),strict=True):
+            chance = '<1%' if p<.01 else '>99%' if p>.99 else f'{p:.0%}'
+            ax.plot(timeline,line,lw=1.6,ls='--',color=color,label=f"{mode} {chance}")
         ax.plot(timeline,clipped,lw=2.5,marker='o',ms=4.,color=INK,label='Measured')
         ax.plot(timeline,r['profile'],lw=2.5,marker='o',ms=4.,color=TEAL,label='Mixture')
         ax.set_ylim(-bound,1.34*bound)
@@ -98,7 +99,7 @@ def draw(result,output):
     valid = [j for j,r in enumerate(rows) if r['windows']]
     x = np.arange(len(valid))
     labels = [f"{j+1} step"+('s' if j else '')+f"\n{rows[j]['windows']} windows" for j in valid]
-    fig.text(.055,.946,'What changes after replaying large errors?',fontsize=25,color=INK,weight='bold')
+    fig.text(.055,.946,'How reliable are the spin forecasts?',fontsize=25,color=INK,weight='bold')
     fig.text(.055,.904,'Franka in Isaac Sim    /    RGB-D observations through the start of each forecast    /    V111 and V115 on the same commands',
              fontsize=12.5,color=MUTED)
     a,b,c = [fig.add_axes([x,.58,.251,.19]) for x in (.064,.389,.714)]

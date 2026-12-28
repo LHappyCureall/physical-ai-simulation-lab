@@ -22,7 +22,8 @@ NAMES = ('No early search','No lift guard','No angular feedback','Fixed budget',
 
 def viewer(root,study):
     data = cycle.payload(root,study,bench=robot,version='V116',modes=BASELINE,verify=verify_cases,limit=80)
-    labels = dict(expanded='Added early contacts on push three or four',
+    labels = dict(expanded='Triggered early search on push three or four',
+                  pose_lost='Stopped after losing a pose in either arm',
                   picked='Issued a proactive contact',
                   lift_change='Feedback changed the setpoint during lift',
                   lift_cross='First drift breach during lift',
@@ -63,6 +64,10 @@ def viewer(root,study):
                     frames[k]['detail'] += f" · {n} changes in {len(lifted)} lift frames"
                     if n and m=='full':
                         tags.append('lift_change')
+            if row[m]['status']=='lost pose':
+                tags.append('pose_lost')
+                frames[-1]['detail'] = (frames[-1].get('detail','')+
+                    ' · Planner stopped after losing an RGB-D pose. The plot shows measured simulator state.')
             event = row[m]['crossing']
             if event:
                 frames[event['push']]['detail'] += f" · First breach at tick {event['tick']} during {event['phase']}"
@@ -79,7 +84,7 @@ def viewer(root,study):
             q = s['reserve']
             detail = ''
             if q['reach']:
-                detail += (f" · Remaining error above tolerance {q['reach']['shortfall_mm']:.1f} mm"
+                detail += (f" · Predicted error above tolerance {q['reach']['shortfall_mm']:.1f} mm"
                            f" · Urgency {q['reach']['urgency']:.1%}")
             if q['active']:
                 tags.append('expanded')
@@ -210,7 +215,7 @@ def render(root):
         raise ValueError('Unmatched V111 comparison')
     previous.main_figure(trial,controls,root/'franka.png',policies=POLICIES,modes=CONTROLS,names=NAMES,
                          fifth_label='Pass on 5',target=.75,limit=80,
-                         title='Did earlier planning improve placement within the drift limit?',
+                         title='Did Franka place more targets within the drift limit?',
                          population='108 paired layouts in four scene families.')
     recovery_figure(trial,root/'recovery.png')
     previous.forecast_figure(forecast['reference'],root/'rollout.png',version='V116',prior='V111',model='V115')

@@ -37,6 +37,26 @@ def annotate(report):
             q['v115_bins'] = q.pop('v98_bins')
 
 
+def observation_check(root,block,mode,cases):
+    """Require finite inputs through each issued stroke, retaining final missing detections."""
+    missing = []
+    for i,c in enumerate(cases):
+        stem = root/block/c['split']/f"{mode}-{c['case']:03d}"
+        with np.load(stem.with_suffix('.npz'),allow_pickle=False) as z:
+            poses,n = z['observed'],len(z['actions'])
+            if (len(poses)!=n+1 or not np.isfinite(poses[:n]).all()
+                    or not np.isfinite(z['state'][z['ticks'],0,:7]).all()):
+                raise ValueError('Missing forecast input or physical target readout')
+        expected = [(j,n-j+1) for j in range(2,n+1)]
+        if [(w['push'],len(w['steps'])) for w in c['windows']]!=expected:
+            raise ValueError('Skipped a real command after the probe')
+        lost = np.flatnonzero(~np.isfinite(poses[-1]).all(-1))
+        if len(lost):
+            missing.append(dict(index=i,split=c['split'],case=c['case'],push=n,
+                                bodies=lost.tolist(),suffixes=len(expected)))
+    return missing
+
+
 def baseline_panel(root,source,archive,baseline):
     """V112 used V111 online. Compare the live scores to that model's first step."""
     cases = source['cases']
@@ -90,14 +110,17 @@ def score(root):
         result[block] = {}
         for mode in DESIGN[block][2]:
             source = rollout[block][mode]
+            missing = observation_check(root,block,mode,source['cases'])
             if mode=='v112':
                 report = baseline_panel(root,source,archive,baseline)
                 annotate(report)
+                report['verification']['terminal_missing'] = missing
                 result[block][mode] = report
                 continue
             report,last = panel(root,block,mode,source,archive,baseline)
             annotate(report)
             warning_checks(root,block,mode,source['cases'],report['verification'])
+            report['verification']['terminal_missing'] = missing
             result[block][mode] = report
             if block=='paired':
                 result['four_steps'] = last

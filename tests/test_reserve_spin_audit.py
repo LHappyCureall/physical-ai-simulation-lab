@@ -1,5 +1,7 @@
 """V116 hindsight checks on V115 historical windows."""
 from unittest import TestCase,skipIf
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
@@ -31,6 +33,31 @@ class Diagnostics(TestCase):
         eps = self.spin.MIN_SPIN
         peak = np.array([-1.,-eps,0.,eps,1.])
         np.testing.assert_array_equal(self.diagnostic.classify(peak),[0,1,1,1,2])
+
+    def test_terminal_loss_preserves_all_prior_suffixes(self):
+        from reserve_lab.spin_audit import observation_check
+        with TemporaryDirectory() as root:
+            folder = Path(root)/'paired'/'west'
+            folder.mkdir(parents=True)
+            poses = np.ones((4,3,7))
+            poses[-1,1,:] = np.nan
+            def write():
+                np.savez(folder/'full-001.npz',observed=poses,actions=np.zeros((3,5)),
+                         ticks=np.arange(4),state=np.ones((4,3,13)))
+            write()
+            windows = [dict(push=2,steps=[{},{}]),dict(push=3,steps=[{}])]
+            cases = [dict(split='west',case=1,windows=windows)]
+            args = Path(root),'paired','full',cases
+            lost = observation_check(*args)
+            self.assertEqual(lost,[dict(index=0,split='west',case=1,push=3,bodies=[1],suffixes=2)])
+            windows[0]['steps'].pop()
+            with self.assertRaises(ValueError):
+                observation_check(*args)
+            windows[0]['steps'].append({})
+            poses[2,1,:] = np.nan
+            write()
+            with self.assertRaises(ValueError):
+                observation_check(*args)
 
     def test_replay_strata_include_boundary_values(self):
         rows = [dict(index=i,alternatives=dict(v111=v,no_replay=31.,v115=29.))
