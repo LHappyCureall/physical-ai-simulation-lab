@@ -1,6 +1,7 @@
 """Inspect V108 decisions, proposal admission and actual planning latency."""
 from argparse import ArgumentParser
 from collections import Counter
+from math import floor
 from pathlib import Path
 import re
 
@@ -100,7 +101,7 @@ def support_figure(study,path):
     for s in decisions:
         v = s['vector']
         group = 0 if v['fallback'] else 2 if any(f['generated'] and f['feasible'] for f in s['review']) else 1
-        hist[group,min(9,int(10*v['support']))] += 1
+        hist[group,floor((v['support']-cutoff)*20)] += 1
     fig = plt.figure(figsize=(16,8.2),facecolor=PAPER)
     try:
         previous.heading(fig,'When did Franka restore the standard contacts?',
@@ -110,18 +111,22 @@ def support_figure(study,path):
         x = .53
         _label(fig,x,.69,'B    Outcomes on the same layouts',16.,INK,True)
         ax = _axes(fig,[LEFT+.025,.292,.385,.30])
-        bottom = [0]*10
+        # Bin boundaries coincide with the precise admission threshold.
+        bins = range(min(-4,min(i for _,i in hist)),max(4,1+max(i for _,i in hist)))
+        centers = [100*cutoff+5*i+2.5 for i in bins]
+        bottom = [0]*len(bins)
         groups = [('Fallback',cycle.BLUE),('None feasible',RUST),('Feasible',GREEN)]
         for j,(label,color) in enumerate(groups):
-            heights = [hist[j,i] for i in range(10)]
-            ax.bar(range(5,100,10),heights,bottom=bottom,width=9.,color=color)
+            heights = [hist[j,i] for i in bins]
+            ax.bar(centers,heights,bottom=bottom,width=4.5,color=color)
             bottom = [s+h for s,h in zip(bottom,heights)]
             _label(fig,LEFT+.009+j*.125,.207,f'■   {label}  {sum(heights)}',11.,color,True)
         ax.axvline(100*cutoff,ls='--',lw=1.65,color=INK)
-        ax.set(xlim=(0,100),xticks=range(0,101,20),ylim=(0,max(bottom)*1.15))
+        ax.set(xticks=range(0,101,10),ylim=(0,max(bottom)*1.15))
+        ax.set_xlim(max(0,centers[0]-3),min(100,centers[-1]+3))
         ax.xaxis.set_major_formatter('{x:g}%')
         _label(fig,LEFT+.016,.625,'Layouts',11.,SOFT)
-        _label(fig,LEFT+.41,.625,f'Dashed line at {cutoff:.1%}',11.,SOFT,align='right')
+        _label(fig,LEFT+.41,.625,f'Dashed line at {cutoff:.2%}',11.,SOFT,align='right')
         columns = [x,.741,.803,.867,RIGHT]
         rows = [['V108 decision','Starts','V46','V108','Drift']]
         counts = study['paired']['v46_vs_full']['generation']

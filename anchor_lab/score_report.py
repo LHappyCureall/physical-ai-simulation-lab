@@ -45,6 +45,8 @@ def cohort(rows,modes,data):
 
 def fields(row):
     values = previous.fields(row)
+    values['stop_reason'] = row['stop_reason']
+    values['search_rejected'] = any(not s['queue_length'] for s in row['searches'])
     by_push = {q['stroke']+1:q.get('vector',{}) for q in row['searches']}
     for k in range(2,6):
         for name in ('support','cutoff','fallback','cautious','generated','kept','selected',

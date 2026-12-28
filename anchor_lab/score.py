@@ -99,7 +99,7 @@ if __name__=='__main__':
     cli.add_argument('root',type=Path)
     cli.add_argument('--block',choices=DESIGN)
     cli.add_argument('--split',choices=FAMILIES)
-    cli.add_argument('--partial',action='store_true')
+    cli.add_argument('--partial',action='store_true',help='Inspect a completed shortened capture with a manifest')
     cli.add_argument('--publish',action='store_true')
     args = cli.parse_args()
     if (args.publish and args.block) or (args.split and not args.block) or (args.partial and not args.split):
