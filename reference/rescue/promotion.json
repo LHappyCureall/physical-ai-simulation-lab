@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "qualification": true,
+    "qualification_drift": true,
+    "qualification_latency": true,
+    "retention": true,
+    "joint": true,
+    "drift": false,
+    "latency": true,
+    "rotation": false
+  },
+  "default": "v46",
+  "qualification": {
+    "v46": {
+      "layouts": 12,
+      "successes": 4,
+      "breaches": 4,
+      "p95_ms": 84.79711008258163
+    },
+    "full": {
+      "layouts": 12,
+      "successes": 7,
+      "breaches": 3,
+      "p95_ms": 73.46687507815658
+    }
+  },
+  "testing": {
+    "v46": {
+      "layouts": 108,
+      "successes": 65,
+      "breaches": 13,
+      "p95_ms": 90.56565999053417
+    },
+    "full": {
+      "layouts": 108,
+      "successes": 76,
+      "breaches": 15,
+      "p95_ms": 74.07922013662755
+    }
+  },
+  "rotation": {
+    "layouts": {
+      "low": 2,
+      "high": 8,
+      "west": 9,
+      "east": 10
+    },
+    "means_deg": {
+      "low": 3.4955794595159313,
+      "high": 13.388746648455452,
+      "west": 7.850630982450609,
+      "east": 18.343029494683677
+    },
+    "pooled_ci95": [
+      7.486560391388846,
+      19.524972846566694
+    ],
+    "all_families_represented": true,
+    "stable_under_10_deg": false
+  },
+  "models": {
+    "MODEL": "c51f42010f324b6aa3da3ce540fc045084899d2de0e55ac4bbd79e3677ef1a52",
+    "BASEGEN": "eb0fc710d6f0478144be12e0b9a577059b92872fc82ae8d72272024e5a33c3d4",
+    "SEED": "9b44afcfb20066a20331103a1ce0db3048d21d7b21eea048e78002c635e2baae",
+    "SECOND": "cc940129e89df00b528cd545678559dd7c936436b2bc2679bfaac920bcb376c1",
+    "CONTROL": "952f103f54a432d1d03b33afe9fcc925de29ade84a6b16d32dbf8ab0bc75b994",
+    "FROZEN": "00c509e4e6c17c6800d1a70ce1f966a682a3f8dd6dc616ef4c0f13dc910055b6",
+    "WORLD": "d5cee03eda2b4538d117719b1d1fc91968c7813c8e05f80a1d19437c2005d7b7",
+    "POLICY": "62673593c36e2e60c86f5c98c494d5f377fba2f5ae30da2552ed3979a2286ee0",
+    "TERMINAL": "982e4dba05425ae71d83daee01451f98e9c8527292569beff73b7a8e88a2ffc6",
+    "HARD": "33b4c6ac3b6b36a3c02c97b8b7cba0393303c25f0eb3f83650b4c19256340f5c",
+    "VIABILITY": "aaa8b9b6ff775f0b5fc57cf965170a55d425e8b6700a80c4921e9c09055c9223"
+  },
+  "reports": {
+    "explore/results.json": "e7c42d42685d7a79c75106b6f037ca85a32c073810ecc28cad8f1144c4157d80",
+    "gate/results.json": "3959da5bf162cef92f107b1d73002dd7197dffb65345e83d9a129ec2b4985a67",
+    "scores/summary.json": "3adaec7f1da8b0785349efe7b245fce72f364453846d6f22b3a592f322ff00ff",
+    "scores/sources.json": "11d48b56b2826a9f2f6b12b648e158e8bffff641b5ae2f99f77062edc8e5661e",
+    "scores/paired.json": "a4e7c9abbb7a6478c78468a02fdb7e9f0e64fe05e061cc45f99a42b9ea6a5a27",
+    "scores/ablate.json": "12e9607293e9579f057a68506ac653a9cdfd6e4d805bd5719222cfa67aa2792d",
+    "scores/replay.json": "af0a3b9a736eb97d2c5cdd9505d5f3a16bc5241ef6f5333f954fc62211952885",
+    "rollout.json": "c1aa4cf13572a02e298e66109000fb9cd50fbe960402fd0132decbbeb07bf364",
+    "policy.json": "7dda1bdf397433c9ec0277b0d74d7c95d9d871f92a8e767a2180d630a49943e0",
+    "recovery.json": "e27caa40df8187f3294f68277cfb8ebd3bea84638ed0952ad2c3e81af2a6a438"
+  },
+  "training": "e8292509c5397f38c6a3b4b1677500f30069549cfabe56f1543d87912068f52d"
+}
