@@ -63,6 +63,7 @@ def trial(net,split,i,mode,log,z):
     ticks = z['ticks']
     xy = z['state'][:,:,:2].astype(float)
     if (len(ticks)!=n+1 or ticks[0]!=0 or np.any(np.diff(ticks)<=0) or ticks[-1]!=len(xy)-1
+            or not np.isfinite(xy).all() or not np.isfinite(z['goal']).all()
             or len(z['observed'])!=n+1 or len(log['plans']) not in (n,n+1)):
         raise ValueError('Incomplete V116 trajectory')
     drift = np.linalg.norm(xy[:,1:]-xy[0,1:],axis=-1).max(axis=1)
@@ -78,7 +79,11 @@ def trial(net,split,i,mode,log,z):
         # Restore the scalar dtype used by the online material estimator.
         args = net,z['observed'][j],z['observed'][0],z['goal'],5-j,np.float32(plan['estimated_friction'])
         forecast = reach.predict(*args)
-        h = plan['horizon']
+        h = plan.get('horizon',{})
+        # The base planner can report a material estimate yet stop before a
+        # nonempty contact set. Keep the decision and never invent queue evidence.
+        if not h and (n>j or plan['commands'] or plan.get('reason')!='no admissible contact'):
+            raise ValueError('Incomplete contact evidence')
         action,conditional = None,None
         if n>j:
             action = z['actions'][j].tolist()
@@ -88,7 +93,7 @@ def trial(net,split,i,mode,log,z):
             np.testing.assert_allclose(action,selected['commands'][0],atol=1.e-8,rtol=0.)
             conditional = reach.score(*args,np.array(selected['path'][:1]))[1][0]
             conditional = dict(zip(reach.OUTPUTS,conditional.tolist(),strict=True))
-        early = admissions(h,forecast,action) if mode=='full' else None
+        early = admissions(h,forecast,action) if mode=='full' and h else None
         end = min(j+1,n)
         quota = max(0.,float(miss[j]*1000.-10.))/(5-j)
         progress = float((miss[j]-miss[end])*1000.)
@@ -96,6 +101,8 @@ def trial(net,split,i,mode,log,z):
         observed = dict(success=success,shortfall_mm=max(0.,float(miss[-1]*1000.-10.)),
                         progress_mm=progress,urgency=breach or progress<quota)
         rows[j+1] = dict(centers=z['observed'][j,:,:2].tolist(),action=action,early=early,
+                        status=log['status'],empty_pool=not h,
+                        next_pose_complete=bool(np.isfinite(z['observed'][end]).all()),
                         search=forecast,command=conditional,observed=observed,quota_mm=quota,
                         quota_shortfall_mm=max(0.,quota-progress),breach=breach,retry='rescue' in h)
     return rows
@@ -121,16 +128,27 @@ def summary(rows):
         return None
     early = [r for r in rows if r['early'] is not None]
     counts = {k:sum(r['early'][k] for r in early) for k in early[0]['early']} if early else None
+    funnel = None
     if early:
+        active = [r['early'] for r in early if r['early']['active']]
+        funnel = dict(triggered=len(active))
+        for key in ('proposed','kept','reviewed','feasible','issued'):
+            funnel[key] = sum(bool(r[key]) for r in active)
         dispatched = [r for r in early if r['early']['issued']]
         counts.update(hit_quota=sum(not r['quota_shortfall_mm'] for r in dispatched),
                       joint=sum(r['observed']['success'] for r in dispatched))
     return dict(searches=len(rows),issued=sum(r['action'] is not None for r in rows),
+                empty_pool=sum(r.get('empty_pool',False) for r in rows),
                 retries=sum(r['retry'] for r in rows),below_quota=sum(r['quota_shortfall_mm']>0 for r in rows),
                 quota_mm=float(np.mean([r['quota_mm'] for r in rows])),
                 quota_shortfall_mm=float(np.mean([r['quota_shortfall_mm'] for r in rows])),
                 progress_mm=float(np.mean([r['observed']['progress_mm'] for r in rows])),
-                early=counts,search=calibration(rows,'search'),command=calibration(rows,'command'))
+                early=counts,funnel=funnel,search=calibration(rows,'search'),command=calibration(rows,'command'))
+
+
+def stages(rows,mode):
+    return {k:summary([r[mode] for r in rows if r[mode] and (not j or r['push']==j)])
+            for k,j in [('all',0),('third',3),('fourth',4)]}
 
 
 def contrast(row):
@@ -144,7 +162,7 @@ def contrast(row):
         du = np.asarray(v)-u
         changed = bool(max(np.linalg.norm(du[:2]),np.linalg.norm(du[2:4]))>.002 or abs(du[4])>.020)
     return dict(split=row['split'],case=row['case'],push=row['push'],max_center_delta_mm=delta_mm,
-                changed=changed,early=b['early']['issued'],v112=a['observed']['success'],
+                changed=changed,early=bool(b['early'] and b['early']['issued']),v112=a['observed']['success'],
                 full=b['observed']['success'],progress_gain_mm=b['observed']['progress_mm']-
                 a['observed']['progress_mm'],quota_shortfall_change_mm=b['quota_shortfall_mm']-
                 a['quota_shortfall_mm'])
@@ -170,7 +188,7 @@ def audit(root=robot.ROOT,publish=False):
     modes,splits,_ = robot.protocol('paired')
     if tuple(modes)!=('v112','full'):
         raise ValueError('Changed comparisons')
-    files,rows = {},[]
+    files,rows,terminal_gaps = {},[],[]
     for split in robot.FAMILIES:
         folder = root/'paired'/split
         manifest = read(folder/'manifest.json')
@@ -185,6 +203,10 @@ def audit(root=robot.ROOT,publish=False):
             for mode in modes:
                 log,z = load(folder/f'{mode}-{i:03d}',files,root)
                 arms[mode] = trial(net,split,i,mode,log,z)
+                absent = np.flatnonzero(~np.isfinite(z['observed'][-1]).all(axis=1))
+                if len(absent):
+                    terminal_gaps.append(dict(split=split,case=i,mode=mode,status=log['status'],
+                                              pushes=len(z['actions']),missing_bodies=absent.tolist()))
                 if mode=='v112':
                     goal,initial = z['goal'],z['state'][0,:,:2]
                 else:
@@ -193,10 +215,11 @@ def audit(root=robot.ROOT,publish=False):
             for push in (3,4):
                 if any(push in arm for arm in arms.values()):
                     rows.append(dict(split=split,case=i,push=push,**{m:arms[m].get(push) for m in modes}))
-    stats = {mode:{k:summary([r[mode] for r in rows if r[mode] and (not j or r['push']==j)])
-                   for k,j in [('all',0),('third',3),('fourth',4)]} for mode in modes}
+    stats = {mode:stages(rows,mode) for mode in modes}
+    stats['full']['by_family'] = {s:stages([r for r in rows if r['split']==s],'full')
+                                  for s in robot.FAMILIES}
     stats['paired'] = paired(rows)
-    report = dict(model=model,inputs=files,summary=stats,cases=rows)
+    report = dict(model=model,inputs=files,summary=stats,terminal_gaps=terminal_gaps,cases=rows)
     if publish:
         save(path,report)
     else:
