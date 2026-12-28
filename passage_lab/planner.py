@@ -164,7 +164,7 @@ def search(state, origin, goal, layout, cache, remaining, mode, points, history,
         else:
             adjust, recover, policy_cost = adjust[parents], recover[parents], policy_cost[parents]
         rank, peak, _ = objective(p, layer.peaks, origin, goal, adjust, recover)
-        if cap == 1:
+        if cap == 1 and not getattr(strategy, 'short_only', False):
             ids = reach._diverse(u, rank+2.*np.maximum(peak-.018, 0.), 6 if strategy is None else 3, .12)
             more = local.counterfactual(u[ids, 0], p[ids, 0, 0], state, goal, geometry)
             if len(more):

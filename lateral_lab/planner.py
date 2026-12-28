@@ -18,10 +18,10 @@ def load_models(path=robot.MODEL):
     return models
 
 
-def rotation(cache,pool,observed,goal,mu,mass,impulse,layout,*,forecast=None):
+def rotation(cache,pool,observed,goal,mu,mass,impulse,layout,*,forecast=None,allow_single=False):
     """Use only verified candidates. Temper orientation corrections at low confidence."""
     valid = [i for i,f in enumerate(pool) if f['feasible']]
-    if len(valid)<2:
+    if not valid or (len(valid)==1 and not allow_single):
         return {}
     cmds = [pool[i]['commands'] for i in valid]
     guides = [pool[i]['path'] for i in valid]
