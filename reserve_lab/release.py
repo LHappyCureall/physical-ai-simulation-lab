@@ -10,6 +10,14 @@ from pose_lab.audit import compare,read
 from . import robot,servo
 
 
+def tilt(q):
+    """Angle of local up against world up for a batch of XYZW quaternions."""
+    norm = (q*q).sum(axis=-1)
+    if not np.isfinite(q).all() or np.any(abs(norm-1.)>1.e-4):
+        raise ValueError('Invalid orientation')
+    return np.rad2deg(2.*np.arcsin(np.sqrt(np.clip((q[...,:2]**2).sum(-1)/norm,0.,1.))))
+
+
 def trajectory(folder,mode,index):
     """Times are relative to the start of lift. Position t precedes setpoint t."""
     stem = folder/f'{mode}-{index:03d}'
@@ -20,6 +28,7 @@ def trajectory(folder,mode,index):
         z = {k:raw[k] for k in ('ticks','phase','state','observed','actions','goal',
                                   'servo_ticks','servo_delta','servo_pose')}
     pos = z['state'][:,1:,:2].astype(float)
+    angles = tilt(z['state'][:,1:,3:7].astype(float))
     by_body = 1000*np.linalg.norm(pos-pos[0],axis=2)
     drift = by_body.max(1)
     goals = 1000*np.linalg.norm(z['state'][:,0,:2].astype(float)-z['goal'],axis=1)
@@ -68,7 +77,9 @@ def trajectory(folder,mode,index):
         h = plan.get('horizon',{})
         winner = h['finalists'][h['selected']] if k else None
         q = h.get('reserve',{})
-        rows.append(dict(push=k+1,body=int(h['body']) if k else 0,guarded=guarded,
+        lost = np.flatnonzero(~np.isfinite(z['observed'][k+1]).all(1)).tolist()
+        rows.append(dict(tilt_deg=angles[lo:hi+1].max(0).tolist(),settled_deg=angles[hi].tolist(),
+                         missing=lost,push=k+1,body=int(h['body']) if k else 0,guarded=guarded,
                          active=q.get('active',False),early=q.get('selected',False),
                          retry='rescue' in h,forecast=q.get('reach'),
                          hz=plan.get('requested_hz',0.),frames=frames,
@@ -82,7 +93,9 @@ def trajectory(folder,mode,index):
                          curve=by_body[phase_ticks].round(3).tolist()))
     if sum(len(r['frames']) for r in rows)!=len(z['servo_ticks']):
         raise ValueError('Incomplete feedback trace')
-    return dict(ok=bool(goals[-1]<=10. and drift.max()<=20.),steps=rows,
+    return dict(status=log['status'],max_tilt_deg=float(angles.max()),
+                end_tilt_deg=float(angles[-1].max()),
+                ok=bool(goals[-1]<=10. and drift.max()<=20.),steps=rows,
                 final_mm=float(goals[-1]),peak_mm=float(drift.max()))
 
 
@@ -95,7 +108,12 @@ def measure(cases,mode):
                     for c in cases for r in c[mode]['steps'] if r['first_crossing'] is not None)
     if sum(when.values())!=sum(c[mode]['peak_mm']>20. for c in cases):
         raise ValueError('Breach accounting')
-    return dict(calls=len(rows),guarded=sum(r['guarded'] for r in rows),
+    tilted = [c for c in cases if c[mode]['max_tilt_deg']>=45.]
+    missing = [c for c in cases if c[mode]['status']=='lost pose']
+    return dict(tilted=len(tilted),tilted_passes=sum(c[mode]['ok'] for c in tilted),
+                tilted_at_end=sum(c[mode]['end_tilt_deg']>=45. for c in cases),
+                pose_stops=len(missing),tilt_and_stop=sum(c[mode]['max_tilt_deg']>=45. for c in missing),
+                calls=len(rows),guarded=sum(r['guarded'] for r in rows),
                 rates=dict(Counter(str(r['hz']) for r in rows)),crossings=dict(when),
                 release_frames=len(release),release_changed=sum(f['change_mm']>1.e-6 for f in release),
                 release_changed_actions=len(changed),
