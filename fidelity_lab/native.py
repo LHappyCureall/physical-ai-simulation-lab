@@ -107,7 +107,10 @@ class Verifier:
                 arrays += (reset_xy, peaks[i])
             fn(len(points), h, int(adaptive), *(a.ctypes.data for a in arrays))
 
-        if reset_xy is not None and n < 6 and len(points) > 1:
+        if reset_xy is not None and getattr(self,'dispatch',None) is not None:
+            stats = np.zeros((n*len(points), len(STATS)))
+            self.dispatch(self,state,props,cells,sizes,curves,out,stats,reset_xy,peaks,adaptive)
+        elif reset_xy is not None and n < 6 and len(points) > 1:
             # A deep beam can have just one finalist. Split the material
             # lanes across the same worker pool, with private counters.
             stats = np.zeros((n*len(points), len(STATS)))

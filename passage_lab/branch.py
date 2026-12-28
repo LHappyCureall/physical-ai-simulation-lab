@@ -60,7 +60,12 @@ class Branch:
             args = (current, self.props, self.cells, self.sizes, curves[i], self.engine.weights,
                     out[i], stats[i], self.reset, peaks[i])
             self.engine.worker.peak(1, 1, 1, *(a.ctypes.data for a in args))
-        list(self.engine.pool.map(evaluate, range(n)))
+        if getattr(self.engine,'dispatch',None) is not None:
+            initial = self.initial if parent is None else parent.axes[ix]
+            self.engine.dispatch(self.engine,initial,self.props,self.cells,self.sizes,curves,
+                                 out,stats,self.reset,peaks)
+        else:
+            list(self.engine.pool.map(evaluate, range(n)))
         if not all(np.isfinite(x).all() for x in (out, stats, peaks)):
             raise ValueError('Invalid physical branch')
         counts = dict(zip(STATS[:-1], map(int, stats.sum(0)[:-1])))
