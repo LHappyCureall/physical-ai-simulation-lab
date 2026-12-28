@@ -1,0 +1,128 @@
+{
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "split": "low",
+  "seed": 116062,
+  "block": "branches",
+  "modes": [
+    "stay",
+    "swap"
+  ],
+  "recordings": [
+    "stay-000",
+    "swap-000",
+    "stay-001",
+    "swap-001",
+    "stay-002",
+    "swap-002",
+    "stay-003",
+    "swap-003"
+  ],
+  "model_sha256": "c51f42010f324b6aa3da3ce540fc045084899d2de0e55ac4bbd79e3677ef1a52",
+  "prior_sha256": "a3856407e6894d37c43013801cc4d3c9700ef366fe314ee89df443e660cdcfd1",
+  "event_sha256": "3172d8b365353bc29ea7876259a2eb66f3c4a15c3b27c1eb72615f5a627a1001",
+  "uniform_sha256": "8605d7a32af370511c5545bbfbd05025d4568678161bed93935206ee408a88b5",
+  "v22_sha256": "ea49b1cc34a142a1ea85915f0a719c40fd7a7405b802c2e97b6b140d3ce5578a",
+  "v23_sha256": "580c738eb57a7210b8830405a302ba00b83dd4fcdbfb032df1dff2b5ab2660ea",
+  "v29_sha256": "67ded591ffc1dde9c24ea4a52d5e04877925c64ee247bcf9025f6946ee0e6654",
+  "v32_sha256": "baefbe7e24c5fb91fe874cd2ad458b51407e191a410e36dab2cb7458bbadbc1e",
+  "v33_sha256": "7f796f8b0598d8a7c2501c05a753e9a48c2c9293ce094f68a8023f73e05d3c53",
+  "residual_sha256": "f43b6f0489b446c0f6700cc491d2f2b653b8a1e95f8b5452b97670930f04c5e5",
+  "scan_sha256": "f77ba9c72c9cd50ef2fba7f49fae57f1c31e9f8d48b5e266acc7ad03068ef0f2",
+  "scan_frame": "Separated pieces, zero yaw, upright",
+  "model_load_ms": 187.67819995991886,
+  "warmup_ms": 342.0552001334727,
+  "setup_ms": {
+    "verifier_ms": 35.389200085774064,
+    "sweep_ms": 306.6459000110626
+  },
+  "timing": "Historical command replay, except final replan. Excluded from latency statistics.",
+  "base_mass_kg": [
+    0.29653847217559814,
+    0.22099998593330383,
+    0.25600001215934753
+  ],
+  "base_inertia_kg_m2": [
+    [
+      0.00020237761782482266,
+      0.0,
+      0.0,
+      0.0,
+      9.012002556119114e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0002418884396320209
+    ],
+    [
+      0.00011497009836602956,
+      1.79275175469229e-05,
+      0.0,
+      1.7927519365912303e-05,
+      6.716337520629168e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.00014441613166127354
+    ],
+    [
+      0.00011798756167991087,
+      9.61422483669594e-06,
+      0.0,
+      9.61422483669594e-06,
+      0.0001324088661931455,
+      0.0,
+      0.0,
+      0.0,
+      0.00020670576486736536
+    ]
+  ],
+  "feedback": "Repeat stored commands with RGB-D feedback. Replan push five from new images.",
+  "servo": "Global tick before next command. XY endpoint offset in m, smoothed by servo.ramp. Registration + feedback in ms excludes rendering.",
+  "servo_hz": 15,
+  "hz": 240,
+  "renders": 6,
+  "studio_fps": null,
+  "phases": [
+    "approach",
+    "descend",
+    "push",
+    "lift",
+    "park",
+    "settle"
+  ],
+  "joints": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "stroke_budget": 5,
+  "state": "World XYZ, XYZW quaternion, linear XYZ m/s and angular XYZ rad/s",
+  "actions": "Pusher XY start, XY end (world metres), duration (seconds)",
+  "depth": "Camera-axis distance in metres, T maps camera to world",
+  "impulses": "Magnitudes of pair and hand normal impulses (N s), t advances state t to t+1",
+  "sources": [
+    6,
+    13,
+    14,
+    19
+  ],
+  "swaps": [
+    4,
+    2,
+    2,
+    2
+  ],
+  "source_sha256": [
+    "b185267f1595c3527529ef73aedb04eb6fbd91def7d9fc9a5fb80ab9bf2a9a3d",
+    "aaf029d3a0af9c20caa2f41feb1c42cdf8e093cc2b18b819ef8a6483cb75ec42",
+    "f9c50a32f806c8577f49ef64f1cac0669de45ceb590b7ec4efab0761f918ce96",
+    "965f306a239912f1e0670bec6f4378e5c005daa4650f82da2e507ca2c1303118"
+  ],
+  "servo_fast_hz": 30
+}
