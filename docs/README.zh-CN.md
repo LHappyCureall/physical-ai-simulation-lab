@@ -6,6 +6,21 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V117–V120 · 只剩两推，Franka 如何选择？
+
+**[第五推改了多少](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html?film=action#film)** · [退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html?film=regression#film) · [108 对独立测试](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html#trials) · [评测报告](FINALE_RESULTS.md) · [复现步骤](FINALE_CONTROL.md#reproduction) · [离线复核包](../examples/v120-review.zip)
+
+在 West 001，Franka 第四推先移开邻物。新一帧 RGB-D 让第五推的指令终点改变了 9.24 毫米，目标最终距终点 7.22 毫米。本轮有 11 次选择了双推计划，其中 8 次执行到第五推，全部根据新观测修订了指令。
+
+| 本轮 108 个新布局 | 联合成功 | 邻物超限 | 规划 P95 |
+|---|---:|---:|---:|
+| V116 | 64（59.26%） | 14 | 65.85 毫秒 |
+| V120 | **72（66.67%）** | 15 | **64.23 毫秒** |
+
+12 个布局由失败转为成功，另有 4 个由成功转为失败，净增 7.41 个百分点。配对精确检验 *p* = 0.077，提升仍需复验。成功率未超过 75%，单独的晋升考核也出现退步，默认策略保留 V46。规划计时不含相机采集和机械臂执行。
+
+可逐一查看 [34 组物理分支重演](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html#learning)，了解[长期回报](FINALE_VALUE.md)如何进入动作选择。在相同指令下，[三维角动量模型](FINALE_WORLD.md)将 27 条完整轨迹的四步旋转误差均值从 13.60° 降至 13.07°。有两条误差仍超过 50°，[逐步回放](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html#forecast)可对比刷新观测后的预测。
+
 ## V113–V116 · Franka 能否提前恢复？
 
 **[第四推到位](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=action#film)** · [控制退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=regression#film) · [第三推提前恢复](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=retry#film) · [108 对交互实验](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html#trials) · [评测报告](RESERVE_RESULTS.md) · [复现步骤](RESERVE_CONTROL.md#reproduction) · [离线复核包](../examples/v116-review.zip)

@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V120](FINALE_RESULTS.md) | [Joint MPC and three-dimensional tilt](FINALE_CONTROL.md) · [Films](FINALE_VIDEO.md) | [108 pairs](../reference/finale/scores/paired.json) · [60 ablations](../reference/finale/scores/ablate.json) · [Offline review](../examples/v120-review.zip) | [finale](../reference/finale/) |
+| [V119](FINALE_WORLD.md) | Angular momentum transfer and extreme rotation | [Rollout](../reference/finale/rollout.json) · [Tilt](../reference/finale/tip.json) · [Errors](../reference/finale/uncertainty.json) | [world](../reference/finale/world/) |
+| [V118](FINALE_VALUE.md) | Matched actions and offline policy gradients | [Full trials](../reference/finale/branches/audit.json) · [Restored states](../reference/finale/checkpoints/audit.json) | [learning](../reference/finale/learning/) |
+| [V117](FINALE_VALUE.md) | Reachability with two or fewer pushes | [Terminal forecasts](../reference/finale/value.json) | [model](../finale_lab/value.py) |
 | [V116](RESERVE_RESULTS.md) | [Franka push and lift](RESERVE_CONTROL.md) · [Films](RESERVE_VIDEO.md) | [108 pairs](../reference/reserve/scores/paired.json) · [60 ablations](../reference/reserve/scores/ablate.json) · [Review ZIP](../examples/v116-review.zip) | [reserve](../reference/reserve/) |
 | [V115](RESERVE_WORLD.md) | Extreme rotation replay and three momentum hypotheses | [Rollout](../reference/reserve/rollout.json) · [Uncertainty](../reference/reserve/uncertainty.json) | [world](../reference/reserve/world/) |
 | [V114](RESERVE_CONTROL.md#v114--push-release-and-settle) | Risk through lift and adaptive RGB-D feedback | [Calibration](../reference/reserve/lift.json) · [Release traces](../reference/reserve/release.json) | [controller](../reserve_lab/servo.py) |

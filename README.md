@@ -4,6 +4,23 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V117–V120 · What should Franka do with two pushes left?
+
+**[Watch the fifth push change](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html?film=action#film)** · [Watch a regression](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html#trials) · [Results](docs/FINALE_RESULTS.md) · [Reproduce](docs/FINALE_CONTROL.md#reproduction) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v120-review.zip)
+
+[![Franka moving a neighbor on the fourth push and reaching the goal on the fifth in West 001](reference/finale/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html?film=action#film)
+
+On West 001, Franka nudged a neighbor on push four. A fresh RGB-D image moved the planned endpoint of the last push by 9.24 mm. The target finished 7.22 mm from the goal. Across the study, the controller chose 11 two-push plans. Eight reached the fifth push and all eight changed after sensing.
+
+| Same 108 new layouts | Joint passes | Neighbor breaches | Planning P95 |
+|---|---:|---:|---:|
+| V116 | 64 (59.26%) | 14 | 65.85 ms |
+| V120 | **72 (66.67%)** | 15 | **64.23 ms** |
+
+V120 gained 12 passes and lost four. The increase of 7.41 percentage points is uncertain (exact paired test *p* = 0.077). It missed the 75% target and regressed on a separate qualification set. V46 remains the default. Planning time excludes sensing and arm motion.
+
+[Compare 34 training branches](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html#learning) to see how [discounted return](docs/FINALE_VALUE.md) enters planning. The [3D angular model](docs/FINALE_WORLD.md) reduced mean four-step error from 13.60° to 13.07° on 27 complete trajectories under identical commands. [Inspect the two largest misses](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html#forecast) and see what changed after a new observation.
+
 ## V113–V116 · Can Franka recover earlier?
 
 **[Watch the fourth push](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=action#film)** · [See a failure](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=regression#film) · [Early contact](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=retry#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html#trials) · [Results](docs/RESERVE_RESULTS.md) · [Reproduce](docs/RESERVE_CONTROL.md#reproduction) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v116-review.zip)

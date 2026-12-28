@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V120 evidence
+
+The [V120 study](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html) connects training and independent operation. Under **Training** select a historical layout to compare four physical runs and see which pair went into learning. Under **Decisions** find a two-push plan and compare the planned next stroke to the command issued after another observation. Select each body and axis in the angular momentum plot. The orbital component uses a fixed origin at the target center at its peak angular speed.
+
+Run `python -m tools.finale_site` after [reproducing the reports](FINALE_CONTROL.md#reproduction) and [films](FINALE_VIDEO.md). This exports the offline review ZIP, the study data, posters and seven clips. Verify the links, try the three axes and check the layout selector on both desktop and mobile.
+
 ## V116 evidence
 
 Open the [V116 study](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html#trials). Select **Find an early contact** to see an executed recovery and its forecast. Under **Lift guard** move the time slider across the release boundary or jump to a changed camera request. The traces align at each arm’s own lift. Under **Signed angular momentum** compare the combined prediction with the negative, unresolved and positive hypotheses. The measured series excludes repeated boundary samples. In **Open-loop accuracy**, choose an outlier to compare its four errors to the model’s estimated radii.
