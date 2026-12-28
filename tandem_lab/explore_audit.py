@@ -33,7 +33,10 @@ def pair(folder,meta,spec,scan,models,archive,branch,controller,bench):
         report,z = run_one(folder,spec,mode,src,original,meta,scan,models,
                             branch=branch,robot=bench,planner=controller)
         index = spec['selected' if mode=='factual' else 'alternative']
-        f = original['plans'][1]['horizon']['finalists'][index]
+        # An intervention may replan with a different candidate generator.
+        plan = (spec.get('counterfactual',original['plans'][1]) if mode=='alternative'
+                else original['plans'][1])
+        f = plan['horizon']['finalists'][index]
         error = (z['state'][[z['ticks'][2],-1],0,:2]-src['goal'])*1000.
         report.update(index=index,body=f['body'],along_mm=(error@along).tolist(),
                       across_mm=(error@normal).tolist())

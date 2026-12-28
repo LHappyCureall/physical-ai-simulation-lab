@@ -39,6 +39,8 @@ def select(mode, index, plan):
     first = np.asarray(leader['raw_peaks_mm'])[:, 0].max()
     # The V104 "fixed" arm holds search effort constant, not camera cadence.
     fixed_rate = mode == 'fixed' and h.get('vector', {}).get('mode') != 'fixed'
-    if fixed_rate or h['stage'] == 'finish' or first >= 11. or plan['sigma_mm'] >= 4.:
+    # Risk on the preceding stroke requests full-rate feedback on a V108 target push.
+    if (fixed_rate or h.get('vector', {}).get('cautious', False)
+            or h['stage'] == 'finish' or first >= 11. or plan['sigma_mm'] >= 4.):
         return Feedback
     return Sparse
