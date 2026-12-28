@@ -26,7 +26,7 @@ def analyze(root,block,mode,study,cache,layouts):
 
 
 def audit(root,publish=False,*,bench=robot,design=DESIGN,verify=verify_cases,initialize=setup,
-          parent='v95',measure=analyze):
+          parent='v95',measure=analyze,orientation=orientation_targets):
     root = Path(root)
     target = root/'rollout.json'
     if publish and target.exists():
@@ -53,7 +53,7 @@ def audit(root,publish=False,*,bench=robot,design=DESIGN,verify=verify_cases,ini
         cache['engine'].close()
     primary = result['paired']['full']
     compare(primary['all']['4'],primary['four_steps']['4'],'Four-step population')
-    result['targets'] = orientation_targets(primary['all']['4'])
+    result['targets'] = orientation(primary['all']['4'])
     compare(sources(root),archive,'Recordings after forecast')
     if publish:
         save(target,result)

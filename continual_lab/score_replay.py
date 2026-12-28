@@ -78,7 +78,7 @@ def _recordings(job, controller, models, *, inspect):
             stem = f'{mode}-{i:03d}'
             ticks, sensors = _arm(src, stem, (split, i, mode), layout, scan, meta)
             n, updates = episode(src, stem, models, scan, controller=controller,
-                                 select_servo=servo.select)
+                                  select_servo=getattr(controller, 'select_servo', servo.select))
             totals['trials'] += 1
             totals['decisions'] += n
             totals['servo_updates'] += updates

@@ -172,7 +172,7 @@ def study(cases,modes,*,sensitivity=sensitivity,interventions=interventions):
 
 
 def evaluate(src,block,split,*,partial=False,schedule=verify_schedule,bench=robot,
-             measure=study,inspect=None,extra=None):
+             measure=study,inspect=None,extra=None,select=servo.select):
     src = Path(src)
     if split not in schedule(bench,block)[0]:
         raise ValueError('Unknown split')
@@ -186,7 +186,7 @@ def evaluate(src,block,split,*,partial=False,schedule=verify_schedule,bench=robo
     if inspect is None:
         inspect = bind(annotate,net=learn.load())
     cases,modes,seed = common.collect(src,block,split,partial=partial,bench=bench,
-        select=servo.select,extra=assets,annotate=inspect)
+        select=select,extra=assets,annotate=inspect)
     expected = {'manifest','scan'} | {f"{m}-{r['case']:03d}" for r in cases for m in modes}
     for ext,excluded in (('json','scan'),('npz','manifest')):
         if {p.stem for p in src.glob('*.'+ext)}!=expected-{excluded}:
@@ -210,15 +210,15 @@ def independent():
     return counts
 
 
-def summarize(studies,*,bench=robot,design=DESIGN,counts=independent):
+def summarize(studies,*,bench=robot,design=DESIGN,counts=independent,baseline='v46',target_fn=targets):
     main = studies['paired']
     total = common.telemetry(studies,bench)
     rows = [r[m] for b in TEST for r in studies[b]['cases'] for m in design[b][2]]
     metrics.timings(total,rows)
     total['call_types'] = cycle.partition(rows)
     return dict(layouts=main['layouts'],ablation_layouts=studies['ablate']['layouts'],
-                bootstrap=BOOTSTRAP,seed=SEED,v46=main['v46'],full=main['full'],
-                paired=main['paired'],targets=targets(main['full'],main['v46']),
+                bootstrap=BOOTSTRAP,seed=SEED,**{baseline:main[baseline]},full=main['full'],
+                paired=main['paired'],targets=target_fn(main['full'],main[baseline]),
                 impulse_review=main['impulse_review'],all_runs=total,unique_layouts=counts(),
                 scenes={s:g['scene'] for s,g in main['cohorts'].items()})
 

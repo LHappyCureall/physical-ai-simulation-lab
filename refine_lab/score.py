@@ -30,7 +30,14 @@ def _servo(z, mode, plans, scan, *, select_servo=None):
             if policy is None:
                 continue
             start = int(z['ticks'][k])
-            push = np.flatnonzero(z['phase'][start:z['ticks'][k+1]] == 2)
+            phases = z['phase'][start:z['ticks'][k+1]]
+            guarded = getattr(policy, 'include_lift', False)
+            push = np.flatnonzero(np.isin(phases, (2, 3)) if guarded else phases == 2)
+            if guarded and (len(push) != round(HZ*(cmd[4]+.16))
+                            or np.any(np.diff(push) != 1)
+                            or not np.all(phases[push[:int(HZ*cmd[4])]] == 2)
+                            or not np.all(phases[push[int(HZ*cmd[4]):]] == 3)):
+                raise ValueError('Expected a continuous push and lift')
             for offset in policy.schedule(cmd):
                 ticks.append(start+int(push[offset]))
                 owners.append(k)

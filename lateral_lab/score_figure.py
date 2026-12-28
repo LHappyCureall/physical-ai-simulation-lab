@@ -113,7 +113,7 @@ def heading(fig,title,note,caption,*,version='V96'):
 
 
 def main_figure(study,controls,path,*,policies=POLICIES,modes=CONTROLS,names=NAMES,
-                fifth_label='Rescued',
+                fifth_label='Rescued',target=.70,limit=100,
                 title='Do lateral corrections help Franka reach the goal?',
                 population='108 matched layouts across four unseen target shapes.'):
     rows = study['cases']
@@ -125,15 +125,15 @@ def main_figure(study,controls,path,*,policies=POLICIES,modes=CONTROLS,names=NAM
         _label(fig,LEFT,.837,population+' '
                'Final target error ≤10 mm. Neither neighbor may move more than 20 mm at any tick.',12,SOFT)
         _line(fig,LEFT,.8,RIGHT,INK,1.2)
-        cycle._outcomes(fig,rows,study,policies,.70)
+        cycle._outcomes(fig,rows,study,policies,target)
         cycle._families(fig,study,policies,fifth_label=fifth_label)
         _line(fig,LEFT,.444,RIGHT)
         cycle._controls(fig,controls,modes,names)
-        cycle._deadline(fig,rows,study,policies,long_tail=True)
-        if not study['full']['all_calls']['p95_under_100_ms']:
+        cycle._deadline(fig,rows,study,policies,long_tail=True,limit=limit)
+        if not study['full']['all_calls'][f'p95_under_{limit}_ms']:
             for label in fig.texts:
-                if label.get_text()=='P95 below 100 ms':
-                    label.set_text('Target missed · P95 ≥100 ms')
+                if label.get_text()==f'P95 below {limit} ms':
+                    label.set_text(f'Target missed · P95 ≥{limit} ms')
         _line(fig,LEFT,.064,RIGHT)
         _label(fig,LEFT,.033,'Paired intervals resample layouts within scene families. Timing excludes camera acquisition and arm motion.',11.,SOFT)
         fig.savefig(path,dpi=150,facecolor=PAPER)

@@ -64,7 +64,8 @@ def paths(plan,start,origin,goal,u,hand,layout,cache):
     if reference is world:
         before,_ = world.apply(cache['prior'],start,u,guide,mu,mass,hand,layout)
     else:
-        before,_,prior_radius,prior_tail = reference.forecast(cache['prior'],*args)[0]
+        prior_forecast = cache.get('prior_forecast',reference.forecast)
+        before,_,prior_radius,prior_tail = prior_forecast(cache['prior'],*args)[0]
         intervals = prior_radius,prior_tail
     after,delta,radius,tail = cache['forecast'](cache['world'],*args)[0]
     paths = dict(before=guide,reference=before,after=after)
@@ -89,6 +90,8 @@ def trial(stem,layout,cache,expected):
             # Only completed actions and observations can condition an open-loop forecast.
             history = cache['history_from'](poses[:k+1],actions[:k],hand[:ticks[k]],ticks[:k+1],k)
             current = dict(cache,forecast=partial(cache['forecast'],history=history))
+            if cache.get('reference_history'):
+                current['prior_forecast'] = partial(cache['reference'].forecast,history=history)
         predicted,delta,radius,tail,intervals,meta = paths(log['plans'][k],poses[k],poses[0],goal,actions[k:],
                                      impulse,layout,current)
         truth = actual[k+1:]

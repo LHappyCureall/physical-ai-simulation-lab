@@ -35,9 +35,10 @@ def _families(fig, study, policies=POLICIES, *, fifth_label='Rescued'):
     columns = (.69, .766, .843, .925)
     for x, title in zip(columns, ('Push 4', 'Pending', fifth_label, 'Final')):
         _label(fig, x, .707, title, 11.4, SOFT, align='center')
-    _label(fig, MID, .707, 'V46', 11.4, BLUE, True)
-    _label(fig, MID+.034, .707, '/', 11.4, SOFT)
-    _label(fig, MID+.047, .707, policies[1][1], 11.4, GREEN, True)
+    offset = .008*max(0,len(policies[0][1])-3)
+    _label(fig, MID, .707, policies[0][1], 11.4, BLUE, True)
+    _label(fig, MID+.034+offset, .707, '/', 11.4, SOFT)
+    _label(fig, MID+.047+offset, .707, policies[1][1], 11.4, GREEN, True)
     _line(fig, MID, .686, RIGHT)
     for j, family in enumerate((*FAMILIES, 'total')):
         y = .663-.037*j
@@ -78,12 +79,12 @@ def _controls(fig, study, controls=CONTROLS, names=NAMES):
     _label(fig, LEFT, .093, 'P95 includes every recorded planner call in each arm.', 10.9, SOFT)
 
 
-def _deadline(fig, rows, primary, policies=POLICIES, *, long_tail=False):
+def _deadline(fig, rows, primary, policies=POLICIES, *, long_tail=False, limit=100):
     _label(fig, MID, .398, 'D    All planner calls (ms)', 15.6, bold=True)
-    _label(fig, RIGHT, .398, 'P95 below 100 ms', 11.6, RUST, align='right')
+    _label(fig, RIGHT, .398, f'P95 below {limit} ms', 11.6, RUST, align='right')
     ax = _axes(fig, [.588, .166, .368, .173])
     ax.axhline(.95, ls='--', lw=1., color=SOFT)
-    ax.axvline(100., ls='--', lw=1.5, color=RUST)
+    ax.axvline(limit, ls='--', lw=1.5, color=RUST)
     for j, (m, name, color) in enumerate(policies):
         times = np.sort([ms for row in rows for ms in row[m]['planning_ms']])
         if len(times):
@@ -170,15 +171,15 @@ def render(primary, ablation, output, *, policies=POLICIES, controls=CONTROLS, n
         plt.close(fig)
 
 
-def payload(root, study, *, bench=robot, version='V72'):
-    verify_cases(study, 'paired')
+def payload(root, study, *, bench=robot, version='V72', modes=BASELINE, verify=verify_cases, limit=100):
+    verify(study, 'paired')
     hashes = read(root/'scores/sources.json')
     shapes = {s.capitalize(): [(1000*c).round(3).tolist() for c in bench.arm_layout(s)] for s in FAMILIES}
     rows = []
     for case in study['cases']:
         s, i = case['split'], case['case']
         pair = []
-        for mode in BASELINE:
+        for mode in modes:
             stem = root/'paired'/s/f'{mode}-{i:03d}'
             for suffix in ('.npz', '.json'):
                 path = stem.with_suffix(suffix)
@@ -220,13 +221,13 @@ def payload(root, study, *, bench=robot, version='V72'):
         if pair[0]['goal'] != pair[1]['goal']:
             raise ValueError('Different goals in a pair')
         tags = []
-        if any(case[m]['probe'].get('any_early') for m in BASELINE):
+        if any(case[m]['probe'].get('any_early') for m in modes):
             tags.append('early')
-        if any(case[m]['probe'].get('hand_ns', 0.) > IMPULSE_NS for m in BASELINE):
+        if any(case[m]['probe'].get('hand_ns', 0.) > IMPULSE_NS for m in modes):
             tags.append('high')
         if case['full']['probe']['modified']:
             tags.append('changed')
-        if any(ms >= 100. for ms in case['full']['planning_ms']):
+        if any(ms >= limit for ms in case['full']['planning_ms']):
             tags.append('over')
         if any(s.get('world_changed') for s in case['full']['searches']):
             tags.append('world')
@@ -234,7 +235,7 @@ def payload(root, study, *, bench=robot, version='V72'):
             tags.append('library')
         tags.append(finish(case['full']))
         rows.append(dict(name=f'{s.capitalize()}  {i:03d}', pair=pair, tags=tags))
-    return dict(rows=rows, shapes=shapes, cell=1000*CELL, versions=['V46', version], label=' · World model')
+    return dict(rows=rows, shapes=shapes, cell=1000*CELL, versions=[modes[0].upper(), version], label=' · World model')
 
 
 def viewer(root, study, *, data=None, filters=''):

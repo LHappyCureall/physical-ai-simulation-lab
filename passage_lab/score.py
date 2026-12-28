@@ -86,9 +86,15 @@ def _diagnose(row, plans, mode, goal, *, select=servo.select):
             rate = 0.
         else:
             command = np.asarray(plan['commands'][0])
+            end = int(HZ*command[4])
             rate = 7.5 if policy is servo.Sparse else 15.
+            if getattr(policy, 'include_lift', False):
+                end = round(HZ*(command[4]+.16))
+                rate = float(policy.hz)
+                if rate not in (15., 30.) or rate*policy.period != HZ:
+                    raise ValueError('Invalid guarded camera period')
             offsets = list(policy.schedule(command))
-            if offsets != list(range(48, int(HZ*command[4]), int(HZ/rate))):
+            if offsets != list(range(48, end, int(HZ/rate))):
                 raise ValueError('Unexpected visual cadence')
             if offsets:
                 rates[k] = rate
@@ -171,7 +177,8 @@ def _rates(info, rows):
     # Keep a separate denominator for each sampling period.
     info.pop('nominal_hz', None)
     info.pop('updates_over_period', None)
-    for hz in (7.5, 15.):
+    rates = {7.5, 15.} | {f['hz'] for r in rows for f in r['servo']}
+    for hz in sorted(rates):
         selected = [[f for f in r['servo'] if f['hz'] == hz] for r in rows]
         frames = [f for trial in selected for f in trial]
         info[str(hz)] = dict(frames=len(frames),
