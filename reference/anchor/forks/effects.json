@@ -1,0 +1,984 @@
+{
+  "all": {
+    "pairs": 12,
+    "enabled": {
+      "passes": 6,
+      "breaches": 0,
+      "mean_final_mm": 13.879764838256982
+    },
+    "disabled": {
+      "passes": 7,
+      "breaches": 1,
+      "mean_final_mm": 12.664134762106265
+    },
+    "gains": 2,
+    "losses": 3
+  },
+  "triggered": {
+    "pairs": 8,
+    "enabled": {
+      "passes": 3,
+      "breaches": 0,
+      "mean_final_mm": 16.027061465901625
+    },
+    "disabled": {
+      "passes": 5,
+      "breaches": 1,
+      "mean_final_mm": 13.360934392632913
+    },
+    "gains": 0,
+    "losses": 2
+  },
+  "design": "57f265504b143e02b07483ea4ce2d4ab52db92b0885db1fca381b3e56436410b",
+  "results": "ec2a0dc4fc3a226f109f8ff0b0741f045ca1bd4c7bdbd4b7421b35d7f4db2a9b",
+  "cases": [
+    {
+      "split": "low",
+      "case": 2,
+      "active": true,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 2.2938085492457687e-06
+          },
+          "tool_mm": 0.0003184616569270234,
+          "vision": {
+            "mm": 0.06111339902379655,
+            "degrees": 0.04974842716444708
+          }
+        },
+        "live_strokes": 2,
+        "live_ticks": 1252,
+        "live_servo_frames": 6,
+        "replans": 2,
+        "stop": "planner stop",
+        "immediate_mm": 34.17652816466908,
+        "immediate_peak_mm": 0.09461061618628337,
+        "final_mm": 1.8903540426836896,
+        "peak_mm": 0.09461061618628337,
+        "joint": true,
+        "repeat_first": {
+          "mm": 0.3287332057952881,
+          "degrees": 0.3984976859552035
+        },
+        "repeat_final": {
+          "mm": 0.337873637676239,
+          "degrees": 2.4018111751892826
+        },
+        "index": 2,
+        "body": 0,
+        "along_mm": [
+          -29.271866553060633,
+          -1.1271540411752539
+        ],
+        "across_mm": [
+          -17.64066058542676,
+          -1.5175513744690372
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 2.2938085492457687e-06
+          },
+          "tool_mm": 0.00033725284342114436,
+          "vision": {
+            "mm": 0.04704369950577833,
+            "degrees": 0.03211784706284416
+          }
+        },
+        "live_strokes": 2,
+        "live_ticks": 1251,
+        "live_servo_frames": 4,
+        "replans": 2,
+        "stop": "planner stop",
+        "immediate_mm": 38.778869551318564,
+        "immediate_peak_mm": 0.0564147931189917,
+        "final_mm": 2.9904059790956508,
+        "peak_mm": 1.3898771825782703,
+        "joint": true,
+        "index": 2,
+        "body": 0,
+        "along_mm": [
+          -34.92696443451661,
+          -0.18280653068679603
+        ],
+        "across_mm": [
+          -16.849566138871168,
+          -2.984813175418066
+        ]
+      }
+    },
+    {
+      "split": "low",
+      "case": 10,
+      "active": false,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 5.8007140625480995e-06
+          },
+          "tool_mm": 9.453057029156087e-05,
+          "vision": {
+            "mm": 0.02584406102535646,
+            "degrees": 0.0007365590604618575
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2488,
+        "live_servo_frames": 10,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 23.507175004551975,
+        "immediate_peak_mm": 11.521124407130971,
+        "final_mm": 7.0575767572043375,
+        "peak_mm": 14.884671767221018,
+        "joint": true,
+        "index": 0,
+        "body": 0,
+        "along_mm": [
+          -15.209636036687883,
+          -2.831186953319585
+        ],
+        "across_mm": [
+          -17.923566841622744,
+          -6.464810137906901
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 5.8007140625480995e-06
+          },
+          "tool_mm": 0.00013078832882568728,
+          "vision": {
+            "mm": 0.08516354388505493,
+            "degrees": 0.10797423534319374
+          }
+        },
+        "live_strokes": 3,
+        "live_ticks": 1881,
+        "live_servo_frames": 8,
+        "replans": 3,
+        "stop": "planner stop",
+        "immediate_mm": 48.902722036396995,
+        "immediate_peak_mm": 2.2351741790771484e-05,
+        "final_mm": 3.163571541851355,
+        "peak_mm": 11.580287118486842,
+        "joint": true,
+        "repeat_first": {
+          "mm": 6.171194553375244,
+          "degrees": 4.511510366621711
+        },
+        "repeat_final": {
+          "mm": 6.9338507652282715,
+          "degrees": 8.728234568216726
+        },
+        "index": 2,
+        "body": 0,
+        "along_mm": [
+          -47.31863212881056,
+          -0.10525431187955424
+        ],
+        "across_mm": [
+          -12.345982181560302,
+          -3.161820113517295
+        ]
+      }
+    },
+    {
+      "split": "low",
+      "case": 0,
+      "active": false,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.6515642631108962e-06
+          },
+          "tool_mm": 0.00012431806043049605,
+          "vision": {
+            "mm": 0.020048256341737646,
+            "degrees": 0.05352580627164065
+          }
+        },
+        "live_strokes": 3,
+        "live_ticks": 1873,
+        "live_servo_frames": 10,
+        "replans": 3,
+        "stop": "planner stop",
+        "immediate_mm": 23.63751591235924,
+        "immediate_peak_mm": 4.783701408566151,
+        "final_mm": 9.436914151472914,
+        "peak_mm": 18.719927662306066,
+        "joint": true,
+        "index": 3,
+        "body": 0,
+        "along_mm": [
+          -12.070446713168574,
+          -0.27517233125184787
+        ],
+        "across_mm": [
+          -20.323298813224056,
+          -9.432901403618247
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.6515642631108962e-06
+          },
+          "tool_mm": 0.00012431806043049605,
+          "vision": {
+            "mm": 0.03889609587725732,
+            "degrees": 0.02837168155441739
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2492,
+        "live_servo_frames": 9,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 20.778344666820306,
+        "immediate_peak_mm": 2.8030337833831473,
+        "final_mm": 21.464932546445468,
+        "peak_mm": 2.803035633596616,
+        "joint": false,
+        "repeat_first": {
+          "mm": 1.3155937194824219,
+          "degrees": 0.7360529255745172
+        },
+        "repeat_final": {
+          "mm": 5.478400230407715,
+          "degrees": 6.447681081842289
+        },
+        "index": 0,
+        "body": 0,
+        "along_mm": [
+          20.75223796842006,
+          19.35654895001755
+        ],
+        "across_mm": [
+          -1.041261924418849,
+          -9.277248620632532
+        ]
+      }
+    },
+    {
+      "split": "high",
+      "case": 10,
+      "active": true,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.277121062252885e-06
+          },
+          "tool_mm": 0.00024651602102004726,
+          "vision": {
+            "mm": 0.026029405483808818,
+            "degrees": 0.019601756095614608
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2492,
+        "live_servo_frames": 10,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 36.26966527699714,
+        "immediate_peak_mm": 0.060099109916787706,
+        "final_mm": 17.577600058564162,
+        "peak_mm": 17.14891222872051,
+        "joint": false,
+        "repeat_first": {
+          "mm": 16.33507537841797,
+          "degrees": 43.009697201586626
+        },
+        "repeat_final": {
+          "mm": 34.263484954833984,
+          "degrees": 63.54360410066409
+        },
+        "index": 4,
+        "body": 0,
+        "along_mm": [
+          -23.011899035438812,
+          -16.901499588362224
+        ],
+        "across_mm": [
+          -28.034641465304716,
+          -4.828181384685801
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.277121062252885e-06
+          },
+          "tool_mm": 0.00024651602102004726,
+          "vision": {
+            "mm": 0.027067257227117454,
+            "degrees": 0.020495326888204057
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2487,
+        "live_servo_frames": 10,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 35.47253686390883,
+        "immediate_peak_mm": 0.2704059317938357,
+        "final_mm": 7.4952189525981,
+        "peak_mm": 16.431859136522583,
+        "joint": true,
+        "index": 2,
+        "body": 0,
+        "along_mm": [
+          -23.43586143093833,
+          -1.9698967722703649
+        ],
+        "across_mm": [
+          -26.628204418458793,
+          -7.231722744546043
+        ]
+      }
+    },
+    {
+      "split": "high",
+      "case": 16,
+      "active": false,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 3.389074314490699e-06
+          },
+          "tool_mm": 0.0002909876480534473,
+          "vision": {
+            "mm": 0.08212743052453274,
+            "degrees": 0.06842374379211365
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2501,
+        "live_servo_frames": 7,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 45.655974327729155,
+        "immediate_peak_mm": 7.801413135755902,
+        "final_mm": 12.659411189940457,
+        "peak_mm": 17.65792990338778,
+        "joint": false,
+        "index": 3,
+        "body": 0,
+        "along_mm": [
+          -28.06474418096678,
+          6.873744039444822
+        ],
+        "across_mm": [
+          -36.011638755701675,
+          -10.630725965623723
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 3.389074314490699e-06
+          },
+          "tool_mm": 0.0002261043087963005,
+          "vision": {
+            "mm": 0.061580089290862075,
+            "degrees": 0.08034289040176562
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2493,
+        "live_servo_frames": 9,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 80.75431880983477,
+        "immediate_peak_mm": 0.9565289489396205,
+        "final_mm": 7.158916928590263,
+        "peak_mm": 16.423898510149165,
+        "joint": true,
+        "repeat_first": {
+          "mm": 0.978085458278656,
+          "degrees": 0.14069661211766882
+        },
+        "repeat_final": {
+          "mm": 5.128427982330322,
+          "degrees": 27.39453698198438
+        },
+        "index": 2,
+        "body": 0,
+        "along_mm": [
+          -78.96550615489798,
+          2.5215366850917365
+        ],
+        "across_mm": [
+          -16.90292412990147,
+          -6.700145098144728
+        ]
+      }
+    },
+    {
+      "split": "high",
+      "case": 12,
+      "active": false,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 4.339100279206579e-06
+          },
+          "tool_mm": 0.00026692133323409325,
+          "vision": {
+            "mm": 0.01935960133432987,
+            "degrees": 0.022414082182961766
+          }
+        },
+        "live_strokes": 3,
+        "live_ticks": 1873,
+        "live_servo_frames": 10,
+        "replans": 3,
+        "stop": "planner stop",
+        "immediate_mm": 17.3987910801089,
+        "immediate_peak_mm": 14.904558073411112,
+        "final_mm": 9.186784233253121,
+        "peak_mm": 18.04254559179176,
+        "joint": true,
+        "index": 1,
+        "body": 0,
+        "along_mm": [
+          -15.44738093370683,
+          -5.643671779351633
+        ],
+        "across_mm": [
+          -8.006019818750623,
+          -7.2488601445536345
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 4.339100279206579e-06
+          },
+          "tool_mm": 0.00032128090706525083,
+          "vision": {
+            "mm": 0.10163954022131416,
+            "degrees": 0.028372638348265592
+          }
+        },
+        "live_strokes": 3,
+        "live_ticks": 1874,
+        "live_servo_frames": 8,
+        "replans": 3,
+        "stop": "planner stop",
+        "immediate_mm": 52.777340946583976,
+        "immediate_peak_mm": 0.0006598707981552044,
+        "final_mm": 13.294720987324776,
+        "peak_mm": 18.03426208780766,
+        "joint": false,
+        "repeat_first": {
+          "mm": 17.204998016357422,
+          "degrees": 48.87071859747021
+        },
+        "repeat_final": {
+          "mm": 16.77886199951172,
+          "degrees": 36.16086376312079
+        },
+        "index": 3,
+        "body": 0,
+        "along_mm": [
+          -51.65584109140591,
+          -10.453111649082883
+        ],
+        "across_mm": [
+          -10.822282500997224,
+          -8.214746677933634
+        ]
+      }
+    },
+    {
+      "split": "west",
+      "case": 25,
+      "active": true,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.5679976156186589e-06
+          },
+          "tool_mm": 8.946374636743614e-05,
+          "vision": {
+            "mm": 0.015850724091541125,
+            "degrees": 0.16291657770155016
+          }
+        },
+        "live_strokes": 3,
+        "live_ticks": 1879,
+        "live_servo_frames": 8,
+        "replans": 3,
+        "stop": "planner stop",
+        "immediate_mm": 92.17428044400606,
+        "immediate_peak_mm": 11.681819731617457,
+        "final_mm": 5.410805925349283,
+        "peak_mm": 12.58370505033251,
+        "joint": true,
+        "repeat_first": {
+          "mm": 2.8108904361724854,
+          "degrees": 8.98174653499011
+        },
+        "repeat_final": {
+          "mm": 8.199422836303711,
+          "degrees": 72.93206453662272
+        },
+        "index": 4,
+        "body": 1,
+        "along_mm": [
+          -92.10079874131638,
+          -3.4150781215833486
+        ],
+        "across_mm": [
+          3.6797889316932593,
+          4.196911028992355
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.5679976156186589e-06
+          },
+          "tool_mm": 3.356425351179645e-05,
+          "vision": {
+            "mm": 0.10049457626728486,
+            "degrees": 0.19780857730185536
+          }
+        },
+        "live_strokes": 3,
+        "live_ticks": 1878,
+        "live_servo_frames": 8,
+        "replans": 3,
+        "stop": "planner stop",
+        "immediate_mm": 92.17428044400606,
+        "immediate_peak_mm": 9.657888214037808,
+        "final_mm": 5.555703421155187,
+        "peak_mm": 13.888290716221539,
+        "joint": true,
+        "index": 4,
+        "body": 1,
+        "along_mm": [
+          -92.10079874131638,
+          -2.0678811559607584
+        ],
+        "across_mm": [
+          3.6797889316932593,
+          5.156520922934168
+        ]
+      }
+    },
+    {
+      "split": "west",
+      "case": 0,
+      "active": true,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 4.1964040597959787e-13
+          },
+          "tool_mm": 0.0001908458989068706,
+          "vision": {
+            "mm": 0.07568398126667517,
+            "degrees": 0.04415497917825476
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2496,
+        "live_servo_frames": 11,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 45.53567671178959,
+        "immediate_peak_mm": 5.742962534746426,
+        "final_mm": 20.284446905596724,
+        "peak_mm": 13.360346261180196,
+        "joint": false,
+        "repeat_first": {
+          "mm": 5.117833614349365,
+          "degrees": 6.465960516805864
+        },
+        "repeat_final": {
+          "mm": 9.90367317199707,
+          "degrees": 25.101202535734746
+        },
+        "index": 2,
+        "body": 0,
+        "along_mm": [
+          -26.428713861197775,
+          13.73956489173132
+        ],
+        "across_mm": [
+          -37.081274752138036,
+          -14.922571589772208
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 4.1964040597959787e-13
+          },
+          "tool_mm": 0.0001908458989068706,
+          "vision": {
+            "mm": 0.03274961749192521,
+            "degrees": 0.0073948600818332065
+          }
+        },
+        "live_strokes": 2,
+        "live_ticks": 1259,
+        "live_servo_frames": 5,
+        "replans": 2,
+        "stop": "planner stop",
+        "immediate_mm": 48.9556827832846,
+        "immediate_peak_mm": 3.473684362872868,
+        "final_mm": 15.910593629586248,
+        "peak_mm": 10.459078698620786,
+        "joint": false,
+        "index": 4,
+        "body": 0,
+        "along_mm": [
+          -38.54772622705507,
+          9.810860123282808
+        ],
+        "across_mm": [
+          -30.178331290871583,
+          -12.525734041851994
+        ]
+      }
+    },
+    {
+      "split": "west",
+      "case": 5,
+      "active": true,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 3.397646074746092e-06
+          },
+          "tool_mm": 0.000238446210507392,
+          "vision": {
+            "mm": 0.02568866275954257,
+            "degrees": 0.015511101379430963
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2499,
+        "live_servo_frames": 10,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 103.8144402317063,
+        "immediate_peak_mm": 12.468491732082953,
+        "final_mm": 8.308590431358716,
+        "peak_mm": 12.468491732082953,
+        "joint": true,
+        "repeat_first": {
+          "mm": 0.07886307686567307,
+          "degrees": 0.03374113459073114
+        },
+        "repeat_final": {
+          "mm": 38.86521530151367,
+          "degrees": 32.77375691407038
+        },
+        "index": 4,
+        "body": 1,
+        "along_mm": [
+          -103.70790044283173,
+          -1.383162009215156
+        ],
+        "across_mm": [
+          4.702061926668179,
+          8.192651451900632
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 3.397646074746092e-06
+          },
+          "tool_mm": 0.00019307867183404606,
+          "vision": {
+            "mm": 0.0035389111336314527,
+            "degrees": 0.008097315678917373
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2500,
+        "live_servo_frames": 10,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 103.8144402317063,
+        "immediate_peak_mm": 11.874475358665865,
+        "final_mm": 4.640073174674682,
+        "peak_mm": 16.260241705424043,
+        "joint": true,
+        "index": 4,
+        "body": 1,
+        "along_mm": [
+          -103.70790044283173,
+          -0.7415542099488017
+        ],
+        "across_mm": [
+          4.702061926668179,
+          4.5804340864204995
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 17,
+      "active": true,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.5066537072413208e-06
+          },
+          "tool_mm": 0.00013399207576741175,
+          "vision": {
+            "mm": 0.019559725233115565,
+            "degrees": 0.05397355835306469
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2493,
+        "live_servo_frames": 10,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 99.3044996392931,
+        "immediate_peak_mm": 16.259267059570792,
+        "final_mm": 36.80328741479094,
+        "peak_mm": 16.317207791013495,
+        "joint": false,
+        "repeat_first": {
+          "mm": 0.0522569976747036,
+          "degrees": 0.34364304466268003
+        },
+        "repeat_final": {
+          "mm": 16.345569610595703,
+          "degrees": 20.712165121660103
+        },
+        "index": 2,
+        "body": 1,
+        "along_mm": [
+          -99.06486336867124,
+          -2.6039364773706484
+        ],
+        "across_mm": [
+          -6.8946714466217305,
+          36.711053912378034
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.5066537072413208e-06
+          },
+          "tool_mm": 0.00013399207576741175,
+          "vision": {
+            "mm": 0.017745185999772983,
+            "degrees": 0.04285630410682778
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2497,
+        "live_servo_frames": 8,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 53.02739202634119,
+        "immediate_peak_mm": 18.563442149705843,
+        "final_mm": 27.306013156049534,
+        "peak_mm": 30.031726738708304,
+        "joint": false,
+        "index": 3,
+        "body": 0,
+        "along_mm": [
+          -41.00210923489297,
+          -14.901123486998916
+        ],
+        "across_mm": [
+          33.626348945509655,
+          22.881758527341372
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 9,
+      "active": true,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.4836321463738166e-06
+          },
+          "tool_mm": 0.00014901225142556655,
+          "vision": {
+            "mm": 0.026723972920172732,
+            "degrees": 0.10358251221401427
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2504,
+        "live_servo_frames": 12,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 62.1781503007076,
+        "immediate_peak_mm": 13.582170476373735,
+        "final_mm": 27.675342051356278,
+        "peak_mm": 14.507647086226639,
+        "joint": false,
+        "repeat_first": {
+          "mm": 13.506336212158203,
+          "degrees": 21.564111008479717
+        },
+        "repeat_final": {
+          "mm": 10.921330451965332,
+          "degrees": 77.40563971254623
+        },
+        "index": 2,
+        "body": 0,
+        "along_mm": [
+          -54.735259365604946,
+          1.9668882527880198
+        ],
+        "across_mm": [
+          29.498707717412653,
+          27.605360136404915
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 1.4836321463738166e-06
+          },
+          "tool_mm": 0.00019082847216838022,
+          "vision": {
+            "mm": 0.06613872125445652,
+            "degrees": 0.036158483139295254
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2501,
+        "live_servo_frames": 9,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 62.3473855905718,
+        "immediate_peak_mm": 13.334373744051774,
+        "final_mm": 34.47776051603591,
+        "peak_mm": 19.1835226282001,
+        "joint": false,
+        "index": 3,
+        "body": 0,
+        "along_mm": [
+          -55.10459296620153,
+          16.418763607836258
+        ],
+        "across_mm": [
+          29.166424601049275,
+          30.317324614667374
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 23,
+      "active": true,
+      "enabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 5.554772741944179e-06
+          },
+          "tool_mm": 0.000211670255390254,
+          "vision": {
+            "mm": 0.04062197508372748,
+            "degrees": 0.005191332982424439
+          }
+        },
+        "live_strokes": 4,
+        "live_ticks": 2490,
+        "live_servo_frames": 12,
+        "replans": 3,
+        "stop": "budget",
+        "immediate_mm": 87.30948369543611,
+        "immediate_peak_mm": 0.4392616460492096,
+        "final_mm": 10.2660648975132,
+        "peak_mm": 17.998785911379333,
+        "joint": false,
+        "repeat_first": {
+          "mm": 7.242478370666504,
+          "degrees": 1.4137306874241322
+        },
+        "repeat_final": {
+          "mm": 3.1604721546173096,
+          "degrees": 20.717869034324433
+        },
+        "index": 4,
+        "body": 0,
+        "along_mm": [
+          -87.11458664331539,
+          -1.5356367824658579
+        ],
+        "across_mm": [
+          5.830500589822774,
+          10.150561962388613
+        ]
+      },
+      "disabled": {
+        "restore": {
+          "bodies": {
+            "mm": 0.0,
+            "degrees": 5.554772741944179e-06
+          },
+          "tool_mm": 9.631801611832717e-05,
+          "vision": {
+            "mm": 0.02840136121339996,
+            "degrees": 0.047297496999519316
+          }
+        },
+        "live_strokes": 3,
+        "live_ticks": 1878,
+        "live_servo_frames": 7,
+        "replans": 3,
+        "stop": "planner stop",
+        "immediate_mm": 94.00738994695612,
+        "immediate_peak_mm": 13.16380363347971,
+        "final_mm": 8.511706311868002,
+        "peak_mm": 13.163807160166689,
+        "joint": true,
+        "index": 2,
+        "body": 1,
+        "along_mm": [
+          -93.96925119381767,
+          -8.503546309252048
+        ],
+        "across_mm": [
+          -2.6775351934689873,
+          0.37261844546323913
+        ]
+      }
+    }
+  ]
+}

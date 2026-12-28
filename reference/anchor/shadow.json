@@ -1,0 +1,1921 @@
+{
+  "summary": {
+    "n": 108,
+    "supported": 79,
+    "mean": 0.7187142964099338,
+    "brier": 0.21926128256541197,
+    "constant_brier": 0.19788318794000614,
+    "auc": 0.42994325621999124,
+    "low": 25,
+    "unsupported_low": 3,
+    "unsupported_high": 26,
+    "restored": 25,
+    "feasible_skipped": 22,
+    "learned_would_win": 12,
+    "different": 17,
+    "stop_instead": 0,
+    "issue_instead": 1
+  },
+  "cases": [
+    {
+      "split": "low",
+      "case": 0,
+      "fallback": false,
+      "probability": 0.7502517647859885,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4167758574797017,
+        -0.02489192877707729,
+        0.5633817671939543,
+        -0.03564865861734092,
+        0.46875
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 1,
+      "fallback": false,
+      "probability": 0.8619063343559152,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.38672428678654497,
+        -0.002540301183943763,
+        0.5211211643917009,
+        0.049918065318948414,
+        0.46875
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 2,
+      "fallback": true,
+      "probability": 0.4042218801544632,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4162318087686915,
+        0.03277253609941655,
+        0.48997012428023917,
+        0.015788684072181515,
+        0.40208333333333335
+      ],
+      "changed": true
+    },
+    {
+      "split": "low",
+      "case": 3,
+      "fallback": false,
+      "probability": 0.7869058676607479,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.39207219166035506,
+        0.019880409546081005,
+        0.5095787385522642,
+        0.02425676002086468,
+        0.44375
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 4,
+      "fallback": false,
+      "probability": 0.8675833820860108,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.41706074124801534,
+        -0.01944567500830289,
+        0.5640059748664344,
+        -0.015433404226284508,
+        0.46875
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 5,
+      "fallback": false,
+      "probability": 0.9074738806837663,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4120220089679961,
+        -0.02785787798082784,
+        0.526859071078321,
+        0.015034186322789592,
+        0.4479166666666667
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 6,
+      "fallback": false,
+      "probability": 0.7787189419843089,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.41690197105079946,
+        -0.027239296022709712,
+        0.5569852246528325,
+        -0.04391196058399678,
+        0.46458333333333335
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 7,
+      "fallback": false,
+      "probability": 0.9150125891205932,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4080802010177001,
+        -0.014647110406116904,
+        0.5543317971647513,
+        0.0001674305736043026,
+        0.47291666666666665
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 8,
+      "fallback": false,
+      "probability": 0.8641261344516149,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.413240634290232,
+        -0.016549362969056854,
+        0.5259285499800712,
+        -0.08989729336513341,
+        0.45625
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 9,
+      "fallback": false,
+      "probability": 0.8754895031086071,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.42623457691964595,
+        0.006110210919009283,
+        0.547027131951171,
+        0.05702716118536969,
+        0.45625
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 10,
+      "fallback": false,
+      "probability": 0.7191616516115608,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.42191235188895254,
+        0.004338944657349535,
+        0.5257697405063249,
+        -0.03985517628849674,
+        0.4354166666666667
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 11,
+      "fallback": false,
+      "probability": 0.8560183329427674,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.43297945476643135,
+        0.02643267754779379,
+        0.5583175370250048,
+        0.012105868758332352,
+        0.4479166666666667
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 12,
+      "fallback": false,
+      "probability": 0.8521329449170602,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.6428042199794196,
+        0.012895536372270488,
+        0.6087697750785589,
+        0.020000018101654176,
+        0.3645833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 13,
+      "fallback": false,
+      "probability": 0.8480774456123994,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.40242161232164825,
+        -0.004568309900700732,
+        0.5485685820493581,
+        0.011245078079358197,
+        0.47708333333333336
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 14,
+      "fallback": false,
+      "probability": 0.7804665089675916,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.6397868916578652,
+        0.008172292722618024,
+        0.6048644353609899,
+        0.0255338032039337,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 15,
+      "fallback": false,
+      "probability": 0.7998201485625995,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.43802637271606554,
+        -0.019424825682158482,
+        0.5319082532044939,
+        0.011824431236482656,
+        0.42291666666666666
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 16,
+      "fallback": false,
+      "probability": 0.7735633232392933,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4024725555467463,
+        -0.04958505202628298,
+        0.5494293115388497,
+        -0.053150422733151306,
+        0.46875
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 17,
+      "fallback": false,
+      "probability": 0.8732321168238206,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4274735942265846,
+        0.036509542045309665,
+        0.5479510948352401,
+        0.047426504456594916,
+        0.44375
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 18,
+      "fallback": false,
+      "probability": 0.8473102657922862,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4175942005079113,
+        0.04784795133861988,
+        0.4882072909554655,
+        0.007119952002621197,
+        0.40625
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 19,
+      "fallback": false,
+      "probability": 0.8059000181529695,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.42947067822357526,
+        -0.021782682282688044,
+        0.5587760300985287,
+        0.004467386875003941,
+        0.45625
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 20,
+      "fallback": false,
+      "probability": 0.76352368901113,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4254348567089078,
+        0.0011743006318005525,
+        0.504304459178753,
+        -0.06327531963744301,
+        0.4270833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 21,
+      "fallback": false,
+      "probability": 0.7621669380857508,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.41450744259503275,
+        -0.024370687039233493,
+        0.5353068722257335,
+        -0.02381905465259044,
+        0.44375
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 22,
+      "fallback": false,
+      "probability": 0.78042194979909,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4128183340253962,
+        -0.035460786788518814,
+        0.541318896965923,
+        -0.030591899693437716,
+        0.45208333333333334
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 23,
+      "fallback": false,
+      "probability": 0.7521150345621339,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.421028583716464,
+        -0.048664367241466784,
+        0.5414672483521178,
+        0.010893008909362727,
+        0.45625
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 24,
+      "fallback": false,
+      "probability": 0.8406397442491732,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.42191611088151193,
+        0.006001066601406644,
+        0.5443680788575321,
+        -0.013513770811233363,
+        0.4479166666666667
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 25,
+      "fallback": false,
+      "probability": 0.7751297746283001,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4323521224402899,
+        0.021657997107876893,
+        0.5489649429909458,
+        0.04604186917317667,
+        0.44375
+      ],
+      "changed": false
+    },
+    {
+      "split": "low",
+      "case": 26,
+      "fallback": false,
+      "probability": 0.7585805288120183,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4015410366479787,
+        0.00926391323207055,
+        0.531237127506005,
+        -0.006944864910060104,
+        0.45625
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 0,
+      "fallback": false,
+      "probability": 0.8227562293748366,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4198781515086854,
+        0.025805302057313753,
+        0.5035124846185562,
+        -0.0028128368499473894,
+        0.41458333333333336
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 1,
+      "fallback": false,
+      "probability": 0.7759847565157838,
+      "supported": false,
+      "selected": false,
+      "issued": false,
+      "open_command": null,
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 2,
+      "fallback": false,
+      "probability": 0.6794776108661416,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4162099814776963,
+        -0.0002772079584469996,
+        0.5383656857702145,
+        0.002481577580533841,
+        0.4479166666666667
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 3,
+      "fallback": false,
+      "probability": 0.7885975088806862,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4076087162492698,
+        0.021924845994738127,
+        0.5247345722968886,
+        0.04027685541312219,
+        0.44375
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 4,
+      "fallback": false,
+      "probability": 0.7678134693336721,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4300990603692244,
+        0.013270630367911498,
+        0.5578842062535143,
+        -0.01615313875999789,
+        0.45625
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 5,
+      "fallback": false,
+      "probability": 0.7479583830639993,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4098751371424453,
+        0.028246086429970882,
+        0.5237368064765179,
+        0.031238754484759726,
+        0.4395833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 6,
+      "fallback": false,
+      "probability": 0.6965011527570906,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.42626383759970743,
+        0.011712502595058077,
+        0.5445651504995278,
+        -0.011992278076237442,
+        0.44375
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 7,
+      "fallback": false,
+      "probability": 0.8425005492806179,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.3938290717778616,
+        -0.024884523536880854,
+        0.532390567071684,
+        -0.022597965215229915,
+        0.46041666666666664
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 8,
+      "fallback": false,
+      "probability": 0.7122429066218108,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.6256804255509916,
+        -0.02775397220646233,
+        0.6296898889640656,
+        0.011039380357336804,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 9,
+      "fallback": false,
+      "probability": 0.8880637733759246,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.41099851276705845,
+        -0.008180640882646306,
+        0.5481941347588667,
+        0.04460535447863167,
+        0.46875
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 10,
+      "fallback": true,
+      "probability": 0.6303372915329382,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.423333895616822,
+        -0.013138639377122344,
+        0.5153139801875475,
+        0.0034606509693351304,
+        0.41875
+      ],
+      "changed": true
+    },
+    {
+      "split": "high",
+      "case": 11,
+      "fallback": false,
+      "probability": 0.7498407981047713,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4203366283158422,
+        0.011736318669834602,
+        0.5393538762832227,
+        0.0793861968288395,
+        0.46041666666666664
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 12,
+      "fallback": false,
+      "probability": 0.709095304635628,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4333520657769479,
+        0.034912329029605824,
+        0.5188969402046717,
+        -0.015483776288429008,
+        0.42291666666666666
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 13,
+      "fallback": false,
+      "probability": 0.7120883508306074,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.43820537266891896,
+        -0.08040121631169499,
+        0.4981088835721934,
+        -0.04252732074064601,
+        0.39791666666666664
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 14,
+      "fallback": false,
+      "probability": 0.7171272073305961,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.40813691731691226,
+        0.014392462581836027,
+        0.47416189486629595,
+        -0.009724669368437442,
+        0.39791666666666664
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 15,
+      "fallback": false,
+      "probability": 0.8277227866930952,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4238857146583521,
+        -0.014346563364025185,
+        0.5447524576112541,
+        0.01892980039193018,
+        0.4479166666666667
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 16,
+      "fallback": false,
+      "probability": 0.6951909915093113,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.42668557222547826,
+        0.058732427734982925,
+        0.47935184603417935,
+        0.01569012720913316,
+        0.39375
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 17,
+      "fallback": false,
+      "probability": 0.81161125003154,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4085575239806299,
+        0.007150455608241249,
+        0.54187518508741,
+        0.06817947984468596,
+        0.46875
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 18,
+      "fallback": false,
+      "probability": 0.7519182211820619,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.42138525053074655,
+        0.00448362775319019,
+        0.552633153848424,
+        0.004331339556333441,
+        0.45625
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 19,
+      "fallback": false,
+      "probability": 0.7139364131078336,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.43491314986226587,
+        -0.042419965732981055,
+        0.5239310290414725,
+        -0.02713006485054187,
+        0.41458333333333336
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 20,
+      "fallback": false,
+      "probability": 0.6915560273197046,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.5532587935833712,
+        -0.0169727118310404,
+        0.5585999920793442,
+        0.021659808131118615,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 21,
+      "fallback": false,
+      "probability": 0.7556807297707411,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.6392380840581612,
+        0.008611010209429094,
+        0.6287673390349262,
+        -0.02895710790498275,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 22,
+      "fallback": true,
+      "probability": 0.481332059691944,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.3925145017951567,
+        0.006008593687798042,
+        0.5058100322598411,
+        -0.0055367072335500925,
+        0.4395833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 23,
+      "fallback": false,
+      "probability": 0.7309581223901703,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.6428178519015911,
+        -0.001713941408983886,
+        0.6138041682167925,
+        -0.0148703188314635,
+        0.36041666666666666
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 24,
+      "fallback": false,
+      "probability": 0.7769611934501516,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4364635559270543,
+        0.012644363597902348,
+        0.5728503828000294,
+        -0.04219753147804402,
+        0.46875
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 25,
+      "fallback": false,
+      "probability": 0.8252540685848053,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.642823145554395,
+        0.0006018954683470207,
+        0.614005660089059,
+        -0.014616214458710274,
+        0.36041666666666666
+      ],
+      "changed": false
+    },
+    {
+      "split": "high",
+      "case": 26,
+      "fallback": false,
+      "probability": 0.7370283619492318,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4216882296132873,
+        -0.010715951965212793,
+        0.5469464297032182,
+        0.006324122983689666,
+        0.45208333333333334
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 0,
+      "fallback": true,
+      "probability": 0.5435824551403295,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4246041667371853,
+        0.02879097199831017,
+        0.5146310898217752,
+        -0.03492201767276214,
+        0.4354166666666667
+      ],
+      "changed": true
+    },
+    {
+      "split": "west",
+      "case": 1,
+      "fallback": false,
+      "probability": 0.6960715494498635,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.642843181114308,
+        -0.04563878020090806,
+        0.6180815601005331,
+        -0.0652385760449345,
+        0.36041666666666666
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 2,
+      "fallback": true,
+      "probability": 0.6208039379779563,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.5932731244200472,
+        -0.00881435701585568,
+        0.5737290636641758,
+        0.024935156894285382,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 3,
+      "fallback": false,
+      "probability": 0.736444216279424,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.42018324850052124,
+        0.016840181147343612,
+        0.5407576389327797,
+        0.024893115106743934,
+        0.44375
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 4,
+      "fallback": false,
+      "probability": 0.7655749092979933,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.5669918286735445,
+        -0.05845331602687692,
+        0.5732013127443502,
+        -0.019950818606911926,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 5,
+      "fallback": true,
+      "probability": 0.5916217537802266,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.5867481248636648,
+        0.030671756155585914,
+        0.5709074246433038,
+        -0.00494319362869567,
+        0.36875
+      ],
+      "changed": true
+    },
+    {
+      "split": "west",
+      "case": 6,
+      "fallback": false,
+      "probability": 0.6957327626019327,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.413946014103389,
+        0.06958190715220498,
+        0.5076594492312899,
+        0.025355189937393614,
+        0.4270833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 7,
+      "fallback": false,
+      "probability": 0.7321696293811731,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4055643204823402,
+        -0.012863707265720524,
+        0.47753933773554613,
+        -0.00745847126539103,
+        0.39791666666666664
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 8,
+      "fallback": false,
+      "probability": 0.696707881240592,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.5914108964178435,
+        -0.026493474151991124,
+        0.5771846690851624,
+        0.009819257167463178,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 9,
+      "fallback": false,
+      "probability": 0.7114823357068362,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4121977408057586,
+        0.001759203893027386,
+        0.5402329303642854,
+        0.011410927970301164,
+        0.45208333333333334
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 10,
+      "fallback": true,
+      "probability": 0.5927426774105705,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.440384729534417,
+        0.06558458702025513,
+        0.5039430572941943,
+        -0.005396502722467174,
+        0.41875
+      ],
+      "changed": true
+    },
+    {
+      "split": "west",
+      "case": 11,
+      "fallback": false,
+      "probability": 0.8660237837514058,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.41654954368256086,
+        0.009741701591810134,
+        0.5327070831583696,
+        -0.0023337897556682695,
+        0.4395833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 12,
+      "fallback": false,
+      "probability": 0.6622916929385693,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4298383449171128,
+        0.05381365072120581,
+        0.5133508200434901,
+        0.0041949501293587,
+        0.42291666666666666
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 13,
+      "fallback": true,
+      "probability": 0.6192155295076424,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.41764450118041274,
+        -0.05154538188246609,
+        0.5341468577298087,
+        -0.019478414132337314,
+        0.44375
+      ],
+      "changed": true
+    },
+    {
+      "split": "west",
+      "case": 14,
+      "fallback": false,
+      "probability": 0.7160644203214508,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.40730523109009664,
+        0.016694800284152968,
+        0.5178171643876628,
+        -0.02612081883912382,
+        0.44375
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 15,
+      "fallback": true,
+      "probability": 0.6078385970559734,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4209229503339762,
+        0.02476779865295431,
+        0.5296281032453098,
+        0.030019753925088773,
+        0.4354166666666667
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 16,
+      "fallback": true,
+      "probability": 0.6114344215875082,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.43263636480283174,
+        0.05780406520086585,
+        0.5336485077013438,
+        -0.0196327846097962,
+        0.45208333333333334
+      ],
+      "changed": true
+    },
+    {
+      "split": "west",
+      "case": 17,
+      "fallback": false,
+      "probability": 0.6869802867772667,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.42470868675093143,
+        -0.014863340105733291,
+        0.5173712153706629,
+        0.006285639764330815,
+        0.41875
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 18,
+      "fallback": false,
+      "probability": 0.7297245724827772,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4082707081522469,
+        0.02248932309934512,
+        0.4867791370621948,
+        -0.026839928251219145,
+        0.41875
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 19,
+      "fallback": true,
+      "probability": 0.5959406914064559,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.5982240087123579,
+        -0.0016195981569622694,
+        0.5755101018578301,
+        -0.03332257018489422,
+        0.36875
+      ],
+      "changed": true
+    },
+    {
+      "split": "west",
+      "case": 20,
+      "fallback": false,
+      "probability": 0.6856138502381769,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.414454674044914,
+        -0.007953383186839014,
+        0.5558762943969409,
+        -0.003378607382586598,
+        0.46458333333333335
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 21,
+      "fallback": false,
+      "probability": 0.6585361444593395,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4108114911327349,
+        0.0073247450638604,
+        0.5202973083591949,
+        0.054764949534980324,
+        0.44375
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 22,
+      "fallback": true,
+      "probability": 0.6362137496981513,
+      "supported": true,
+      "selected": true,
+      "issued": false,
+      "open_command": [
+        0.4089649829680309,
+        0.08010048864161422,
+        0.4913918686479505,
+        0.03193705202853422,
+        0.41875
+      ],
+      "changed": true
+    },
+    {
+      "split": "west",
+      "case": 23,
+      "fallback": false,
+      "probability": 0.8178238233388899,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.41452074435123687,
+        0.0010157810725010025,
+        0.5370755138932033,
+        -0.018186775814606714,
+        0.4479166666666667
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 24,
+      "fallback": false,
+      "probability": 0.6695130774383308,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.41593871702476,
+        0.056232233946937174,
+        0.4992851654372791,
+        0.009921670971862771,
+        0.41875
+      ],
+      "changed": false
+    },
+    {
+      "split": "west",
+      "case": 25,
+      "fallback": true,
+      "probability": 0.5257609174948759,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.6022883920188633,
+        0.005363370317880107,
+        0.5936621317327888,
+        -0.02545200950254225,
+        0.36041666666666666
+      ],
+      "changed": true
+    },
+    {
+      "split": "west",
+      "case": 26,
+      "fallback": true,
+      "probability": 0.6239965462257462,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.5839649823485606,
+        -0.048761592552999763,
+        0.6021911891499787,
+        -0.01771637737204244,
+        0.3645833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 0,
+      "fallback": true,
+      "probability": 0.5631060941769269,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.6061001730498345,
+        -0.01041522693548563,
+        0.5886820561119577,
+        0.024479030505222987,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 1,
+      "fallback": false,
+      "probability": 0.6520746360358932,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.44819938025453177,
+        -0.06819797499146177,
+        0.5282003392399991,
+        0.0016994963448853512,
+        0.43125
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 2,
+      "fallback": false,
+      "probability": 0.6951319530638507,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4140098824256148,
+        -0.04810037185111471,
+        0.5602981399053085,
+        -0.03365233656756007,
+        0.46875
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 3,
+      "fallback": false,
+      "probability": 0.6733982619053935,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.6375618915534866,
+        0.07125333868433201,
+        0.6357323034455465,
+        0.03229627761248927,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 4,
+      "fallback": true,
+      "probability": 0.5613948211506192,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4166902083233985,
+        0.012377232077527184,
+        0.5287772089545328,
+        0.012960086448005937,
+        0.4354166666666667
+      ],
+      "changed": true
+    },
+    {
+      "split": "east",
+      "case": 5,
+      "fallback": false,
+      "probability": 0.8048490759567659,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.42848118201363955,
+        -0.02316280863902947,
+        0.5229559996073054,
+        0.03582439466150414,
+        0.4354166666666667
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 6,
+      "fallback": true,
+      "probability": 0.6405337274685625,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4031228431950853,
+        -0.04672386503688592,
+        0.5418037694539447,
+        0.002026526674205026,
+        0.46875
+      ],
+      "changed": true
+    },
+    {
+      "split": "east",
+      "case": 7,
+      "fallback": false,
+      "probability": 0.7063351241216891,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.5822251751726466,
+        0.05001859125375806,
+        0.5695202535328475,
+        0.013146040946970701,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 8,
+      "fallback": false,
+      "probability": 0.80203128811725,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.41733435198098817,
+        0.03447634571114957,
+        0.5156921300789857,
+        0.025372987948965513,
+        0.42291666666666666
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 9,
+      "fallback": true,
+      "probability": 0.48712918959848134,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.44499517602195465,
+        -0.061060641232608376,
+        0.5250314718859579,
+        0.0007450582633275332,
+        0.4270833333333333
+      ],
+      "changed": true
+    },
+    {
+      "split": "east",
+      "case": 10,
+      "fallback": true,
+      "probability": 0.5991256469755255,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.43546543645241503,
+        0.0333633667776264,
+        0.549362614249542,
+        0.008380303127050862,
+        0.4395833333333333
+      ],
+      "changed": true
+    },
+    {
+      "split": "east",
+      "case": 11,
+      "fallback": true,
+      "probability": 0.5710420653346971,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.43282348588645403,
+        -0.053210854036867594,
+        0.5243038979373518,
+        0.006985138718565556,
+        0.4354166666666667
+      ],
+      "changed": true
+    },
+    {
+      "split": "east",
+      "case": 12,
+      "fallback": false,
+      "probability": 0.7661500230670932,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.40754822973573895,
+        -0.022790940935430597,
+        0.543314446826056,
+        -0.015654852998624028,
+        0.46041666666666664
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 13,
+      "fallback": false,
+      "probability": 0.6793130578691312,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4228828652120549,
+        -0.0025221795088610655,
+        0.4999706011755,
+        0.031154256752141826,
+        0.41041666666666665
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 14,
+      "fallback": false,
+      "probability": 0.8127168223836287,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4363397666332502,
+        0.05045320643013234,
+        0.4746752631096232,
+        0.003504501247927054,
+        0.38958333333333334
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 15,
+      "fallback": false,
+      "probability": 0.8080785359660919,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.4282823302078834,
+        -0.05662971112776283,
+        0.5163221543407792,
+        -0.010282885160955275,
+        0.42291666666666666
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 16,
+      "fallback": true,
+      "probability": 0.6453359708980582,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.42792789132534936,
+        0.006883863646866722,
+        0.5409268846021957,
+        0.02944847326389463,
+        0.4395833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 17,
+      "fallback": true,
+      "probability": 0.4787039629342062,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4209291834886133,
+        -0.048832771653035456,
+        0.5187768735402044,
+        0.018676318432592556,
+        0.44375
+      ],
+      "changed": true
+    },
+    {
+      "split": "east",
+      "case": 18,
+      "fallback": false,
+      "probability": 0.739567185978724,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.4092608654330102,
+        -0.01822865424858392,
+        0.5460162161893158,
+        0.016261108916306496,
+        0.46458333333333335
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 19,
+      "fallback": false,
+      "probability": 0.6827860077662288,
+      "supported": false,
+      "selected": false,
+      "issued": false,
+      "open_command": null,
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 20,
+      "fallback": false,
+      "probability": 0.707824822565083,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.5670574436113944,
+        -0.025755048601205508,
+        0.5653186041263489,
+        0.010202932950116959,
+        0.3645833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 21,
+      "fallback": false,
+      "probability": 0.6850266707819934,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.40322898938382973,
+        -0.005667394958613778,
+        0.506451616561794,
+        0.045085743771833026,
+        0.4395833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 22,
+      "fallback": false,
+      "probability": 0.7693994683744454,
+      "supported": true,
+      "selected": true,
+      "issued": true,
+      "open_command": [
+        0.42008428917588336,
+        0.0066757930044835725,
+        0.53559444404435,
+        0.008280373437247426,
+        0.4395833333333333
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 23,
+      "fallback": true,
+      "probability": 0.5451973782650277,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.5890968653140133,
+        0.048422840829144234,
+        0.5796637883718418,
+        0.010580839568599447,
+        0.36875
+      ],
+      "changed": true
+    },
+    {
+      "split": "east",
+      "case": 24,
+      "fallback": true,
+      "probability": 0.6029584725987154,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.3988953135921594,
+        -0.04436434144440843,
+        0.5228217062623058,
+        -0.006838372947160415,
+        0.45208333333333334
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 25,
+      "fallback": true,
+      "probability": 0.5306467780449863,
+      "supported": true,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.6236737147707728,
+        0.04650709835007849,
+        0.5985988366852351,
+        0.016636536102350094,
+        0.36875
+      ],
+      "changed": false
+    },
+    {
+      "split": "east",
+      "case": 26,
+      "fallback": false,
+      "probability": 0.6758945455366793,
+      "supported": false,
+      "selected": false,
+      "issued": true,
+      "open_command": [
+        0.3954847051464899,
+        0.034740915499170424,
+        0.5056061497159158,
+        0.012572111443585065,
+        0.4354166666666667
+      ],
+      "changed": false
+    }
+  ],
+  "cutoff": 0.6497026214131668,
+  "base_rate": 0.6931818181818182,
+  "families": {
+    "low": {
+      "n": 27,
+      "supported": 20,
+      "mean": 0.7999981738578505,
+      "brier": 0.23087042769774846,
+      "constant_brier": 0.1943057468625651,
+      "auc": 0.22857142857142856,
+      "low": 1,
+      "unsupported_low": 0,
+      "unsupported_high": 7,
+      "restored": 1,
+      "feasible_skipped": 1,
+      "learned_would_win": 1,
+      "different": 1,
+      "stop_instead": 0,
+      "issue_instead": 0
+    },
+    "high": {
+      "n": 27,
+      "supported": 18,
+      "mean": 0.7422050191920627,
+      "brier": 0.23336643035844695,
+      "constant_brier": 0.22292527548209365,
+      "auc": 0.5555555555555556,
+      "low": 2,
+      "unsupported_low": 0,
+      "unsupported_high": 9,
+      "restored": 2,
+      "feasible_skipped": 2,
+      "learned_would_win": 0,
+      "different": 1,
+      "stop_instead": 0,
+      "issue_instead": 0
+    },
+    "west": {
+      "n": 27,
+      "supported": 22,
+      "mean": 0.6702187486292392,
+      "brier": 0.17752737824898523,
+      "constant_brier": 0.16568621824303645,
+      "auc": 0.45454545454545453,
+      "low": 11,
+      "unsupported_low": 2,
+      "unsupported_high": 3,
+      "restored": 11,
+      "feasible_skipped": 9,
+      "learned_would_win": 5,
+      "different": 8,
+      "stop_instead": 0,
+      "issue_instead": 1
+    },
+    "east": {
+      "n": 27,
+      "supported": 19,
+      "mean": 0.6624352439605831,
+      "brier": 0.2352808939564673,
+      "constant_brier": 0.20861551117232938,
+      "auc": 0.40131578947368424,
+      "low": 11,
+      "unsupported_low": 1,
+      "unsupported_high": 7,
+      "restored": 11,
+      "feasible_skipped": 10,
+      "learned_would_win": 6,
+      "different": 7,
+      "stop_instead": 0,
+      "issue_instead": 0
+    }
+  },
+  "inputs": {
+    "policy.json": "f34da46d39d8bac25663317e79160148ad437d1eee4a7ef825537de6704eaea2",
+    "learning/training.json": "58d7ba3a94b25332ce20fd68bd577f30322d1476cb5f527186a811b44e995ef9"
+  }
+}
