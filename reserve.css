@@ -1,0 +1,49 @@
+#cross .funnel116{overflow:auto;margin:26px 0}
+#cross .funnel116 table{min-width:560px}
+#cross .funnel116 tbody tr:last-child td{font-weight:700;color:#153c79;background:var(--paper)}
+#cross .funnel116 :is(td,th){padding-left:8px;padding-right:8px}
+#cross .reachPanel{background:var(--paper);border-radius:12px;margin-top:22px;padding:clamp(15px,2.5vw,30px)}
+#cross .reachPanel .sect{flex-wrap:wrap;gap:10px}
+#cross .reachPanel h3{margin:0}
+#cross #predictions{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#cdd9e8;border:1px solid #cdd9e8;border-radius:9px;overflow:hidden}
+#cross #predictions:empty{display:none}
+#cross #predictions div{background:white;padding:16px}
+#cross #predictions dt{font-size:14px;color:var(--sub)}
+#cross #predictions dd{margin:8px 0 0;font-weight:700;font-size:clamp(19px,2vw,30px);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#cross :is(.step116,#zero,#findBrake,#findBreach){padding:9px 13px;background:#153c79;color:white;border-radius:6px;cursor:pointer;font-weight:600}
+#cross :is(#profile,#scopes svg){font:13px var(--mono);fill:#c5daf1}
+#cross .twins96 .sect{gap:8px}
+#cross .twins96 .sect span{font:13px var(--mono);text-align:right}
+#cross .clock116{display:flex;gap:16px;align-items:center;margin:24px 0}
+#clock{min-width:90px;flex:1;accent-color:var(--blue)}
+#cross #time{width:80px;font:15px var(--mono)}
+#cross #spinLab figure .aside96{color:#c5daf1;margin:0;padding:16px 20px}
+#cross #spinLab .switch{background:#203852;margin:14px;gap:5px}
+#cross #spinLab .switch button{color:white}
+#cross #spinLab .switch button[aria-pressed=true]{background:#c9f9ee;color:#0e2135}
+#cross .blue116{color:#83bfff}
+#cross .teal116{color:#5ce2b5}
+#cross #scopes figcaption{min-height:72px;color:#f0f6fc}
+#cross #spin tr:nth-child(2){color:#2549e5}
+#cross #spin .outside{background:#ffe5d6;color:#a53a13}
+#cross #actual{font-weight:600}
+#cross #outsideCases{gap:10px;flex-wrap:wrap;margin-top:16px}
+#cross #outsideCases button{padding:10px 14px;background:white;border:1px solid #b9cae1;border-radius:7px;text-decoration:none;color:#153c79;font-weight:600;cursor:pointer}
+#cross #outsideCases button:hover{border-color:#153c79}
+#cross #outsideCases button[aria-pressed=true]{background:#153c79;border-color:#153c79;color:white}
+#cross #outsideDetail{margin:16px 0 0}
+#cross :is(#actual,#reachText,#releaseSummary,#forecast p,#learning p,#spinNote){line-height:1.6}
+#cross #spinTitle{margin-top:0}
+#cross #release .bar96{margin-top:24px}
+#cross #learning h3{margin-top:0}
+#cross #film .switch button{font-size:13px}
+@media(max-width:700px){
+ #cross #predictions{grid-template-columns:1fr 1fr}
+ #cross #predictions div{padding:12px}
+ #cross .clock116{flex-wrap:wrap;gap:12px}
+ #cross .clock116 label{width:100%}
+ #cross #spinLab .switch button{font-size:12px}
+ #cross .twins96 .sect span{font-size:12px}
+ #cross #scopes figcaption{min-height:0}
+ #cross .lead96 figcaption{flex-wrap:wrap;gap:12px}
+}
