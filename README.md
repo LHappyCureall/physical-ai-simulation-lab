@@ -4,6 +4,21 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V113–V116 · Can Franka recover earlier?
+
+**[Watch the fourth push](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=action#film)** · [See a failure](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=regression#film) · [Early contact](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=retry#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html#trials) · [Results](docs/RESERVE_RESULTS.md) · [Reproduce](docs/RESERVE_CONTROL.md#reproduction) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v116-review.zip)
+
+[![Franka reaching the goal on East 026 in Isaac Sim](reference/reserve/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=action#film)
+
+A [learned estimate](docs/RESERVE_REACH.md) tells Franka when it may be running out of pushes. The controller can try new contacts on pushes three and four. It checks neighbor motion through release and requests 15 or 30 Hz RGB-D updates. The [interactive view](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html#release) lets you follow both neighbors at 240 Hz, then switch between three predictions of angular momentum.
+
+| Same 108 new layouts | Joint passes | Neighbor breaches | Planning P95 |
+|---|---:|---:|---:|
+| V112 | 72 (66.67%) | 14 | 73.92 ms |
+| V116 | **74 (68.52%)** | **10** | **71.94 ms** |
+
+V116 gained eight passes and lost six. The paired 95% interval for the difference spans −4.63 to +8.33 percentage points. Ten of the eleven early contacts met the immediate progress quota, but only four of those trials passed. The [angular model](docs/RESERVE_WORLD.md) averaged 14.68° after four steps on 23 complete sequences. Success and rotation missed the promotion thresholds. V46 remains the default. The previous V112 experiment below used different layouts.
+
 ## V109–V112 · Can Franka recover a stalled push?
 
 **[Watch a V112 win](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=regression#film) · [See a short retry](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=retry#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html#trials) · [Results](docs/RESCUE_RESULTS.md) · [Reproduce](docs/RESCUE_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v112-review.zip)

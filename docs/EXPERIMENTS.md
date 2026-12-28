@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V116](RESERVE_RESULTS.md) | [Franka push and lift](RESERVE_CONTROL.md) · [Films](RESERVE_VIDEO.md) | [108 pairs](../reference/reserve/scores/paired.json) · [60 ablations](../reference/reserve/scores/ablate.json) · [Review ZIP](../examples/v116-review.zip) | [reserve](../reference/reserve/) |
+| [V115](RESERVE_WORLD.md) | Extreme rotation replay and three momentum hypotheses | [Rollout](../reference/reserve/rollout.json) · [Uncertainty](../reference/reserve/uncertainty.json) | [world](../reference/reserve/world/) |
+| [V114](RESERVE_CONTROL.md#v114--push-release-and-settle) | Risk through lift and adaptive RGB-D feedback | [Calibration](../reference/reserve/lift.json) · [Release traces](../reference/reserve/release.json) | [controller](../reserve_lab/servo.py) |
+| [V113](RESERVE_REACH.md) | Remaining-budget learning and early recovery | [Training](../reference/reserve/learning/training.json) · [Independent forecasts](../reference/reserve/reach.json) | [learning](../reference/reserve/learning/) |
 | [V112](RESCUE_RESULTS.md) | [Adaptive Franka MPC](RESCUE_CONTROL.md) and [films](RESCUE_VIDEO.md) | [108 pairs](../reference/rescue/scores/paired.json) · [60 ablations](../reference/rescue/scores/ablate.json) · [Review ZIP](../examples/v112-review.zip) | [rescue](../reference/rescue/) |
 | [V111](RESCUE_WORLD.md) | Angular momentum estimates and extreme rotation risk | [Open loop](../reference/rescue/rollout.json) · [Profiles](../reference/rescue/uncertainty.json) | [world](../reference/rescue/world/) |
 | [V110](RESCUE_LEARNING.md) | Counterfactual support estimates and continued training | [Training](../reference/rescue/learning/training.json) · [Policy](../reference/rescue/policy.json) | [learning](../reference/rescue/learning/) |

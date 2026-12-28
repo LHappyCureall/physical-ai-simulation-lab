@@ -6,6 +6,19 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V113–V116 · Franka 能否提前恢复？
+
+**[第四推到位](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=action#film)** · [控制退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=regression#film) · [第三推提前恢复](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html?film=retry#film) · [108 对交互实验](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html#trials) · [评测报告](RESERVE_RESULTS.md) · [复现步骤](RESERVE_CONTROL.md#reproduction) · [离线复核包](../examples/v116-review.zip)
+
+[剩余动作模型](RESERVE_REACH.md)在第三、第四推预测完成任务的可能性。进度不足时，控制器会加入新接触动作。接触求解器为抬升后的邻物运动预留余量，机械臂在推送和抬升期间以 15 或 30 Hz 请求 RGB-D 反馈。可以在[实验页](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html#release)拖动时间轴查看两侧邻物的实测位移，切换三种角动量假设。
+
+| 本轮 108 个新布局 | 联合成功 | 邻物超限 | 规划 P95 |
+|---|---:|---:|---:|
+| V112 | 72（66.67%） | 14 | 73.92 毫秒 |
+| V116 | **74（68.52%）** | **10** | **71.94 毫秒** |
+
+V116 挽回 8 个布局、丢掉 6 个。成功率差值的配对 95% 置信区间为 −4.63 至 +8.33 个百分点。11 次提前接触中有 10 次达到了当前动作的进度要求，最终只有 4 次联合成功。[旋转预测](RESERVE_WORLD.md)在 23 条完整四步序列上的平均误差为 14.68°。成功率和旋转精度未通过晋升条件，保留 V46 为默认策略。下方上一轮的 V112 成绩使用了另一批布局。
+
 ## V109–V112 · Franka 能从无可行轨迹的困境中恢复吗？
 
 **[看 V112 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=action#film)** · [看 V46 获胜案例](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=regression#film) · [补推与越界](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=retry#film) · [逐步查看 108 对实验](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html#trials) · [评测报告](RESCUE_RESULTS.md) · [复现流程](RESCUE_CONTROL.md#reproduction) · [离线复核包](../examples/v112-review.zip)

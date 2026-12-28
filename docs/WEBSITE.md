@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V116 evidence
+
+Open the [V116 study](https://lhappycureall.github.io/physical-ai-simulation-lab/reserve.html#trials). Select **Find an early contact** to see an executed recovery and its forecast. Under **Lift guard** move the time slider across the release boundary or jump to a changed camera request. The traces align at each arm’s own lift. Under **Signed angular momentum** compare the combined prediction with the negative, unresolved and positive hypotheses. The measured series excludes repeated boundary samples. In **Open-loop accuracy**, choose an outlier to compare its four errors to the model’s estimated radii.
+
+After [reproduction](RESERVE_CONTROL.md#reproduction) and [film export](RESERVE_VIDEO.md), run `python -m tools.reserve_site`. This rebuilds the review ZIP, site data and seven film and poster pairs. Check every film on the deployed site. Test all 108 layouts, including short trials, phase transitions, direction switches and the mobile grid.
+
 ## V112 evidence
 
 Open the [V112 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html#trials). Choose **Next recovery** to see distance and peak drift around a short contact, or **Find extra candidates** to inspect the feasibility reserve. The momentum panel follows the slider. The measured curve only uses samples inside the recorded stroke. Under **Restarts**, the first eight entries correspond to prior V108 safety stops, including one without a verified retry. The second set covers 24 pairs used for learning.
