@@ -113,6 +113,7 @@ def heading(fig,title,note,caption,*,version='V96'):
 
 
 def main_figure(study,controls,path,*,policies=POLICIES,modes=CONTROLS,names=NAMES,
+                fifth_label='Rescued',
                 title='Do lateral corrections help Franka reach the goal?',
                 population='108 matched layouts across four unseen target shapes.'):
     rows = study['cases']
@@ -125,7 +126,7 @@ def main_figure(study,controls,path,*,policies=POLICIES,modes=CONTROLS,names=NAM
                'Final target error ≤10 mm. Neither neighbor may move more than 20 mm at any tick.',12,SOFT)
         _line(fig,LEFT,.8,RIGHT,INK,1.2)
         cycle._outcomes(fig,rows,study,policies,.70)
-        cycle._families(fig,study,policies)
+        cycle._families(fig,study,policies,fifth_label=fifth_label)
         _line(fig,LEFT,.444,RIGHT)
         cycle._controls(fig,controls,modes,names)
         cycle._deadline(fig,rows,study,policies,long_tail=True)

@@ -29,11 +29,11 @@ def checked(study, block):
     return study['cases']
 
 
-def _families(fig, study, policies=POLICIES):
+def _families(fig, study, policies=POLICIES, *, fifth_label='Rescued'):
     _label(fig, MID, .758, 'B    The final two pushes', 16, bold=True)
     _label(fig, RIGHT, .758, '27 layouts per family', 11.6, SOFT, align='right')
     columns = (.69, .766, .843, .925)
-    for x, title in zip(columns, ('Push 4', 'Pending', 'Rescued', 'Final')):
+    for x, title in zip(columns, ('Push 4', 'Pending', fifth_label, 'Final')):
         _label(fig, x, .707, title, 11.4, SOFT, align='center')
     _label(fig, MID, .707, 'V46', 11.4, BLUE, True)
     _label(fig, MID+.034, .707, '/', 11.4, SOFT)
