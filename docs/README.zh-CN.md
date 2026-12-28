@@ -6,6 +6,23 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V105–V108 · Franka 什么时候应该回退？
+
+**[看 V108 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html?film=action#film)** · [看 V46 获胜案例](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html?film=regression#film) · [逐步查看 108 对实验](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html#trials) · [评测报告](ANCHOR_RESULTS.md) · [复现流程](ANCHOR_CONTROL.md#reproduction) · [离线复核包](../examples/v108-review.zip)
+
+探测后，Franka 从 RGB-D 估计学习动作能否通过接触求解器复核。若估计概率较低，就恢复全部常规候选。机器人还会根据上一推的旋转不确定性，调整下一次搜索预算和视觉反馈频率。四类场景采用独立布局和已有形状的新组合。
+
+| Isaac Sim · 108 个配对布局 | 联合成功 | 邻物越界 | 规划 P95 |
+|---|---:|---:|---:|
+| V46 | 74/108（68.5%） | 9 | 87.72 ms |
+| V108 | 69/108（63.9%） | 12 | 66.52 ms |
+
+V108 的 467 次规划均低于 100 毫秒。25 个布局触发了[回退](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html#forks)。对照 V46，6 个布局由失败转为成功，11 个由成功转为失败。联合成功率变化为 −4.63 个百分点，配对 95% 区间为 −12.04 至 +2.78 个百分点。**默认策略保留 V46。**
+
+[离线复核](ANCHOR_CONTROL.md#what-did-the-fallback-exclude)发现，25 次回退中有 22 次仍存在可行的学习动作。重新放开候选后有 17 次决策发生变化。在另选的 12 对物理重演中，恢复常规候选成功 6 次，放开学习候选成功 7 次。
+
+31 条完整轨迹的[四步开环旋转误差](ANCHOR_WORLD.md)均值为 16.63°，V102 和 V106 保留两位小数时结果相同，未达到 10° 目标。若改为第四推前重新观测，只预测剩余两步，同一批轨迹的终点旋转误差为 3.31°。
+
 ## V101–V104 · Franka 能从执行结果中学会推哪里吗？
 
 **[看学习动作成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html?film=action#film)** · [看退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html?film=regression#film) · [逐步查看 108 对实验](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html#trials) · [评测报告](VECTOR_RESULTS.md) · [复现流程](VECTOR_CONTROL.md#reproduction) · [离线复核包](../examples/v104-review.zip)

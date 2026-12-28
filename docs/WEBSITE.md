@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V108 evidence
+
+Open the [V108 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html#trials). Use **Find a fallback** and **Find a learned push** to compare second decisions. Select **No verified trajectory** to examine the eight searches that stopped short. **Find a collision** selects a measured contact and highlights its estimated and measured timing. The rotation tables distinguish open-loop drift from a fresh forecast at each subsequent camera observation. In **Restarts**, one menu selects either the historical learning pairs or the independent fallback comparisons. Only the latter link back to a primary V108 trial.
+
+After [reproduction](ANCHOR_CONTROL.md#reproduction) and [film export](ANCHOR_VIDEO.md), run `python -m tools.anchor_site` from the repository root. It checks layout identities, builds the portable review and exports the evidence, videos and posters into `web`. Check all six films, the 108 layouts including any stopped searches, and the narrow-screen layout. Recheck V104 when changing `tools/vector_site.py`, `web/pair-view.js`, or the shared stylesheets.
+
 ## V104 evidence
 
 Open the [V104 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html#trials) and select **Learned contact executed**. Each layout shows the recorded target paths, the generated post-probe strokes and the issued command. The ranking controls apply to a fixed pool. The five physical ablations below the viewer use separate executions. The restart menu includes 24 training and 12 held-out contrasts.

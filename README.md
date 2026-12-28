@@ -4,6 +4,25 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V105–V108 · When should Franka fall back?
+
+**[Watch a V108 win](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html#trials) · [Results](docs/ANCHOR_RESULTS.md) · [Reproduce](docs/ANCHOR_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v108-review.zip)
+
+[![Paired Franka execution in Isaac Sim](reference/anchor/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html?film=action#film)
+
+[V105–V108](docs/ANCHOR_CONTROL.md) asks when to set learned contacts aside. After a probe, Franka estimates whether any generated stroke can start a verified plan. Below a learned threshold it restores all conventional candidates. A forecast of uncertain rotation can increase the next search budget and request faster RGB-D feedback. These four scenes use new combinations of familiar shapes.
+
+| Isaac Sim · 108 paired layouts | Joint passes | Drift breaches | Planning P95 |
+|---|---:|---:|---:|
+| V46 | 74/108 (68.5%) | 9 | 87.72 ms |
+| V108 | 69/108 (63.9%) | 12 | 66.52 ms |
+
+All 467 V108 planning calls finished in under 100 ms. The controller [restored the conventional pool](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html#forks) on 25 starts. It gained six passes and lost eleven relative to V46. The paired change was −4.63 percentage points with a 95% interval of −12.04 to +2.78. **V46 remains the default.**
+
+The [offline check](docs/ANCHOR_CONTROL.md#what-did-the-fallback-exclude) found a feasible learned plan on 22 of the 25 withheld starts. Reopening changed 17 decisions. In 12 selected physical comparisons the conventional pool passed six times and the open pool seven times.
+
+[Four-step rotation error](docs/ANCHOR_WORLD.md) averaged 16.63° over 31 complete trajectories. Both V102 and V106 round to the same value. Starting from a fresh observation before push four reduced mean error at the same endpoint to 3.31° over two steps. The four-step goal of 10° remains open.
+
 ## V101–V104 · Can Franka learn where to push?
 
 **[Watch a learned contact](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html?film=action#film)** · [See a failure](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/vector.html#trials) · [Results](docs/VECTOR_RESULTS.md) · [Reproduce](docs/VECTOR_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v104-review.zip)

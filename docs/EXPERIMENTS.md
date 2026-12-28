@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V108](ANCHOR_RESULTS.md) | [Risk-aware Franka MPC](ANCHOR_CONTROL.md) and [films](ANCHOR_VIDEO.md) | [108 pairs](../reference/anchor/scores/paired.json) · [60 ablations](../reference/anchor/scores/ablate.json) · [Review ZIP](../examples/v108-review.zip) | [anchor](../reference/anchor/) |
+| [V107](ANCHOR_LEARNING.md) | Conservative action values and preference distillation | [Training](../reference/anchor/learning/training.json) · [Policy audit](../reference/anchor/policy.json) | [learning](../reference/anchor/learning/) |
+| [V106](ANCHOR_WORLD.md) | Contact timing, angular transfer and visual refresh | [Forecasts](../reference/anchor/rollout.json) · [Timing](../reference/anchor/uncertainty.json) | [world](../reference/anchor/world/) |
+| [V105](ANCHOR_CONTROL.md#fallback-decision) | Predicting contact feasibility and restoring conventional strokes | [24 learning pairs](../reference/anchor/explore/results.json) · [12 fallback comparisons](../reference/anchor/forks/effects.json) | [forks](../reference/anchor/forks/) |
 | [V104](VECTOR_RESULTS.md) | [Closed-loop Franka MPC](VECTOR_CONTROL.md) and [films](VECTOR_VIDEO.md) | [108 pairs](../reference/vector/scores/paired.json) · [60 ablations](../reference/vector/scores/ablate.json) · [Review ZIP](../examples/v104-review.zip) | [vector](../reference/vector/) |
 | [V103](VECTOR_LEARNING.md) | Paired return gradients, replay and [adaptive GPU screening](VECTOR_CONTROL.md#what-the-gpu-predicts) | [Training](../reference/vector/learning/training.json) · [Generated actions](../reference/vector/policy.json) | [learning](../reference/vector/learning/) |
 | [V102](VECTOR_WORLD.md) | Positive and negative angular momentum hypotheses | [Open loop](../reference/vector/rollout.json) · [Uncertainty](../reference/vector/uncertainty.json) | [world](../reference/vector/world/) |

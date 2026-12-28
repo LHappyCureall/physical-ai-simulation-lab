@@ -16,9 +16,9 @@ WEB = REPO/'web'
 ARMS = ('v46','full')
 
 
-def record(case,windows,block="paired"):
+def record(case,windows,block="paired",*,root=ROOT,fields=()):
     split,i = case['split'],case['case']
-    src = ROOT/block/split
+    src = root/block/split
     arms = [trace(src,m,i,case[m]) for m in ARMS]
     row = case['full']
     plans = read(src/f'full-{i:03d}.json')['plans']
@@ -36,6 +36,7 @@ def record(case,windows,block="paired"):
         v = h['vector']
         proposals = [dict(ray=ray(a['command']),kept=a['kept'],body=a['body']) for a in v['proposals']]
         batch = {j:v[j] for j in ('candidates','cap','hypotheses','retained','device','uncertain','selected')}
+        batch.update({key:v[key] for key in fields})
         batch.update(proposals=proposals,issued=ray(plans[k-1]['commands'][0]) if chosen is not None else [])
         if chosen is None:
             unissued[k] = batch

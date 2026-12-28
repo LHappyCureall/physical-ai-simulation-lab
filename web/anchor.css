@@ -1,0 +1,10 @@
+#cross .supportBar{position:relative;height:11px;background:#dfe6f5;border-radius:6px;margin:14px 0 22px}
+#cross .supportBar div{height:100%;border-radius:6px;background:var(--blue)}
+#cross .supportBar:after{content:'';position:absolute;left:var(--cutoff);height:20px;top:-5px;border-left:3px solid #10283d}
+#cross .supportBar.restore div{background:#cc5d33}
+#cross .step108{padding:8px 13px;color:white;background:#16366c;border-radius:6px;cursor:pointer;font-weight:600}
+#cross #events .active{background:#e2f6ed;color:#07584d}
+#cross #events button{font:inherit;color:#1041b4;text-decoration:underline}
+#cross #timing .actions{margin-top:15px}
+#cross #eventList th{padding:9px 2px}
+@media(max-width:510px){#cross #eventList :is(th,td){font-size:11px;padding:8px 1px}}
