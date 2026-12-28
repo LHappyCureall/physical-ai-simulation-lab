@@ -1,5 +1,6 @@
 """V96. Reconstruct the selected nominal prefixes and compare V90/V95 on issued suffixes."""
 from argparse import ArgumentParser
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -83,8 +84,13 @@ def trial(stem,layout,cache,expected):
     windows = []
     for k in range(1,len(actions)):
         impulse = float(hand[ticks[k-1]:ticks[k]].sum(dtype=float))
+        current = cache
+        if 'history_from' in cache:
+            # Only completed actions and observations can condition an open-loop forecast.
+            history = cache['history_from'](poses[:k+1],actions[:k],hand[:ticks[k]],ticks[:k+1],k)
+            current = dict(cache,forecast=partial(cache['forecast'],history=history))
         predicted,delta,radius,tail,intervals,meta = paths(log['plans'][k],poses[k],poses[0],goal,actions[k:],
-                                     impulse,layout,cache)
+                                     impulse,layout,current)
         truth = actual[k+1:]
         level = errors(cycle.level_target(predicted['before'][:,0]),truth)
         steps = []

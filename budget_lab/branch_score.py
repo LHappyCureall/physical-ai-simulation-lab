@@ -79,10 +79,12 @@ def verify_prefix(src,z,k,log):
         key = 'servo_'+name
         original = src[key][src['servo_ticks']<t]
         restored = z[key][z['servo_ticks']<t]
-        # A suffix without any servo sample serializes an empty list as (0,).
-        # The original run can have an empty prefix and later camera frames.
-        if len(original)==0 and z[key].shape==(0,) and not len(z['servo_ticks']):
-            continue
+        # Either recording may have no servo frames at all. Its empty list has
+        # shape (0,) even when the other recording has images after the fork.
+        if not len(original) and not len(restored):
+            if ((src[key].shape==(0,) and not len(src['servo_ticks'])) or
+                    (z[key].shape==(0,) and not len(z['servo_ticks']))):
+                continue
         np.testing.assert_array_equal(original,restored)
     np.testing.assert_allclose(z['q'][t],src['q'][t],rtol=0.,atol=2.e-6)
     np.testing.assert_allclose(log['fork_velocity'],240.*(src['q'][t]-src['q'][t-1]),atol=1.e-5)
