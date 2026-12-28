@@ -9,9 +9,9 @@ if __name__=='__main__':
     from finale_lab.robot import protocol
     block = sys.argv.pop(1)
     os.environ['FINALE_BLOCK'] = block
-    if block=='branches':
+    if block in ('branches','checkpoints'):
         modes,splits=('stay','swap'),('low','high','west','east')
     else:
         modes,splits,_ = protocol(block)
-    raise SystemExit(main(modes=modes,studio='full',runner='finale_lab.branches' if block=='branches' else 'finale_lab.arm',splits=tuple(splits),
+    raise SystemExit(main(modes=modes,studio='full',runner={'branches':'finale_lab.branches','checkpoints':'finale_lab.checkpoint'}.get(block,'finale_lab.arm'),splits=tuple(splits),
                           description=__doc__,model_help='Frozen V112 second-push generator file'))
