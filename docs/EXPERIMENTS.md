@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V112](RESCUE_RESULTS.md) | [Adaptive Franka MPC](RESCUE_CONTROL.md) and [films](RESCUE_VIDEO.md) | [108 pairs](../reference/rescue/scores/paired.json) · [60 ablations](../reference/rescue/scores/ablate.json) · [Review ZIP](../examples/v112-review.zip) | [rescue](../reference/rescue/) |
+| [V111](RESCUE_WORLD.md) | Angular momentum estimates and extreme rotation risk | [Open loop](../reference/rescue/rollout.json) · [Profiles](../reference/rescue/uncertainty.json) | [world](../reference/rescue/world/) |
+| [V110](RESCUE_LEARNING.md) | Counterfactual support estimates and continued training | [Training](../reference/rescue/learning/training.json) · [Policy](../reference/rescue/policy.json) | [learning](../reference/rescue/learning/) |
+| [V109](RESCUE_CONTROL.md#physical-restarts) | Short recovery after an empty search | [Eight prior stops](../reference/rescue/restarts/results.json) · [Independent trials](../reference/rescue/recovery.json) | [restarts](../reference/rescue/restarts/) |
 | [V108](ANCHOR_RESULTS.md) | [Risk-aware Franka MPC](ANCHOR_CONTROL.md) and [films](ANCHOR_VIDEO.md) | [108 pairs](../reference/anchor/scores/paired.json) · [60 ablations](../reference/anchor/scores/ablate.json) · [Review ZIP](../examples/v108-review.zip) | [anchor](../reference/anchor/) |
 | [V107](ANCHOR_LEARNING.md) | Conservative action values and preference distillation | [Training](../reference/anchor/learning/training.json) · [Policy audit](../reference/anchor/policy.json) | [learning](../reference/anchor/learning/) |
 | [V106](ANCHOR_WORLD.md) | Contact timing, angular transfer and visual refresh | [Forecasts](../reference/anchor/rollout.json) · [Timing](../reference/anchor/uncertainty.json) | [world](../reference/anchor/world/) |

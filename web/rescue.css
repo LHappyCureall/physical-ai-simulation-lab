@@ -1,0 +1,15 @@
+#cross .rescueBox{margin:24px 0;padding:18px 24px;border-radius:12px;background:#eef4ff}
+#cross .rescueBox p{margin:10px 0}
+#cross .rescueBox h3{margin:0}
+#cross .rescueBox .sect{flex-wrap:wrap;gap:12px}
+#cross #retryPath>div{display:grid;grid-template-columns:58px 1fr 85px;align-items:center;gap:12px;font:14px ui-monospace,monospace;padding:5px 0}
+#cross #retryPath>div>div{border-radius:8px;background:#d6dff0;height:11px;position:relative}
+#cross #retryPath i{display:block;height:100%;border-radius:8px;background:#2549e5}
+#cross #retryPath>div+div i{background:#06745e}
+#cross #retryPath>div>div:after{position:absolute;content:'';left:var(--goal);top:-3px;height:17px;border-left:2px solid #112341}
+#cross #profile{width:100%;font:13px ui-monospace,monospace;fill:#2a3e5b;display:block}
+#cross #momentum figcaption span:first-child{color:#2549e5}
+#cross #momentum figcaption span:nth-child(2){color:#06745e}
+#cross .step112{padding:9px 13px;background:#153c79;color:white;border-radius:6px;cursor:pointer;font-weight:600}
+#cross .step112:disabled{opacity:.55;cursor:default}
+@media(max-width:520px){#cross .rescueBox{padding:14px}#cross #retryPath>div{font-size:12px;grid-template-columns:46px 1fr 71px;gap:7px}}

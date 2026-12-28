@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V112 evidence
+
+Open the [V112 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html#trials). Choose **Next recovery** to see distance and peak drift around a short contact, or **Find extra candidates** to inspect the feasibility reserve. The momentum panel follows the slider. The measured curve only uses samples inside the recorded stroke. Under **Restarts**, the first eight entries correspond to prior V108 safety stops, including one without a verified retry. The second set covers 24 pairs used for learning.
+
+After [reproduction](RESCUE_CONTROL.md#reproduction) and [film export](RESCUE_VIDEO.md), run `python -m tools.rescue_site`. This rebuilds the review ZIP, data file and seven film and poster pairs. Test the site at desktop and mobile widths. Check the stopped searches, the links from each restart to V108 and the four-step cases. The explorer shares scripts and styles with V96–V108.
+
 ## V108 evidence
 
 Open the [V108 explorer](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html#trials). Use **Find a fallback** and **Find a learned push** to compare second decisions. Select **No verified trajectory** to examine the eight searches that stopped short. **Find a collision** selects a measured contact and highlights its estimated and measured timing. The rotation tables distinguish open-loop drift from a fresh forecast at each subsequent camera observation. In **Restarts**, one menu selects either the historical learning pairs or the independent fallback comparisons. Only the latter link back to a primary V108 trial.

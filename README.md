@@ -4,6 +4,23 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V109–V112 · Can Franka recover a stalled push?
+
+**[Watch a V112 win](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=regression#film) · [See a short retry](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=retry#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html#trials) · [Results](docs/RESCUE_RESULTS.md) · [Reproduce](docs/RESCUE_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v112-review.zip)
+
+[![Paired Franka execution in Isaac Sim](reference/rescue/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=action#film)
+
+After an empty search, Franka tries a verified short push within the five-action budget. The [new controller](docs/RESCUE_CONTROL.md) uses angular momentum estimates to adjust RGB-D feedback. It keeps learned strokes in the search when their predicted feasibility is low. The four test scenes use fresh layouts and new combinations of familiar shapes.
+
+| Isaac Sim · 108 paired layouts | Joint passes | Drift breaches | Planning P95 |
+|---|---:|---:|---:|
+| V46 | 65/108 (60.19%) | 13 | 90.57 ms |
+| V112 | 76/108 (70.37%) | 15 | 74.08 ms |
+
+V112 gained 17 passes and lost six relative to V46. The change was +10.19 percentage points with a paired 95% interval of +1.85 to +18.52. Of 469 planning calls, 467 finished in under 100 ms. All four [short retries](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=retry#film) closed distance immediately. None of the four trials passed. The overall gain came from other layouts.
+
+[Four-step rotation error](docs/RESCUE_WORLD.md) averaged 12.70° over 29 complete trajectories. The stability rule requires at least 30 windows with the upper 95% confidence limit below 10°. Neighbor drift also exceeded V46's breach count. **V46 remains the default.**
+
 ## V105–V108 · When should Franka fall back?
 
 **[Watch a V108 win](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html?film=action#film)** · [Watch a V46 win](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html#trials) · [Results](docs/ANCHOR_RESULTS.md) · [Reproduce](docs/ANCHOR_CONTROL.md#reproduction) · [Review ZIP](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v108-review.zip)

@@ -6,6 +6,21 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V109–V112 · Franka 能从无可行轨迹的困境中恢复吗？
+
+**[看 V112 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=action#film)** · [看 V46 获胜案例](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=regression#film) · [补推与越界](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=retry#film) · [逐步查看 108 对实验](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html#trials) · [评测报告](RESCUE_RESULTS.md) · [复现流程](RESCUE_CONTROL.md#reproduction) · [离线复核包](../examples/v112-review.zip)
+
+当常规搜索找不到符合位移约束的轨迹，Franka 会从不同方向尝试短距离补推。模型从历史 RGB-D 观测和推力冲量估计角动量，根据预测风险调整搜索预算和视觉刷新频率。仍限制最多五推，目标终点误差不超过 10 毫米，两侧邻物全程位移不超过 20 毫米。
+
+| Isaac Sim · 108 个配对布局 | 联合成功 | 邻物越界 | 规划 P95 |
+|---|---:|---:|---:|
+| V46 | 65/108（60.19%） | 13 | 90.57 ms |
+| V112 | 76/108（70.37%） | 15 | 74.08 ms |
+
+V112 相对 V46 新增 17 次成功、失去 6 次成功，净提升 10.19 个百分点，配对 95% 区间为 +1.85 至 +18.52 个百分点。469 次规划中有 467 次低于 100 毫秒。4 次[短距离补推](https://lhappycureall.github.io/physical-ai-simulation-lab/rescue.html?film=retry#film)均缩短了即时距离，但所在的 4 个布局最终都未通过。总体提升来自其他布局。
+
+[四步开环旋转误差](RESCUE_WORLD.md)均值为 12.70°，完整轨迹仅 29 条，未达到至少 30 条且均值的 95% 置信区间上限低于 10° 的稳定性要求。邻物越界次数也增加了 2 次，**默认策略保留 V46**。本轮使用已知形状的新组合，未测试完全陌生的形状。
+
 ## V105–V108 · Franka 什么时候应该回退？
 
 **[看 V108 成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html?film=action#film)** · [看 V46 获胜案例](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html?film=regression#film) · [逐步查看 108 对实验](https://lhappycureall.github.io/physical-ai-simulation-lab/anchor.html#trials) · [评测报告](ANCHOR_RESULTS.md) · [复现流程](ANCHOR_CONTROL.md#reproduction) · [离线复核包](../examples/v108-review.zip)
