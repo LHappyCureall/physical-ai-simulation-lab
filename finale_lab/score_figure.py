@@ -190,12 +190,12 @@ def terminal_figure(study,path):
     """One cell per reset. A row of raw counts keeps repeated decisions separate."""
     info = study['full']['terminal120']
     family = list(study['cohorts'])
-    groups = dict(regular=('#e1e7e5','No search'),other=('#79939f','No pair issued'),
+    groups = dict(regular=('#e1e7e5','No 4th search'),other=('#79939f','No pair started'),
                   miss=(cycle.BLUE,'Goal miss'),breach=(RUST,'Drift breach'),pass_=(GREEN,'Joint pass'))
     fig = plt.figure(figsize=(16,9.8),facecolor=PAPER)
     try:
         previous.heading(fig,'What happened to the two-contact plan?',
-            'Each cell is a V120 layout. Numbered cells started a two-contact plan at push four. '
+            'Each cell is a V120 layout. Numbered cells show outcomes for two-contact plans started on push four. '
             'The number is the total pushes executed.',
             'V117–V120    /    Terminal planning and tilt',version='V120')
         x0 = LEFT+.077
