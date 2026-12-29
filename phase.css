@@ -1,0 +1,25 @@
+#cross #drift .bar96 button{color:#183063;background:#edf1f7;border-radius:6px;font-size:15px;padding:8px 12px;font-weight:600}
+#cross #drift .bar96 button:hover{background:#d5dff4}
+#cross #drift button[aria-pressed=true]{background:#173560;color:#fff}
+#cross #drift .snap{margin:20px 0;gap:9px}
+#drift .snap a{padding:5px 0 5px 12px}
+#cross .strokeView figure{margin:0}
+#cross .strokeView .sect{display:flex;align-items:center;flex-direction:row;justify-content:space-between}
+#cross .strokeView .sect span{font:13px var(--mono);color:#d5dff4}
+#cross .strokeView svg{display:block;width:100%;height:auto}
+#cross .strokeView figcaption{font-size:12px}
+#cross .strokeView .planned{color:#80b1ff}
+#cross .strokeView .actual{color:#6ff0ce}
+#cross .strokeView .boundary{color:#ffb099}
+#cross #comparePeak .high{background:#fff2e9;color:#a02d19;font-weight:600}
+#cross .updates{padding-top:25px;border-top:1px solid var(--line)}
+@media(max-width:740px){
+ #cross #drift .bar96 button{font-size:13px;padding:6px 8px}
+ #cross #drift select{max-width:72%}
+ #cross #drift .sect a{font-size:13px}
+ #cross .strokeView .sect{font-size:14px;gap:8px}
+ #cross .strokeView figcaption{font-size:11px}
+ #cross #drift :is(th,td){padding:9px 4px;font-size:12px}
+ #cross #issued{font-size:14px}
+ #cross .snap a{padding-left:0}
+}

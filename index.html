@@ -42,7 +42,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="pivot.html?film=branch#film">Watch V136 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="phase.html?film=peak#film">Watch V140 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -54,7 +54,16 @@
 </figure>
 </section>
 <section class="wrap panel" id="latest">
-<div class="sect"><p class="tag">V133–V136 &nbsp; / &nbsp; Latest experiment</p><a href="pivot.html#trials">Explore 108 paired layouts ↗</a></div>
+<div class="sect"><p class="tag">V137–V140 &nbsp; / &nbsp; Latest experiment</p><a href="phase.html#trials">Explore 108 paired layouts ↗</a></div>
+<h2>When does a push end?</h2>
+<p class="intro" id="latest140">In <a href="phase.html?contact=low-17-2&amp;moment=3#drift">Low 017</a> a neighbor had moved 15.61 mm when Franka stopped pushing. During lift it crossed the 20 mm limit and reached 22.89 mm. Follow the forecasts for 271 executed contacts and see where they went wrong. On 108 new starts V140 passed 69 and V136 passed 64. <a href="phase.html#checks">Inspect the release decision</a>.</p>
+<div class="boundFeature">
+<a href="phase.html?film=peak#film"><img alt="West 002 with predicted and measured drift next to both Franka arms" src="v140-peak-pair.png" width="1920" height="1080" loading="lazy">Predicted 11.70 mm, measured 36.96 mm · Watch West 002 ↗</a>
+<a href="phase.html?film=action#film"><img alt="A different contact in High 007 brings the target inside the 10 mm circle" src="v140-action-pair.png" width="1920" height="1080" loading="lazy">From a 41.62 mm miss to 4.77 mm · Watch High 007 ↗</a>
+</div>
+</section>
+<section class="wrap panel" id="previous136">
+<div class="sect"><p class="tag">V133–V136 &nbsp; / &nbsp; Earlier experiment</p><a href="pivot.html#trials">Explore 108 paired layouts ↗</a></div>
 <h2>What can four millimeters change?</h2>
 <p class="intro" id="latest136">On one restored start, a 4 mm shift cut the final miss from 16.54 to 8.12 mm. <a href="pivot.html?fork=low-16&amp;film=branch#branches">Replay all three branches</a> from the same checkpoint. On 108 new starts V136 passed 74 and V132 passed 75. <a href="pivot.html#checks">Inspect the release decision</a>.</p>
 <div class="boundFeature">
