@@ -4,6 +4,18 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V137–V140 · From contact to lift
+
+**[Watch the paired replay](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html?film=peak#film)** · [Inspect 271 strokes](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html#drift) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html#trials) · [Results](docs/PHASE_RESULTS.md) · [Reproduce](docs/PHASE_CONTROL.md) · [Offline review](examples/v140-review.zip)
+
+[![Two Franka rollouts with a measured peak of 36.96 mm on West 002](reference/phase/peak-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html?film=peak#film)
+
+In [Low 017](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html?contact=low-17-2&moment=3#drift) a neighbor crossed the 20 mm limit while Franka lifted. The [contact model](docs/PHASE_CONTACT.md) forecasts all three bodies through push, lift and settling. We combined [calibrated risk](docs/PHASE_RISK.md), [three rounds of constrained offline learning](docs/PHASE_POLICY.md) and [angular reversal estimates](docs/PHASE_SPIN.md) with adaptive search in the robot's planner.
+
+On 108 new paired layouts in Isaac Sim, V140 passed **69/108** and V136 passed **64/108**. Ten failures became passes and five passes became failures. Planning P95 was **67.46 ms**. Neighbor violations fell from 13 to 10, but the model [predicted a peak below 20 mm](docs/PHASE_EFFECTS.md) for all ten violations.
+
+[Four-step rotation error](docs/PHASE_WORLD.md) averaged **16.53°** across 32 complete sequences, with a 95% interval of 11.83° to 22.28°. On the same inputs V135 averaged 17.54°. All six errors above 30° occurred in the high-friction scene. The [release check](reference/phase/promotion.json) kept V46 as the default. The test covers fresh layouts and new combinations of familiar shapes with calibrated RGB-D cameras in simulation.
+
 ## V133–V136 · Four millimeters at contact
 
 **[Watch three continuations](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html?film=branch#film)** · [Compare all 24 checkpoints](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#branches) · [Inspect nine learned actions](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#drift) · [108 paired trials](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#trials) · [Reproduce](docs/PIVOT_CONTROL.md) · [Offline review](examples/v136-review.zip)

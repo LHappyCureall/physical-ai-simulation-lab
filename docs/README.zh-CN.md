@@ -6,6 +6,18 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V137–V140 · 从推送到抬升，邻物还会移动多远？
+
+**[两版策略对照回放](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html?film=peak#film)** · [逐步检查 271 次推送](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html#drift) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html#trials) · [评测报告](PHASE_RESULTS.md) · [复现实验](PHASE_CONTROL.md) · [离线复核包](../examples/v140-review.zip)
+
+[![West 002 中两版 Franka 的对照回放，V140 邻物位移实测峰值达到 36.96 毫米](../reference/phase/peak-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html?film=peak#film)
+
+[Low 017](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html?contact=low-17-2&moment=3#drift) 中，推送结束时邻物位移为 15.61 毫米，抬升时增至 22.89 毫米，越过 20 毫米的限制。我们用[接触动力学模型](PHASE_CONTACT.md)预测三个物体从推送、抬升到静止的位置，将[风险校准](PHASE_RISK.md)、[三轮安全约束离线强化学习](PHASE_POLICY.md)和[旋转反转估计](PHASE_SPIN.md)接入具有自适应搜索深度的 Franka 闭环 MPC。
+
+在 Isaac Sim 的 108 个新布局中，V140 联合成功 **69/108**，V136 为 **64/108**。10 组从失败变为成功，5 组从成功变为失败。V140 规划 P95 为 **67.46 毫秒**。邻物越界从 13 次降到 10 次，但这 10 次动作的[预测峰值](PHASE_EFFECTS.md)都低于 20 毫米。
+
+在 32 条完整四步序列上，[旋转误差](PHASE_WORLD.md)均值为 **16.53°**，95% 区间为 11.83° 至 22.28°。旧模型 V135 在同样的输入上为 17.54°。6 次超过 30° 的误差都出现在高摩擦场景。[自动晋升检查](../reference/phase/promotion.json)保留 V46 作为默认策略。测试覆盖四个仿真场景中的新布局与已知形状的新组合，使用标定后的 RGB-D 相机。
+
 ## V133–V136 · 第三推偏移 4 毫米，会发生什么？
 
 **[三路视频对照](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html?film=branch#film)** · [24 组固定起点](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#branches) · [9 次学习动作](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#drift) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#trials) · [评测报告](PIVOT_RESULTS.md) · [复现实验](PIVOT_CONTROL.md) · [离线复核包](../examples/v136-review.zip)

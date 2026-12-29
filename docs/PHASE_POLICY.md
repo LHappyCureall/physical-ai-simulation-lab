@@ -11,13 +11,13 @@ For each executed command after the first probe we use its registered scene, est
 Let $n$ be the number of executed commands from the current decision to the end, $d$ the final target error in mm and $S$ the joint pass indicator. The two Monte Carlo labels are
 
 $$
-G = 0.95^{n-1}(S - 0.5\\min(d/50,1)) - 0.02n,
-\\qquad C = \\mathbf{1}[\\text{peak neighbor drift}>20\\,\\mathrm{mm}].
+G = 0.95^{n-1}(S - 0.5\min(d/50,1)) - 0.02n,
+\qquad C = \mathbf{1}[\text{peak neighbor drift}>20\,\mathrm{mm}].
 $$
 
 Branch labels include drift over the shared prefix. A 40-unit hidden layer with a tanh activation learns a return head by squared loss and a breach head by binary cross-entropy. Both heads estimate consequences under the recorded continuation policies. Values at alternative commands involve extrapolation.
 
-At each historical search we remove infeasible and blocked queues and deduplicate identical first commands. The regularized policy assigns each remaining action weight proportional to $\\exp((Q_G-\\lambda Q_C)/0.35)$. We project 80 dual updates onto [0, 2.5] with step 1.5 using the difference between average expected cost and a 6% soft budget. The three-way V133 interventions train the critics. They stay out of these policy updates because their deliberate endpoint changes were applied after the historical search.
+At each historical search we remove infeasible and blocked queues and deduplicate identical first commands. The regularized policy assigns each remaining action weight proportional to $\exp((Q_G-\lambda Q_C)/0.35)$. We project 80 dual updates onto [0, 2.5] with step 1.5 using the difference between average expected cost and a 6% soft budget. The three-way V133 interventions train the critics. They stay out of these policy updates because their deliberate endpoint changes were applied after the historical search.
 
 ## Three rounds of offline learning
 
@@ -29,7 +29,7 @@ Each round reuses the network, optimizer and dual value from the preceding round
 | V128, V132 | 1,183 | 913 | 2,096 | 1.206 | 6.66% | 6.62% |
 | V136 and branches | 574 | 2,096 | 2,544 | 1.723 | 6.47% | 6.42% |
 
-The **6% soft constraint remained unmet**. Even choosing each menu's lowest predicted cost gives 5.87% on average. Estimated costs describe the improved distribution over logged menus. At execution the MPC applies the learned preference as a bounded change in commanded cost, $-10(Q_G-\\lambda Q_C)$ mm clipped to [−6, 10] mm. It then selects a feasible queue deterministically. The [next-stroke charge](PHASE_RISK.md) is separate. No return bonus can override a physical veto.
+The **6% soft constraint remained unmet**. Even choosing each menu's lowest predicted cost gives 5.87% on average. Estimated costs describe the improved distribution over logged menus. At execution the MPC applies the learned preference as a bounded change in commanded cost, $-10(Q_G-\lambda Q_C)$ mm clipped to [−6, 10] mm. It then selects a feasible queue deterministically. The [next-stroke charge](PHASE_RISK.md) is separate. No return bonus can override a physical veto.
 
 ## What was checked before testing?
 

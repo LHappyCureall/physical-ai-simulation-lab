@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V140](PHASE_RESULTS.md) | [Adaptive search and constrained Franka MPC](PHASE_CONTROL.md) · [Films](PHASE_VIDEO.md) | [108 pairs](../reference/phase/scores/paired.json) · [60 control runs](../reference/phase/scores/ablate.json) · [Offline review](../examples/v140-review.zip) | [phase](../reference/phase/) |
+| [V139](PHASE_SPIN.md) | [Reversal learning and gated visual state updates](PHASE_WORLD.md) | [Angular audit](../reference/phase/uncertainty.json) · [Matched forecasts](../reference/phase/rollout.json) | [world](../reference/phase/world/) |
+| [V138](PHASE_RISK.md) | [Constrained policy improvement](PHASE_POLICY.md) · [Execution audit](PHASE_EFFECTS.md) | [Calibration](../reference/phase/risk/fit.json) · [Critics](../reference/phase/safe/fit.json) | [safe](../reference/phase/safe/) |
+| [V137](PHASE_CONTACT.md) | [Approach, push, lift and settling](../phase_lab/contact_model.py) | [4,221 strokes](../reference/phase/contact/fit.json) | [contact](../reference/phase/contact/) |
 | [V136](PIVOT_RESULTS.md) | [Adaptive Franka MPC](PIVOT_CONTROL.md) · [Films](PIVOT_VIDEO.md) | [108 pairs](../reference/pivot/scores/paired.json) · [60 control runs](../reference/pivot/scores/ablate.json) · [Offline review](../examples/v136-review.zip) | [pivot](../reference/pivot/) |
 | [V135](PIVOT_SPIN.md) | [Three momentum hypotheses and recursive observations](PIVOT_WORLD.md) | [Calibration](../reference/pivot/uncertainty.json) · [Matched forecasts](../reference/pivot/rollout.json) | [world](../reference/pivot/world/) |
 | [V134](PIVOT_POLICY.md) | [Lateral response](PIVOT_LATERAL.md) · [Learned alternatives](PIVOT_EFFECTS.md) | [Physical returns](../reference/pivot/learning/training.json) · [Sensitivity fit](../reference/pivot/lateral/fit.json) | [learning](../reference/pivot/learning/) |

@@ -4,6 +4,17 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V140 evidence
+
+[From contact to lift](../web/phase.html) · [Data exporter](../tools/phase_site.py) · [Film production](PHASE_VIDEO.md)
+
+After verifying the [V140 experiment](PHASE_CONTROL.md), run `python -B -m tools.phase_site` from the repository root. This refreshes the offline review ZIP, the main comparison index and the four on-demand camera files. It also copies seven films and posters. The exporter checks predicted and measured positions, phase boundaries, all recorded peaks, camera counts and the link from each comparison film to its original approach.
+
+- `phase.html?film=peak#film` replays the largest underestimate of stroke drift.
+- `phase.html?contact=low-0-2&moment=3#drift` selects the second push of Low 000 at lift end. Moments 0–4 correspond to five predicted poses.
+- `phase.html?layout=low-0&push=2#vision` opens camera and feedback data.
+- `phase.html#rotation` compares matched open-loop and refreshed forecasts. `phase.html#checks` gives the release criteria and physical controls.
+
 ## V136 evidence
 
 [Open the experiment](../web/pivot.html) · [Data exporter](../tools/pivot_site.py) · [Video production](PIVOT_VIDEO.md)
