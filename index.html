@@ -42,7 +42,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="guard.html?film=action#film">Watch V124 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="descent.html?film=action#film">Watch V128 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -54,7 +54,16 @@
 </figure>
 </section>
 <section class="wrap panel" id="latest">
-<div class="sect"><p class="tag">V121–V124 &nbsp; / &nbsp; Latest experiment</p><a href="guard.html#trials">Explore 108 paired layouts ↗</a></div>
+<div class="sect"><p class="tag">V125–V128 &nbsp; / &nbsp; Latest experiment</p><a href="descent.html#trials">Explore 108 paired layouts ↗</a></div>
+<h2>Can Franka stop before contact?</h2>
+<p class="intro" id="latest128">In Low 021, Franka withdrew during descent and found 14.81 mm of clearance on its second approach. <a href="descent.html?layout=low-21&amp;push=3#vision">Inspect the two camera checks</a> or <a href="descent.html#sweep">rotate a recorded collision</a>. Across all four scenes V128 passed 60 of 108 layouts. V124 passed 73 on the same starts.</p>
+<div class="boundFeature">
+<a href="descent.html?film=action#film"><img alt="Franka in a layout passed by V128" src="v128-action-pair.png" width="1920" height="1080" loading="lazy">A new success · Compare both runs ↗</a>
+<a href="descent.html?film=regression#film"><img alt="The same two policies on a layout passed only by V124" src="v128-regression-pair.png" width="1920" height="1080" loading="lazy">A regression · Where V124 still wins ↗</a>
+</div>
+</section>
+<section class="wrap panel" id="previous124">
+<div class="sect"><p class="tag">V121–V124 &nbsp; / &nbsp; Earlier experiment</p><a href="guard.html#trials">Explore 108 paired layouts ↗</a></div>
 <h2>Can Franka anticipate a collision?</h2>
 <p class="intro" id="latest124">V124 passed 70 of 108 layouts. V120 passed 67 on the same starts. The warning rule flagged only one of 13 early breaches. <a href="guard.html#thresholds">Move the warning threshold</a> to see how many more alerts it would take to catch the others.</p>
 <div class="boundFeature">

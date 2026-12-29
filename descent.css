@@ -1,0 +1,57 @@
+#cross h1{font-size:clamp(2.8rem,6.45vw,6rem)}
+#cross .lead96{gap:clamp(18px,2.6vw,38px)}
+#cross .box96 p+p,#cross .columns96 p+p{margin-top:12px}
+#cross .columns96 h3{font-size:clamp(24px,2.25vw,32px)}
+#cross :is(.columns96,.box96) table{margin-bottom:14px}
+#cross #film .switch button{font-size:13px}
+#cross .bar96 :is(a,button){font-size:14px;color:var(--blue);font-weight:600}
+#cross .bar96 #next{color:white}
+#cross .bar96{margin-block:16px}
+#cross .bar96 [aria-pressed=true]{color:white;background:var(--blue);padding:6px 9px;border-radius:4px}
+#cross .bar96 button:disabled{opacity:.5}
+#cross .bar96.chooser{margin-top:30px}
+#cross .chooser label{max-width:100%}
+#cross .chooser :is(a,button){white-space:nowrap}
+#cross .note96{line-height:1.55}
+#cross .dark{overflow:hidden;align-self:start;background:#0b1e33;color:#eff6fc;border-radius:12px}
+.dark svg{display:block;width:100%}
+.dark .frameTitle,.dark figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:16px 22px;font:13px/1.4 var(--mono);margin:0;flex-wrap:wrap;background:#102841}
+.dark .gold{color:#ffcd64}
+.dark .coral{color:#ff907b}
+#scan{cursor:crosshair;fill:#bfcede;font:13px var(--mono)}
+#cross #boundary label{margin-top:15px;display:block}
+.dark .aqua{color:#58f0d2}
+.dark figcaption span:before{content:"";display:inline-block;width:15px;height:3px;background:currentColor;vertical-align:middle;margin-right:7px}
+#cross .dark .bar96{margin-inline:22px}
+#cross .dark .bar96 button{color:white;padding:6px 9px}
+#cross .dark .bar96 button[aria-pressed=true]{background:white;color:#122943}
+#cross :is(#sweep,#shadow) label{justify-content:space-between}
+#cross #shadow label{display:flex;margin-block:20px 9px}
+#cross #recount tr:last-child{color:var(--blue);font-weight:700}
+#cross output{font-family:var(--mono);color:var(--blue)}
+#cross input[type=range]{width:100%;accent-color:var(--blue)}
+#cross #landmarks{min-height:35px}
+#cross :is(#views,#costs,#tipTable,#sample,#spin) td:last-child{font-weight:700}
+#cross .sensor{aspect-ratio:16/9;position:relative}
+#cross canvas{display:block;width:100%;cursor:crosshair}
+#cross #missing{position:absolute;inset:0;padding:12%;color:#c9d8e6;font:16px/1.7 var(--mono);background:#0c1d32}
+#cross .camera{margin-bottom:18px}
+#cross #mixture{border-radius:10px;display:block;width:100%;background:#102841;fill:white;font:13px var(--mono);margin:20px 0}
+#cross #mixture[hidden]{display:none}
+#cross .columns96 .aside96{line-height:1.55}
+#cross #spin .out{background:#ffeddc;color:#932900}
+#cross #vision,#cross #candidates,#cross #practice,#cross #forecasts{scroll-margin-top:22px}
+#cross #checks .twins96{align-items:start}
+@media(max-width:740px){
+ #cross .frameTitle,#cross .dark figcaption{font-size:11px;padding:12px}
+ #cross :is(#controls,#branchRows,#practiceRows,#views,#spin) td{font-size:11px}
+ #cross .scrub96{gap:8px}
+ #cross .scrub96 label{font-size:12px}
+ #cross .bar96.chooser{flex-direction:column;align-items:stretch}
+ #cross .chooser select{flex:1}
+ #cross #sweep .lead96{display:flex;flex-direction:column}
+ #cross #sweep .lead96>*{width:100%}
+ #cross .bar96{gap:10px}
+ #cross .box96 label{font-size:13px}
+}
