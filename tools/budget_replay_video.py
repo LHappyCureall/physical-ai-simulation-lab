@@ -246,7 +246,7 @@ def schedule(rows,meta,*,focus=None):
     return timeline,pauses,preview
 
 
-def verify_data(root,capture,*,selector=select,layout=arm_layout):
+def verify_data(root,capture,*,selector=select,layout=arm_layout,sample_ticks=samples):
     record = json.loads((capture/'capture.json').read_text(encoding='utf8'))
     stored = record['selection']
     kwargs = dict(split=stored['split'],case=stored['case']) if stored['named'] else {}
@@ -256,8 +256,9 @@ def verify_data(root,capture,*,selector=select,layout=arm_layout):
         raise ValueError('Wrong source recordings or clock')
     for m,r in rows.items():
         stream = record['capture'][m]
-        if (stream['ticks'] != samples(r) or stream['max_tcp_error_mm']>.1
-                or stream['sha256'] != camera_digest(capture/'frames'/m,samples(r))):
+        ticks = sample_ticks(r)
+        if (stream['ticks'] != ticks or stream['max_tcp_error_mm']>.1
+                or stream['sha256'] != camera_digest(capture/'frames'/m,ticks)):
             raise ValueError('Unexpected sample sequence or TCP difference')
     for name,minimum in [('miss',160.),('peak',26.)]:
         meta['scale_'+name] = max(minimum,1.1*max(float(r[name].max()) for r in rows.values()))

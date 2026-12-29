@@ -86,7 +86,7 @@ def select(root,direction,split=None,case=None,*,bench=None,priority=None,rule=R
     return rows,meta
 
 
-def render(out,rows,meta,*,study=None):
+def render(out,rows,meta,*,study=None,sample_ticks=samples):
     # No world.step(), controller, inference, or episode reset after scene creation.
     from omni.physx import get_physx_interface
     from PIL import Image
@@ -113,7 +113,7 @@ def render(out,rows,meta,*,study=None):
     for m,row in rows.items():
         folder = out/'frames'/m
         folder.mkdir()
-        ticks = samples(row)
+        ticks = sample_ticks(row)
         worst = 0.
         for j,t in enumerate(ticks):
             bench.cmd[0,bench.order] = row['q'][t]
