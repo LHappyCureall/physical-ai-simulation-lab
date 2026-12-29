@@ -23,6 +23,7 @@ NAMES = ('No early cost','No actor','V119 spin','Fixed budget','V124 full')
 def viewer(root,study):
     data = cycle.payload(root,study,bench=robot,version='V124',modes=BASELINE,verify=verify_cases,limit=80)
     labels = dict(alarm='Early risk alarm on push 2 or 3',
+                  brake='Additional braking after an early alarm',
                   faster='Early warning raised the RGB-D rate',
                   changed_early='Early fee changed the command',
                   changed_actor='Paired actor changed the command',
@@ -159,6 +160,14 @@ def viewer(root,study):
                 if a['alarm']:
                     tags.append('alarm')
                     detail += ' · Early alarm'
+                    offsets = [f['brake_mm'] for f in r['servo']
+                               if f['stroke']==s['stroke'] and f['brake_mm']>0.]
+                    if offsets:
+                        tags.append('brake')
+                        detail += (f" · Additional retreat requested on {len(offsets)} "
+                                   f"{'frame' if len(offsets)==1 else 'frames'}, up to {max(offsets):.2f} mm")
+                    else:
+                        detail += ' · No additional braking'
                 elif actual>20.:
                     tags.append('missed_early')
                 if q['faster']:
@@ -208,7 +217,11 @@ def viewer(root,study):
     text = text.replace('rescued on push 5','passed on push 5').replace('≥100 ms','≥80 ms')
     hidden = ['changed','world','library']+[k for k in ('early','high') if not counts[k]]
     text = re.sub('<option value="(?:'+'|'.join(hidden)+')">[^<]*</option>','',text)
-    text = text.replace('Which prediction changed the move?', 'When did Franka respond to early drift?')
+    text = re.sub(r'<h1>.*?</h1>','<h1>When did Franka respond to early drift?</h1>',text,count=1)
+    text = text.replace('Only V38 passed','Only V120 passed').replace('Only V46 passed','Only V124 passed')
+    text = text.replace("['V38','V46']","['V120','V124']")
+    text = text.replace('</style>','nav .line{min-width:0;max-width:100%} '
+                        'select{min-width:0} article{overflow-wrap:anywhere}</style>')
     text = text.replace('</footer>', ' XY peaks measure drift from reset. Push peaks cover approach and descent.  '
                         'Lift frames count requested changes before smoothing. Tilt measures lean away from vertical. '
                         'Removing costs compares only the recorded feasible queues.</footer>')

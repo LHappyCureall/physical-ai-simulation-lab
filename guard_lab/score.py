@@ -21,7 +21,7 @@ from tandem_lab import learn as second, score as previous
 from unified_lab.arm_score import _scan
 from . import early as risk,robot
 from .score_protocol import (
-    DESIGN, TEST, active, attribution, early, early_crossing, effects, exposure, interventions, legacy,
+    DESIGN, FAMILIES, TEST, active, attribution, early, early_crossing, effects, exposure, interventions, legacy,
     paired_generation, recovery, release, screening, targets, terminal120,
     tip, validate_record, verify_cases, verify_schedule)
 
