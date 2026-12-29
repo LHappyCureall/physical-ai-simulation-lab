@@ -42,7 +42,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="focus.html?film=action#film">Watch V132 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="pivot.html?film=branch#film">Watch V136 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -54,7 +54,16 @@
 </figure>
 </section>
 <section class="wrap panel" id="latest">
-<div class="sect"><p class="tag">V129–V132 &nbsp; / &nbsp; Latest experiment</p><a href="focus.html#trials">Explore 108 paired layouts ↗</a></div>
+<div class="sect"><p class="tag">V133–V136 &nbsp; / &nbsp; Latest experiment</p><a href="pivot.html#trials">Explore 108 paired layouts ↗</a></div>
+<h2>What can four millimeters change?</h2>
+<p class="intro" id="latest136">On one restored start, a 4 mm shift cut the final miss from 16.54 to 8.12 mm. <a href="pivot.html?fork=low-16&amp;film=branch#branches">Replay all three branches</a> from the same checkpoint. On 108 new starts V136 passed 74 and V132 passed 75. <a href="pivot.html#checks">Inspect the release decision</a>.</p>
+<div class="boundFeature">
+<a href="pivot.html?film=branch#film"><img alt="Three physical continuations from the same measured Franka state" src="v136-branch-pair.png" width="1920" height="1080" loading="lazy">Same start, three endpoints · Compare the third push ↗</a>
+<a href="pivot.html?film=high#drift"><img alt="The high-friction run where the neighbor exceeded its displacement limit" src="v136-high-pair.png" width="1600" height="900" loading="lazy">Predicted 9.37 mm, measured 27.16 mm · Inspect the lift ↗</a>
+</div>
+</section>
+<section class="wrap panel" id="previous132">
+<div class="sect"><p class="tag">V129–V132 &nbsp; / &nbsp; Earlier experiment</p><a href="focus.html#trials">Explore 108 paired layouts ↗</a></div>
 <h2>What can Franka see past its own arm?</h2>
 <p class="intro" id="latest132">On the second push in East 005, the overhead camera lost all three poses. <a href="focus.html?layout=east-5&amp;push=2#vision">Inspect the oblique view</a> that recovered them. Across 108 matched layouts V132 cut planning P95 from 96.63 to 80.69 ms. Joint passes fell from 66 to 59.</p>
 <div class="boundFeature">
