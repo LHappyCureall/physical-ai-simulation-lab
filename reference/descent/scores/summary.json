@@ -1,0 +1,460 @@
+{
+  "layouts": 108,
+  "ablation_layouts": 12,
+  "bootstrap": 5000,
+  "seed": 15137,
+  "v124": {
+    "trials": 108,
+    "decisions": 475,
+    "strokes": 403,
+    "physics_ticks": 253413,
+    "servo_updates": 2879,
+    "preflight_updates": 0,
+    "successes": 73,
+    "within_10_mm": 73,
+    "breaches": 12,
+    "outcomes": {
+      "planner stop": 72,
+      "budget": 36
+    },
+    "failure": {
+      "drift_only": 0,
+      "goal_only": 23,
+      "both": 12
+    },
+    "mean_final_mm": 11.446285805633492,
+    "mean_peak_mm": 13.795041686376658,
+    "mean_abs_transverse_mm": 8.036154865676977,
+    "mean_abs_longitudinal_mm": 6.507466071479997,
+    "servo": {
+      "frames": 2879
+    },
+    "descent": {
+      "reviews": 0,
+      "candidates": 0,
+      "blocked": 0,
+      "vetoes": 0,
+      "reranked": 0,
+      "changes": 0,
+      "proposal_changes": {
+        "nosweep": 0,
+        "notip": 0,
+        "nolearn": 0,
+        "nospin": 0
+      },
+      "preflight": 0,
+      "all_visible": 0,
+      "retreats": 0,
+      "early_hand": 0,
+      "max_fk_error_mm": null,
+      "positive_rise": 0,
+      "replanned": 0,
+      "aborted": 0,
+      "abort_ticks": 0,
+      "descent_contacts": 0,
+      "postprobe_contacts": 0,
+      "sweep_veto": 0,
+      "tip_veto": 0,
+      "stale": 0,
+      "tilted": 0,
+      "crossings": {
+        "approach": 0,
+        "descend": 0,
+        "push": 8,
+        "lift": 4,
+        "park": 0,
+        "settle": 0
+      },
+      "hover_ms_p95": null
+    },
+    "all_calls": {
+      "decisions": 475,
+      "mean_ms": 42.378100842041405,
+      "max_ms": 196.67600002139807,
+      "p95_ms": 73.19647010881454,
+      "under_80_ms": 461,
+      "at_least_80_ms": 14,
+      "p95_under_80_ms": true,
+      "p95_ci95_ms": [
+        70.63639409985626,
+        78.2461001072079
+      ]
+    }
+  },
+  "full": {
+    "trials": 108,
+    "decisions": 472,
+    "strokes": 397,
+    "physics_ticks": 251398,
+    "servo_updates": 2763,
+    "preflight_updates": 293,
+    "successes": 60,
+    "within_10_mm": 63,
+    "breaches": 18,
+    "outcomes": {
+      "planner stop": 75,
+      "budget": 33
+    },
+    "failure": {
+      "drift_only": 3,
+      "goal_only": 30,
+      "both": 15
+    },
+    "mean_final_mm": 12.355181898518573,
+    "mean_peak_mm": 14.386679382003258,
+    "mean_abs_transverse_mm": 8.147876908140162,
+    "mean_abs_longitudinal_mm": 7.598830194938605,
+    "servo": {
+      "frames": 2763
+    },
+    "descent": {
+      "reviews": 290,
+      "candidates": 1103,
+      "blocked": 16,
+      "vetoes": 1,
+      "reranked": 12,
+      "changes": 15,
+      "proposal_changes": {
+        "nosweep": 3,
+        "notip": 3,
+        "nolearn": 6,
+        "nospin": 0
+      },
+      "preflight": 293,
+      "all_visible": 86,
+      "retreats": 4,
+      "early_hand": 0,
+      "max_fk_error_mm": 0.003042496221535521,
+      "positive_rise": 4,
+      "replanned": 4,
+      "aborted": 0,
+      "abort_ticks": 0,
+      "descent_contacts": 0,
+      "postprobe_contacts": 0,
+      "sweep_veto": 7,
+      "tip_veto": 11,
+      "stale": 0,
+      "tilted": 0,
+      "crossings": {
+        "approach": 0,
+        "descend": 0,
+        "push": 15,
+        "lift": 3,
+        "park": 0,
+        "settle": 0
+      },
+      "hover_ms_p95": 20.616080006584525
+    },
+    "all_calls": {
+      "decisions": 472,
+      "mean_ms": 51.230374368014196,
+      "max_ms": 136.0346998553723,
+      "p95_ms": 89.61897504050285,
+      "under_80_ms": 406,
+      "at_least_80_ms": 66,
+      "p95_under_80_ms": false,
+      "p95_ci95_ms": [
+        85.94870008528233,
+        93.54070137778761
+      ]
+    }
+  },
+  "paired": {
+    "v124_vs_full": {
+      "layouts": 108,
+      "gained": 3,
+      "lost": 16,
+      "both": 57,
+      "neither": 32,
+      "exact_mcnemar_p": 0.004425048828125,
+      "success": {
+        "improvement": -0.12037037037037036,
+        "ci95": [
+          -0.19467592592592586,
+          -0.046296296296296294
+        ]
+      },
+      "final_mm": {
+        "improvement": -0.9088960928850818,
+        "ci95": [
+          -1.9430584145762588,
+          0.10360718256106152
+        ]
+      },
+      "peak_mm": {
+        "improvement": -0.591637695626599,
+        "ci95": [
+          -1.5035425729957685,
+          0.293645486853551
+        ]
+      },
+      "abs_transverse_mm": {
+        "improvement": -0.11172204246318464,
+        "ci95": [
+          -1.0482234670528185,
+          0.8303787184771259
+        ]
+      },
+      "abs_longitudinal_mm": {
+        "improvement": -1.0913641234586076,
+        "ci95": [
+          -2.2756863455542296,
+          -0.05191714364983004
+        ]
+      },
+      "breach": {
+        "improvement": -0.05555555555555555,
+        "ci95": [
+          -0.12962962962962962,
+          0.009259259259259259
+        ]
+      },
+      "target_hit": {
+        "improvement": -0.09259259259259259,
+        "ci95": [
+          -0.17592592592592593,
+          -0.018518518518518517
+        ]
+      },
+      "all_calls_p95_ms": {
+        "improvement": -16.42250493168831,
+        "ci95": [
+          -20.477765274699777,
+          -11.929733233992025
+        ]
+      }
+    }
+  },
+  "targets": {
+    "success_rate": 0.5555555555555556,
+    "beats_paired_baseline": false,
+    "over_75_percent": false,
+    "no_more_breaches": false,
+    "all_calls": 472,
+    "all_calls_p95_ms": 89.61897504050285,
+    "all_calls_p95_under_80_ms": false
+  },
+  "all_runs": {
+    "trials": 288,
+    "decisions": 1242,
+    "strokes": 1048,
+    "physics_ticks": 661806,
+    "servo_updates": 7480,
+    "preflight_updates": 440,
+    "successes": 165,
+    "within_10_mm": 169,
+    "breaches": 51,
+    "outcomes": {
+      "planner stop": 194,
+      "budget": 94
+    },
+    "failure": {
+      "drift_only": 4,
+      "goal_only": 72,
+      "both": 47
+    },
+    "mean_final_mm": 12.539575296175293,
+    "mean_peak_mm": 14.859435598158653,
+    "mean_abs_transverse_mm": 8.487850403113772,
+    "mean_abs_longitudinal_mm": 7.5593609486411575,
+    "servo": {
+      "frames": 7480
+    },
+    "descent": {
+      "reviews": 466,
+      "candidates": 1740,
+      "blocked": 25,
+      "vetoes": 1,
+      "reranked": 20,
+      "changes": 25,
+      "proposal_changes": {
+        "nosweep": 4,
+        "notip": 7,
+        "nolearn": 8,
+        "nospin": 1
+      },
+      "preflight": 440,
+      "all_visible": 125,
+      "retreats": 6,
+      "early_hand": 0,
+      "max_fk_error_mm": 0.0047966469149388164,
+      "positive_rise": 6,
+      "replanned": 6,
+      "aborted": 0,
+      "abort_ticks": 0,
+      "descent_contacts": 0,
+      "postprobe_contacts": 0,
+      "sweep_veto": 9,
+      "tip_veto": 18,
+      "stale": 0,
+      "tilted": 0,
+      "crossings": {
+        "approach": 0,
+        "descend": 0,
+        "push": 44,
+        "lift": 7,
+        "park": 0,
+        "settle": 0
+      },
+      "hover_ms_p95": 20.48056006897241
+    },
+    "all_calls": {
+      "decisions": 1242,
+      "mean_ms": 47.40572246575155,
+      "max_ms": 196.67600002139807,
+      "p95_ms": 85.94729007454589,
+      "under_80_ms": 1120,
+      "at_least_80_ms": 122,
+      "p95_under_80_ms": false
+    }
+  },
+  "unique_layouts": {
+    "v38": 36,
+    "v40": 120,
+    "v42": 116,
+    "v44": 12,
+    "v46": 116,
+    "v48": 116,
+    "v49": 28,
+    "v50": 24,
+    "v52": 116,
+    "v55": 32,
+    "v55_gate": 8,
+    "v56": 116,
+    "v59": 24,
+    "v59_gate": 8,
+    "v60": 116,
+    "v63": 32,
+    "v63_gate": 10,
+    "v64": 120,
+    "v67": 32,
+    "v67_gate": 12,
+    "v68": 120,
+    "v71": 32,
+    "v71_gate": 12,
+    "v72": 120,
+    "v75": 32,
+    "v75_gate": 12,
+    "v76": 120,
+    "v79": 32,
+    "v79_gate": 12,
+    "v80": 120,
+    "v84": 120,
+    "v88_gate": 12,
+    "v88": 120,
+    "v92_gate": 12,
+    "v92": 120,
+    "v96_gate": 12,
+    "v96": 120,
+    "v100_gate": 12,
+    "v100": 120,
+    "v104_gate": 12,
+    "v104": 120,
+    "v108_gate": 12,
+    "v108": 120,
+    "v112_gate": 12,
+    "v112": 120,
+    "v116_gate": 12,
+    "v116": 120,
+    "v120_gate": 12,
+    "v120": 120,
+    "v124_gate": 12,
+    "v124": 120,
+    "v128_gate": 12,
+    "v128": 120
+  },
+  "scenes": {
+    "low": {
+      "target_friction": 0.248,
+      "footprint_ids": [
+        108,
+        9,
+        2
+      ],
+      "inferred_tiles": [
+        6,
+        6,
+        5
+      ],
+      "reference_tiles": [
+        6,
+        6,
+        5
+      ],
+      "hausdorff_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "high": {
+      "target_friction": 0.464,
+      "footprint_ids": [
+        107,
+        4,
+        54
+      ],
+      "inferred_tiles": [
+        5,
+        5,
+        7
+      ],
+      "reference_tiles": [
+        5,
+        5,
+        7
+      ],
+      "hausdorff_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "west": {
+      "target_friction": 0.329,
+      "footprint_ids": [
+        103,
+        2,
+        10
+      ],
+      "inferred_tiles": [
+        5,
+        5,
+        6
+      ],
+      "reference_tiles": [
+        5,
+        5,
+        6
+      ],
+      "hausdorff_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "east": {
+      "target_friction": 0.403,
+      "footprint_ids": [
+        105,
+        11,
+        4
+      ],
+      "inferred_tiles": [
+        6,
+        6,
+        5
+      ],
+      "reference_tiles": [
+        6,
+        6,
+        5
+      ],
+      "hausdorff_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V128](DESCENT_RESULTS.md) | [Franka risk control and withdrawal](DESCENT_CONTROL.md) · [Films](DESCENT_VIDEO.md) | [108 pairs](../reference/descent/scores/paired.json) · [72 ablations](../reference/descent/scores/ablate.json) · [Portable review](../examples/v128-review.zip) | [descent](../reference/descent/) |
+| [V127](DESCENT_WORLD.md) | Signed rotation hypotheses and tilt risk calibration | [Matched forecasts](../reference/descent/rollout.json) · [Calibration](../reference/descent/uncertainty.json) | [world](../reference/descent/world/) |
+| [V126](DESCENT_LEARNING.md) | Pre-contact RGB-D checks and learning from executed branches | [24 pairs](../reference/descent/checkpoints/audit.json) · [Training](../reference/descent/learning/training.json) · [Withdrawal test](DESCENT_CONTROL.md#withdrawal-test) | [learning](../reference/descent/learning/) |
+| [V125](DESCENT_CONTROL.md) | Swept paddle volume along a learned descent path | [Path fit](../reference/descent/tracking/fit.json) · [Incident](../reference/descent/incident.json) | [tracking](../reference/descent/tracking/) |
 | [V124](GUARD_RESULTS.md) | [Franka with early contact constraints](GUARD_CONTROL.md) · [Films](GUARD_VIDEO.md) | [108 pairs](../reference/guard/scores/paired.json) · [60 ablations](../reference/guard/scores/ablate.json) · [Portable review](../examples/v124-review.zip) | [guard](../reference/guard/) |
 | [V123](GUARD_WORLD.md) | Recurrent angular residuals and extreme-event replay | [Forecasts](../reference/guard/rollout.json) · [Calibration](../reference/guard/uncertainty.json) | [world](../reference/guard/world/) |
 | [V122](GUARD_LEARNING.md) | Learning from alternate early contacts | [40 matched interventions](../reference/guard/checkpoints/audit.json) · [Training](../reference/guard/learning/training.json) | [learning](../reference/guard/learning/) |

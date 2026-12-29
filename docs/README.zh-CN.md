@@ -6,6 +6,25 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V125–V128 · Franka 能在碰到邻物之前撤退吗？
+
+**[配对视频](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=action#film)** · [退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=regression#film) · [撤退换点](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=retry#film) · [逐帧查看 RGB-D](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?layout=low-21&push=3#vision) · [独立评测](DESCENT_RESULTS.md) · [复现实验](DESCENT_CONTROL.md#reproduce) · [离线核算包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v128-review.zip)
+
+[![同一初始布局下的 Franka 控制对照](../reference/descent/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=action#film)
+
+在[历史碰撞现场](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#sweep)，水平推送开始前 175 毫秒，邻物就已越过 20 毫米位移限制。V128 沿机械臂预测轨迹计算三维扫掠体，把倾覆风险与旋转不确定性计入动作选择，并在下降途中用 RGB-D 和关节读数复查。在 Low 021 的第三推，Franka 撤退换点后，预计间隙从 1.89 毫米增至 14.81 毫米。两种策略都通过了这个布局。
+
+| 同一组 108 个新布局 | 联合通过 | 邻物越界 | 规划 P95 |
+|---|---:|---:|---:|
+| V124 | 73（67.59%） | 12 | 73.20 毫秒 |
+| V128 | 60（55.56%） | 18 | 89.62 毫秒 |
+
+V128 新增通过 3 个，退步 16 个，配对精确检验 *p* = 0.004。共撤退 4 次，实际执行替代动作 4 次。规划计时包含下降复核决策和换点搜索，不含图像配准、渲染、伺服与运动。在相同的 33 条完整动作序列上，[四步旋转误差](DESCENT_WORLD.md)从 20.05° 变为 18.89°。本轮三项目标均未达到，默认策略保留 V46。
+
+在同一个历史起点的 [21 次毫米级下降扫描](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#boundary)中，实测发生 14 次接触，直线路径预警 5 次，三维扫掠体预警 13 次。独立对照组的非首推下降中没有发生接触，仍无法估计新场景的检出率。V128 的 18 次邻物越界中，15 次始于推送，3 次始于抬升。
+
+还可以查看[24 对实跑分支的学习结果](DESCENT_LEARNING.md)、[不同间隙阈值下的漏报和误报](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#shadow)以及[六组物理消融](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#controls)。[单独的撤退演练](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=retreat#film)采用历史起点，不计入独立测试成绩。
+
 ## V121–V124 · Franka 能提前发现碰撞风险吗？
 
 **[成功案例 East 008](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=action#film)** · [8 倍慢放倾覆过程](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=tip#film) · [退步案例 East 015](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=regression#film) · [108 对独立布局](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#trials) · [完整评测](GUARD_RESULTS.md) · [复现步骤](GUARD_CONTROL.md#reproduction) · [离线复核包](../examples/v124-review.zip)

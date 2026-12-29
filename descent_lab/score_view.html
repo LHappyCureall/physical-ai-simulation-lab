@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V128 · When does Franka pull back?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f9;color:#122640;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;width:min(1160px,94%);padding:2rem 0}h1{font-size:clamp(1.8rem,5vw,3.1rem);letter-spacing:-.05em;margin:.3rem 0}
+.kicker{font:600 .83rem/1.5 ui-monospace,monospace;letter-spacing:.1em;color:#00675e}
+p{max-width:85ch}label,.row,section{min-width:0}header,.row,.tools,.axis{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header,.row,.axis{justify-content:space-between}a{color:#1649b7}nav{margin:1.6rem 0}
+select,button{color:inherit;font:inherit;background:white;padding:.55rem;border:1px solid #cbd5dc;border-radius:.45rem;max-width:100%;cursor:pointer}
+button{background:#153455;color:white;border-color:transparent}button:disabled{opacity:.45}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}section{background:white;border-radius:.9rem;padding:clamp(.7rem,2vw,1.4rem);border:1px solid #d9e0e6}
+h2{margin:0;letter-spacing:-.04em;font-size:1.4rem}strong,output,small,button{font-variant-numeric:tabular-nums}
+small,.hint{font-size:.91rem;color:#4c6079}.ok{color:#006857}.fail{color:#a2380d}
+svg{display:block;width:100%;background:#112a42;border-radius:.65rem;margin-top:.9rem}
+.axis{margin-top:1.4rem;font-weight:600}input{width:100%;accent-color:#1d56b4}
+.details{padding-left:1rem;font-size:.9rem}.details li{margin:.3rem 0}
+.reading{margin:.55rem 0;font-size:.93rem;font-variant-numeric:tabular-nums}
+@media(max-width:770px){.cards{grid-template-columns:1fr}main{padding:1rem 0}.tools{gap:.5rem}.axis{gap:0}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker">PHYSICAL AI SIMULATION LAB &nbsp; / &nbsp; V128</span>
+<a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DESCENT_RESULTS.md">Full results ↗</a></header>
+<h1>When does Franka pull back?</h1>
+<p>Compare the same starting layout in two separate executions. A pass requires a final target error of at most 10 mm and neighbor drift of at most 20 mm at every physics tick, including a withdrawal.</p>
+<nav class="tools" aria-label="Trial selection">
+<label>Filter <select id="filter"></select></label>
+<label>Layout <select id="layout"></select></label>
+<button id="next">Next layout →</button>
+<label>Decision <select id="action"></select></label>
+</nav>
+<div class="cards">
+<section><div class="row"><h2>V124</h2><strong id="result0"></strong></div><p id="info0"></p><svg id="chart0" viewBox="0 0 500 290" role="img" aria-label="Baseline height, drift and tilt"></svg><div class="reading" id="live0"></div><ul class="details" id="notes0"></ul></section>
+<section><div class="row"><h2>V128</h2><strong id="result1"></strong></div><p id="info1"></p><svg id="chart1" viewBox="0 0 500 290" role="img" aria-label="Challenger height, drift and tilt"></svg><div class="reading" id="live1"></div><ul class="details" id="notes1"></ul></section>
+</div>
+<div class="axis"><label for="clock">Elapsed time from the selected decision</label><output id="value" for="clock"></output></div>
+<input type="range" min="0" value="0" id="clock">
+<p class="hint">Shaded bands show descent. Dots mark a camera check on the paddle path. Green means continue and orange means withdraw. A margin compares the smallest predicted clearance surplus with the required clearance for each body. An object shift over 4 mm can independently trigger retreat.</p>
+<p class="hint">Charts use a common physical clock per decision. They sample the 240 Hz records every eight ticks and retain phase changes, checks and peaks. The cursor shows the most recent retained sample. Pusher height comes from the arm trace. Drift uses the farther of two neighbors and inclination uses the most tilted of all three objects. Planning time excludes sensing and arm motion.</p>
+</main>
+<script>
+'use strict'
+const cases=/*TRIALS*/[]
+const get=id=>document.getElementById(id)
+const layout=get('layout'),filter=get('filter'),action=get('action'),clock=get('clock')
+const current=()=>cases[Number(layout.value)]
+const selectSteps=()=>current().pair.map(a=>a.steps[Number(action.value)])
+const time=t=>(t/240).toFixed(3)+' s'
+const mm=v=>v.toFixed(Math.abs(v-20)<.01||Math.abs(v-10)<.01?5:2)+' mm'
+const line=(x,y,a,b,color,extra='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+color+'" '+extra+'/>'
+const text=(x,y,v,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-family="system-ui" font-size="14" fill="#e2edf7">'+v+'</text>'
+function draw(){
+  const elapsed=Number(clock.value),steps=selectSteps(),span=Math.max(1,Number(clock.max))
+  const x=t=>15+470*t/span
+  get('value').value=time(elapsed)
+  for(const [j,s] of steps.entries()){
+    const chart=get('chart'+j),live=get('live'+j)
+    if(!s?.t){
+      chart.innerHTML=text(250,145,s?'No motion':'This arm stopped earlier','middle')
+      live.textContent=s?.reason||''
+      continue
+    }
+    let data=''
+    for(const [a,b] of s.phases)data+='<rect x="'+x(a-s.start)+'" width="'+(x(b)-x(a))+'" y="4" height="251" fill="#244765"/>'
+    const at=s.t.findLastIndex(t=>t<=s.start+elapsed)
+    for(const [field,name,n,floor,threshold,c] of [['height','Paddle height · mm',0,220,null,'#7bcfff'],['drift','Neighbor drift · mm',1,30,20,'#ffc16c'],['angle','Inclination · degrees',2,60,45,'#65ecbf']]){
+      const top=Math.max(floor,...steps.flatMap(p=>p?.[field]||[]))
+      const base=82+85*n,y=v=>base-v/top*52
+      data+=text(15,base-61,name)+text(485,base-61,s[field][at].toFixed(2),'end')
+      if(threshold)data+=line(15,y(threshold),485,y(threshold),'#a8bdcb','stroke-dasharray="4 5"')+text(15,y(threshold)-3,threshold)
+      data+=line(15,base,485,base,'#5a7088')
+      data+='<polyline points="'+s.t.map((t,i)=>x(t-s.start)+','+y(s[field][i])).join(' ')+'" stroke="'+c+'" stroke-width="2.4" fill="none"/>'
+      if(field==='height')for(const [tick,retreat] of s.marks)data+='<circle cx="'+x(tick-s.start)+'" cy="'+y(s.height[s.t.indexOf(tick)])+'" r="5" stroke="#fff" fill="'+(retreat?'#cf4819':'#006857')+'"/>'
+    }
+    data+=line(x(elapsed),5,x(elapsed),258,'#fff')+text(15,279,'0 s')+text(485,279,time(span),'end')
+    chart.innerHTML=data
+    live.textContent='Tick '+s.t[at]+' · End error '+mm(s.miss)+' · Peak so far through this decision '+mm(s.peak)
+  }
+}
+function chooseAction(){
+  const steps=selectSteps()
+  clock.max=Math.max(0,...steps.map(s=>s?.t?s.end-s.start:0))
+  clock.disabled=Number(clock.max)===0
+  const focus=steps[1]?.marks?.find(f=>f[1])||steps[1]?.marks?.[0]
+  clock.value=focus?focus[0]-steps[1].start:clock.max
+  for(const [j,s] of steps.entries()){
+    get('info'+j).textContent=s?s.action+' · '+s.ms.toFixed(2)+' ms planning':'No further decision'
+    const box=get('notes'+j)
+    box.replaceChildren()
+    for(const note of s?.detail||[]){
+      const item=document.createElement('li')
+      item.textContent=note
+      box.append(item)
+    }
+  }
+  draw()
+}
+function select(){
+  const pair=current().pair
+  for(const [j,r] of pair.entries()){
+    const status=get('result'+j)
+    status.textContent=(r.ok?'Pass':'Fail')+' · '+mm(r.miss)+' final · '+mm(r.peak)+' peak'
+    status.className=r.ok?'ok':'fail'
+  }
+  action.replaceChildren()
+  const steps=pair[1].steps
+  const n=Math.max(pair[0].steps.length,steps.length)
+  for(let k=0;k<n;k++)action.add(new Option(String(k+1),String(k)))
+  let focus=steps.findIndex(s=>s.marks?.some(m=>m[1]))
+  if(focus<0)focus=steps.findIndex(s=>s.marks?.length)
+  action.value=String(focus<0?n-1:focus)
+  chooseAction()
+}
+function populate(){
+  layout.replaceChildren()
+  for(const [i,c] of cases.entries())if(!filter.value||c.flags.includes(filter.value))layout.add(new Option(c.name,String(i)))
+  get('next').disabled=layout.length<2
+  select()
+}
+filter.add(new Option('All pairs · '+cases.length,''))
+for(const f of new Set(cases.flatMap(c=>c.flags)))filter.add(new Option(f+' · '+cases.filter(c=>c.flags.includes(f)).length,f))
+filter.onchange=populate
+layout.onchange=select
+action.onchange=chooseAction
+clock.oninput=draw
+get('next').onclick=()=>{layout.selectedIndex=(layout.selectedIndex+1)%layout.length;select()}
+populate()
+</script>
+</body>
+</html>

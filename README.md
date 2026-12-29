@@ -4,6 +4,25 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V125–V128 · Can Franka stop before contact?
+
+**[Watch the paired run](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=action#film)** · [Watch a regression](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=regression#film) · [See a withdrawal](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=retry#film) · [Inspect RGB-D](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?layout=low-21&push=3#vision) · [Results](docs/DESCENT_RESULTS.md) · [Reproduce](docs/DESCENT_CONTROL.md#reproduce) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v128-review.zip)
+
+[![Simulated Franka controllers on the same initial layout](reference/descent/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=action#film)
+
+A neighbor once crossed its 20 mm limit **175 ms before the push began**. [Rotate the recorded scene](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#sweep) to see why a vertical path missed the risk. V128 sweeps the paddle along a fitted 3D trajectory, prices tilt and rotation uncertainty, then checks the approach with RGB-D and joint encoders. In Low 021 it withdrew and switched contacts. Predicted clearance rose from 1.89 to 14.81 mm. Both controllers passed that layout.
+
+| Same 108 new starts | Joint passes | Drift breaches | Planning P95 |
+|---|---:|---:|---:|
+| V124 | 73 (67.59%) | 12 | 73.20 ms |
+| V128 | 60 (55.56%) | 18 | 89.62 ms |
+
+V128 gained 3 passes and lost 16 (exact paired *p* = 0.004). It withdrew 4 times and executed 4 replacement pushes. Planning includes the new decision and replacement search. It excludes image registration, rendering, servo feedback and travel. On 33 complete sequences with identical V128 actions, [four-step rotation error](docs/DESCENT_WORLD.md) changed from 20.05° to 18.89°. All three targets remain open. V46 stays the default.
+
+[Scan 21 nearby approaches](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#boundary) at one historical start. A vertical path flagged 5 of 14 measured contacts. The fitted sweep flagged 13. The independent V124 panel contained zero descent contacts after the probe, so detection on new positives remains unmeasured. Of 18 V128 drift breaches, 15 began during pushing and three during lifting.
+
+[Compare 24 executed action pairs](docs/DESCENT_LEARNING.md), [test a different clearance on recorded V124 pushes](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#shadow) or [review the six physical controls](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#controls). The [controlled withdrawal](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=retreat#film) uses a historical start and is excluded from the independent scores.
+
 ## V121–V124 · Can Franka anticipate a collision?
 
 **[Watch East 008](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=action#film)** · [Watch a tip at ⅛ speed](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=tip#film) · [Where V120 won](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=regression#film) · [Inspect 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#trials) · [Results](docs/GUARD_RESULTS.md) · [Reproduce](docs/GUARD_CONTROL.md#reproduction) · [Portable review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v124-review.zip)

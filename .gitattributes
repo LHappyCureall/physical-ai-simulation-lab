@@ -1,4 +1,9 @@
 *.py text eol=lf
+# V128 first recorded these legacy sources with a final CRLF after LF lines.
+# Preserve the original bytes used in the pre-test freeze.
+unified_lab/vision.py -text !eol whitespace=cr-at-eol
+pose_lab/arm.py -text !eol whitespace=cr-at-eol
+pose_lab/geometry.py -text !eol whitespace=cr-at-eol
 finale_lab/*.cpp text eol=lf
 *.md text eol=lf
 *.html text eol=lf

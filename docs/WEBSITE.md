@@ -4,6 +4,14 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V128 evidence
+
+The [descent study](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html) opens on a recorded pair. [Rotate the archived collision](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#sweep) or jump to the [RGB-D inspector](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#vision). Select a contact and compare the gaps before motion with the gaps estimated at the camera check. **Prior** indicates a pose carried over from the last observation. The [offset scan](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#boundary) uses 21 actual simulated approaches at a historical start. The [margin slider](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#shadow) uses the baseline trajectories in `shadow.json`. Run `python -B -m descent_lab.shadow` to verify the recorded outcomes. The [withdrawal test](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=retreat#film) fixes one initial approach to exercise a recovery. It has a separate record and never enters the paired scores.
+
+After [reproducing the study](DESCENT_CONTROL.md), run `python -B -m tools.descent_site` from the repository root. This exports the V128 offline review, compact decision data, the camera payload and eight videos with posters. Each video on the site is a byte copy of its counterpart under `reference/descent`. The browser loads `descent-frames.js` on the first camera check. Color previews use JPEG and depth previews use compressed millimeters decoded by the browser. Use the raw recordings for measurement.
+
+Run `python -I -S -B examples/v128-review.zip --csv runs/review128.csv` with a fresh output path and `python -B -m tools.community_check`. For a browser check, open a deep link with `?film=retreat#film`, switch to a paired video, then try color, depth, a partially visible scene and an alternate candidate. Check the trial selector at phone width. See [the scoring report](DESCENT_RESULTS.md) for the split and the limits of fixed-set reranking.
+
 ## V124 evidence
 
 The [V124 browser](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html) links each film to a recorded decision. The slow-motion film also links to the descent that preceded the fourth push. Select **Next alarm** and compare the fee removal with the actor removal. The dashed tool path is a change in ranking on the recorded feasible set. Its outcome is unknown. The **Training** panel shows two measured continuations from each of 40 restored starts. Select **Next comparison** to compare the two physical outcomes. **Validation** uses a separate set of layouts.

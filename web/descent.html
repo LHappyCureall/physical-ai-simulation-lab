@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V128 · Before contact · Physical AI Simulation Lab</title>
+<meta name="description" content="Where will a Franka paddle actually land? Explore swept-volume checks, RGB-D frames and paired robot trials in Isaac Sim.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v128-action-pair.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lateral.css">
+<link rel="stylesheet" href="descent.css">
+<script defer src="descent-data.js"></script>
+<script defer src="pair-view.js"></script>
+<script defer src="descent.js"></script>
+</head>
+<body id="cross">
+<a class="skip" href="#trials">Skip to the experiments</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#film">Films</a><a href="#sweep">Geometry</a><a href="#trials">Trials</a><a href="#checks">Results</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V125–V128 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>Before <span>the first touch</span></h1>
+<p class="intro">A paddle can knock over a neighbor on the way down. Explore how Franka predicts its path, checks the approach with a camera and decides whether to back away.</p>
+<div class="lead96">
+<figure>
+<div class="feed"><video id="movie" preload="none" muted controls playsinline width="1920" height="1080" src="v128-action-pair.mp4" poster="v128-action-pair.png" aria-label="Franka control experiment"></video></div>
+<figcaption><div class="switch" role="group" aria-label="Film">
+<button data-film="action">V128 win</button><button data-film="regression">V124 win</button><button data-film="retry">Camera check</button><button data-film="retreat">Withdrawal test</button><button data-film="low">Low</button><button data-film="high">High</button><button data-film="west">West</button><button data-film="east">East</button>
+</div><a id="direct" href="v128-action-pair.mp4">MP4 ↗</a></figcaption>
+<p id="filmNote" aria-live="polite"></p>
+</figure>
+<div class="box96"><p class="tag">108 new starts · 4 scenes</p>
+<h3 id="compare"></h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="primary"></tbody></table>
+<p id="delta"></p>
+<p>A pass needs ≤10 mm final target error and ≤20 mm neighbor drift throughout, measured at 240 Hz. Timing includes replanning and excludes image registration, rendering and motion.</p>
+<div class="actions"><a id="toCase" href="#trials">Inspect the trial ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DESCENT_RESULTS.md">Read results ↗</a></div>
+</div></div>
+</section>
+
+<section class="panel" id="sweep">
+<div class="sect"><p class="tag">01 &nbsp; / &nbsp; The motivating incident</p><a href="guard.html?film=tip#film">V124 slow motion ↗</a></div>
+<h2>A collision on the way down</h2>
+<p class="intro">High 001, fourth push. A straight line leaves 3.00 mm of clearance. A model of the arm’s tracking error predicts 2.42 mm of overlap. Rotate the scene to see what changed.</p>
+<div class="lead96">
+<figure class="dark"><div class="frameTitle"><span>V124 · Archived descent</span><span id="time"></span></div>
+<svg id="iso" role="img" aria-label="Measured paddle and red neighbor with predicted and nominal descent trajectories" viewBox="0 0 660 405"></svg>
+<figcaption><span class="gold">Ideal path</span><span class="aqua">V125 prediction</span><span>Recorded paddle</span></figcaption>
+</figure>
+<div class="box96">
+<p class="tag">Drag the clock or select an event</p>
+<h3 id="moment"></h3>
+<label for="tick">Physics tick <output id="at"></output></label>
+<input id="tick" type="range" min="0" max="96" step="1">
+<div class="bar96" id="landmarks">
+<button data-jump="check">Review time</button><button data-jump="contact">Contact</button><button data-jump="tip">45° tilt</button><button data-jump="advance">Push starts</button>
+</div>
+<label for="azimuth">View angle <output id="degrees"></output></label>
+<input type="range" id="azimuth" min="-180" max="180" value="25">
+<table><tbody id="sample"></tbody></table>
+<p id="risk"></p>
+</div></div>
+<p class="aside96">The white paddle uses the recorded tool center and a fixed orientation. The red object follows the measured 3D pose. Paths use the intended command and the fitted tracking model. This example belongs to the historical training pool. The V128 camera check is marked for timing only.</p>
+</section>
+
+<section id="boundary" class="panel">
+<div class="sect"><p class="tag">Component test &nbsp; / &nbsp; High 001</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/descent/boundary/audit.json">View scan data ↗</a></div>
+<h2>One millimeter at a time</h2>
+<p class="intro">We restored the same three objects and varied only the commanded X position. Each mark represents one simulated descent. Select a mark to compare predicted clearance with measured contact.</p>
+<div class="columns96"><div><figure class="dark"><div class="frameTitle"><span>Offset from the archived stroke</span><span id="distance"></span></div>
+<svg id="scan" role="img" aria-label="Clearance estimates and observed hand contacts at 21 offsets" viewBox="0 0 560 295"></svg>
+<figcaption><span class="gold">Vertical gap</span><span class="aqua">Swept gap</span><span class="coral">Contact</span></figcaption></figure>
+<label for="offset">Command offset in mm</label>
+<input id="offset" type="range" min="-6" max="14" step="1" value="0">
+</div>
+<div><p class="tag">Before the horizontal push</p><h3 id="touch"></h3>
+<table><tbody id="impact"></tbody></table>
+<p id="sensitivity"></p></div></div>
+<p class="aside96">We let all 21 approaches run to the end of descent inside Isaac Sim, including those the 1.2 mm rule would reject. No horizontal push followed. The offsets share one historical state and are excluded from independent testing.</p>
+</section>
+
+<section id="shadow" class="panel">
+<div class="sect"><p class="tag">Fixed actions &nbsp; / &nbsp; V124</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/descent/shadow.json">Recorded approaches ↗</a></div>
+<h2>What would a wider margin stop?</h2>
+<div class="columns96">
+<div><p id="observed"></p>
+<label for="gap">Required clearance <output id="millimeters"></output></label>
+<input id="gap" type="range" min="0" max="10" step="0.1" value="1.2">
+<div class="bar96"><button id="resetGap">Restore the 1.2 mm rule</button></div>
+<p id="trade" aria-live="polite"></p></div>
+<div><table><caption>Hand contact during descent</caption>
+<thead><tr><th>Path</th><th>Detected</th><th>Missed</th><th>False alerts</th></tr></thead>
+<tbody id="recount"></tbody></table>
+<p id="tipResult"></p></div></div>
+<p class="aside96">The slider changes a geometric warning on recorded V124 actions only. A hand impulse during descent can be harmless. A collision after the push begins is outside this count. The tilt check separately covers the whole stroke. New commands and outcomes would require fresh execution.</p>
+</section>
+
+<section class="panel" id="trials">
+<div class="sect"><p class="tag">02 &nbsp; / &nbsp; Paired evaluation</p><a id="raw" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/descent/paired">Raw decision log ↗</a></div>
+<h2>Same start, different contacts</h2>
+<p class="intro" id="bodyCount"></p>
+<div class="bar96 chooser"><label>Layout <select id="trial"></select></label>
+<label>Find <select id="filter"></select></label><button id="next">Next match →</button><a id="linkTrial" href="#trials">Link to this push ↗</a></div>
+<div id="grid" aria-label="All paired layouts"></div>
+<div id="legend" class="legend96"></div>
+<div class="twins96">
+<figure><div class="sect"><strong>V124 · Baseline</strong><span id="verdict0"></span></div><svg id="scene0" viewBox="0 0 440 308" role="img" aria-label="V124 measured positions"></svg><figcaption id="metric0"></figcaption></figure>
+<figure><div class="sect"><strong>V128 · Challenger</strong><span id="verdict1"></span></div><svg id="scene1" viewBox="0 0 440 308" role="img" aria-label="V128 measured positions"></svg><figcaption id="metric1"></figcaption></figure>
+</div>
+<div class="scrub96"><button id="back" aria-label="Previous push">←</button><label for="stroke">Push <output id="step">2</output> / 5</label><input id="stroke" type="range" min="0" max="5" value="2"><button id="forward" aria-label="Next push">→</button></div>
+<p class="aside96">The cross marks the goal. Circles show the 20 mm displacement limits. White traces the most recent completed target motion. A stopped arm holds its final push pose. Verdicts include any later withdrawal.</p>
+<div class="note96" id="decision" aria-live="polite"></div>
+<p class="aside96" id="probe"></p>
+
+<div class="columns96" id="vision">
+<div><p class="tag">Pre-contact camera</p><h3>Did the approach clear?</h3>
+<p id="viewNote"></p>
+<div class="bar96" id="cameraActions"><button id="nextView">Next camera check →</button><button id="nextRetreat">Next withdrawal →</button><button id="nextBlind">Next missing pose →</button></div>
+<div id="checked"><label>Attempt <select id="attempt"></select></label>
+<table><thead><tr><th>Body</th><th>Pose</th><th>Gap</th><th>Limit</th></tr></thead><tbody id="views"></tbody></table>
+<p id="cameraVerdict"></p></div>
+</div>
+<div><div class="dark camera">
+<div class="frameTitle"><span id="clock">No exposure</span><span id="range"></span></div>
+<div class="sensor"><canvas width="640" height="360" id="camera" aria-label="Recorded preflight frame"></canvas><div id="missing">Select a push with pre-contact feedback.</div></div>
+<div class="bar96"><button data-sensor="rgb">Color</button><button data-sensor="depth">Depth</button></div></div>
+<p class="aside96">Color and depth come from the same exposure. On the depth view, brighter pixels are closer. Move the pointer on the depth view to read distance along the camera axis. The website rounds depth to a millimeter. Original arrays remain in the raw data.</p></div></div>
+
+<div class="columns96" id="candidates">
+<div><p class="tag">MPC · before descent</p>
+<h3>Which candidate survived?</h3>
+<p id="costNote"></p>
+<div class="bar96"><button id="nextChanged">Next change →</button><button id="nextVeto">Next rejection →</button></div>
+<label>Verified contact <select id="candidate"></select></label>
+<table><tbody id="costs"></tbody></table>
+<p id="candidateNote"></p>
+</div>
+<div><p class="tag">Three rotation hypotheses</p>
+<h3>How might the rotation change?</h3>
+<p id="turnNote"></p>
+<svg id="mixture" viewBox="0 0 490 186" role="img" aria-label="Predicted yaw corrections and mixture probabilities"></svg>
+<table><caption>Chance of reaching each tilt angle</caption><thead><tr><th>Body</th><th>5°</th><th>15°</th><th>45°</th></tr></thead><tbody id="tipTable"></tbody></table>
+<p id="alternatives"></p></div>
+</div>
+
+<div class="columns96" id="forecasts">
+<div><p class="tag">Open-loop comparison</p><h3>Four actions without a new image</h3>
+<p id="spinSummary"></p><div class="bar96"><button id="nextLong">Next complete sequence →</button></div></div>
+<div><table><caption id="spinTitle"></caption><thead><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody id="spin"></tbody></table>
+<p class="aside96">Degrees of target orientation error on the same executed commands starting after the common probe. The shaded cells exceed the nominal 90% radius. A dash indicates an unexecuted step.</p></div>
+</div>
+</section>
+
+<section id="practice" class="panel">
+<div class="sect"><p class="tag">03 &nbsp; / &nbsp; Controlled test</p><a href="descent.html?film=retreat#film">Watch withdrawal ↗</a></div>
+<h2>Make the arm check a narrow gap</h2>
+<p class="intro">Low 016 is a historical training scene. We restored the objects before push five and requested the original V124 approach to exercise the camera check. Franka could withdraw and choose a different verified contact. This trial is excluded from evaluation.</p>
+<div class="columns96"><div><p id="practiceNote"></p></div>
+<div><table><thead><tr><th>Attempt</th><th>Gap</th><th>Rise</th><th>Decision</th></tr></thead><tbody id="practiceRows"></tbody></table></div></div>
+</section>
+
+<section class="panel" id="learning">
+<div class="sect"><p class="tag">04 &nbsp; / &nbsp; Training experience</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DESCENT_LEARNING.md">Learning report ↗</a></div>
+<h2>Rewind a decision, then try another push</h2>
+<p class="intro" id="branchNote"></p>
+<div class="columns96"><div><label>Training pair <select id="branch"></select></label>
+<div class="bar96"><button id="nextBranch">Next pair →</button><button id="branchWin">A gain →</button><button id="branchLoss">A regression →</button></div><p id="return"></p></div>
+<div><table><caption>Measured from the same object state</caption><thead><tr><th>Contact</th><th>Error</th><th>Drift</th><th>Return</th></tr></thead><tbody id="branchRows"></tbody></table><p class="aside96">Error and drift in millimeters. The recorded prefix counts toward the five-push budget. Solver contact caches start fresh. Return includes discounted progress and terminal results.</p></div></div>
+</section>
+<section class="panel" id="checks">
+<div class="sect"><p class="tag">05 &nbsp; / &nbsp; Physical ablations</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/DESCENT_CONTROL.md">Reproduce ↗</a></div>
+<h2>What passed the release checks?</h2>
+<p class="intro" id="verdict"></p>
+<div class="twins96"><div><table><caption>12 other starts per policy</caption><thead><tr><th>Variant</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="controls"></tbody></table>
+<p class="aside96">Each ablation reruns the physical task. “No sweep” removes the planning check and retains the live visual check. “No tilt” removes the new tilt term. “V123 spin” retains the new tilt estimates.</p></div>
+<div><table><caption>Frozen promotion rule</caption><tbody id="rules"></tbody></table></div></div>
+<div class="actions"><a class="primary" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v128-review.zip">Offline review ZIP ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/descent">Data and checkpoints ↗</a><a href="index.html">All experiments ↗</a></div>
+</section></main></body></html>

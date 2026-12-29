@@ -1,0 +1,100 @@
+{
+  "checks": {
+    "qualification": true,
+    "qualification_drift": true,
+    "qualification_latency": false,
+    "retention": true,
+    "joint": false,
+    "drift": false,
+    "latency": false,
+    "rotation": false
+  },
+  "default": "v46",
+  "qualification": {
+    "v124": {
+      "layouts": 12,
+      "successes": 6,
+      "breaches": 3,
+      "p95_ms": 85.60517500154674
+    },
+    "full": {
+      "layouts": 12,
+      "successes": 6,
+      "breaches": 0,
+      "p95_ms": 94.69564992468804
+    }
+  },
+  "testing": {
+    "v124": {
+      "layouts": 108,
+      "successes": 73,
+      "breaches": 12,
+      "p95_ms": 73.19647010881454
+    },
+    "full": {
+      "layouts": 108,
+      "successes": 60,
+      "breaches": 18,
+      "p95_ms": 89.61897504050285
+    }
+  },
+  "rotation": {
+    "layouts": {
+      "low": 7,
+      "high": 10,
+      "west": 5,
+      "east": 11
+    },
+    "means_deg": {
+      "low": 12.131036361709612,
+      "high": 15.314982155678427,
+      "west": 20.99589182560517,
+      "east": 25.49463942409665
+    },
+    "pooled_ci95": [
+      12.521003516210056,
+      26.10854912097917
+    ],
+    "all_families_represented": true,
+    "stable_under_10_deg": false
+  },
+  "models": {
+    "SWEEP": "a38f1925c7ece0d6af77fc117e4a19fd0ff0b91efeadf6f43fd22462e1a18848",
+    "LEARN": "6321e9c0e69d339922ae42bdad5cd0d8c866a13cb64fe36021b19420fbb6915d",
+    "EARLY": "de176134b9c99dfb9b1891e2b0e8b3c796e4f5d840b59ae9913b7b31523b46bd",
+    "REGRESS": "e5329f7263a7c012f22f0da3a9fe8391f9070570cccc8602370d7e9a9cf02c4f",
+    "MODEL": "c51f42010f324b6aa3da3ce540fc045084899d2de0e55ac4bbd79e3677ef1a52",
+    "VALUE": "2bf8f2483b8cf31ad35d134fd7cbb60c8c21f2b0213b2c60bd32f3f1ebf7f2e7",
+    "TIP": "f0afd0fb37f9cfa710a77963d6c7ef93194f5ba88c35787b3780e9a2ea632ede",
+    "REACH": "369302db812eaa70a63debde9c31273ded9e2df364017ae39fcb748e3f5b862c",
+    "LIFT": "6aeab2c66a90c7b67b1bf54325bd6752904a60b659770de491af3565168bb0c1",
+    "BASEGEN": "eb0fc710d6f0478144be12e0b9a577059b92872fc82ae8d72272024e5a33c3d4",
+    "SEED": "9b44afcfb20066a20331103a1ce0db3048d21d7b21eea048e78002c635e2baae",
+    "SECOND": "cc940129e89df00b528cd545678559dd7c936436b2bc2679bfaac920bcb376c1",
+    "CONTROL": "952f103f54a432d1d03b33afe9fcc925de29ade84a6b16d32dbf8ab0bc75b994",
+    "FROZEN": "bca17fef28e2e2cf7c97f050b7f828e0f84ae495a25a990173dc704458e8f8e8",
+    "WORLD": "91d086e33ef3b864fea36ae0492529d76d2f103a703313496dd34cf40866361c",
+    "POLICY": "62673593c36e2e60c86f5c98c494d5f377fba2f5ae30da2552ed3979a2286ee0",
+    "TERMINAL": "982e4dba05425ae71d83daee01451f98e9c8527292569beff73b7a8e88a2ffc6",
+    "HARD": "33b4c6ac3b6b36a3c02c97b8b7cba0393303c25f0eb3f83650b4c19256340f5c",
+    "VIABILITY": "aaa8b9b6ff775f0b5fc57cf965170a55d425e8b6700a80c4921e9c09055c9223",
+    "PRIOR": "a3856407e6894d37c43013801cc4d3c9700ef366fe314ee89df443e660cdcfd1",
+    "EVENT": "3172d8b365353bc29ea7876259a2eb66f3c4a15c3b27c1eb72615f5a627a1001",
+    "UNIFORM": "8605d7a32af370511c5545bbfbd05025d4568678161bed93935206ee408a88b5",
+    "transfer": "2b21dde3e7f3cf41ea03fc744949700846508fcb47949d4d9e82fd7be44399f7"
+  },
+  "reports": {
+    "freeze.json": "1115be23740ede3dc9471f4651f515e7d811510b479ba06c0796045bd2941c8f",
+    "gate/results.json": "d808f9224672893b5d5b8324f7949a6c8ed1c2df08dec0928a77960271329761",
+    "scores/summary.json": "bf7accbe3d50dfce76be53de3d73e7297ed33ad156d7ebd6d73dcd2517da5e6f",
+    "scores/sources.json": "018d6de29c0d1c9f57ac1a7789b4494efc746f1a99805e5fc10cb4dd69666ec5",
+    "scores/paired.json": "8180e7c58e2532a94ad355b8d5185c10ad0339f67215e1c6e4a19290c33907e9",
+    "scores/ablate.json": "d1929b994ffa9f7d460f386ee7ff6d1e67bb46a32027d1051a8416d8cbdfe1f2",
+    "scores/replay.json": "4799a57950ae100e52a6a2ac651a48366e75162b8addbeea6820c587de73498d",
+    "rollout.json": "c67ba837466a67428f740afa3626506b2ec8b482f2830bb2b768c5c0204e8f97",
+    "learned.json": "f4a53a72bc330e2c12fcfe3aea21a1cb8dd5e8211bdbb3357c5a2e93711da69f",
+    "checkpoints/audit.json": "a2c50e5d28199ee48b9da4bef552d0e0bfb9f42f34895b020e948e50e131209b",
+    "uncertainty.json": "c7a0e645cd287ea6c8649bb6b3863bee2c6b785153862dbf114f4010fbef77b9"
+  },
+  "training": "a9db19369d5b0af8721c4d69a3b5e01bd670cec1de6da199c5c0041cb4e25a86"
+}
