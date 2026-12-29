@@ -4,6 +4,14 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V132 evidence
+
+Open [Seeing past the arm](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=vision#film) to compare two camera views and the resulting control requests. [All 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html#trials) link back to their raw trajectories. The two cameras use different intrinsics. The inspector reports optical depth in millimeters with zero reserved for missing returns. The original floating point arrays stay in the source NPZ files.
+
+After the [physical review](FOCUS_CONTROL.md) and [seven films](FOCUS_VIDEO.md), run `python -B -m tools.focus_site`. The exporter writes the [offline review](../examples/v132-review.zip), the study data and a separate RGB-D script per family. The browser loads a family's images when a visitor opens one of its recorded checks. Depth decoding uses the browser's DecompressionStream API. The gallery works directly from the local web directory.
+
+Run `python -I -S -B examples/v132-review.zip` and `python -B -m tools.community_check`. Check both sensor channels, a restored target, a missing pose, a feedback sample and the four prediction horizons. The video buttons should switch the trial and push beneath the film. A trial link such as `?layout=low-0&push=2#trials` opens the corresponding pair.
+
 ## V128 evidence
 
 The [descent study](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html) opens on a recorded pair. [Rotate the archived collision](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#sweep) or jump to the [RGB-D inspector](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#vision). Select a contact and compare the gaps before motion with the gaps estimated at the camera check. **Prior** indicates a pose carried over from the last observation. The [offset scan](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#boundary) uses 21 actual simulated approaches at a historical start. The [margin slider](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html#shadow) uses the baseline trajectories in `shadow.json`. Run `python -B -m descent_lab.shadow` to verify the recorded outcomes. The [withdrawal test](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=retreat#film) fixes one initial approach to exercise a recovery. It has a separate record and never enters the paired scores.

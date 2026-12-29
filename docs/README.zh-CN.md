@@ -6,6 +6,23 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V129–V132 · 机械臂挡住目标时，第二个视角能补回多少信息？
+
+**[看双视角演示](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=vision#film)** · [新增成功](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=action#film) · [退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=regression#film) · [逐步查看 108 对轨迹](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html#trials) · [实验报告](FOCUS_RESULTS.md) · [复现说明](FOCUS_CONTROL.md) · [离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v132-review.zip)
+
+[![Franka 接触前的俯视和斜视双相机记录](../reference/focus/vision-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=vision#film)
+
+在[东向布局 005 的第二推](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?layout=east-5&push=2#vision)中，俯视相机未能识别三个物体的位姿。斜视相机在同一物理时刻补回了全部三个位姿。108 对测试让两种控制器从同一次实际首推后的状态分别继续操作。V132 在 308 次接触前检查中补回 339 个位姿，推送和抬升反馈中又补回 2808 个。
+
+| 同一批 108 个新布局 | 联合成功 | 邻物越界 | 第二推 P95 | 全部规划 P95 |
+|---|---:|---:|---:|---:|
+| V128 | 66（61.11%） | 14 | 111.21 ms | 96.63 ms |
+| V132 | 59（54.63%） | 15 | 95.68 ms | 80.69 ms |
+
+V132 新增 7 次成功，同时有 14 次退步，精确配对检验 *p* = 0.189。有 24 个布局的邻物未越界，但目标因横向偏差为主而失分。计时包含接触前决策，图像配准、渲染、伺服和运动另计。[策略更新](FOCUS_EFFECTS.md)在固定候选集上只改变了 3 次早期提案。
+
+在使用同一批执行动作的 42 条完整序列上，四步平均旋转误差从 16.28° 变为 16.51°。[V131](FOCUS_WORLD.md) 预计超过 30° 的误差有 7.81 次，实测 8 次。自动晋升未通过，默认保留 V46。另见[重复首推](FOCUS_PROBE.md)、[离线持续强化学习](FOCUS_POLICY.md)、[旋转模型训练](FOCUS_TRAINING.md)和[六项消融](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html#checks)。
+
 ## V125–V128 · Franka 能在碰到邻物之前撤退吗？
 
 **[配对视频](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=action#film)** · [退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=regression#film) · [撤退换点](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=retry#film) · [逐帧查看 RGB-D](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?layout=low-21&push=3#vision) · [独立评测](DESCENT_RESULTS.md) · [复现实验](DESCENT_CONTROL.md#reproduce) · [离线核算包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v128-review.zip)

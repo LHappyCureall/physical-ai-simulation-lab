@@ -1,0 +1,3600 @@
+{
+  "source": "ee4bea2112c7bbd0e1a6dacbcb2c6c12913de1cc6569d6381e901669263f418b",
+  "seed": 132081,
+  "bootstrap": 4000,
+  "all_calls": {
+    "v128": 96.63367017637937,
+    "full": 80.68553515477105,
+    "delta_ms": -15.948135021608323,
+    "delta_ci95_ms": [
+      -20.209599751979113,
+      -8.885067637311293
+    ],
+    "full_ci95_ms": [
+      77.618449984584,
+      88.06119998916984
+    ]
+  },
+  "second": {
+    "v128": 111.20975997764614,
+    "full": 95.67723493091759,
+    "delta_ms": -15.532525046728551,
+    "delta_ci95_ms": [
+      -34.63367481803289,
+      -1.7504300572909415
+    ],
+    "full_ci95_ms": [
+      83.03493513958529,
+      109.35779986903071
+    ]
+  },
+  "groups": {
+    "pair": {
+      "lost": 14,
+      "both": 52,
+      "neither": 35,
+      "gained": 7
+    },
+    "v128": {
+      "pass": 66,
+      "short": 7,
+      "drift": 14,
+      "lateral": 20,
+      "long": 1
+    },
+    "full": {
+      "long": 2,
+      "short": 8,
+      "pass": 59,
+      "lateral": 24,
+      "drift": 15
+    },
+    "by_family": {
+      "low": {
+        "n": 27,
+        "pair": {
+          "lost": 6,
+          "both": 9,
+          "neither": 12
+        },
+        "v128": {
+          "pass": 15,
+          "short": 4,
+          "drift": 3,
+          "lateral": 5
+        },
+        "full": {
+          "long": 1,
+          "short": 3,
+          "pass": 9,
+          "lateral": 12,
+          "drift": 2
+        }
+      },
+      "high": {
+        "n": 27,
+        "pair": {
+          "neither": 9,
+          "gained": 2,
+          "both": 12,
+          "lost": 4
+        },
+        "v128": {
+          "drift": 5,
+          "lateral": 6,
+          "pass": 16
+        },
+        "full": {
+          "drift": 6,
+          "pass": 14,
+          "short": 3,
+          "lateral": 4
+        }
+      },
+      "west": {
+        "n": 27,
+        "pair": {
+          "both": 22,
+          "lost": 2,
+          "neither": 3
+        },
+        "v128": {
+          "pass": 24,
+          "lateral": 2,
+          "drift": 1
+        },
+        "full": {
+          "pass": 22,
+          "long": 1,
+          "lateral": 2,
+          "drift": 2
+        }
+      },
+      "east": {
+        "n": 27,
+        "pair": {
+          "lost": 2,
+          "neither": 11,
+          "both": 9,
+          "gained": 5
+        },
+        "v128": {
+          "pass": 11,
+          "lateral": 7,
+          "short": 3,
+          "drift": 5,
+          "long": 1
+        },
+        "full": {
+          "lateral": 6,
+          "drift": 5,
+          "short": 2,
+          "pass": 14
+        }
+      }
+    },
+    "first_change": {
+      "2": {
+        "n": 8,
+        "pair": {
+          "lost": 3,
+          "neither": 2,
+          "both": 3
+        },
+        "v128": {
+          "pass": 6,
+          "drift": 1,
+          "lateral": 1
+        },
+        "full": {
+          "drift": 2,
+          "lateral": 2,
+          "short": 1,
+          "pass": 3
+        }
+      },
+      "3": {
+        "n": 64,
+        "pair": {
+          "lost": 8,
+          "both": 37,
+          "neither": 16,
+          "gained": 3
+        },
+        "v128": {
+          "pass": 45,
+          "drift": 5,
+          "lateral": 11,
+          "short": 2,
+          "long": 1
+        },
+        "full": {
+          "long": 2,
+          "short": 3,
+          "pass": 40,
+          "lateral": 16,
+          "drift": 3
+        }
+      },
+      "4": {
+        "n": 9,
+        "pair": {
+          "neither": 4,
+          "lost": 2,
+          "both": 2,
+          "gained": 1
+        },
+        "v128": {
+          "short": 2,
+          "pass": 4,
+          "lateral": 3
+        },
+        "full": {
+          "lateral": 5,
+          "pass": 3,
+          "short": 1
+        }
+      },
+      "5": {
+        "n": 2,
+        "pair": {
+          "neither": 2
+        },
+        "v128": {
+          "short": 2
+        },
+        "full": {
+          "short": 2
+        }
+      },
+      "None": {
+        "n": 25,
+        "pair": {
+          "neither": 11,
+          "both": 10,
+          "lost": 1,
+          "gained": 3
+        },
+        "v128": {
+          "lateral": 5,
+          "pass": 11,
+          "drift": 8,
+          "short": 1
+        },
+        "full": {
+          "drift": 10,
+          "pass": 13,
+          "lateral": 1,
+          "short": 1
+        }
+      }
+    },
+    "losses": {
+      "n": 14,
+      "pair": {
+        "lost": 14
+      },
+      "v128": {
+        "pass": 14
+      },
+      "full": {
+        "long": 2,
+        "short": 2,
+        "lateral": 6,
+        "drift": 4
+      }
+    },
+    "gains": {
+      "n": 7,
+      "pair": {
+        "gained": 7
+      },
+      "v128": {
+        "lateral": 4,
+        "drift": 2,
+        "short": 1
+      },
+      "full": {
+        "pass": 7
+      }
+    },
+    "flags": {
+      "second_over_1mm": {
+        "n": 8,
+        "pair": {
+          "lost": 3,
+          "neither": 2,
+          "both": 3
+        },
+        "v128": {
+          "pass": 6,
+          "drift": 1,
+          "lateral": 1
+        },
+        "full": {
+          "drift": 2,
+          "lateral": 2,
+          "short": 1,
+          "pass": 3
+        }
+      },
+      "recovered_target": {
+        "n": 28,
+        "pair": {
+          "neither": 7,
+          "lost": 4,
+          "both": 13,
+          "gained": 4
+        },
+        "v128": {
+          "lateral": 6,
+          "short": 4,
+          "pass": 17,
+          "drift": 1
+        },
+        "full": {
+          "lateral": 7,
+          "short": 2,
+          "drift": 1,
+          "pass": 17,
+          "long": 1
+        }
+      },
+      "unresolved": {
+        "n": 17,
+        "pair": {
+          "neither": 8,
+          "both": 5,
+          "lost": 4
+        },
+        "v128": {
+          "short": 2,
+          "pass": 9,
+          "drift": 2,
+          "lateral": 4
+        },
+        "full": {
+          "lateral": 6,
+          "pass": 5,
+          "drift": 2,
+          "short": 4
+        }
+      },
+      "fine": {
+        "n": 88,
+        "pair": {
+          "lost": 11,
+          "both": 49,
+          "neither": 22,
+          "gained": 6
+        },
+        "v128": {
+          "pass": 60,
+          "short": 5,
+          "drift": 7,
+          "lateral": 15,
+          "long": 1
+        },
+        "full": {
+          "long": 2,
+          "pass": 55,
+          "lateral": 22,
+          "drift": 7,
+          "short": 2
+        }
+      },
+      "same_length": {
+        "n": 76,
+        "pair": {
+          "lost": 7,
+          "neither": 23,
+          "both": 43,
+          "gained": 3
+        },
+        "v128": {
+          "pass": 50,
+          "short": 6,
+          "lateral": 12,
+          "drift": 7,
+          "long": 1
+        },
+        "full": {
+          "short": 6,
+          "lateral": 16,
+          "pass": 46,
+          "drift": 8
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "split": "low",
+      "case": 0,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "long",
+      "second_endpoint_delta_mm": 0.0,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          37.00720006600022,
+          127.1097999997437,
+          78.0780001077801,
+          68.57050000689924,
+          0.038800062611699104
+        ],
+        [
+          33.9911999180913,
+          98.63679995760322,
+          78.86650017462671,
+          96.83810011483729,
+          64.88969991914928
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 1,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "short",
+      "second_endpoint_delta_mm": 0.012014178993352624,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "budget",
+      "calls": [
+        [
+          43.0717000272125,
+          100.01979977823794,
+          70.11940004304051,
+          67.43100006133318,
+          93.06589979678392
+        ],
+        [
+          34.16010015644133,
+          64.62280009873211,
+          58.813099982216954,
+          47.22419986501336,
+          62.17129994183779
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 2,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0011321523886919716,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          35.37039994262159,
+          85.59050015173852,
+          57.38839996047318,
+          72.98879977315664,
+          0.037400051951408386
+        ],
+        [
+          31.826100079342723,
+          68.6584000941366,
+          49.11049990914762,
+          0.05430006422102451
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 3,
+      "pair": "neither",
+      "v128": "short",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.00046981694582455704,
+      "second_over_1mm": false,
+      "first_over_1mm": 4,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          32.331000082194805,
+          79.03639995492995,
+          68.89840005896986,
+          61.05189980007708,
+          66.87550013884902
+        ],
+        [
+          32.502599991858006,
+          79.39159986563027,
+          60.946800047531724,
+          82.1390999481082,
+          52.077499916777015
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 4,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.009039425978550092,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          37.157800048589706,
+          66.0264000762254,
+          47.98739985562861,
+          0.03269989974796772
+        ],
+        [
+          37.84170001745224,
+          55.257099913433194,
+          31.761599937453866,
+          0.07250020280480385
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 5,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.055322910206247175,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          38.322800071910024,
+          76.185799902305,
+          53.74309979379177,
+          61.565699987113476,
+          4.06669988296926
+        ],
+        [
+          35.907600075006485,
+          78.48200015723705,
+          46.38910014182329,
+          43.89089997857809,
+          3.2565000001341105
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 6,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.007459237392425731,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          38.012800039723516,
+          54.98220003210008,
+          90.1672001928091,
+          0.04830001853406429
+        ],
+        [
+          42.30560013093054,
+          49.72540005110204,
+          88.14809983596206,
+          115.64350011758506,
+          53.6548001691699
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 7,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.016698722628177533,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          35.560599993914366,
+          86.41770016402006,
+          71.92610017955303,
+          74.83309996314347,
+          65.48969983123243
+        ],
+        [
+          35.293899942189455,
+          70.19490003585815,
+          68.38459987193346,
+          49.25689985975623,
+          34.82219995930791
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 8,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.010118105764909725,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          35.80130008049309,
+          77.45750015601516,
+          100.43459990993142,
+          75.60160011053085,
+          0.05100015550851822
+        ],
+        [
+          32.287699868902564,
+          60.59360015206039,
+          82.06419995985925,
+          46.99599999003112,
+          61.837000073865056
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 9,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.008600668671886844,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          31.739500118419528,
+          92.20709977671504,
+          62.07419978454709,
+          72.5863000843674,
+          66.79149996489286
+        ],
+        [
+          39.341700030490756,
+          93.07989990338683,
+          58.842499973252416,
+          55.11420010589063,
+          61.89840007573366
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 10,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.014916485394816168,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          36.02500003762543,
+          103.54899987578392,
+          74.83069971203804,
+          68.5382999945432,
+          0.0350000336766243
+        ],
+        [
+          34.528300166130066,
+          83.85930000804365,
+          50.13749981299043,
+          77.41909986361861,
+          0.06400002166628838
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 11,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.01628944579300466,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          34.24810012802482,
+          86.51080005802214,
+          61.40340003184974,
+          61.315499944612384,
+          63.703899970278144
+        ],
+        [
+          31.86789993196726,
+          71.80189993232489,
+          79.38960031606257,
+          67.75160017423332,
+          39.58109999075532
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 12,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.020672546370096277,
+      "second_over_1mm": false,
+      "first_over_1mm": 4,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          34.01620010845363,
+          64.00490016676486,
+          99.66680011712015,
+          74.01330024003983,
+          78.57400015927851
+        ],
+        [
+          32.1303999517113,
+          62.736500054597855,
+          70.98939991556108,
+          74.58589994348586,
+          72.34040019102395
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 13,
+      "pair": "neither",
+      "v128": "short",
+      "full": "short",
+      "second_endpoint_delta_mm": 0.0,
+      "second_over_1mm": false,
+      "first_over_1mm": 5,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": false,
+      "finish": "budget",
+      "calls": [
+        [
+          34.60750007070601,
+          73.59609985724092,
+          82.16280001215637,
+          65.10389992035925,
+          66.45140005275607
+        ],
+        [
+          36.02240001782775,
+          73.64080008119345,
+          80.66930016502738,
+          56.203399784862995,
+          56.328299921005964
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 14,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.015588513017949591,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          42.796900030225515,
+          79.87770019099116,
+          69.5813000202179,
+          76.67360012419522,
+          81.92409994080663
+        ],
+        [
+          32.13399997912347,
+          55.77579978853464,
+          58.79409983754158,
+          57.19090020284057,
+          70.18560008145869
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 15,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.018300543981153165,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.88359986618161,
+          90.19020013511181,
+          78.64849991165102,
+          75.67179994657636,
+          61.60370004363358
+        ],
+        [
+          36.57680004835129,
+          55.11719989590347,
+          0.06640003994107246
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 16,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "drift",
+      "second_endpoint_delta_mm": 163.4309330018948,
+      "second_over_1mm": true,
+      "first_over_1mm": 2,
+      "same_length": false,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          40.58240004815161,
+          90.33529995940626,
+          78.23000010102987,
+          87.96859998255968,
+          83.9941999875009
+        ],
+        [
+          41.16220003925264,
+          50.776599906384945,
+          76.03690004907548,
+          0.1167000737041235
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 17,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 64.84527675993638,
+      "second_over_1mm": true,
+      "first_over_1mm": 2,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          34.562099957838655,
+          95.95530014485121,
+          96.08810022473335,
+          92.90959988720715,
+          0.039899954572319984
+        ],
+        [
+          52.80529987066984,
+          137.49080034904182,
+          95.03390011377633,
+          74.75880021229386,
+          64.32499992661178
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 18,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0007986983813135818,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.08920010365546,
+          93.51769997738302,
+          72.80299998819828,
+          75.40769991464913,
+          0.03469991497695446
+        ],
+        [
+          31.849700026214123,
+          67.27180001325905,
+          56.7779999691993,
+          56.511100148782134,
+          0.06350013427436352
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 19,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.010740841197066406,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": true,
+      "unresolved": true,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          38.08440011925995,
+          96.94790025241673,
+          92.03960001468658,
+          90.23540001362562,
+          0.05879998207092285
+        ],
+        [
+          39.782000007107854,
+          62.65130010433495,
+          60.6821000110358,
+          52.202400052919984,
+          57.64180002734065
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 20,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.007605648672766433,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          62.2469000518322,
+          63.57130012474954,
+          0.037999823689460754
+        ],
+        [
+          40.54129985161126,
+          34.32489978149533,
+          0.11600018478929996
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 21,
+      "pair": "neither",
+      "v128": "short",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.012615704744366303,
+      "second_over_1mm": false,
+      "first_over_1mm": 4,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          35.635300213471055,
+          120.46539993025362,
+          100.47120018862188,
+          74.24960006028414,
+          70.11680025607347
+        ],
+        [
+          40.335699915885925,
+          122.74760007858276,
+          102.95849991962314,
+          65.37059997208416,
+          71.10039982944727
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 22,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.08428572430126445,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          36.19199991226196,
+          98.11569983139634,
+          134.65830008499324,
+          69.6577001363039,
+          90.11950017884374
+        ],
+        [
+          36.68870008550584,
+          84.13390023633838,
+          88.06119998916984,
+          37.52460004761815,
+          47.87810007110238
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 23,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.03674861967580378,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          35.99540004506707,
+          61.03859981521964,
+          0.045900000259280205
+        ],
+        [
+          35.89219995774329,
+          47.43779986165464,
+          0.08059991523623466
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 24,
+      "pair": "neither",
+      "v128": "short",
+      "full": "short",
+      "second_endpoint_delta_mm": 0.023950573965814816,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          38.80549990572035,
+          89.88970005884767,
+          54.47879992425442,
+          48.761599930003285,
+          63.88829997740686
+        ],
+        [
+          32.42770000360906,
+          80.99399995990098,
+          65.90230017900467,
+          71.6120998840779,
+          77.6849000249058
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 25,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0002827884383784142,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          51.00400000810623,
+          160.42129998095334,
+          68.41889978386462,
+          0.0396000687032938
+        ],
+        [
+          31.546200159937143,
+          56.27230019308627,
+          65.24949986487627,
+          47.09770018234849,
+          41.79989988915622
+        ]
+      ]
+    },
+    {
+      "split": "low",
+      "case": 26,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.026598131280713307,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          38.91780017875135,
+          88.54270004667342,
+          88.68220006115735,
+          87.36110012978315,
+          65.23019983433187
+        ],
+        [
+          38.95869990810752,
+          71.28979987464845,
+          60.435600113123655,
+          56.753499899059534,
+          53.8615002296865
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 0,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.0005667119699659244,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.2398999016732,
+          124.80310024693608,
+          47.72669984959066
+        ],
+        [
+          31.806000042706728,
+          68.45410005189478,
+          0.10609999299049377
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 1,
+      "pair": "gained",
+      "v128": "lateral",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.08064244910566092,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          32.34739997424185,
+          82.72240008227527,
+          60.75690011493862,
+          58.03989991545677,
+          53.643299732357264
+        ],
+        [
+          45.53300002589822,
+          97.11740002967417,
+          79.45720036514103,
+          75.88899997062981,
+          55.02999993041158
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 2,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.01329187907271769,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.246600138023496,
+          101.52479982934892,
+          79.69640009105206,
+          0.038400059565901756
+        ],
+        [
+          36.575600039213896,
+          76.41690014861524,
+          60.80090021714568,
+          0.058999983593821526
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 3,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "short",
+      "second_endpoint_delta_mm": 62.75709670406156,
+      "second_over_1mm": true,
+      "first_over_1mm": 2,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "budget",
+      "calls": [
+        [
+          37.72210003808141,
+          84.56899994052947,
+          0.05810009315609932
+        ],
+        [
+          33.942499896511436,
+          109.35779986903071,
+          112.19949997030199,
+          63.21089994162321,
+          54.36319997534156
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 4,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.03183457410571691,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          34.02519994415343,
+          81.14839997142553,
+          52.159100072458386,
+          0.033800024539232254
+        ],
+        [
+          35.14990000985563,
+          79.9817000515759,
+          35.618299851194024,
+          0.05719996988773346
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 5,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.006432039686027517,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          38.11439988203347,
+          108.54839999228716,
+          51.930699963122606,
+          0.03479979932308197
+        ],
+        [
+          39.88360008224845,
+          72.11050018668175,
+          45.131199760362506,
+          0.05669984966516495
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 6,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.011917612053845665,
+      "second_over_1mm": false,
+      "first_over_1mm": 4,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          30.49600007943809,
+          92.46499999426305,
+          57.32610006816685,
+          73.91739985905588,
+          0.03520003519952297
+        ],
+        [
+          39.00579991750419,
+          79.11299983970821,
+          38.440899923443794,
+          75.08699991740286,
+          0.060499878600239754
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 7,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 28.61379944844175,
+      "second_over_1mm": true,
+      "first_over_1mm": 2,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          34.44089996628463,
+          93.61499990336597,
+          84.19530000537634,
+          83.67380010895431,
+          76.01569988764822
+        ],
+        [
+          36.26810014247894,
+          71.52489991858602,
+          73.70070018805563,
+          61.23150000348687,
+          44.69250002875924
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 8,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "drift",
+      "second_endpoint_delta_mm": 7.865809026848028,
+      "second_over_1mm": true,
+      "first_over_1mm": 2,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          35.017200047150254,
+          112.64279996976256,
+          97.6004998665303,
+          79.63899988681078,
+          66.45749998278916
+        ],
+        [
+          32.086299965158105,
+          83.09390000067651,
+          61.69939995743334,
+          43.16530004143715,
+          0.07269997149705887
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 9,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0016758309766752336,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.610899932682514,
+          78.09549989178777,
+          61.82170007377863,
+          0.042800093069672585
+        ],
+        [
+          32.3399999178946,
+          75.77000022865832,
+          55.34590012393892,
+          0.05460018292069435
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 10,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.009802305481181753,
+      "second_over_1mm": false,
+      "first_over_1mm": 4,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          33.13810005784035,
+          94.65720015577972,
+          71.80660008452833,
+          65.1265000924468,
+          66.58399989828467
+        ],
+        [
+          40.3358000330627,
+          62.55329982377589,
+          62.08209996111691,
+          45.71520001627505,
+          41.92129988223314
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 11,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.04153667961769747,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": false,
+      "finish": "budget",
+      "calls": [
+        [
+          31.093699857592583,
+          81.40869997441769,
+          87.89340010844171,
+          70.80199988558888,
+          0.04029995761811733
+        ],
+        [
+          31.08150023035705,
+          83.08420004323125,
+          65.72759989649057,
+          53.561200154945254,
+          53.62280015833676
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 12,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "short",
+      "second_endpoint_delta_mm": 0.023573281814799403,
+      "second_over_1mm": false,
+      "first_over_1mm": 4,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": false,
+      "finish": "budget",
+      "calls": [
+        [
+          32.118799863383174,
+          87.61009993031621,
+          75.93639986589551,
+          57.83850001171231,
+          94.76790018379688
+        ],
+        [
+          33.88260002247989,
+          56.12159986048937,
+          51.87900015152991,
+          56.20629992336035,
+          63.96079994738102
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 13,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.14230549998999342,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.293900080025196,
+          76.0487001389265,
+          69.68579976819456,
+          0.036899931728839874
+        ],
+        [
+          35.59840004891157,
+          65.13800006359816,
+          61.889300122857094,
+          0.06690016016364098
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 14,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.001538804377935895,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          37.638100096955895,
+          99.95840024203062,
+          129.2401000391692,
+          82.91029999963939,
+          80.40939993225038
+        ],
+        [
+          32.65900001861155,
+          69.63429995812476,
+          90.47479974105954,
+          0.0671998132020235
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 15,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.002077126920098812,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.1725999712944,
+          92.0134000480175,
+          83.2664999179542,
+          0.10119983926415443
+        ],
+        [
+          35.169900162145495,
+          65.67469984292984,
+          77.97580026090145,
+          0.07439986802637577
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 16,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.01661594129806467,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          38.49030006676912,
+          79.98939999379218,
+          83.55720015242696,
+          83.86070001870394,
+          63.94889997318387
+        ],
+        [
+          42.016200022771955,
+          68.81940015591681,
+          67.98100005835295,
+          65.50590018741786,
+          69.59880003705621
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 17,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.009313303360352332,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          35.472899908199906,
+          80.28460014611483,
+          49.06550026498735,
+          0.043899985030293465
+        ],
+        [
+          36.159300012513995,
+          78.62980011850595,
+          61.1949001904577,
+          0.05519995465874672
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 18,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.3102203917923391,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          38.298700004816055,
+          99.2557997815311,
+          57.93050001375377,
+          0.05310005508363247
+        ],
+        [
+          35.47400003299117,
+          61.870899982750416,
+          42.877200059592724,
+          0.07040007039904594
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 19,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 6.938893903907228e-15,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          37.913399981334805,
+          79.01769992895424,
+          66.92450004629791,
+          0.05320017226040363
+        ],
+        [
+          30.997700057923794,
+          59.70120010897517,
+          65.9412001259625,
+          0.06669992581009865
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 20,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.0025867363620141123,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          36.29789990372956,
+          50.60550011694431,
+          0.047999899834394455
+        ],
+        [
+          35.04270012490451,
+          42.47210011817515,
+          0.0692000612616539
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 21,
+      "pair": "gained",
+      "v128": "drift",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.01621599593766575,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          33.80780015140772,
+          89.61410005576909,
+          75.06509986706078,
+          92.1146001201123,
+          44.28369994275272
+        ],
+        [
+          33.39039999991655,
+          63.07889986783266,
+          68.88549984432757,
+          91.64620004594326,
+          59.16109983809292
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 22,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "short",
+      "second_endpoint_delta_mm": 0.03318526494188185,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.51000004820526,
+          125.02050003968179,
+          85.80709993839264,
+          59.71090029925108,
+          49.03659992851317
+        ],
+        [
+          43.8232000451535,
+          97.07579994574189,
+          51.210799952968955,
+          27.007200056686997
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 23,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.026543228217974123,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          42.00639994814992,
+          100.12640012428164,
+          66.46210001781583,
+          83.72489991597831,
+          0.03509991802275181
+        ],
+        [
+          36.1969000659883,
+          69.81880008243024,
+          48.29239984974265,
+          59.565600007772446,
+          0.06120000034570694
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 24,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.060448335367009574,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          34.23039987683296,
+          42.156900046393275,
+          54.21889992430806,
+          0.07650000043213367
+        ],
+        [
+          41.98890016414225,
+          53.626599721610546,
+          42.901100125163794,
+          0.10040006600320339
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 25,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0008656247486905847,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          35.873099928721786,
+          88.27909990213811,
+          82.430399954319,
+          77.4781999643892,
+          0.04739989526569843
+        ],
+        [
+          34.263000125065446,
+          87.21600007265806,
+          62.02819989994168,
+          61.76629988476634,
+          0.06170012056827545
+        ]
+      ]
+    },
+    {
+      "split": "high",
+      "case": 26,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.1881614904957718,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          32.21060009673238,
+          105.1411998923868,
+          77.29869987815619,
+          75.42310003191233,
+          54.27730013616383
+        ],
+        [
+          34.71989999525249,
+          70.3629998024553,
+          60.34850003197789,
+          57.9996001906693,
+          49.219900043681264
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 0,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0033805990997265,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.25989982113242,
+          86.06320014223456,
+          0.041400082409381866
+        ],
+        [
+          58.23630001395941,
+          74.19480010867119,
+          0.08410005830228329
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 1,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.003934237560959935,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          37.63390006497502,
+          45.710100093856454,
+          0.037400051951408386
+        ],
+        [
+          34.312300151214004,
+          59.67060010880232,
+          0.06539979949593544
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 2,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0005357408589025465,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.21620007045567,
+          88.52689992636442,
+          70.19779994152486,
+          80.4982001427561,
+          0.039999838918447495
+        ],
+        [
+          34.04309996403754,
+          78.53279984556139,
+          66.30220008082688,
+          0.12099999003112316
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 3,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.005581706718730053,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          35.697099985554814,
+          96.61720017902553,
+          82.7076998539269,
+          148.98480009287596,
+          72.54919991828501
+        ],
+        [
+          33.29419996589422,
+          62.56730016320944,
+          76.82009995914996,
+          75.03350009210408,
+          53.59399993903935
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 4,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.045366186482712116,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          31.609700061380863,
+          63.37390001863241,
+          47.853600000962615,
+          0.0420999713242054
+        ],
+        [
+          42.36849979497492,
+          54.114299826323986,
+          54.58130012266338,
+          62.222199980169535,
+          0.07219985127449036
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 5,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.08582847094884308,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          48.54350001551211,
+          63.59090004116297,
+          0.03439979627728462
+        ],
+        [
+          41.512800147756934,
+          43.07019989937544,
+          0.06869994103908539
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 6,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0016467038406227038,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          32.92770008556545,
+          96.94660012610257,
+          61.33379996754229,
+          0.034800032153725624
+        ],
+        [
+          31.929299933835864,
+          69.24950005486608,
+          48.80059999413788,
+          51.97380017489195,
+          51.81160010397434
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 7,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.013040538004503437,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.073199981823564,
+          58.54370002634823,
+          46.52179987169802,
+          56.05929996818304,
+          0.06689992733299732
+        ],
+        [
+          32.35389990732074,
+          49.16579998098314,
+          35.44000000692904,
+          45.04530015401542,
+          0.06150011904537678
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 8,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.017127043842644418,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          35.22680001333356,
+          64.73510013893247,
+          51.270199939608574,
+          0.034800032153725624
+        ],
+        [
+          35.92869988642633,
+          51.31700006313622,
+          35.994399804621935,
+          0.059099867939949036
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 9,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.013100673776392345,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          34.47089996188879,
+          62.274899799376726,
+          55.99320004694164,
+          68.18420020863414,
+          0.037899939343333244
+        ],
+        [
+          29.77389981970191,
+          43.739099986851215,
+          46.22279992327094,
+          53.22830006480217,
+          0.07069995626807213
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 10,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0,
+      "second_over_1mm": false,
+      "first_over_1mm": 4,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.868599984794855,
+          80.90370008721948,
+          64.20960021205246,
+          63.96799976937473,
+          0.04259985871613026
+        ],
+        [
+          36.39720007777214,
+          59.61909983307123,
+          53.174800239503384,
+          56.122600100934505,
+          0.0638000201433897
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 11,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.002070590691248849,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          34.23690004274249,
+          78.53300007991493,
+          69.91690024733543,
+          69.66720009222627,
+          0.03920006565749645
+        ],
+        [
+          39.57529994659126,
+          62.5516998115927,
+          37.3647001106292,
+          0.06500002928078175
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 12,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 35.20715737202016,
+      "second_over_1mm": true,
+      "first_over_1mm": 2,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          31.049199867993593,
+          45.485000126063824,
+          0.034899916499853134
+        ],
+        [
+          30.30399978160858,
+          33.99389982223511,
+          0.05559995770454407
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 13,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "long",
+      "second_endpoint_delta_mm": 0.02188207865918118,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.784400042146444,
+          71.7919000890106,
+          58.08819970116019,
+          0.03569992259144783
+        ],
+        [
+          68.81520012393594,
+          76.5705001540482,
+          49.63980009779334,
+          35.77970014885068,
+          3.7896002177149057
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 14,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.007653641243535467,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.63389994390309,
+          67.23720021545887,
+          54.22410019673407,
+          66.54279981739819,
+          0.039499951526522636
+        ],
+        [
+          31.079799868166447,
+          48.86189987882972,
+          38.022000109776855,
+          0.06129988469183445
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 15,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.014368288336998608,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.9283999055624,
+          92.16819982975721,
+          51.66990007273853,
+          0.03719981759786606
+        ],
+        [
+          29.940899927169085,
+          67.02310009859502,
+          29.403199907392263,
+          0.07469998672604561
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 16,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 16.289796713276377,
+      "second_over_1mm": true,
+      "first_over_1mm": 2,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": false,
+      "finish": "budget",
+      "calls": [
+        [
+          34.96859990991652,
+          87.7350999508053,
+          92.74810017086565,
+          79.36889980919659,
+          66.55260012485087
+        ],
+        [
+          37.66199992969632,
+          70.33320004120469,
+          63.99960024282336,
+          50.15009990893304,
+          47.702400013804436
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 17,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.012973727562588421,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          36.672999849542975,
+          87.09169994108379,
+          51.57539970241487,
+          0.033400021493434906
+        ],
+        [
+          31.435100128874183,
+          61.500099953264,
+          44.493099907413125,
+          0.05430006422102451
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 18,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 12.961576838492444,
+      "second_over_1mm": true,
+      "first_over_1mm": 2,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          34.17159989476204,
+          66.19589985348284,
+          66.50370010174811,
+          66.53590011410415,
+          0.04239985719323158
+        ],
+        [
+          34.35319988057017,
+          56.18790001608431,
+          48.28440002165735,
+          56.54270015656948,
+          0.06289989687502384
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 19,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.0,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "budget",
+      "calls": [
+        [
+          33.49010017700493,
+          80.06239985115826,
+          64.46330016478896,
+          55.643900064751506,
+          60.062099946662784
+        ],
+        [
+          30.316599877551198,
+          57.4475999455899,
+          44.739200035110116,
+          54.87279989756644,
+          41.04029992595315
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 20,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.008767672630921044,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.11820009164512,
+          90.77529981732368,
+          75.50789997912943,
+          64.15189988911152,
+          0.03369990736246109
+        ],
+        [
+          33.3059998229146,
+          59.575899969786406,
+          45.87980033829808,
+          51.55400023795664,
+          0.05920021794736385
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 21,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.014045552011783853,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          30.751099810004234,
+          58.31909994594753,
+          41.960000060498714,
+          0.03700004890561104
+        ],
+        [
+          33.326599979773164,
+          50.07990007288754,
+          36.05139977298677,
+          0.06399978883564472
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 22,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.01395950825457734,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          37.14609984308481,
+          67.86220008507371,
+          0.05179992876946926
+        ],
+        [
+          33.071599900722504,
+          57.77650000527501,
+          0.10469998233020306
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 23,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.10486986277288898,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          34.97200016863644,
+          88.09209987521172,
+          68.69809981435537,
+          68.78919992595911
+        ],
+        [
+          32.55370003171265,
+          66.74099992960691,
+          58.42379992827773,
+          49.00979995727539,
+          44.468600070104
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 24,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.008934206022983004,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          34.96449999511242,
+          76.15360035561025,
+          76.79430022835732,
+          75.04070014692843,
+          0.06180000491440296
+        ],
+        [
+          33.59710006043315,
+          62.61150003410876,
+          58.33619995974004,
+          54.824900114908814,
+          50.14510010369122
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 25,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.023660156731453594,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.240499906241894,
+          56.02440005168319,
+          39.86690007150173,
+          0.0350000336766243
+        ],
+        [
+          29.527799924835563,
+          38.4812003467232,
+          29.831500025466084,
+          0.05270005203783512
+        ]
+      ]
+    },
+    {
+      "split": "west",
+      "case": 26,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.014072862973717038,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          31.785500003024936,
+          67.78690032660961,
+          74.51059995219111,
+          65.47260005027056,
+          0.03479979932308197
+        ],
+        [
+          29.13699997588992,
+          57.40319984033704,
+          55.90150016359985,
+          50.65650027245283,
+          0.06120000034570694
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 0,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 1.734723475976807e-15,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "budget",
+      "calls": [
+        [
+          34.587299916893244,
+          95.72290000505745,
+          61.472499975934625,
+          61.222500167787075,
+          0.034899916499853134
+        ],
+        [
+          32.73570002056658,
+          55.84229971282184,
+          48.9179000724107,
+          49.17160025797784,
+          56.30129994824529
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 1,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.022418505855571272,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          30.677499948069453,
+          59.45220007561147,
+          81.0176997911185,
+          48.08720014989376,
+          54.91850012913346
+        ],
+        [
+          31.650299904868007,
+          54.056899854913354,
+          55.25980005040765,
+          0.07180008105933666
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 2,
+      "pair": "lost",
+      "v128": "pass",
+      "full": "short",
+      "second_endpoint_delta_mm": 0.028190688366724604,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": true,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          31.272799940779805,
+          79.88309976644814,
+          67.95629998669028,
+          54.42050006240606,
+          61.44740013405681
+        ],
+        [
+          43.687300058081746,
+          52.688600262627006,
+          40.42639979161322,
+          42.14519984088838,
+          48.53409994393587
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 3,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.010483904656165577,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.695399994030595,
+          78.88779998756945,
+          68.76410008408129,
+          68.56849999167025,
+          0.03760005347430706
+        ],
+        [
+          34.47409998625517,
+          68.99570021778345,
+          52.32120002619922,
+          0.05589984357357025
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 4,
+      "pair": "neither",
+      "v128": "short",
+      "full": "short",
+      "second_endpoint_delta_mm": 0.0,
+      "second_over_1mm": false,
+      "first_over_1mm": 5,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": true,
+      "fine": false,
+      "finish": "budget",
+      "calls": [
+        [
+          31.359100015833974,
+          51.78189999423921,
+          48.935299972072244,
+          45.7653000485152,
+          60.29549986124039
+        ],
+        [
+          32.10199996829033,
+          41.62979987449944,
+          38.220300106331706,
+          39.26710016094148,
+          54.5311002060771
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 5,
+      "pair": "gained",
+      "v128": "short",
+      "full": "pass",
+      "second_endpoint_delta_mm": null,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": false,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          30.951699940487742,
+          84.345200099051
+        ],
+        [
+          30.448000179603696,
+          53.24330017901957,
+          46.67560011148453,
+          45.156899839639664,
+          0.0746001023799181
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 6,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0025333747705396457,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          31.52880002744496,
+          63.06670024059713,
+          72.09090003743768,
+          0.041499966755509377
+        ],
+        [
+          37.18800004571676,
+          45.676200184971094,
+          40.40729999542236,
+          0.05430006422102451
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 7,
+      "pair": "gained",
+      "v128": "drift",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.00012355417996990882,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.31239994056523,
+          57.961100013926625,
+          56.80770007893443,
+          55.89690012857318,
+          43.41240017674863
+        ],
+        [
+          34.94700021110475,
+          47.553999815136194,
+          46.39100003987551,
+          41.196800069883466,
+          0.08519995026290417
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 8,
+      "pair": "gained",
+      "v128": "lateral",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.028930399513472073,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": false,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          30.43499984778464,
+          71.33309985511005,
+          61.5574000403285,
+          60.01219991594553
+        ],
+        [
+          30.21010011434555,
+          52.54049994982779,
+          47.622200101614,
+          45.328699983656406,
+          0.0871000811457634
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 9,
+      "pair": "neither",
+      "v128": "long",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.03513454257363013,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          28.994000051170588,
+          72.16660003177822,
+          42.275300016626716,
+          37.85289986990392,
+          3.850199980661273
+        ],
+        [
+          30.175500083714724,
+          62.07090010866523,
+          27.6142000220716,
+          27.01939968392253,
+          3.3994000405073166
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 10,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.03820426939982424,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          34.52150011435151,
+          65.3938998002559,
+          0.04559988155961037
+        ],
+        [
+          32.560199964791536,
+          46.38559999875724,
+          0.06610015407204628
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 11,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.00847271881294827,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.488000044599175,
+          86.3029002211988,
+          73.34570004604757,
+          76.68230007402599,
+          0.032499898225069046
+        ],
+        [
+          30.458000022917986,
+          66.35629991069436,
+          58.038000017404556,
+          51.29849980585277,
+          0.05639996379613876
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 12,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.024820111846883715,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          33.22209999896586,
+          74.71839990466833,
+          79.98390006832778,
+          81.20619994588196,
+          0.0475000124424696
+        ],
+        [
+          30.538399936631322,
+          60.52879989147186,
+          66.19010004214942,
+          56.81909993290901,
+          48.920199973508716
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 13,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0005500161557397395,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          34.473099978640676,
+          57.61400004848838,
+          53.45849972218275,
+          0.04119984805583954
+        ],
+        [
+          31.338199973106384,
+          43.717700289562345,
+          48.60210022889078,
+          0.061099883168935776
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 14,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.031964936898350484,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          30.18429991789162,
+          72.91139988228679,
+          73.82240029983222,
+          61.38280010782182,
+          53.66150010377169
+        ],
+        [
+          35.05780012346804,
+          59.18750003911555,
+          50.995999947190285,
+          65.5654997099191,
+          47.76049987412989
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 15,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.02657791149117844,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          31.374800018966198,
+          70.7255001179874,
+          0.03400002606213093
+        ],
+        [
+          35.927100107073784,
+          63.090099953114986,
+          0.05550007335841656
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 16,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.0044417691061020646,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": false,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          30.726900091394782,
+          69.75280004553497,
+          69.60130017250776,
+          71.3605999480933,
+          56.646299781277776
+        ],
+        [
+          40.137700038030744,
+          56.319199968129396,
+          67.45949992910028,
+          61.83349993079901
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 17,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0008800804760684352,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          31.858399976044893,
+          70.9629999473691,
+          64.80509997345507,
+          67.011300008744,
+          0.038300175219774246
+        ],
+        [
+          33.16750004887581,
+          63.982800114899874,
+          48.05999994277954,
+          53.666999796405435,
+          0.05710008554160595
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 18,
+      "pair": "neither",
+      "v128": "drift",
+      "full": "drift",
+      "second_endpoint_delta_mm": 0.021382910257882005,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": false,
+      "finish": "planner stop",
+      "calls": [
+        [
+          30.257999897003174,
+          70.39160002022982,
+          0.047800131142139435
+        ],
+        [
+          39.2960999161005,
+          65.36959996446967,
+          0.06720004603266716
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 19,
+      "pair": "gained",
+      "v128": "lateral",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0,
+      "second_over_1mm": false,
+      "first_over_1mm": 4,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          31.00110008381307,
+          71.36529986746609,
+          70.8389999344945,
+          60.01799996010959,
+          57.82659980468452
+        ],
+        [
+          31.391500029712915,
+          56.14760029129684,
+          56.36379984207451,
+          47.3299000877887,
+          58.15870012156665
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 20,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.005612480643645395,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          32.72580006159842,
+          66.2793000228703,
+          36.23330011032522,
+          0.034800032153725624
+        ],
+        [
+          30.343899969011545,
+          48.959000036120415,
+          27.40700007416308,
+          0.057099852710962296
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 21,
+      "pair": "gained",
+      "v128": "lateral",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.0027537606854932655,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          29.926100047305226,
+          69.0298997797072,
+          68.08520015329123,
+          51.58630013465881,
+          61.5775000769645
+        ],
+        [
+          34.735399996861815,
+          62.78449995443225,
+          51.06520000845194,
+          46.32259998470545,
+          51.52019998058677
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 22,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.009598143714604601,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          31.381000066176057,
+          38.161300122737885,
+          0.03360002301633358
+        ],
+        [
+          35.73689982295036,
+          29.181200079619884,
+          0.051800161600112915
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 23,
+      "pair": "neither",
+      "v128": "short",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.01991538774994126,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          32.04090008512139,
+          58.364600175991654,
+          53.12200007028878,
+          65.28159999288619,
+          57.93530005030334
+        ],
+        [
+          30.201499816030264,
+          50.70130014792085,
+          49.46640017442405,
+          51.580100087448955,
+          49.17970020323992
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 24,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.03381129815315718,
+      "second_over_1mm": false,
+      "first_over_1mm": 3,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          33.40590000152588,
+          87.85939984954894,
+          61.73439999110997,
+          0.032300129532814026
+        ],
+        [
+          31.693599885329604,
+          60.964099830016494,
+          46.59030004404485,
+          0.05519995465874672
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 25,
+      "pair": "neither",
+      "v128": "lateral",
+      "full": "lateral",
+      "second_endpoint_delta_mm": 0.0003124654355744875,
+      "second_over_1mm": false,
+      "first_over_1mm": 4,
+      "same_length": true,
+      "recovered_target": true,
+      "unresolved": false,
+      "fine": true,
+      "finish": "budget",
+      "calls": [
+        [
+          31.3079000916332,
+          67.11499998345971,
+          73.99510010145605,
+          56.64020008407533,
+          66.43419992178679
+        ],
+        [
+          31.53579984791577,
+          54.247899912297726,
+          60.7835000846535,
+          55.42230000719428,
+          46.98759992606938
+        ]
+      ]
+    },
+    {
+      "split": "east",
+      "case": 26,
+      "pair": "both",
+      "v128": "pass",
+      "full": "pass",
+      "second_endpoint_delta_mm": 0.010913345176844417,
+      "second_over_1mm": false,
+      "first_over_1mm": null,
+      "same_length": true,
+      "recovered_target": false,
+      "unresolved": false,
+      "fine": true,
+      "finish": "planner stop",
+      "calls": [
+        [
+          36.085400031879544,
+          44.201199896633625,
+          0.05779997445642948
+        ],
+        [
+          31.470400048419833,
+          31.88110003247857,
+          0.062499893829226494
+        ]
+      ]
+    }
+  ]
+}

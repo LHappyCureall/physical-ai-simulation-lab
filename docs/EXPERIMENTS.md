@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V132](FOCUS_RESULTS.md) | [Active RGB-D and fine control](FOCUS_CONTROL.md) · [Films](FOCUS_VIDEO.md) | [108 pairs](../reference/focus/scores/paired.json) · [84 ablation runs](../reference/focus/scores/ablate.json) · [Offline review](../examples/v132-review.zip) | [focus](../reference/focus/) |
+| [V131](FOCUS_TRAINING.md) | [Contact shocks and extreme rotation risk](FOCUS_WORLD.md) | [Fit](../reference/focus/world/fit.json) · [Calibration test](../reference/focus/uncertainty.json) | [world](../reference/focus/world/) |
+| [V130](FOCUS_POLICY.md) | [Bounded return learning and fast planning](FOCUS_EFFECTS.md) | [Training](../reference/focus/learning/training.json) · [Action audit](../reference/focus/effects.json) | [learning](../reference/focus/learning/) |
+| [V129](FOCUS_PROBE.md) | Repeated first pushes and complementary camera views | [48 repeats](../reference/focus/probe/audit.json) | [probe](../reference/focus/probe/) |
 | [V128](DESCENT_RESULTS.md) | [Franka risk control and withdrawal](DESCENT_CONTROL.md) · [Films](DESCENT_VIDEO.md) | [108 pairs](../reference/descent/scores/paired.json) · [72 ablations](../reference/descent/scores/ablate.json) · [Portable review](../examples/v128-review.zip) | [descent](../reference/descent/) |
 | [V127](DESCENT_WORLD.md) | Signed rotation hypotheses and tilt risk calibration | [Matched forecasts](../reference/descent/rollout.json) · [Calibration](../reference/descent/uncertainty.json) | [world](../reference/descent/world/) |
 | [V126](DESCENT_LEARNING.md) | Pre-contact RGB-D checks and learning from executed branches | [24 pairs](../reference/descent/checkpoints/audit.json) · [Training](../reference/descent/learning/training.json) · [Withdrawal test](DESCENT_CONTROL.md#withdrawal-test) | [learning](../reference/descent/learning/) |

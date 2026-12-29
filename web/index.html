@@ -42,7 +42,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="descent.html?film=action#film">Watch V128 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="focus.html?film=action#film">Watch V132 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -54,7 +54,16 @@
 </figure>
 </section>
 <section class="wrap panel" id="latest">
-<div class="sect"><p class="tag">V125–V128 &nbsp; / &nbsp; Latest experiment</p><a href="descent.html#trials">Explore 108 paired layouts ↗</a></div>
+<div class="sect"><p class="tag">V129–V132 &nbsp; / &nbsp; Latest experiment</p><a href="focus.html#trials">Explore 108 paired layouts ↗</a></div>
+<h2>What can Franka see past its own arm?</h2>
+<p class="intro" id="latest132">On the second push in East 005, the overhead camera lost all three poses. <a href="focus.html?layout=east-5&amp;push=2#vision">Inspect the oblique view</a> that recovered them. Across 108 matched layouts V132 cut planning P95 from 96.63 to 80.69 ms. Joint passes fell from 66 to 59.</p>
+<div class="boundFeature">
+<a href="focus.html?film=vision#film"><img alt="The overhead and oblique cameras during a Franka approach" src="v132-vision-pair.png" width="1920" height="1080" loading="lazy">Seeing past the arm · Two views at one tick ↗</a>
+<a href="focus.html?film=regression#film"><img alt="A V132 regression on the same start as V128" src="v132-regression-pair.png" width="1920" height="1080" loading="lazy">Where V128 still wins · Inspect a regression ↗</a>
+</div>
+</section>
+<section class="wrap panel" id="previous128">
+<div class="sect"><p class="tag">V125–V128 &nbsp; / &nbsp; Earlier experiment</p><a href="descent.html#trials">Explore 108 paired layouts ↗</a></div>
 <h2>Can Franka stop before contact?</h2>
 <p class="intro" id="latest128">In Low 021, Franka withdrew during descent and found 14.81 mm of clearance on its second approach. <a href="descent.html?layout=low-21&amp;push=3#vision">Inspect the two camera checks</a> or <a href="descent.html#sweep">rotate a recorded collision</a>. Across all four scenes V128 passed 60 of 108 layouts. V124 passed 73 on the same starts.</p>
 <div class="boundFeature">

@@ -1,0 +1,39 @@
+#vision{margin-top:42px;padding-top:42px;border-top:1px solid var(--line)}
+#cross .camActions{margin-top:20px}
+.camActions>button{font-size:15px;font-weight:600;color:var(--blue)}
+#cross .camActions .switch{gap:0;border:1px solid var(--line);background:var(--paper);border-radius:8px}
+#cross .camActions .switch button{padding:8px 18px}
+#cross .camActions .switch [aria-pressed=true]{color:white;background:#183063}
+#cross .cameras{gap:18px;margin-top:24px}
+#cross .cameras figure{background:#0e2135}
+#cross .glass{aspect-ratio:16/10;background:#071524;display:grid;place-items:center;position:relative}
+#cross .glass canvas{width:100%;height:auto;cursor:crosshair;display:block}
+#cross .glass canvas[hidden]{display:none}
+.glass span{position:absolute;top:50%;padding:0 16px;text-align:center}
+#camTop,#camSide{font:13px var(--mono);color:#87f7d1}
+#cross #feedback{padding:14px;border:1px solid var(--line);border-radius:9px;background:#fff}
+#signal{display:block;width:100%;height:auto}
+#feedback label{gap:16px}
+#sample{flex:1;min-width:0;accent-color:var(--blue)}
+#cross .alert132{background:#fff2e9;color:#9c311b}
+#worst{margin-top:16px;font-size:15px;color:var(--blue);font-weight:600;text-align:left}
+#quality{font-variant-numeric:tabular-nums}
+#quality.alert132{padding:8px 10px;border-radius:6px}
+#cross #riskNote{min-height:21px}
+#cross table{margin:0}
+#cross .actions{flex-wrap:wrap}
+#cross .chooser label{min-width:0}
+#cross .bar96 select{max-width:100%}
+#cross .bar96 label{max-width:100%}
+#cross .bar96 a{color:var(--blue)}
+@media(max-width:740px){
+ #cross #film figcaption{align-items:flex-start;flex-direction:column;gap:11px}
+ #cross .chooser{gap:10px}
+ #cross .chooser select{width:76%}
+ #cross .scrub96 input{width:0}
+ #cross #vision .sect a{font-size:13px}
+ #cross :is(.camActions,.chooser) label{font-size:14px}
+ #cross .camActions select{max-width:70%}
+ #cross .camActions .switch button{padding:7px 16px}
+ #cross #controls{font-size:12px}
+}

@@ -4,6 +4,23 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V129–V132 · Seeing past the arm
+
+**[Watch the two cameras](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=vision#film)** · [A gain](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=action#film) · [A regression](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html#trials) · [Results](docs/FOCUS_RESULTS.md) · [Reproduce](docs/FOCUS_CONTROL.md) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v132-review.zip)
+
+[![Franka viewed from two calibrated cameras during a recorded approach](reference/focus/vision-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=vision#film)
+
+During the second approach in [East 005](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?layout=east-5&push=2#vision), the overhead view lost all three poses. An oblique camera recovered every one on the same physics tick. Across 308 approaches it supplied 339 missing poses, plus 2808 during servo feedback. To measure what changed after the probe, both controllers continued from the **same measured first push**.
+
+| Same 108 new starts | Joint passes | Drift breaches | Push 2 P95 | All planning P95 |
+|---|---:|---:|---:|---:|
+| V128 | 66 (61.11%) | 14 | 111.21 ms | 96.63 ms |
+| V132 | 59 (54.63%) | 15 | 95.68 ms | 80.69 ms |
+
+V132 gained 7 passes and lost 14 (exact paired *p* = 0.189). The new controller finished outside the goal with a predominantly lateral error and no drift breach on 24 layouts. Planning includes approach decisions and excludes registration, rendering, servo feedback and motion. The [learned update](docs/FOCUS_EFFECTS.md) changed three early proposals on fixed candidate sets.
+
+On 42 complete sequences with the same executed commands, four-step mean rotation error changed from 16.28° to 16.51°. The [V131 forecast](docs/FOCUS_WORLD.md) expected 7.81 errors over 30° and recorded 8. The release rule kept V46 as the default. Browse the [probe repeats](docs/FOCUS_PROBE.md), [offline reinforcement learning](docs/FOCUS_POLICY.md), [angular model](docs/FOCUS_TRAINING.md) and [six ablations](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html#checks).
+
 ## V125–V128 · Can Franka stop before contact?
 
 **[Watch the paired run](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=action#film)** · [Watch a regression](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=regression#film) · [See a withdrawal](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?film=retry#film) · [Inspect RGB-D](https://lhappycureall.github.io/physical-ai-simulation-lab/descent.html?layout=low-21&push=3#vision) · [Results](docs/DESCENT_RESULTS.md) · [Reproduce](docs/DESCENT_CONTROL.md#reproduce) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v128-review.zip)
