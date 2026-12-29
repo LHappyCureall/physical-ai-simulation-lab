@@ -4,6 +4,17 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V136 evidence
+
+[Open the experiment](../web/pivot.html) · [Data exporter](../tools/pivot_site.py) · [Video production](PIVOT_VIDEO.md)
+
+Run `python -B -m tools.pivot_site` from the repository root after the [physical study](PIVOT_CONTROL.md). It rebuilds the review ZIP, the 24 three-way comparisons, one index of 108 independent pairs and four RGB-D files that load on demand. It also copies the seven recordings and posters. No training or simulation runs in the browser.
+
+- `pivot.html?film=branch#film` opens the historical development recording. `?fork=low-16#branches` selects that same restored start.
+- `pivot.html?film=regression#film` loads a paired loss. Select *Inspect the trial* to examine the chosen approach, including pose recovery and alternative contacts.
+- `pivot.html?layout=high-0&push=3#trials` selects a new test layout. The historical and independent selectors refer to different datasets.
+- `pivot.html#rotation` separates refreshed errors from four-step open loop. `pivot.html#checks` shows the policy selection criteria.
+
 ## V132 evidence
 
 Open [Seeing past the arm](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=vision#film) to compare two camera views and the resulting control requests. [All 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html#trials) link back to their raw trajectories. The two cameras use different intrinsics. The inspector reports optical depth in millimeters with zero reserved for missing returns. The original floating point arrays stay in the source NPZ files.

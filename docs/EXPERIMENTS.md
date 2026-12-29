@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V136](PIVOT_RESULTS.md) | [Adaptive Franka MPC](PIVOT_CONTROL.md) · [Films](PIVOT_VIDEO.md) | [108 pairs](../reference/pivot/scores/paired.json) · [60 control runs](../reference/pivot/scores/ablate.json) · [Offline review](../examples/v136-review.zip) | [pivot](../reference/pivot/) |
+| [V135](PIVOT_SPIN.md) | [Three momentum hypotheses and recursive observations](PIVOT_WORLD.md) | [Calibration](../reference/pivot/uncertainty.json) · [Matched forecasts](../reference/pivot/rollout.json) | [world](../reference/pivot/world/) |
+| [V134](PIVOT_POLICY.md) | [Lateral response](PIVOT_LATERAL.md) · [Learned alternatives](PIVOT_EFFECTS.md) | [Physical returns](../reference/pivot/learning/training.json) · [Sensitivity fit](../reference/pivot/lateral/fit.json) | [learning](../reference/pivot/learning/) |
+| [V133](PIVOT_BRANCHES.md) | [Three continuations after push two](../reference/pivot/branch-pair.mp4) | [24 restored checkpoints](../reference/pivot/branches/audit.json) | [branches](../reference/pivot/branches/) |
 | [V132](FOCUS_RESULTS.md) | [Active RGB-D and fine control](FOCUS_CONTROL.md) · [Films](FOCUS_VIDEO.md) | [108 pairs](../reference/focus/scores/paired.json) · [84 ablation runs](../reference/focus/scores/ablate.json) · [Offline review](../examples/v132-review.zip) | [focus](../reference/focus/) |
 | [V131](FOCUS_TRAINING.md) | [Contact shocks and extreme rotation risk](FOCUS_WORLD.md) | [Fit](../reference/focus/world/fit.json) · [Calibration test](../reference/focus/uncertainty.json) | [world](../reference/focus/world/) |
 | [V130](FOCUS_POLICY.md) | [Bounded return learning and fast planning](FOCUS_EFFECTS.md) | [Training](../reference/focus/learning/training.json) · [Action audit](../reference/focus/effects.json) | [learning](../reference/focus/learning/) |

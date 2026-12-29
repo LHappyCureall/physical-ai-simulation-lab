@@ -4,6 +4,18 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V133–V136 · Four millimeters at contact
+
+**[Watch three continuations](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html?film=branch#film)** · [Compare all 24 checkpoints](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#branches) · [Inspect nine learned actions](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#drift) · [108 paired trials](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#trials) · [Reproduce](docs/PIVOT_CONTROL.md) · [Offline review](examples/v136-review.zip)
+
+[![Three measured Franka branches from one post-second-push state](reference/pivot/branch-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html?film=branch#film)
+
+On one restored start a 4 mm shift rescued a failed push. Across 24 historical starts only **one of eight** failed center commands could be rescued by either shift. We used [72 physical continuations](docs/PIVOT_BRANCHES.md) to fit a [lateral response](docs/PIVOT_LATERAL.md) and train a [contact policy](docs/PIVOT_POLICY.md) over three rounds of experience replay.
+
+On [108 new layouts](docs/PIVOT_RESULTS.md) V136 passed **74/108** versus **75/108** for V132. Planning P95 fell from 64.26 to **61.23 ms**. The policies reached the goal equally often. V136 recorded one extra neighbor violation overall. [High 000](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html?film=high#drift) shows how a 9.37 mm prediction became 27.16 mm of drift during lift.
+
+[Three angular momentum hypotheses](docs/PIVOT_WORLD.md) reduced mean orientation error from 17.23° to **16.13°** on 30 identical four-push windows. The upper 95% bound was 23.77°. The [release rule](reference/pivot/promotion.json) kept V46 as the default. These are simulation results with colored tabletop pieces and a calibrated RGB-D setup.
+
 ## V129–V132 · Seeing past the arm
 
 **[Watch the two cameras](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=vision#film)** · [A gain](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=action#film) · [A regression](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html#trials) · [Results](docs/FOCUS_RESULTS.md) · [Reproduce](docs/FOCUS_CONTROL.md) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v132-review.zip)

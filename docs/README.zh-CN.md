@@ -6,6 +6,18 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V133–V136 · 第三推偏移 4 毫米，会发生什么？
+
+**[三路视频对照](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html?film=branch#film)** · [24 组固定起点](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#branches) · [9 次学习动作](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#drift) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html#trials) · [评测报告](PIVOT_RESULTS.md) · [复现实验](PIVOT_CONTROL.md) · [离线复核包](../examples/v136-review.zip)
+
+[![从第二推结束后的同一状态分出三次 Franka 实测](../reference/pivot/branch-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html?film=branch#film)
+
+恢复第二推结束时的测量状态，保持第三推的起点和时长不变，对照原动作与左右各偏移 4 毫米的结果。24 个历史起点里，原动作失败 8 次，只有 1 次能靠偏移挽回。用 [72 条物理分支](PIVOT_BRANCHES.md)拟合横向响应，结合实际执行回报做三轮离线策略更新与经验回放。
+
+在四个场景的 108 个独立布局上，V136 联合成功 **74/108**，V132 为 **75/108**。规划 P95 从 64.26 降至 **61.23 毫秒**。两版目标到位次数相同，V136 的邻物越界总数多一次。[High 000](https://lhappycureall.github.io/physical-ai-simulation-lab/pivot.html?film=high#drift) 中，模型预测邻物最大位移为 9.37 毫米，抬升时实测达到 27.16 毫米。
+
+[多假设角动量预测](PIVOT_WORLD.md)在同一批 30 条完整四步轨迹上，将旋转误差均值从 17.23° 降到 **16.13°**，95% 区间上界为 23.77°。[晋升检查](../reference/pivot/promotion.json)保留 V46 作为默认策略。实验使用 Isaac Sim 中的已标定 RGB-D 相机和分色桌面物体。
+
 ## V129–V132 · 机械臂挡住目标时，第二个视角能补回多少信息？
 
 **[看双视角演示](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=vision#film)** · [新增成功](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=action#film) · [退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html?film=regression#film) · [逐步查看 108 对轨迹](https://lhappycureall.github.io/physical-ai-simulation-lab/focus.html#trials) · [实验报告](FOCUS_RESULTS.md) · [复现说明](FOCUS_CONTROL.md) · [离线复核包](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v132-review.zip)
