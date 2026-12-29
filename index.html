@@ -42,7 +42,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="finale.html?film=action#film">Watch V120 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="guard.html?film=action#film">Watch V124 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -54,7 +54,16 @@
 </figure>
 </section>
 <section class="wrap panel" id="latest">
-<div class="sect"><p class="tag">V117–V120 &nbsp; / &nbsp; Latest experiment</p><a href="finale.html#trials">Explore 108 paired layouts ↗</a></div>
+<div class="sect"><p class="tag">V121–V124 &nbsp; / &nbsp; Latest experiment</p><a href="guard.html#trials">Explore 108 paired layouts ↗</a></div>
+<h2>Can Franka anticipate a collision?</h2>
+<p class="intro" id="latest124">V124 passed 70 of 108 layouts. V120 passed 67 on the same starts. The warning rule flagged only one of 13 early breaches. <a href="guard.html#thresholds">Move the warning threshold</a> to see how many more alerts it would take to catch the others.</p>
+<div class="boundFeature">
+<a href="guard.html?film=action#film"><img alt="East 008, both arms reach the goal but only V124 protects the neighbors" src="v124-action-pair.png" width="1920" height="1080" loading="lazy">East 008 · The neighbors decide the outcome ↗</a>
+<a href="guard.html?film=regression#film"><img alt="East 015, V120 reaches the goal while V124 finishes 25.70 mm away" src="v124-regression-pair.png" width="1920" height="1080" loading="lazy">East 015 · A third push that falls short ↗</a>
+</div>
+</section>
+<section class="wrap panel" id="previous120">
+<div class="sect"><p class="tag">V117–V120 &nbsp; / &nbsp; Earlier experiment</p><a href="finale.html#trials">Explore 108 paired layouts ↗</a></div>
 <h2>Two pushes left. What next?</h2>
 <p class="intro" id="latest120">V120 passed 72 of 108 new layouts. V116 passed 64 on the same starts. Franka chose a two-push plan 11 times. In all eight runs that reached the fifth push, a fresh image changed the command. Compare the planned and executed strokes or <a href="finale.html#learning">inspect 34 training branches</a>.</p>
 <div class="boundFeature">

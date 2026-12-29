@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V124 · Predicting early collisions · Physical AI Simulation Lab</title>
+<meta name="description" content="Explore Franka approaching the same 108 layouts with two controllers. Inspect verified costs and physical outcomes for each push.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v124-action-pair.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lateral.css">
+<script defer src="guard-data.js"></script>
+<link rel="stylesheet" href="tandem.css">
+<link rel="stylesheet" href="finale.css">
+<link rel="stylesheet" href="guard.css">
+<script defer src="pair-view.js"></script>
+<script defer src="guard.js"></script>
+</head>
+<body id="cross">
+<a class="skip" href="#trials">Skip to the trials</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#film">Films</a><a href="#trials">Decisions</a><a href="#learning">Training</a><a href="#checks">Validation</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V121–V124 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>Can Franka see <span>trouble coming?</span></h1>
+<p class="intro">Watch the second and third pushes. A few millimeters can move a neighbor too far. Compare the contact Franka chose with the one it would have chosen without a learned risk and return estimate.</p>
+<div class="lead96">
+<figure>
+<div class="feed"><video id="movie" width="1920" height="1080" preload="none" muted controls playsinline poster="v124-action-pair.png" src="v124-action-pair.mp4" aria-label="Franka trial"></video></div>
+<figcaption><div class="switch" aria-label="Film" role="group">
+<button data-film="action">V124 win</button><button data-film="regression">V120 win</button><button data-film="retry">Early contact</button><button data-film="tip">Tip in slow motion</button><button data-film="low">Low</button><button data-film="high">High</button><button data-film="west">West</button><button data-film="east">East</button>
+</div><a id="direct" href="v124-action-pair.mp4">MP4 ↗</a></figcaption>
+<p id="filmNote" aria-live="polite"></p>
+</figure>
+<div class="box96">
+<p class="tag">108 paired starts · 4 scenes</p>
+<h3 id="compare"></h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="primary"></tbody></table>
+<p id="delta"></p>
+<p>A pass needs ≤10 mm final error and ≤20 mm neighbor drift throughout. Drift is measured at 240 Hz. Planning includes failed calls and recovery searches. It excludes cameras and arm motion.</p>
+<div class="actions"><a id="toCase" href="#trials">Inspect this trial ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/GUARD_RESULTS.md">Read results ↗</a></div>
+</div>
+</div>
+</section>
+<section class="panel" id="trials">
+<div class="sect"><p class="tag">01 &nbsp; / &nbsp; Measured trajectories</p><a id="source" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/guard/paired">Raw decision log ↗</a></div>
+<h2>Trace a decision from contact to goal</h2>
+<p id="effect" class="intro"></p>
+<div class="bar96">
+<label>Layout <select id="trial"></select></label>
+<label>Find <select id="filter"></select></label>
+<button id="next">Next match →</button><a id="linkTrial" href="#trials">Link to this push ↗</a></div>
+<div id="grid" aria-label="All paired layouts by family"></div>
+<div class="legend96" id="legend"></div>
+<p class="aside96" id="failureTypes"></p>
+<div class="twins96">
+<figure><div class="sect"><strong>V120 · Baseline</strong><span id="verdict0"></span></div><svg id="scene0" role="img" viewBox="0 0 440 308" aria-label="V120 planar target trajectory"></svg><figcaption id="metric0"></figcaption></figure>
+<figure><div class="sect"><strong>V124 · Challenger</strong><span id="verdict1"></span></div><svg id="scene1" role="img" viewBox="0 0 440 308" aria-label="V124 planar target trajectory"></svg><figcaption id="metric1"></figcaption></figure>
+</div>
+<div class="scrub96"><button id="back" aria-label="Previous push">←</button><label for="stroke">Push <output id="number" for="stroke">5</output> / 5</label><input type="range" min="0" max="5" id="stroke" value="5"><button id="forward" aria-label="Next push">→</button></div>
+<p class="aside96">Top view in millimeters. The cross marks the goal. Each dashed circle shows a neighbor’s 20 mm allowance from its starting center. Paths show the measured target center. The blue dashed line runs from the start to the goal. Lateral error is positive to its left. A stopped arm holds its last pose.</p>
+<p class="note96" id="explain" aria-live="polite"></p>
+<p class="aside96" id="lateral"></p>
+<div id="early" class="reachPanel">
+<div class="sect"><h3>Did learning change the push?</h3><a id="sourceEarly" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/GUARD_LEARNING.md">Learning from outcomes ↗</a></div>
+<div class="actions"><button id="nextRisk">Next alarm →</button><button id="nextChange">Next changed contact →</button><button id="nextActor">Next policy change →</button></div>
+<p id="earlyNote" aria-live="polite"></p>
+<div id="effectBox">
+<div><svg id="effectPlot" role="img" aria-label="Executed and alternative tool paths" viewBox="0 0 400 190"></svg>
+<div class="switch" role="group" aria-label="Which ranking to compare"><button data-rule="without">Remove early costs</button><button data-rule="actor">Remove pair learning</button></div></div>
+<div><table><caption>Selected contact</caption><tbody id="riskRows"></tbody></table>
+<p id="effectNote"></p></div></div>
+<p class="aside96" id="earlyTotals"></p>
+</div>
+<div id="thresholds" class="twins96">
+<div><h3>Which collisions went unflagged?</h3>
+<p class="aside96">Franka used a 20% risk threshold. Lower it to count how many recorded breaches would have raised an alarm. The arm does not move again here. A warning does not guarantee that braking will work.</p>
+<label for="cutoff" id="riskLabel"><span id="warningLabel"></span> <output id="cut" for="cutoff"></output></label>
+<input id="cutoff" type="range" min="1" max="40" step="1" value="20">
+<p id="missReadout" aria-live="polite"></p>
+<p id="burden"></p>
+<div class="actions"><button id="jumpMiss">Inspect a miss →</button><button id="resetRule">Restore 20%</button></div>
+</div>
+<figure><svg id="riskCloud" viewBox="0 0 480 260" role="img" aria-label="Risk scores and observed drift for each early contact"></svg><figcaption>Above 20 mm, red marks a missed breach and green marks a warning. Blue contacts stayed within the limit. The vertical line follows the slider.</figcaption></figure>
+</div>
+<div class="reachPanel">
+<div class="sect"><h3>What did Franka expect to achieve?</h3><button id="nextEarly" class="step120">Find a two-push plan →</button></div>
+<p id="reachText" aria-live="polite"></p>
+<dl id="predictions"></dl>
+<p id="queueNote"></p><div id="queueBox">
+<svg id="replan" viewBox="0 0 400 190" role="img" aria-label="Planned and executed fifth stroke in table coordinates"></svg>
+<div><h3>Did the fifth push change?</h3><p id="planChange"></p>
+<p class="aside96">The dashed arrow shows the planned tool path from above. When Franka issued a fifth command, the solid arrow shows its path after a fresh RGB-D observation.</p></div></div>
+<p id="actual"></p><p id="reachSummary" class="aside96"></p>
+</div>
+</section>
+<section class="panel" id="release">
+<div class="sect"><p class="tag">02 &nbsp; / &nbsp; Push and lift</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/GUARD_CONTROL.md">How it works ↗</a></div>
+<h2>Did the neighbors keep moving?</h2>
+<p class="intro">Track each neighbor from the start of the push until the paddle lifts clear. Every sample comes from the 240 Hz physics record. Dots on the time axis mark RGB-D updates.</p>
+<div class="bar96"><button id="findBrake">Find a lift correction →</button><button id="findBreach">Find a breach →</button><a href="#trials">Change layout ↑</a></div>
+<div class="twins96" id="scopes">
+<figure><div class="sect"><strong>V120</strong><span id="phase0"></span></div><svg id="wave0" viewBox="0 0 480 246" role="img" aria-label="V120 neighbor drift"></svg><figcaption id="read0"></figcaption></figure>
+<figure><div class="sect"><strong>V124</strong><span id="phase1"></span></div><svg id="wave1" viewBox="0 0 480 246" role="img" aria-label="V124 neighbor drift"></svg><figcaption id="read1"></figcaption></figure>
+</div>
+<div class="clock116"><label for="clock">Time from lift <output id="time" for="clock"></output></label><input id="clock" type="range" min="-96" max="38" value="0"><button id="zero">Lift starts</button></div>
+<p class="aside96">The red and green lines follow the corresponding objects above. The shaded area shows lift. The dashed line marks the 20 mm limit. The traces share a clock relative to each arm’s own lift. The push lengths can differ.</p>
+<p class="note96" id="releaseNote" aria-live="polite"></p>
+<p id="releaseSummary"></p>
+<div id="tipEvent" class="reachPanel">
+<div class="sect"><h3>A collision before the push</h3><a href="guard.html?film=tip#film">Watch the tip ↗</a></div>
+<p id="tipDesc"></p><p id="forecastTip"></p>
+<div class="twins96">
+<div><svg id="tiltTrace" viewBox="0 0 480 210" role="img" aria-label="Neighbor inclination in degrees from approach to rest"></svg></div>
+<div><svg id="driftTrace" viewBox="0 0 480 210" role="img" aria-label="Neighbor drift in millimeters from approach to rest"></svg></div>
+</div>
+<div class="bar96"><button id="firstBreach">First breach</button><button id="firstTip">First tilt ≥45°</button><button id="pushBegin">Start of push</button><button id="tipEnd">At rest</button></div>
+<label for="tipClock">Physics tick <output id="tipValue" for="tipClock"></output></label>
+<input type="range" min="0" id="tipClock">
+<p class="aside96">The shaded region shows descent. The dashed line marks each limit. The display uses the recorded 240 Hz physics state for this fixed example. Pose estimates can go missing while the object is on its side.</p>
+</div>
+<div class="reachPanel"><div class="sect"><h3>Did a neighbor tip over?</h3><button id="findTilt" class="step120">Find a tilt of at least 5° →</button></div>
+<p id="tiltNote"></p><p id="warnStats"></p><p class="aside96" id="tiltSummary"></p></div>
+</section>
+<section class="panel" id="spinLab">
+<div class="sect"><p class="tag">03 &nbsp; / &nbsp; 3D angular momentum</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/GUARD_WORLD.md">Model and replay ↗</a></div>
+<h2>Where did the angular momentum go?</h2>
+<div class="twins96"><div>
+<p id="spinTitle" class="note96"></p><p id="spinNote"></p>
+<table><caption>Peak inclination and risk of reaching 5°</caption><thead><tr><th>Body</th><th>Forecast</th><th>Measured</th><th>≥5° risk</th></tr></thead><tbody id="modes"></tbody></table>
+<p class="aside96">Tilt is the angle of each object’s vertical axis relative to the table normal. The last column is the V123 tilt prediction. The controller retains the separate V120 warning model for ranking.</p>
+<div class="actions"><button id="nextSpin">Next forecast →</button><button id="nextExtreme">Next error over 30° →</button></div>
+</div><figure>
+<div class="switch" role="group" aria-label="Momentum forecast"><button data-mode="0">Target</button><button data-mode="1">Red</button><button data-mode="2">Green</button><button data-mode="3">Orbital</button></div>
+<div class="switch" role="group" aria-label="Axis"><button data-axis="0">X axis</button><button data-axis="1">Y axis</button><button data-axis="2">Z axis</button></div>
+<svg id="profile" viewBox="0 0 480 250" role="img" aria-label="Angular momentum around peak target angular speed"></svg>
+<figcaption><span class="blue116">Forecast</span><span class="teal116">Measured</span><span>mN·m·s</span></figcaption>
+<p class="aside96">The simulator’s measured peak target angular speed defines time zero for plotting. The controller gets the earlier pose history and tool impulses. The measured line stops at recording boundaries.</p>
+</figure></div>
+</section>
+<section class="panel" id="forecast">
+<p class="tag">04 &nbsp; / &nbsp; Open-loop accuracy</p>
+<h2>What happens without another image?</h2>
+<div class="twins96"><div><p id="rotation"></p><p class="aside96">Both forecasts start after the probe and follow the same V124 commands. The table reports SO(3) error in degrees. A dash marks an action the arm did not take. Orange cells mark errors beyond the predicted radius.</p></div>
+<div><table><caption id="forecastLabel"></caption><thead><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody id="spin"></tbody></table></div></div>
+<div class="reachPanel"><h3>When was the forecast too confident?</h3>
+<p id="outsideCount"></p>
+<div id="outsideCases" class="actions" aria-label="Four-step errors outside the predicted radius"></div>
+<p id="outsideDetail" aria-live="polite"></p></div>
+<div class="columns96"><div><h3>Refresh the forecast</h3><p id="refreshNote"></p><p class="aside96">Later predictions start from a new RGB-D observation with fewer pushes left. Only the first column tests a four-step forecast.</p></div>
+<div><table><caption>Final error by starting observation</caption><thead><tr><th>Before push</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="refresh"></tbody></table>
+<div class="actions"><button id="nextLong">Next complete trajectory →</button></div></div></div>
+</section>
+<section class="panel" id="learning">
+<p class="tag">05 &nbsp; / &nbsp; Learning from execution</p>
+<h2>What if Franka had pushed somewhere else?</h2>
+<p>We restored the three object poses and velocities at 40 earlier decisions. Franka tried two different contacts at each start, then replanned from fresh RGB-D observations. These trials supplied learning data. The independent test uses new layouts.</p>
+<div class="reachPanel" id="interventions">
+<div class="sect"><label>Training layout <select id="branch"></select></label><button id="nextBranch" class="step120">Next comparison →</button></div>
+<p id="branchNote" aria-live="polite"></p>
+<div class="funnel120"><table><caption>Physical branch results · mm</caption><thead><tr><th>Push</th><th>Command</th><th>Final error</th><th>Peak drift</th><th>Joint pass</th><th>Total pushes</th></tr></thead><tbody id="branchRows"></tbody></table></div>
+<p class="aside96" id="sampleNote"></p></div>
+<div class="twins96"><div><h3>Learning from the outcome</h3><p>The model predicts neighbor drift and discounted return. When two contacts lead to very different returns, a policy update favors the one that performed better. A separate validation split checks each update.</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/GUARD_LEARNING.md">Learning and retention ↗</a></div>
+<div><h3>Acting on a forecast</h3><p>The controller scores early moves by drift risk and future reward. With two pushes left, it can also compare direct finishes and possible pairs. It checks each trajectory across five material settings and issues the first command. A new image can change or cancel the second.</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/GUARD_CONTROL.md">Planning and tilt ↗</a></div></div>
+<div class="funnel120" tabindex="0" role="region" aria-label="Fourth push by scene"><table><caption>Independent fourth-push searches and selected pairs</caption><thead><tr><th>Scene</th><th>Searched</th><th>Pushed</th><th>Paired plan</th><th>Used a fifth</th><th>Pairs passing</th></tr></thead><tbody id="funnel"></tbody></table></div>
+<p id="pairedSubset"></p><p class="aside96">The last two columns count only runs that selected a two-command plan. A successful early stop needs no fifth push.</p>
+</section>
+<section class="panel" id="checks">
+<p class="tag">06 &nbsp; / &nbsp; Independent validation</p>
+<h2>Which controller gets the next task?</h2>
+<p id="decision" class="intro"></p>
+<div class="twins96">
+<div><table><caption>Physical ablations · 12 other layouts</caption><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="controls"></tbody></table>
+<p class="aside96">Each row represents 12 new executions on the same starts. “No early” disables new risk costs and earlier braking. “No actor” keeps the value and risk estimates while removing the policy update from paired outcomes. “V119 spin” restores the earlier angular predictor. “Fixed” sets a constant base shortlist. Feasibility can still add search slots. This small panel tests combined changes.</p></div>
+<div><table><caption>Frozen promotion rules</caption><thead><tr><th>Requirement</th><th>Status</th></tr></thead><tbody id="rules"></tbody></table></div></div>
+<div class="actions"><a class="primary" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v124-review.zip">Verify 276 runs ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/GUARD_CONTROL.md">Reproduce ↗</a><a href="finale.html#film">Previous V120 study →</a></div>
+</section>
+</main>
+<footer class="wrap end"><a href="index.html">Physical AI Simulation Lab</a><a href="#cross">Back to top ↑</a></footer>
+</body>
+</html>
