@@ -6,6 +6,21 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V121–V124 · Franka 能提前发现碰撞风险吗？
+
+**[成功案例 East 008](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=action#film)** · [8 倍慢放倾覆过程](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=tip#film) · [退步案例 East 015](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=regression#film) · [108 对独立布局](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#trials) · [完整评测](GUARD_RESULTS.md) · [复现步骤](GUARD_CONTROL.md#reproduction) · [离线复核包](../examples/v124-review.zip)
+
+在 East 008，两个控制器都把目标推入 10 毫米容差范围。V120 使邻物移动了 29.11 毫米，V124 将位移控制在 13.78 毫米，最终目标误差为 1.33 毫米。另一个布局 East 015 则出现了退步。[交互实验](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#early)可以查看第二、第三推的候选动作和风险评分。
+
+| 本轮 108 个新布局 | 联合成功 | 第三推结束时累计超限 | 全程超限 | 规划 P95 |
+|---|---:|---:|---:|---:|
+| V120 | 67（62.04%） | 14 | 18 | 69.93 毫秒 |
+| V124 | 70（64.81%） | 13 | 19 | 71.87 毫秒 |
+
+12 个布局从失败转为成功，9 个从成功转为失败。配对精确检验 *p* = 0.664，尚未证实稳定提升。规划计时不含视觉采集和执行。在 V124 的 30 条完整轨迹上，以相同指令比较[旋转预测](GUARD_WORLD.md)，四步平均误差从 14.04° 升至 14.52°。默认策略继续使用 V46。
+
+[40 组物理重演](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#learning)用于学习早期动作的长期回报。固定可行候选集后，移除[配对策略更新](GUARD_LEARNING.md)会改变 201 次早期动作中的 8 次。实际预警只识别了 13 次早期超限中的 1 次。[调节预警阈值](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#thresholds)可以回算漏报与额外预警数量，不改变已执行的轨迹。
+
 ## V117–V120 · 只剩两推，Franka 如何选择？
 
 **[第五推改了多少](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html?film=action#film)** · [退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html?film=regression#film) · [108 对独立测试](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html#trials) · [评测报告](FINALE_RESULTS.md) · [复现步骤](FINALE_CONTROL.md#reproduction) · [离线复核包](../examples/v120-review.zip)

@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V124](GUARD_RESULTS.md) | [Franka with early contact constraints](GUARD_CONTROL.md) · [Films](GUARD_VIDEO.md) | [108 pairs](../reference/guard/scores/paired.json) · [60 ablations](../reference/guard/scores/ablate.json) · [Portable review](../examples/v124-review.zip) | [guard](../reference/guard/) |
+| [V123](GUARD_WORLD.md) | Recurrent angular residuals and extreme-event replay | [Forecasts](../reference/guard/rollout.json) · [Calibration](../reference/guard/uncertainty.json) | [world](../reference/guard/world/) |
+| [V122](GUARD_LEARNING.md) | Learning from alternate early contacts | [40 matched interventions](../reference/guard/checkpoints/audit.json) · [Training](../reference/guard/learning/training.json) | [learning](../reference/guard/learning/) |
+| [V121](GUARD_CONTROL.md) | Predicting drift and braking during a push | [Risk and return](../reference/guard/early.json) · [Feedback](../reference/guard/release.json) | [checkpoints](../reference/guard/checkpoints/) |
 | [V120](FINALE_RESULTS.md) | [Joint MPC and three-dimensional tilt](FINALE_CONTROL.md) · [Films](FINALE_VIDEO.md) | [108 pairs](../reference/finale/scores/paired.json) · [60 ablations](../reference/finale/scores/ablate.json) · [Offline review](../examples/v120-review.zip) | [finale](../reference/finale/) |
 | [V119](FINALE_WORLD.md) | Angular momentum transfer and extreme rotation | [Rollout](../reference/finale/rollout.json) · [Tilt](../reference/finale/tip.json) · [Errors](../reference/finale/uncertainty.json) | [world](../reference/finale/world/) |
 | [V118](FINALE_VALUE.md) | Matched actions and offline policy gradients | [Full trials](../reference/finale/branches/audit.json) · [Restored states](../reference/finale/checkpoints/audit.json) | [learning](../reference/finale/learning/) |

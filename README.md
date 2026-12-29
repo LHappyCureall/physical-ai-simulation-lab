@@ -4,6 +4,23 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V121–V124 · Can Franka anticipate a collision?
+
+**[Watch East 008](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=action#film)** · [Watch a tip at ⅛ speed](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=tip#film) · [Where V120 won](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=regression#film) · [Inspect 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#trials) · [Results](docs/GUARD_RESULTS.md) · [Reproduce](docs/GUARD_CONTROL.md#reproduction) · [Portable review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v124-review.zip)
+
+[![Two Franka controllers approach the yellow target in East 008](reference/guard/action-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html?film=action#film)
+
+In East 008 both controllers placed the target within 10 mm. Only V124 kept both neighbors inside their 20 mm limits. In East 015 the new policy fell short. Use the [contact comparison](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#early) to see when learning from earlier outcomes changed a command.
+
+| Same 108 new layouts | Joint passes | Breaches by push three | Breaches at any time | Planning P95 |
+|---|---:|---:|---:|---:|
+| V120 | 67 (62.04%) | 14 | 18 | 69.93 ms |
+| V124 | 70 (64.81%) | 13 | 19 | 71.87 ms |
+
+Twelve trials improved and nine regressed (exact paired test *p* = 0.664). The new controller met the latency target but missed the 75% success goal and added one drift breach. Planning excludes sensing and execution. [Four-step orientation error](docs/GUARD_WORLD.md) rose from 14.04° to 14.52° on 30 complete sequences under the same V124 commands. V46 remains the default.
+
+[Forty paired interventions](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#learning) trained the policy. Removing the [paired update](docs/GUARD_LEARNING.md) changed eight of 201 early choices on fixed candidate sets. The warning rule caught only one of 13 early breaches. [Move the warning threshold](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html#thresholds) to inspect the trade-off between missed contacts and extra alerts. This recount leaves the original actions unchanged.
+
 ## V117–V120 · What should Franka do with two pushes left?
 
 **[Watch the fifth push change](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html?film=action#film)** · [Watch a regression](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html?film=regression#film) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html#trials) · [Results](docs/FINALE_RESULTS.md) · [Reproduce](docs/FINALE_CONTROL.md#reproduction) · [Offline review](https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v120-review.zip)

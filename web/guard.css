@@ -1,0 +1,32 @@
+#cross #film h1{font-size:clamp(3rem,5.5vw,5.25rem);text-wrap:balance}
+#early{margin-bottom:24px}
+#early .actions{margin-top:10px;flex-wrap:wrap}
+#earlyNote{margin-block:18px}
+#effectBox{display:grid;grid-template-columns:1.15fr 1fr;gap:28px}
+#effectBox[hidden]{display:none}
+#effectPlot{background:#10243b;color:white;fill:white;font:12px var(--mono);border-radius:10px;width:100%}
+#effectBox .switch{margin-top:10px;flex-wrap:wrap}
+#effectBox .switch button{font-size:13px}
+#effectNote{margin-top:15px;line-height:1.55}
+#earlyTotals{margin-top:16px;line-height:1.6}
+#riskRows tr td:last-child{font-weight:600}
+#tipClock{width:100%;accent-color:#274ed6}
+#tipEvent svg{width:100%;background:#122338;fill:white;font:12px var(--mono);border-radius:10px}
+#tipEvent .bar96{margin:18px 0;flex-wrap:wrap}
+#tipDesc,#forecastTip{line-height:1.5;margin-bottom:20px}
+#tipEvent+div{margin-top:20px}
+#cross #film .switch{flex-wrap:wrap}
+#thresholds{margin:36px 0;padding:26px 0;border-top:1px solid #d4dfed;align-items:center}
+#thresholds .actions{flex-wrap:wrap;gap:10px}
+#thresholds #cutoff{display:block;width:100%;cursor:pointer;accent-color:#274ed6;margin:14px 0}
+#thresholds #riskLabel{display:flex;justify-content:space-between;font-size:16px;font-weight:bold;margin-top:20px}
+#riskCloud{background:#112439;fill:#fff;font:12px var(--mono);width:100%;border-radius:10px}
+#thresholds #missReadout{font-weight:bold;color:#173774}
+#thresholds #burden{line-height:1.5;font-size:15px}
+#thresholds figcaption{line-height:1.45}
+@media(max-width:800px){
+ #effectBox{grid-template-columns:1fr}
+ #cross #film h1{font-size:clamp(2.4rem,9.5vw,3.5rem)}
+ #cross #spinLab :is(td,th){font-size:11px;padding-inline:3px}
+ #cross #interventions select{margin-left:0}
+}

@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V124 evidence
+
+The [V124 browser](https://lhappycureall.github.io/physical-ai-simulation-lab/guard.html) links each film to a recorded decision. The slow-motion film also links to the descent that preceded the fourth push. Select **Next alarm** and compare the fee removal with the actor removal. The dashed tool path is a change in ranking on the recorded feasible set. Its outcome is unknown. The **Training** panel shows two measured continuations from each of 40 restored starts. Select **Next comparison** to compare the two physical outcomes. **Validation** uses a separate set of layouts.
+
+Run `python -m tools.guard_site` after the [reports](GUARD_CONTROL.md#reproduction) and [film export](GUARD_VIDEO.md). The command creates the offline review ZIP, study data and eight video and poster pairs. In **Push and lift**, inspect High 001 from approach through settling. Tick 2107 is the first drift breach, tick 2119 is the first tilt of at least 45° and tick 2149 marks the start of the horizontal push. Test all three axes of angular momentum and the tilt estimates. Check the grid, early actions and branch controls on narrow screens. The site shares base styles with V96, V100 and V120.
+
 ## V120 evidence
 
 The [V120 study](https://lhappycureall.github.io/physical-ai-simulation-lab/finale.html) connects training and independent operation. Under **Training** select a historical layout to compare four physical runs and see which pair went into learning. Under **Decisions** find a two-push plan and compare the planned next stroke to the command issued after another observation. Select each body and axis in the angular momentum plot. The orbital component uses a fixed origin at the target center at its peak angular speed.
