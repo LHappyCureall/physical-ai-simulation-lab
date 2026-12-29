@@ -1,0 +1,1707 @@
+{
+  "retained": true,
+  "hashes": {
+    "branches": "e25c884dc1f5942a8b26841276da07bba74e85a51626dd8c083a3333ff555e19",
+    "parent": "9dd43f3bd02dca566eedb721154fa7d7eb20ef429d780ecbe416c407102cce1b",
+    "weights": "d413c49b8519736f7ee723f9503b1a0fdfa9bbe43c16aeb03f453bd51dca75c6"
+  },
+  "hyperparameters": {
+    "rate": 0.7,
+    "steps": 80,
+    "l2": 0.018,
+    "kl": 0.18,
+    "prior": [
+      0.5,
+      0.25,
+      0.25
+    ],
+    "offsets_mm": [
+      0.0,
+      -4.0,
+      4.0
+    ],
+    "waves": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4
+      ]
+    ],
+    "max_proposals": 3
+  },
+  "groups": [
+    {
+      "split": "low",
+      "case": 0,
+      "source": 0,
+      "hashes": [
+        "29f2e447f447eceff0c4ab94bd4b764286d1ba4d246283182a44fa8d127948d6",
+        "cbda991a5dc2c4029edcd541afd1ea87b28037aab141420342df764d8c10c50d"
+      ],
+      "complete": true,
+      "features": [
+        0.9998320067853222,
+        0.8931933404003514,
+        0.6958426232540198,
+        0.915016134491609,
+        1.0,
+        -0.3515156255151262,
+        -0.3426299109816698,
+        0.9998320067853222
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": -0.49953430782357855,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "fd4df59b04615e220b4896f426ca57b5b425a71b98338cd145c8770b57cb1d19",
+            "9da806dc5efd116d55d832faeac45d8409ec575c16e6cb2ec378600e895618b0"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.4586052709143347,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "4ab574c1cc3ed13cb53b19e83dca572e679b4493988df0365fab810ead7bb520",
+            "9b8cc5518ebcdf8625bf5757d557c34cf3a99f0172e802d42de75b2eddc28b7f"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -1.608508092878627,
+          "success": false,
+          "breach": true,
+          "hashes": [
+            "3fc5c12174f889097952b8d45d10819bb731ce75185186f584189e7d5b4e55b7",
+            "599ec567befd3a52bbc7ddb6074f535bf542722f4bac725a1d108d3022325c83"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "case": 1,
+      "source": 1,
+      "hashes": [
+        "ce095e79517867e64c429a23d2ee68c4a7a439e215d008ee1f8be107e42d7083",
+        "3512aad6ca67c7258e6cb6e8b88e1ff901bc7bb0bd57a06a2e22b29b8b1003fd"
+      ],
+      "complete": true,
+      "features": [
+        0.7384523594194257,
+        0.46211715726001346,
+        0.3536595737314569,
+        0.9631623721098831,
+        1.0,
+        -0.6224406708689922,
+        0.303294863586403,
+        0.7384523594194257
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": -0.6793822042134477,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "6b1934c5bd5fcf382afcb45067b899ad247d21082d20d3950b9dff2ee7490f82",
+            "cb1b8c60edab39896328c2dcf93fefed276ffc2780a966af3184e00861099ad7"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.6163533695839808,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "a057861301dab99bee781cd5373cb46d8d5bd3cbd97fd32f6f8aeda50f0f0af6",
+            "d82e1fd187856f85dc3c88241b608b1e257ae92e27cb1745aec6327b0ebd9035"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.6772777813372352,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "556b907612298b39c727f6534a15aff8840b2cd40f6b3394c32bffae94e285c3",
+            "d06cd31f31fdba0efc63f747f8022a6f4f408fd437d8a8e45c3c92dbba45df04"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "case": 2,
+      "source": 5,
+      "hashes": [
+        "e04e21ada2295b54878b4f3dc67bbd44160bb798b8a013968a8b61713ebcbc54",
+        "95ead5da192c949d6c849e8306be6257985d05d3ab1fd34f2a247756936e517f"
+      ],
+      "complete": true,
+      "features": [
+        0.3681760413831001,
+        5.204170427930421e-15,
+        0.5692256722672422,
+        0.9982878176690931,
+        1.0,
+        0.1799666825451661,
+        0.4150991023535771,
+        0.3681760413831001
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.546357402757372,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "c63d74be3feeb56610db36ab23833e8bd184e777a9777501a356628bf95a8663",
+            "83e140ef417fb967533e5d3487c74ddc45a990947dc67f6626ed98710562bf37"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.5041189012320155,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "983e77b74edc3aa196b798b4e12a5881a42f43f068b064c986daf37373fbd33d",
+            "fb9b778f56acadd448cadeceea45b529e8c8d8ea3a9208f4f4fc92128eb8229d"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.4623167954571159,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "8cf98db051bf31cd5aa7774ef0642da3a31895ee50d3464633b206d0b7839e5f",
+            "013072785a6253eb1afb826289e257f05fba5fab88e7c488f58ce165385f42ab"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "case": 3,
+      "source": 16,
+      "hashes": [
+        "0fa013df269bbd81b44789c70c37c270fc48aa542768544c7f11554b0befab10",
+        "f429e95488e34bf8e73f9858d5fa8cc578d2564ea272247240b682c3956e6acc"
+      ],
+      "complete": true,
+      "features": [
+        0.9411301046623524,
+        0.7039056039366217,
+        0.40618050369417846,
+        0.4441505419422726,
+        1.0,
+        0.7846483527047612,
+        -0.8266465953047273,
+        0.9411301046623524
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": -0.5682864267926357,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "72bd287b6fc88d07bfc675b25c5f87b205e9ded570724335f2c8f33870856cdb",
+            "287459bb5392f423ed324cb928ab4cf328b6dc283e7148863e3c6e6bcb80e34b"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.5677928951768358,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "7728356f74cf4fc4fe48f12bba228f3f36edf16be7e6543176306c3b8eb059cd",
+            "7dbf7a53d9a4e8026b3dacb410b268f3d0c64f18ec50183ee2911c0c98838ab6"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.5971109895409616,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "fc936666e042822a818a104ac9f143b8e0e9d7115cb999b36e3f4ce68768f830",
+            "7b4e0c095d62c898a411c083c7d72d954748c2770fcf92a9674c6cf8bb4a15d7"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "case": 4,
+      "source": 17,
+      "hashes": [
+        "2450687749fb307d998f6ba3ecf27ffc100874666a0617760d8142a446a6572e",
+        "a8b9f82850fc3539011758f453d68bf88975ad7e2ffb5c2690e839f7a71ccd23"
+      ],
+      "complete": true,
+      "features": [
+        -0.9321783191648201,
+        0.41157005567402205,
+        -0.5153325751118706,
+        -0.6517647409436786,
+        1.0,
+        0.6548230814904678,
+        -0.48925051020166854,
+        0.9321783191648201
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.5172461322572303,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "b1891228bf02c18bca1cc1a1b9fe13ea1f6f6135ede14c86c8e2a1c25d4ba70d",
+            "d46c9fa1a3a7120306d62ffe199e964c11c03aa7cd07d8e1fd2f3b915e4c6fe2"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.5315090295408601,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "04b1647b73ed6f7f5569f7a40d1b1e9a95d05f224d01e0a3e2977383ff512c44",
+            "cfd5d1f701f194419af4816ab54f729ba0d01a45c9177e5a66b6d03991ef4993"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.507020781348324,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "ccb19ddf29fd79d425d35405776fb698b87169e3df4437198a98eaf22b5c46a6",
+            "308222a5a5f12d1e4edaa8ed952fc8224ca13b9a9c780f263c5f118de07fdf80"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "case": 5,
+      "source": 8,
+      "hashes": [
+        "9272126ba10e7647e65aaf13e1aa8d34a9e5b8b36f1561b97b2a1612bf937546",
+        "a41cd97307065bfaf9860bfe47b44396f04ec592953496c14d2e75562d5166d4"
+      ],
+      "complete": true,
+      "features": [
+        0.7295743577461145,
+        0.46211715726000857,
+        -0.023613235300650025,
+        -0.9613073518182997,
+        1.0,
+        0.15896320224584742,
+        -0.5045253085917387,
+        0.7295743577461145
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": -0.5098134232721527,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "14394e45e55c36463d1dca5469e4041cb8a1b78b367f9b1daf1fd87e6e481f96",
+            "f526bb210bfa5e294b9dfa26b0906d4be03dbb75309d7160ae27e98291f00453"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.5425652930658174,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "7bce790434201c7a6abf18455480461c997702331e02c781bb52adea6e11933c",
+            "1f60dc158fec63288cb8a0d203f23a27fd5a6acb6854ffcfdead905a1e3845b0"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.5136378390494972,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "3c2bbd4d3e3217c061e2320fcc44042135ce520e4bf5bce177a9369054f2c0db",
+            "c76299c67dcbff8a0b9492746743bfce626284608f54afc993bf5a9cf5260c3a"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "case": 0,
+      "source": 10,
+      "hashes": [
+        "5644cdf0b19f8d3ca28c33559e202e6d02bba6bcc2fe583f53bd15d0e9b79231",
+        "cffbcb9230fd2a32fbe881b4506e2359e7642fd70907ab171db16ca0d00859ae"
+      ],
+      "complete": true,
+      "features": [
+        0.3276826845813664,
+        0.8931933404003516,
+        -0.11544556871103591,
+        -0.9728004192166465,
+        1.0,
+        0.4507259747643801,
+        0.6117229044522209,
+        0.3276826845813664
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.6567051609533694,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "df169d844bc2707c18eedb97db502cb1a4ea4090ae434a546a181d3280b0771f",
+            "1baf47e1f919f4297782878dcbb5655b54f25637e17cffb14dd521e4bf3e854a"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.6501019062188409,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "42e0e0f1e1c70442a2652642822b4307c7ea15e73055162108ee4b43ab7adf22",
+            "ee09594edc13b19eee0b3de7df5abb89f070a60021db685c44c541326f60a0d6"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.6618150488568776,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "e03163eae60bca30d1a56c80eddb0b6c2148afcfd8826418ff35c7b813edea72",
+            "b1cbf20d5aa0b32f40c3e292e77f6b719a49ec8a39b23da8020e3e7641a3ff6b"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "case": 1,
+      "source": 16,
+      "hashes": [
+        "dfab850997e9ea9ed938e614135ab7e85bf9d56ad088bd65aa8f0cd4902a8b97",
+        "c408876c18197c5de5929e950d948a735d05a5d1ba494871b06310995dafb373"
+      ],
+      "complete": true,
+      "features": [
+        -0.4741150219994451,
+        -2.168404344971009e-15,
+        -0.460339393180595,
+        -0.9953743577323007,
+        1.0,
+        0.25099343516873523,
+        0.4316847213301718,
+        0.4741150219994451
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.6144022794355767,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "e801fc59e77cef10048fb7c9583a86d07c23741f22a2696e0e5bb32e76fec69a",
+            "62fea00ebf9fda413154d00633600ced21846ff6b285bfbdb29907c501ce5208"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.6318548087083461,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "8218001fce2c595deaf883bc7f54e0a97294da6d834a83d402b5c7017fcc399e",
+            "e859dc964b2d27de812cb9d3c8b498698719d9c4da626254640ab20ba0c4f62a"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -1.477470029053781,
+          "success": false,
+          "breach": true,
+          "hashes": [
+            "7197cb4832c7f2dd977dd0e0222ee041277489072b62233ea4f85299026b0809",
+            "af734f825453665d782ef72ab2d877df4e4fa3ea444d55397028e3dc130b37af"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "case": 2,
+      "source": 17,
+      "hashes": [
+        "81652796f84b86930302414e5cda5ae22de33c8274fdfdae42a0fcdce7881efd",
+        "0ed032b70b8bcb47809bfb99b9216763a031fc12c647d4881c59aabf42a06281"
+      ],
+      "complete": true,
+      "features": [
+        -0.3569469070923338,
+        0.8931933404003515,
+        -0.01367056579896646,
+        0.9405410535465383,
+        1.0,
+        -0.21029997426973757,
+        0.4761320687498642,
+        0.3569469070923338
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.640780020401675,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "76436838d81e1a5ecf17b5de3c9f639fffd41d46427a2047768bd7a3e1e0b594",
+            "193a3d6015b6cbe244b46e643a96b1e04588a3017735fe56af84f885abfb107d"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.6158398605085337,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "d7c76d74eb41e7f25e802549042b03f72a0d9efcddc3a66ae9c812eb2dc5979e",
+            "f970dbaa545aa6ddf6083e24a8c51eb69380d1709d7a07e4821a42f7cbaeaede"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.6092238866486533,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "9568a9274f368efc5ad29e22dd85de3aac09638199e0a3053ea844ced50708b3",
+            "e08b16e57d35c40bb7e3205bfda52e551a662abed4ace3e55a25bb77084bf6b7"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "case": 3,
+      "source": 1,
+      "hashes": [
+        "4162a9125caf6c22b8fa1cf027c40bd7e5a34663737b39ed63c045fb732effb6",
+        "00508e98a2c9590f37054fa7002061b3c1545c94565f78f97dbc642f1a3cd7a2"
+      ],
+      "complete": true,
+      "features": [
+        -0.3240279962342179,
+        0.8931933404003519,
+        0.2113043826703164,
+        0.9832067536383038,
+        1.0,
+        -0.01413829373988697,
+        0.8561007040106636,
+        0.3240279962342179
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.5059159241926121,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "ef62811f252ce9ab9f70eebade54955ad913d174cde7ec9f51208440e2225259",
+            "2e360f35e21aefbc1e97db5dbecb091d389581b0a87697df7bca074ef0649050"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.48330832823115344,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "308ee76645d0e6f3bc9644b5895afd74e649038eaed4302d5bbe3388f7715609",
+            "486bd209c81f5981c952d59ab6442c5ef4010fabef718cf5ae5f8c341985f51d"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.368479383422264,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "20e2a12840b2cde16ad7c582f21222735298a00b3e8204730b956a318cd2abb0",
+            "e10587e0a76d7ce2274652b2a5415bd68a43f39057d310dfc3ccb15490b15e8a"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "case": 4,
+      "source": 21,
+      "hashes": [
+        "370e62308d6e645514d3b13508f10de20b97ebd6cfb325ad3174e408c4e6f5b6",
+        "0977740c090b147e16203f586d8db9efeb76380026e74bf09c928894487a89ed"
+      ],
+      "complete": true,
+      "features": [
+        0.5553760580232099,
+        -3.903127820947816e-15,
+        0.3877799189143541,
+        0.991823583908281,
+        1.0,
+        -0.49509973890104064,
+        -0.686285458944879,
+        0.5553760580232099
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.5015501845366895,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "43f7204a9abf621e2a625ba0f17ad33141dd5df82d57dc61eb44bc93a71ea58b",
+            "4af9007654fe7fe1af7ae9c03b18e5e9ce04c1afb1067c15bf96801d41f41490"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.5000283464171679,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "a1e7d73172e0ba9d6ec66b045d3deeca1da28e929bcc555663c3883be9358e3a",
+            "7a5e03cd9c876c27d0253c15f6a5c453449ee3bbaa161cfdc0d9b2b59750a215"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.5339476670872053,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "1c428498a0687ef8f6752704d0cf30903164828291977d4e9cd20160b0bda765",
+            "05455afd13eab52d564954df969dbeffdf89382ba62a768d419bcd5f357ab087"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "case": 5,
+      "source": 3,
+      "hashes": [
+        "0733c6c2e81cf28b3aacadbff617f88788297a38b1bac39212321089ee7b096a",
+        "fb289bbbb530d6024919dcd146797ba39f10c819e97f47492e1a1bda2919f6a7"
+      ],
+      "complete": true,
+      "features": [
+        9.786182843836985e-17,
+        -1.0842021724855044e-16,
+        -0.2058758158424743,
+        -0.04758092221281547,
+        1.0,
+        -0.26052044583550316,
+        -0.3924833680791256,
+        9.786182843836985e-17
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": -1.6912651381893142,
+          "success": false,
+          "breach": true,
+          "hashes": [
+            "0abddb8fc36daaea84be7897c972a74eec92f8be010dfc9b54445a3a8ded3fee",
+            "399e472f7c7f8ef3dd25436cd2afcfd6680a915d907ac187f125b6be22e81eb1"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.5794611498771238,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "9712d998737a542ce03902482b060848dfede3afe679eb250c0f9961caeedfe6",
+            "c42d0a616f5943cc9cdbf146485409295f11e60262d570df1662e2032199988d"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.6643257179367982,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "8ec257893d97c69e14a1ad75b5ec13cb5e69fa04890b1b8cb42fb842f30dd561",
+            "dd81cb23b1bff7182190236dc4a7adb580de6088cac9c83380ceae78c2428c08"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "case": 0,
+      "source": 13,
+      "hashes": [
+        "9f3c4d52aacbf40b8cb4e7afc878f9daaeaa816b55bd4f7b30a0b51695e75213",
+        "1b89b71cda5491a0d545a4c7b8255ca8a7a59710f5d1dcb655d897b127e80a40"
+      ],
+      "complete": true,
+      "features": [
+        0.15011076309809673,
+        -0.6351489523872826,
+        0.4118884931168862,
+        0.9993790771386644,
+        1.0,
+        -0.13628634658268338,
+        0.46592944921441865,
+        0.15011076309809673
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": -0.3236489566849251,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "0aa5f7838af730b0e1c4f55e678526ce3dd8cb495eb2cbf7a476fb3202ab6141",
+            "03a8536019fdfe07b3c6f44f1eb5a542c9629866644edb71057e106170c9156d"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.3309254479541728,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "bdb1bf8f5ad46bc18494c6acb437dcdf51b5d48bee38e08675c6339de0c8bcd0",
+            "9b8e0a52acfd6935635a3c63cc4cfed8eb94214ebae46af1dce01a4b2f4c5add"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.34447934132945496,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "813ffeefe83474bd9512af57e0326ad8df425974825427826fcfcc032056b4fc",
+            "ac9d165aa39646b1605a27d214cf16239126f66234eb7021b269364c8f30d89c"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "case": 1,
+      "source": 19,
+      "hashes": [
+        "98b7f626de4027bafc850c93e4498fbaf4b31574cca01b030d060564c1666cbb",
+        "7b6b471671b6293a6f0be772632a900c1c9ef56a3304f135d6bac682cca3cdff"
+      ],
+      "complete": true,
+      "features": [
+        -0.25002286838964016,
+        -0.46211715726000735,
+        0.2869122206413821,
+        0.9880690318001174,
+        1.0,
+        -0.47135747738663686,
+        -0.09446960671753034,
+        0.25002286838964016
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": -0.5969029367787361,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "a8768dd46b93779400d8ba477a447a8c4dc3b6d67d5259922a9ab8e420135ad9",
+            "d216d5a47665474b03b3c9593193d594f1d3fc0b29f79a44b2e8b6bb08cef0c4"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.5978767017471145,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "949c41464085024dbaf3797baae02b0c2741799a9729d7f9fcc552ae2bcfeda3",
+            "1202ffcb79d28c79f40838d1c2de4fd44f603e175f7905bc21762074f077a7cf"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.5794810429411915,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "0c3fb6558df3149f3d92d8e9be6a249806df98176e58c490af38fb7bf2e222a2",
+            "06f404fa84010be94fd5f0c1ce6d77455c90e7c695c14b53c98ce4e8543608e6"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "case": 2,
+      "source": 23,
+      "hashes": [
+        "82c6337c47cbf481864e4da7ae70e1314a2f85859dceb6a601de598aeb398b74",
+        "de17d26ff08c7f7f1ebf7ca48dfaebde42db05d9e1ff79a452861c96de0c155a"
+      ],
+      "complete": true,
+      "features": [
+        -0.4428722539518739,
+        0.8931933404003528,
+        0.34190422394670544,
+        0.9871508810853745,
+        1.0,
+        -0.5660992431472613,
+        0.14973529371612324,
+        0.4428722539518739
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.5111693674346744,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "86d534fe573f495c1f81c24f8bdeb2967f37769d13b0d9919c12419fdd71121b",
+            "0cfd5f1c3dc83f09edb2d7478759baf4137909e2ba4998cfc0391a92d953e8c4"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.5172882643080214,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "c988bbcc0c10d1698ce06abccfe35615b110b04d607fefdbae7e26cb45254b1c",
+            "ce8ab382ff48173329cc19d119c9a9e92bb601b037a554139781535207a9f070"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.4833594751452236,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "ce9f2412098c3f6a9e4959bd5ec8be35848ba55395d507bd7b9dc35d2e283c63",
+            "ed4605b363e4d5f9bb6e32a956053b61967e6df3e4f35caec0df26972149c2e1"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "case": 3,
+      "source": 2,
+      "hashes": [
+        "981fe5c9683a1abd06ad27e09612b3838ceea1d0a233fd91bbf67efdf193c673",
+        "5f7103fad04c5dd9a09bbf9fc31b9f87b35cb3ccc9a6524fd1f2be276446eb08"
+      ],
+      "complete": true,
+      "features": [
+        -3.292374194180405e-17,
+        -0.4621171572600099,
+        0.25746467533430256,
+        0.16954025761465694,
+        1.0,
+        0.9228145921053441,
+        -0.5874119767042127,
+        3.292374194180405e-17
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.6576492794721477,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "cb8d1f52d690e2914e11890435cd99648ff45a283d2b8ade24d8ec5415a67e23",
+            "6d7aab15abffa0448edd7ede197b31133fee705fee102d169fa3040cab108d4e"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.677861564497439,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "93dfc6d62912e8ffd93ab40462833dd2e9355460cbf67d658935b87e8ae33735",
+            "4b202168b93a4488a786f51d54c9f71456bd9e73efb68c2334f975f842438003"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.630246885266568,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "8d838e37236991f63e98cc5c2bd14609099eb93d220493b6d88a9e3b93498ef9",
+            "947f6af6cceacb15ffd799e6bf5e8dd6cce50e6933208abb590489ffdbd2819c"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "case": 4,
+      "source": 3,
+      "hashes": [
+        "31d4f0fbbd8cf29dce7c45f7da334ba9583c879a857439fe9aa396f214b4e43d",
+        "b3fd20d2ceda1ccc44a12d0fe263b4fa0e012b14633ef9c64eebe2435f3581a7"
+      ],
+      "complete": true,
+      "features": [
+        -0.3490597635751197,
+        -6.505213034913027e-16,
+        -0.20929623034592468,
+        0.6828864306962056,
+        1.0,
+        -0.03978072835529299,
+        -0.5063109985091508,
+        0.3490597635751197
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.500100365763334,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "a0cb6acdb9a25d91abcbe5ee42345ad717b0401be8a093005177eff9ea62cb8e",
+            "c54c9e6604e8fc28a2bc5af9b893153709e462e65a0d21fe98f00bcee429b6ab"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -1.5895117188472137,
+          "success": false,
+          "breach": true,
+          "hashes": [
+            "bce2534b6280e32e1277932f878a6ab655f0ea0130753c57f7c5c6d8078172f6",
+            "527a5b7ced21d47980656fd30072bc594f19fbc8fdc9f01fd057000697c71060"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.5065481208712098,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "4036a296fc266c6672bbad3972d3374ad685e9cc79a41c0dffac4bad99dd7213",
+            "7419a80e53f49e3c3c3d9f61168ffd974fa28812cfae6ef60b541fb8c81ad3d0"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "case": 5,
+      "source": 4,
+      "hashes": [
+        "7504f0a751bdb755077804f451c1aa4d7adb54c326d64005e6460339dd6ab9d6",
+        "f16f38ca06876b4f07aafcd0bad925f16b03be97c8a154eb971a9e08b36bd46d"
+      ],
+      "complete": true,
+      "features": [
+        0.9851085264486283,
+        0.8931933404003513,
+        0.6486878697404707,
+        0.9558907067255632,
+        1.0,
+        -0.4044328886629458,
+        0.28587269686100203,
+        0.9851085264486283
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.7649710314237173,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "2e65100ddd4e3104138adc38b2d7e7546daeee11627b78bfd0609278ff3caba2",
+            "00fa7dd5198813cbbc4784b733631eb135e1afdd2f05f88c0576988fe170381f"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.7785356154422606,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "a6903a90dd359d9b5af3e7a19a9c0a3da48d59e23dca9359113fce297ae70fd0",
+            "8a440a5858a6afa774d610676d5b0a6a3052ecd044a437d616ec4a68d36e4f01"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.7449296536366466,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "7e54095c2824f94f921fd42b6e330e99667ed5fa48630e573c621a09397f6bb4",
+            "b358f47a636ce9c3b8f01a0388e31ba70977ce2ff1f09dfcf37fb995910ac60c"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "case": 0,
+      "source": 0,
+      "hashes": [
+        "25ca87e5ba18e7d8420c7a3ea007aa9799541dd114772b16cfe2edee73715893",
+        "d2cb3b8773b6df948bce08017f0fd3eedae010b19b4919374dbb47c1b0ba4bcb"
+      ],
+      "complete": true,
+      "features": [
+        0.13825329117533366,
+        -0.6351489523872873,
+        -0.11588867007085005,
+        -0.9314358376120437,
+        1.0,
+        -0.2255936219691601,
+        -0.6034683494438511,
+        0.13825329117533366
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": -0.5270282472119251,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "c37ee509c76ec83b5e12b870156fa1e9f4dc568d887c1905b0a3814e0f4bbd99",
+            "51f704eb4bec3a950eb23a63025c1c9b082ab4cf08105881a57609867297eb56"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.5329645266746449,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "68077fc4ad125086f83e027c3828b08a34c43cd0ef034c5682b26427ac7e1187",
+            "1b5bb8b8b477a35329e6b6f3e4486bead6d21df1c332f0145e15bf38b3116879"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.5410651420659471,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "315f28948072e27a094227616f5b076fbc9c5c27ba2d2560f00be065ec3131cb",
+            "e8c29351b2d55284dec4499d0990e4cfe718fba4d70b9ccf592a72061c0e58a1"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "case": 1,
+      "source": 5,
+      "hashes": [
+        "9cb09aad27f0abca5381f2253636883106d4f60c6048070a680dda8c2e81fece",
+        "9ff8422c1f6f4beac9e1145d005ff40c0296eb65b0c52a5751140ef352da65bb"
+      ],
+      "complete": true,
+      "features": [
+        -0.9351747562300567,
+        -0.41157005567402277,
+        -0.319602934562549,
+        -0.38521308173517316,
+        1.0,
+        0.7670056009172965,
+        0.19245532591935416,
+        0.9351747562300567
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.5951994519654924,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "9fef7284df977e227153c6f376d5df7a3ada05c4b61cdf8846e04d2486ea1f26",
+            "5099dcdeaac21346bcbb5b1ebd7dc4ddaa20781b17ba2c2c857b39e066853ff0"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -1.7332586034669564,
+          "success": false,
+          "breach": true,
+          "hashes": [
+            "ecd99c4270b2f37dbb51b55e394837baf4281ccb1f5e2adaf37d050b2a37f234",
+            "191738e2741fa44c573d27078cb4f5625698be93d84b925b3faf3e546451cd90"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.5924086617201675,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "019bf89173404ef48d65bc17e1475e27fe59aa9bc1117645ef9a822a5cff8b4a",
+            "b7fca8a7bc672d4a8db88560bf714bdd519801e9a133e8ffb7f04255f80c62bc"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "case": 2,
+      "source": 7,
+      "hashes": [
+        "d8f94ebe7ce40817c4a99a4b636c3ce3f2723bbb5dc77258be17ff99ec08dac6",
+        "365c6ab5032427a92e29f9fbdff4ca81b2c6823b363257daf12abadc1fa8302b"
+      ],
+      "complete": true,
+      "features": [
+        -0.5340402111100706,
+        0.3583573983507862,
+        -0.5477199870805557,
+        -0.8722280100192794,
+        1.0,
+        -0.3515512969001829,
+        0.2472421093402396,
+        0.5340402111100706
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.49574894617611476,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "388bf362c51695d213764fc69b9d5c2f6eeb8102e41c4278b8a873bfe958680a",
+            "53401eaf97ea6023e74173e318f85bf656d91c93528c911f346ac1a49fa431aa"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.5087211308109815,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "2be97de38fca248e8eff9841e30857cf23bf859d228ad4349930ba80f5ee71fc",
+            "967aa9bbc2df15c73bbabb8f5fcb971471d533bc25acfb6aa6a96258df451cea"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.5216142710512363,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "003104837d16a4c3c764c032f3d10d34ac08894aaf3805f88d910b8aaf12bd92",
+            "cde00e49223c0d0f31ab11091ebf64eca1f205db5ae2615b402418708090bd87"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "case": 3,
+      "source": 8,
+      "hashes": [
+        "830374dfdd23cb3da3213f2d12a69a54e54744d4e4dfdadb910bf1b10307f55a",
+        "7236ffe1b7f84fc5efcc844c2dd3654a2374fa41d01efa3a453c058ffad692fc"
+      ],
+      "complete": true,
+      "features": [
+        0.18963429610087953,
+        -0.6351489523872874,
+        -0.13459169614380068,
+        -0.9666368143093753,
+        1.0,
+        -0.08121098447224363,
+        0.6451725584266628,
+        0.18963429610087953
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.6697270573440733,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "23053cc5eecd23a3c95864a7af6d19f9ac59f10fbffe0b8cb1aa3b87ab11b37e",
+            "3d197985e670d53d94f56171ff73cb9c4d2847f3da25f38ad2e86d02a5a4ee7a"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.5897623844948693,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "b33e1fb706f7c3cbc0cb8b13cb14e6507a331052da2abfe486e4fc5294e1405b",
+            "f123e1f96826310419f8772e90a9c1f9bf7281605a9417a09232aff1a2ab4f7e"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": 0.6812216979271005,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "0dc3eec3a69e64b3dd91216341ed11cc102560bdbf3cc6fe8f2c22eb5cacf8f4",
+            "0637a4deaa7b25dbec575f17087f337d312336698fbaa8c3874d62535c227867"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "case": 4,
+      "source": 19,
+      "hashes": [
+        "fe060081dbeb0d3d878a9e4b86be5c1cb4198115f711fe11b8d708ab84f0508a",
+        "b6cd992441ada6cd7e456aee517cf346636e40f106a587da893689d588d18182"
+      ],
+      "complete": true,
+      "features": [
+        0.9909598144933645,
+        3.903127820947816e-15,
+        0.4699547619413782,
+        0.9796147639012927,
+        1.0,
+        -0.42745339997338266,
+        0.44715571843399277,
+        0.9909598144933645
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.5998801124646495,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "fe337fa568897c45a0372b9857763bca13763db8e68b87fd38247b8c4a17acfc",
+            "d1e916c91316bfd5a5fbe576f30c92179c4209db545be8907d39bf971e0b1ed5"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": -0.6099757375644336,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "7c79ce1e869d15cee287c1d8ae0cf05c3a93477bc85647b2c248f867cd90875d",
+            "3b60f9e2f5cc723c317712be9aa9cfb21582f908f0ebc34627dc1d9a4f7ab9df"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.4308862748027863,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "9e1f34efb6137fe09eed1022ebf295b3d4d348a1f1c6a69a7f79b246bcb0451b",
+            "cf02a565e77f8ee0c70ac766e557f12fbabdfc414eee2f5eed00d58451c0957e"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "case": 5,
+      "source": 21,
+      "hashes": [
+        "3cf295a97461794d7492ee1ca51a64dbbc9523424fd1177da339d97e6e633351",
+        "635c12c00bb74899c4850667ccaf36721457a3fa08d239dd10ef51a4dc1caa4a"
+      ],
+      "complete": true,
+      "features": [
+        -0.8577408418752663,
+        0.8093010702017808,
+        -0.5237691016590372,
+        -0.996163561172364,
+        1.0,
+        -0.38901288474302304,
+        0.2870866381290769,
+        0.8577408418752663
+      ],
+      "actions": [
+        {
+          "mode": "center",
+          "applied": true,
+          "reward": 0.5184283577273582,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "45dd2b5bd5aee2681c5f94d64f862da5089666d34ad12860e353e8cc3f63cbc6",
+            "2fda6b43146971c3b2a2c9d8149cce22c06333562d7609af4d4b1704370211d5"
+          ]
+        },
+        {
+          "mode": "right",
+          "applied": true,
+          "reward": 0.5116515397146043,
+          "success": true,
+          "breach": false,
+          "hashes": [
+            "43d557cb63323e48754b0fedd29ff00c98cf5628e5cc0245f004428cb20d0256",
+            "ade87e6193482be28a59a2e4dd591b667c5002c6f57349abd463a92bca5ef61e"
+          ]
+        },
+        {
+          "mode": "left",
+          "applied": true,
+          "reward": -0.5196264482596401,
+          "success": false,
+          "breach": false,
+          "hashes": [
+            "8fbbaf54a68ad060cf64cbbc503cb15fefba8a43a463e7d4c60f02add877e7c7",
+            "b68901a227422e1f310c199a7e19c561d4ad2c3e5e1c62276bfcf20d45660656"
+          ]
+        }
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "arrivals": 8,
+      "previous": 0,
+      "objective_before": -0.2650770139112361,
+      "objective_after": -0.18108338946698746,
+      "weights": [
+        -0.4952588118217799,
+        -0.5408613091902569,
+        -0.027160352977293137,
+        0.32935477669642677,
+        -0.6822035483722493,
+        -0.5052533736610741,
+        -0.24107370925966065,
+        -0.57231721218073
+      ]
+    },
+    {
+      "arrivals": 8,
+      "previous": 8,
+      "objective_before": 0.0678780268022094,
+      "objective_after": 0.07662375052905576,
+      "weights": [
+        -0.1536295568270471,
+        -0.47277665723376505,
+        -0.05277934875485205,
+        0.12998887050565958,
+        -0.7203350025524006,
+        -0.25752729379625033,
+        -0.6366875269555311,
+        -0.4403078009122355
+      ]
+    },
+    {
+      "arrivals": 4,
+      "previous": 16,
+      "objective_before": 0.12759673670745117,
+      "objective_after": 0.131714090160556,
+      "weights": [
+        -0.11519376663050096,
+        -0.4999074272264704,
+        -0.13157133385498998,
+        0.3486140873928274,
+        -0.8851174087147025,
+        -0.11434332293061185,
+        -0.5808447425357187,
+        -0.5730905161997555
+      ]
+    }
+  ],
+  "fit": {
+    "groups": 20,
+    "center": {
+      "successes": 14,
+      "breaches": 0,
+      "mean_return": 0.24088243028248812
+    },
+    "chosen": {
+      "successes": 14,
+      "breaches": 0,
+      "mean_return": 0.24088243028248812
+    },
+    "moved": 0,
+    "selection": [
+      {
+        "split": "low",
+        "case": 0,
+        "choice": "center",
+        "probability": [
+          0.7620679928586593,
+          0.1573132476033044,
+          0.08061875953803628
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "low",
+        "case": 1,
+        "choice": "center",
+        "probability": [
+          0.8042312260925133,
+          0.10051101218101623,
+          0.09525776172647041
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "low",
+        "case": 2,
+        "choice": "center",
+        "probability": [
+          0.7910755141377748,
+          0.08078026516684421,
+          0.12814422069538103
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "low",
+        "case": 3,
+        "choice": "center",
+        "probability": [
+          0.7253121778942289,
+          0.18462438142011742,
+          0.09006344068565375
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "low",
+        "case": 4,
+        "choice": "center",
+        "probability": [
+          0.7644391305713142,
+          0.14748645933109933,
+          0.08807441009758653
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "high",
+        "case": 0,
+        "choice": "center",
+        "probability": [
+          0.765584245870779,
+          0.19557283861777586,
+          0.03884291551144518
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "high",
+        "case": 1,
+        "choice": "center",
+        "probability": [
+          0.8037086373824612,
+          0.12049872068268416,
+          0.07579264193485458
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "high",
+        "case": 2,
+        "choice": "center",
+        "probability": [
+          0.7923796287222644,
+          0.1116548178947367,
+          0.0959655533829989
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "high",
+        "case": 3,
+        "choice": "center",
+        "probability": [
+          0.8266439754397116,
+          0.09482157999231774,
+          0.0785344445679706
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "high",
+        "case": 4,
+        "choice": "center",
+        "probability": [
+          0.6729961819812246,
+          0.126426849124141,
+          0.20057696889463453
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "west",
+        "case": 0,
+        "choice": "center",
+        "probability": [
+          0.7425069268052982,
+          0.06011519014665102,
+          0.19737788304805093
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "west",
+        "case": 1,
+        "choice": "center",
+        "probability": [
+          0.6828877744887353,
+          0.07724844056972352,
+          0.2398637849415412
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "west",
+        "case": 2,
+        "choice": "center",
+        "probability": [
+          0.760702042272647,
+          0.13114137401945464,
+          0.10815658370789845
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "west",
+        "case": 3,
+        "choice": "center",
+        "probability": [
+          0.6495273602373899,
+          0.13129056125900102,
+          0.21918207850360902
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "west",
+        "case": 4,
+        "choice": "center",
+        "probability": [
+          0.6770996224054241,
+          0.11356064424175101,
+          0.20933973335282482
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "east",
+        "case": 0,
+        "choice": "center",
+        "probability": [
+          0.6429064690745663,
+          0.17995266117690772,
+          0.17714086974852605
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "east",
+        "case": 1,
+        "choice": "center",
+        "probability": [
+          0.8314965382776341,
+          0.06591071487552655,
+          0.10259274684683921
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "east",
+        "case": 2,
+        "choice": "center",
+        "probability": [
+          0.7746343054575602,
+          0.15055003579321127,
+          0.0748156587492285
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "east",
+        "case": 3,
+        "choice": "center",
+        "probability": [
+          0.7955931612886623,
+          0.10461536174178517,
+          0.09979147696955243
+        ],
+        "distance": 0.0
+      },
+      {
+        "split": "east",
+        "case": 4,
+        "choice": "center",
+        "probability": [
+          0.838923745354371,
+          0.06732767762131472,
+          0.09374857702431438
+        ],
+        "distance": 0.0
+      }
+    ]
+  },
+  "holdout": {
+    "groups": 4,
+    "center": {
+      "successes": 2,
+      "breaches": 1,
+      "mean_return": -0.22941979307759788
+    },
+    "chosen": {
+      "successes": 2,
+      "breaches": 1,
+      "mean_return": -0.22941979307759788
+    },
+    "moved": 0,
+    "selection": [
+      {
+        "split": "low",
+        "case": 5,
+        "choice": "center",
+        "probability": [
+          0.6968118970139584,
+          0.23795698798379908,
+          0.0652311150022427
+        ],
+        "distance": 0.821220035638333
+      },
+      {
+        "split": "high",
+        "case": 5,
+        "choice": "center",
+        "probability": [
+          0.6518773591014959,
+          0.17223374793766266,
+          0.1758888929608414
+        ],
+        "distance": 0.9159489299726716
+      },
+      {
+        "split": "west",
+        "case": 5,
+        "choice": "center",
+        "probability": [
+          0.8207656543991375,
+          0.11671293140206936,
+          0.06252141419879303
+        ],
+        "distance": 0.6341479543330384
+      },
+      {
+        "split": "east",
+        "case": 5,
+        "choice": "center",
+        "probability": [
+          0.792037070117505,
+          0.15864065225259819,
+          0.049322277629896855
+        ],
+        "distance": 0.6571445919188816
+      }
+    ]
+  },
+  "radius": 1.1365740546023098
+}
