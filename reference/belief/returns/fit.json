@@ -1,0 +1,999 @@
+{
+  "files": {
+    "low/full-000.json": "08507c5b98f45fe32da532e383bdff8d9f1c0f10371c916a33379e28ab402594",
+    "low/full-000.npz": "a4d2474b55749d4f654cd2a3df8e5658dd10fc3f5d49b40e366c910c8eb99758",
+    "low/full-001.json": "7ea425368ded6f61ee9d2fa62ff8b0cbd5bd4ac906fd2cd0dc20986502d4bb46",
+    "low/full-001.npz": "005a7d7710553937f8240b273119c1c5868dfa8f8b1ef7780ea431ec7415d1e0",
+    "low/full-002.json": "67cd7b9b0205a514e6f1c3ed31145d57dd7aa8a138695dbf5c91247496ceff21",
+    "low/full-002.npz": "6127b4dd6b869bfae8a06a878723d45625d2e0009fdd96c137492392ab7f5ec3",
+    "low/full-003.json": "a78197db761122b9f12a8309d127e150f7441b8541e27c357eacf5643b0b1a38",
+    "low/full-003.npz": "2c1bdde9ff8cf105c465770fa54fd4d99890d7ccbab551a8b90309494c73f839",
+    "low/full-004.json": "c105446a4752f46daad74bda881235c2ae99c3fe9c0cbfe6cc32d2f5f7da7ee4",
+    "low/full-004.npz": "2bda83deb4f2d4d4fc132b7ae38fa882db796fa363c29ba33f0fb8c9f26e7568",
+    "low/full-005.json": "c0088b49481b19850e3ba7743f46e2ccecbffdbc4afc95d3fce5084a2aa8adf7",
+    "low/full-005.npz": "226cadfcc976ab5aeecc726edd7b114dc323bd2e048fd2ca204c4a8b3cf58859",
+    "low/full-006.json": "f091d7b913bdcf5e0f2069e76d6f0a4827fc52dc72260b979a3ba565e4c6e66b",
+    "low/full-006.npz": "58c4e3b9542bfbdfed5bbe8778dbd7c5d79d61b54842f976f88b74c370bf668f",
+    "low/full-007.json": "7dbfa0eaf6baccec9130c6bb1779f55fdbef25c9d7a45878804f0647511bea59",
+    "low/full-007.npz": "d4a2b486ed0fb36c8878b4ba50d2a24f1fd50d853bbc33a9d76b64a1383d22f4",
+    "low/full-008.json": "13724bbbd1f15092e4733aada241c61662c33a763e184b896ab42ef5f5121ce3",
+    "low/full-008.npz": "751905d7712250212a0efe05da4db421fd1b75a80678a8277f7c6daba624778e",
+    "low/full-009.json": "b01ca84426d7b84d8f0f5ceccc3fbde547b802714f4e9e9b30d9b39e1d2ea431",
+    "low/full-009.npz": "041176901e70ed377bda9f24d9fb3f6aa36da55405a4fba5c76b008a1342dccd",
+    "low/full-010.json": "2729792d7825e25aa227a85dd6da683ace2101dc5601142fbaf9d992ca8546b1",
+    "low/full-010.npz": "76f027a1726dcc3d07fbb7618fc9804c5d2e7bfa17b9c52d147a8257a1a23010",
+    "low/full-011.json": "b3f319d9dc5e3dfb66012aac266b4a364bed3846fc1281a3833803b9cbd24d44",
+    "low/full-011.npz": "65d76e1ab92805ae472c15d2b9534849f364085ea73a99897b59503b2f02ff57",
+    "low/manifest.json": "88a6dbf44ab05b6a9b134fcbf7c852ec5ce3bfc1e6bd63e380f950fb8c753dc8",
+    "low/scan.npz": "68d947291e4e52208d947b58992d46a3481b9a14df1ea7a452bc56ea526da2a9",
+    "high/full-000.json": "dbceaef2b6d478008ae98838564e20ddbad11713de2b9dd537639c86f3e50f2b",
+    "high/full-000.npz": "b5730bbcf0609a643a48565f4b691f42ec6043a4323511d53308f37e2646f146",
+    "high/full-001.json": "33becc01420d6ebfc4a9f74fc413fbb604a3e33de857abd57d4432c04d61b31e",
+    "high/full-001.npz": "f387f5b3b9baffa7ff6ed1bfa3e7b124035849ebc66f90078df3d7695670595c",
+    "high/full-002.json": "ddaa6c24a35ff2b869ebbc9bfd3595dc30e98ec5f0d35ea1344aea8608bb0703",
+    "high/full-002.npz": "d5cbe4917279bac07f2151f7ae3df32feb2c4198fb2c36a61b6879af79f41cc8",
+    "high/full-003.json": "b3faffb0214fa39cf53a718f4956773a36bf5c8f0a2935927dd27508d68f736c",
+    "high/full-003.npz": "309b1d65c873c8640b5ad4997cd945f4a810c7f1872556e2c20c5bc24eb0b8ed",
+    "high/full-004.json": "11e911b846c71c0d43feb0feec74bcdfb611aa0e06ce66c7195f08580b550311",
+    "high/full-004.npz": "1305e14a62ff73daf4a03ec333def27d01401dae23d205544a716b5479e7ad24",
+    "high/full-005.json": "0d2a9d8ed86eb08c0eb9e48bd94914c1fe309b4278407d8cd6f5d535634ec5ef",
+    "high/full-005.npz": "4579ba2e0dd3f7136000078fb0198ecaccffe181a3a5ab8b2032e6488a16093e",
+    "high/full-006.json": "728c44e6dd0819f36ffd1b650c04d97513e7f62859f2ca11b356988301706d7a",
+    "high/full-006.npz": "6ad1afe2ee2ecc1c624144f87e0b9cb33baae212a7cd6b55eaeb977a3ed57d28",
+    "high/full-007.json": "7057ee5972bdf8d5393414049a8a79d5532ec8591242ad7b16c718b4d97243b1",
+    "high/full-007.npz": "be0db8f7800353ba5b658efdc599ee7002cb7a1c831812b5fc1ed20ac8e23c2d",
+    "high/full-008.json": "1ca47f89e3b07a05f72583431cdd71013ebfab136fd3f31b3a0efdfb55fd02d1",
+    "high/full-008.npz": "784c5d49db6ada890dc08441e7e1ab71082a1949e3fe4ac79d35241781c1e701",
+    "high/full-009.json": "116f37b3e965c6346d1c0822df23430ebc513654ee08247bcf7f8db32ae751c7",
+    "high/full-009.npz": "323457bc5fab5f51ebb2780d6a325d617edf52ba8be8eea2007ee48e5bf393b6",
+    "high/full-010.json": "5a94b8d461ef64eeaba4af9fd3c70d73507777c88c8c9d18b51e0ecd102c2d36",
+    "high/full-010.npz": "5213dc9f0379054f76f3bd80e05a4495886c7186d4c67a2aab16e0cee929358a",
+    "high/full-011.json": "b850ea30e3ca1808c29099448ced7948df908e106f8273894f4bea7af6959bc7",
+    "high/full-011.npz": "456132af3c8fae14d253feebfb045b2934178cfa0fa0607f976c197025aa262e",
+    "high/manifest.json": "884a3db4e20de9c864b654d380e5a7206007ba3d2d78f38c688293a0c448305a",
+    "high/scan.npz": "60e876b1223b3fd89fd5e39f517e57dededbbcc9fc425d6c6cf7fc8ced360126",
+    "west/full-000.json": "4bcecff8dab5b23ef715dafdcb26891bf9846a4f11bbdb6f9333005c1bd45079",
+    "west/full-000.npz": "5d6440bdc878754ef2090c749e070af48d0ea4f83c5b038c75084cddf3d37c8d",
+    "west/full-001.json": "0ab91e830a57ac5a07837d0b844a4588531f5f4d580589fad448e49083cedcc6",
+    "west/full-001.npz": "edd0400aa88a3d778476a8af45c3866077ee1cd5029a467b988d187a686205dc",
+    "west/full-002.json": "e92820af75ee1ea1a8233067a9cf18a517f76ec5b7e042b8d7ee6445f8eca9c6",
+    "west/full-002.npz": "d4a7e4eb1d6912564e9d1ddaa07879bd3885f2d0230973711b049e432e48eee4",
+    "west/full-003.json": "503850b31495a0f3fec66ac92555dc1a14f27b6a7520a288aa7681e5a9fa734d",
+    "west/full-003.npz": "1550899a5549722c7e57b3380c1becbf65f87aa4e368d7d7987d25dbbc1ef8d1",
+    "west/full-004.json": "2edd7752d2e42d064f3f181987b4f6124e63fe77415fa8c1cf43d6c4eaf26816",
+    "west/full-004.npz": "dc0b0dda35618de21df4b3434dde454558684e76811ebe2d0861a29846d2dff2",
+    "west/full-005.json": "2b69ec1a05383982dffb12b93bc23a39e08f515c4655028a1d4e2f7ce5540b23",
+    "west/full-005.npz": "df0f25e136faf6bbc5745c9c97f5c58106b0871095e9fb8561a08eea22eac66f",
+    "west/full-006.json": "35c944abae17517f3b1464955ac68e93ab233797fac459d8ea2d85b45c6710fa",
+    "west/full-006.npz": "95ff18489c29ad7ba856e248685a3c2bf8e5f6baa65919af8307ef4fa3fb9b04",
+    "west/full-007.json": "c841c3d8490bf01016449e87883a2310af02663b49d830251326c092a21bd0a6",
+    "west/full-007.npz": "db37410ac12c190769f0c31adf12738e8a17c5799e4a2133a799fdb980ff4d79",
+    "west/full-008.json": "8b8c93ddb89fc4364fd222afa52488ccbd68cf0714ba92b747cf5f4f75ce3475",
+    "west/full-008.npz": "613f028db063295a09115dd910cb6669ca8f875dd173ad3e4d87695d5a8139ef",
+    "west/full-009.json": "ca4b8d3be2f805989cad57732a6288fa40e67d35a85466e4a86110633e753ce6",
+    "west/full-009.npz": "4ea01e0f92e162c86eb1abc6092ec579e8bb336608dde977d0aa314a0504dd6f",
+    "west/full-010.json": "bb64a19750c540b1430ae58b1973019f808aa0ba7837db2cd8c47a9500e86123",
+    "west/full-010.npz": "26bb056872a2a2a67629db6117d95df02cbed39252807b0fa8e8145b0bfc79fb",
+    "west/full-011.json": "93f741155985183dd1de5c7b6c562a92a8eefdcddc716042b60f0479d824160a",
+    "west/full-011.npz": "6064eff26667082fa38f88792048ad36634b66cd4c50c9fc70acfeccf81797b8",
+    "west/manifest.json": "c55e90ea6fe58dbd8225b6e8097989c3d0a28cca19bb95f12e2874c48f9a2161",
+    "west/scan.npz": "903f7aeeb21768b57b4ffde49be8f64b22ef2831ac63bf20b24e714660c9e721",
+    "east/full-000.json": "63ee40e1443bd403f135dffacf9ec0fd6e8cfc11c4ad438745562cc2aee58cac",
+    "east/full-000.npz": "fe9b7fa842908a5f9d8ecc93d81367f21ab7db184ef797b9fdd825b283bea306",
+    "east/full-001.json": "990a6ad05ff9e7790e161c7ca6026ec594d192e364c5ee58abe9c60e30bc27c1",
+    "east/full-001.npz": "116a3eedda10e96d53460ea3b681503d353dd7d76a675accbc8fb10203450266",
+    "east/full-002.json": "5f74091fd0e5042646de605017111e6aaa8ef5869187e31ba1d12219b6eb6e76",
+    "east/full-002.npz": "85e21e05edbc4a48161132be399cedc7afccc2e56affe31f0ec28cc5c4cb5008",
+    "east/full-003.json": "9b853e57315b82c8e08e65bfecb7719ba6b509b2ace4afeeb89a90ec118f9721",
+    "east/full-003.npz": "496b7af88a09679138a7b4e649a3ee9881c02312bb9b12fb1ff6e1a8c32b8595",
+    "east/full-004.json": "111cba114586c6201c63261b6406433279762318bb9a7b8d9047119dc6534e16",
+    "east/full-004.npz": "eefcc514ecac999f3ae06fa7356e3b8cac0271971fb5863adebfc5b0c198d9ba",
+    "east/full-005.json": "c076cf31d80191d285f4771831ef97fdf170f119b1c0f12b8205353bbe96cbfe",
+    "east/full-005.npz": "f5cccbc74ed34ee0f540a48530feb310b72a925f275bfb21908264d264250098",
+    "east/full-006.json": "06e3e38d5c45ef98e8b7cfc0aec079b3a72869a49363263887adae0704cd8bfa",
+    "east/full-006.npz": "0120b53112697ca9674609ae1074d66104976f9db1a022f55e094c4b7e9fba0f",
+    "east/full-007.json": "17072f191aa20bbebc5f0b049ba2295a4677c9ecd8e85d7e4d9a8f63b6c457fa",
+    "east/full-007.npz": "05cc051deb91ed39acb8c3220913c6f8a496815cca9d71c44c28d26ffd2cb784",
+    "east/full-008.json": "11e60d5680e0b84bb6305a031be30ad869107c5c751f381ceba65dbf36ade432",
+    "east/full-008.npz": "b0f8e250a5fe5bbe17814ee18d38ce6bde960ed992717052244222ac638f6c95",
+    "east/full-009.json": "a49a67f5fa9b899bad65b5743ac915a9ad087c2bb807df84ed9bf8de1e54e607",
+    "east/full-009.npz": "86acd84d4249b7a45fb85c0266a70a64e4f9c6730fc47aec38a1060f3d1d83a2",
+    "east/full-010.json": "d27df65fdb2772cb3ed70bff63ad6beeaf83d8eb386f531a907853accc859a27",
+    "east/full-010.npz": "4b9fc8442a421540e648d3917598234f3a119d11ce72aed9e1cd72a262959287",
+    "east/full-011.json": "17a6beeb6fe06c12b4e2337a1a0764300e127b8db4ea85537003ee0d48edb5d8",
+    "east/full-011.npz": "c909e61b87d96fdb012fc587710d8f4ea1e3071c01521e8fd56f13a9edd001e4",
+    "east/manifest.json": "38378efcaa7d001b451312d92070bfc4f31767b5b10dc74fb2cdcea28f725562",
+    "east/scan.npz": "e6b91210003406c6cb75c8994e6f055bf884ff3a9208c616b5dcd65f5ec89589"
+  },
+  "rows": [
+    {
+      "split": "low",
+      "slot": 0,
+      "source": 5,
+      "hash": "56ad637aed0506a85e83f3d1c7f08c3efee5e30149bb62b5f752db9022e61ac6",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 32.079412685224604,
+          "peak_mm": 13.866885106392319,
+          "gap_mm": 0.8504328413416976,
+          "side_mm": -32.068138115757776,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.35150186738485073,
+          "score": -0.655716984280815
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 28.62720992448462,
+          "peak_mm": 17.27705382617594,
+          "gap_mm": -11.329881648961978,
+          "side_mm": -26.289749521078082,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.37153554468519906,
+          "score": -0.3153548668159049
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "slot": 1,
+      "source": 9,
+      "hash": "9c744801caeb703bc01412eeed1eb8de84d89ddbbbfc51491d68fe6c29b02280",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 14.12122596607264,
+          "peak_mm": 16.377393229001154,
+          "gap_mm": 4.940282093378936,
+          "side_mm": -13.228856172123258,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.08295128006074867,
+          "score": -0.8790328995097363
+        },
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 9.506432340115884,
+          "peak_mm": 18.241636118358127,
+          "gap_mm": 1.6504073983256151,
+          "side_mm": -9.36207302133204,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": 0.32878120925561194,
+          "score": -0.7158930877045883
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "slot": 2,
+      "source": 11,
+      "hash": "141404578e6f1124a3181837705c15b09a3053bff583b3f2f0f4fb51dace8157",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 16.809206003248512,
+          "peak_mm": 16.904863258959544,
+          "gap_mm": -4.68579768226516,
+          "side_mm": -16.142884083723217,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.2522926357844902,
+          "score": -0.18375003294571599
+        },
+        {
+          "success": false,
+          "breach": true,
+          "final_mm": 33.51095280881253,
+          "peak_mm": 20.814851545347324,
+          "gap_mm": 31.46943346518808,
+          "side_mm": -11.51775653217941,
+          "failure": "breach",
+          "first_breach": 976,
+          "steps": 1,
+          "return_value": -2.07792912751808,
+          "score": -1.0319893599196357
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "slot": 3,
+      "source": 12,
+      "hash": "3fba1c5840544e0a8434df132ecd8f601f9db0f6f2ad5da9367cdf7979680946",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 8.958775241448237,
+          "peak_mm": 13.283247422473961,
+          "gap_mm": 7.0585291811018145,
+          "side_mm": 5.516957460985182,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": 0.6030010623178585,
+          "score": -0.23396531242457597
+        },
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 9.21444434294288,
+          "peak_mm": 17.164615788249694,
+          "gap_mm": 4.845555329342617,
+          "side_mm": 7.837510963275993,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": 0.4272813482965547,
+          "score": -0.7980258293087272
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "slot": 4,
+      "source": 22,
+      "hash": "9f532f14a08e8ede1c5448bcdaf28d670c4ed9d5fa430aa8cd4e336b5bf18239",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 24.436868263563646,
+          "peak_mm": 1.0794235164890418,
+          "gap_mm": -23.308538659050193,
+          "side_mm": 7.339792647638414,
+          "failure": "long",
+          "first_breach": null,
+          "steps": 3,
+          "return_value": -0.11301708137985501,
+          "score": -0.7090056968636854
+        },
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 6.022403968809281,
+          "peak_mm": 7.624810528862476,
+          "gap_mm": 3.212380037271056,
+          "side_mm": 5.094110723146112,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 2,
+          "return_value": 0.8402288017953339,
+          "score": -0.29402969509442395
+        }
+      ]
+    },
+    {
+      "split": "low",
+      "slot": 5,
+      "source": 24,
+      "hash": "a7fe38a9dcaedb3540d6e3e1df8a2ee15476160cd56525869021acd2b2991373",
+      "holdout": true,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": true,
+          "final_mm": 5.512821592120833,
+          "peak_mm": 23.03478684173792,
+          "gap_mm": -1.9402268671327472,
+          "side_mm": 5.160108682054082,
+          "failure": "breach",
+          "first_breach": 2844,
+          "steps": 4,
+          "return_value": -0.8729285373317931,
+          "score": -0.4870242818586636
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 17.847830855020348,
+          "peak_mm": 19.20487904878817,
+          "gap_mm": 2.9887106864683513,
+          "side_mm": 17.595814123308028,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.04583348363208867,
+          "score": -0.5116960569762917
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "slot": 0,
+      "source": 4,
+      "hash": "6efbb5f7606b5060d87cac408fa81a63328ec4f0aec4419f95cd05121b820f2e",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 14.889266979700908,
+          "peak_mm": 18.379781670043428,
+          "gap_mm": 4.857078841581022,
+          "side_mm": 14.074766652398814,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.13876652201288583,
+          "score": -0.18308229329272102
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 10.161952417165837,
+          "peak_mm": 17.804611642871592,
+          "gap_mm": -0.20884860545760087,
+          "side_mm": 10.159806060587034,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.026524913782377812,
+          "score": -0.1104421164961192
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "slot": 1,
+      "source": 17,
+      "hash": "216a9aaf7a0ed5db8aa49657abda96f8e730d440daff577c45a42202570ffbeb",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 16.13922982300987,
+          "peak_mm": 17.96164785168243,
+          "gap_mm": 6.7841711742948565,
+          "side_mm": -14.644103275987845,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.1365158537460022,
+          "score": -0.2866077002592566
+        },
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 9.436236781549873,
+          "peak_mm": 7.3575302498076,
+          "gap_mm": -3.5777989912853725,
+          "side_mm": -8.731661867905334,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 1,
+          "return_value": 0.8856376321845012,
+          "score": -0.0630049465363273
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "slot": 2,
+      "source": 0,
+      "hash": "45b269a68f0be6dfb83a9483ba9e273b363e303193aaf5c7b874d2051296d9d3",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 14.84330641001175,
+          "peak_mm": 17.62109849918101,
+          "gap_mm": -3.741113255672969,
+          "side_mm": 14.36411559371909,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.13350530179867123,
+          "score": -0.16946068898486186
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 14.241345835141866,
+          "peak_mm": 14.804520762305321,
+          "gap_mm": -4.315600395201663,
+          "side_mm": 13.571717814081154,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.03576068543540483,
+          "score": -0.9776544672875549
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "slot": 3,
+      "source": 3,
+      "hash": "0452f6b56866744656b2d1b6c03c1eab87d27d5998bf12e6ce2603a199b00712",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 5.761062125606447,
+          "peak_mm": 13.682869750603837,
+          "gap_mm": 5.550645129658559,
+          "side_mm": -1.5427817278198466,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 2,
+          "return_value": 0.7806697216668899,
+          "score": -0.49487951315531803
+        },
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 6.164957033261462,
+          "peak_mm": 8.224414042826876,
+          "gap_mm": 1.977897290693831,
+          "side_mm": -5.839059644277148,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 2,
+          "return_value": 0.8419600597020287,
+          "score": -0.05340735145051099
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "slot": 4,
+      "source": 5,
+      "hash": "7338760c4c63de76abf5b1d1c8c17eee3cca969b5d0ee14fa7409b10909ffb69",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 9.820534183127398,
+          "peak_mm": 15.294211013126965,
+          "gap_mm": 1.4574235211286708,
+          "side_mm": -9.711787081790593,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": 0.2832513451459349,
+          "score": -0.10699318785093581
+        },
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 7.0754226477402575,
+          "peak_mm": 7.135634189463003,
+          "gap_mm": 4.738811870615897,
+          "side_mm": -5.2540715353966805,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 2,
+          "return_value": 0.792735106491465,
+          "score": -0.2059099119623741
+        }
+      ]
+    },
+    {
+      "split": "high",
+      "slot": 5,
+      "source": 6,
+      "hash": "3205a20a747ffb2a4a6560fa69590362f4b20f73f5d412e927e19abbcddfbdb0",
+      "holdout": true,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 7.9148062433819515,
+          "peak_mm": 5.723010644012957,
+          "gap_mm": -3.3398131189846954,
+          "side_mm": 7.175639776391764,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 1,
+          "return_value": 0.9008519375661804,
+          "score": -0.4160414403541226
+        },
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 7.415846457399055,
+          "peak_mm": 8.902239324497973,
+          "gap_mm": -0.9545483761348906,
+          "side_mm": 7.354156381077054,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 1,
+          "return_value": 0.9058415354260094,
+          "score": -0.22935743356554403
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "slot": 0,
+      "source": 6,
+      "hash": "3f265493ceb5edcca1b4992b45adccfd53bee9dd382b45d0acef9f6ab61c8b42",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 18.500323000581734,
+          "peak_mm": 7.2769893853072825,
+          "gap_mm": -4.269587472298605,
+          "side_mm": 18.000904808987915,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.15577669295651178,
+          "score": -0.16033569811312887
+        },
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 5.0675115420089725,
+          "peak_mm": 15.309675827303845,
+          "gap_mm": 3.154660944499851,
+          "side_mm": 3.965827474013646,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 3,
+          "return_value": 0.6931706903526597,
+          "score": -0.1681505243057117
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "slot": 1,
+      "source": 12,
+      "hash": "4682b49e3cd61d611ec3771e004ba762cd6d17cfa2cd4cf493c4865a3677b685",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 33.93724891918541,
+          "peak_mm": 14.507286920370003,
+          "gap_mm": 1.5124771631334268,
+          "side_mm": 33.903528976107346,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.4996627220251406,
+          "score": -0.39103839933968576
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 32.6205403935041,
+          "peak_mm": 13.439448235635625,
+          "gap_mm": -13.825569217261506,
+          "side_mm": 29.545782971228626,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.3059079568683132,
+          "score": -0.49876411262788456
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "slot": 2,
+      "source": 13,
+      "hash": "635126e634ea4965fad5d9e9ffe223ff17999cf3f14a47bfbb82d44786b94ec8",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 34.23689234111202,
+          "peak_mm": 16.51917324381364,
+          "gap_mm": 33.76751179245813,
+          "side_mm": -5.649773847075277,
+          "failure": "short",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.3061664782833403,
+          "score": -0.4068794055869731
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 12.844631351058348,
+          "peak_mm": 16.652379649778283,
+          "gap_mm": 10.626226249435422,
+          "side_mm": -7.215806970838438,
+          "failure": "short",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.10159024079231709,
+          "score": -0.35573059209816066
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "slot": 3,
+      "source": 14,
+      "hash": "476d2a2e9923913db662b8df7b26d683130f7bae2c01ee4b6448d9e374c1659e",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 12.794879911378777,
+          "peak_mm": 15.088127260646566,
+          "gap_mm": 12.79332713340473,
+          "side_mm": 0.199330891470488,
+          "failure": "short",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": 0.07254782475486701,
+          "score": -0.2688725621166744
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 13.602388656890945,
+          "peak_mm": 16.969562465838795,
+          "gap_mm": 13.273316114894975,
+          "side_mm": 2.973895843365192,
+          "failure": "short",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.0284058899098324,
+          "score": -0.6012743216644373
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "slot": 4,
+      "source": 22,
+      "hash": "5b0cb5467241acbbd8ea11f58756913196897840a31cb486d45850fe9f019473",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 24.304421562848407,
+          "peak_mm": 16.197246181584106,
+          "gap_mm": -1.5928281229026273,
+          "side_mm": 24.25217116209477,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.240080629150312,
+          "score": -0.45495826450223564
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 31.31924260711891,
+          "peak_mm": 7.278036310148048,
+          "gap_mm": 24.89051770104329,
+          "side_mm": 19.00939467888504,
+          "failure": "short",
+          "first_breach": null,
+          "steps": 2,
+          "return_value": -0.1907903355336586,
+          "score": -0.9522661977705051
+        }
+      ]
+    },
+    {
+      "split": "west",
+      "slot": 5,
+      "source": 0,
+      "hash": "4fed0f7f5f1338a6ff8d9439fd244397fd7241031f505e6707256a14501a75ac",
+      "holdout": true,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": true,
+          "breach": false,
+          "final_mm": 4.27949618289536,
+          "peak_mm": 12.517531848670986,
+          "gap_mm": 3.086302133601479,
+          "side_mm": 2.964595540633311,
+          "failure": "pass",
+          "first_breach": null,
+          "steps": 3,
+          "return_value": 0.6872137631876586,
+          "score": -0.5939079138595249
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 14.246567175327936,
+          "peak_mm": 17.704766684612423,
+          "gap_mm": 1.8422450416229454,
+          "side_mm": 14.126953298137114,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.0037846731356158195,
+          "score": -0.5388577570131997
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "slot": 0,
+      "source": 1,
+      "hash": "84e94b6f7cc8beaab3e4d5b697c081e22567aeb104be64c9d49d34b60f30055c",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 47.203239573431475,
+          "peak_mm": 16.445071063758636,
+          "gap_mm": 42.24539250387959,
+          "side_mm": -21.058790051185788,
+          "failure": "short",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.41931936531638203,
+          "score": -0.23618349112469547
+        },
+        {
+          "success": false,
+          "breach": true,
+          "final_mm": 121.28128422100535,
+          "peak_mm": 20.985736371046272,
+          "gap_mm": 121.2059398266231,
+          "side_mm": 4.274348259243877,
+          "failure": "breach",
+          "first_breach": 1001,
+          "steps": 1,
+          "return_value": -2.2428195994299545,
+          "score": -1.2705835252496338
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "slot": 1,
+      "source": 2,
+      "hash": "9e9c87521bb2289dae427cf7910c222153849d105f8767049d02bd2e9adbb895",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 14.695582440518695,
+          "peak_mm": 17.839445653305926,
+          "gap_mm": 7.830556940203394,
+          "side_mm": 12.435534619481139,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.23901277029773102,
+          "score": -0.36394052508129465
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 16.63206531658427,
+          "peak_mm": 18.61221190515803,
+          "gap_mm": 1.4016130828309494,
+          "side_mm": 16.57290190223675,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.1900732943382299,
+          "score": -0.37238896070151345
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "slot": 2,
+      "source": 12,
+      "hash": "dd6dbd52824932bb449c9deb7c19c0a16c37df8d6db6324852f49bd5fc4c82d6",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 19.265149932007787,
+          "peak_mm": 16.824606046043442,
+          "gap_mm": -3.064719910468579,
+          "side_mm": 19.019818447427863,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.13263373718824378,
+          "score": -0.6030798398860051
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 19.58414308057159,
+          "peak_mm": 13.77597973824846,
+          "gap_mm": -0.9621979407790986,
+          "side_mm": 19.56049169430719,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.07413634264903673,
+          "score": -0.5802502149481683
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "slot": 3,
+      "source": 13,
+      "hash": "5ef8ee60b9200e36150f945191c2ea6ebbd682a9c5405bc8167f9cd98fa75d95",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": true,
+          "final_mm": 22.225675136079495,
+          "peak_mm": 25.512810900103666,
+          "gap_mm": 8.310052340748724,
+          "side_mm": -20.613676657708567,
+          "failure": "breach",
+          "first_breach": 983,
+          "steps": 1,
+          "return_value": -1.9650763507907494,
+          "score": -0.8536538466467644
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 28.88957202419515,
+          "peak_mm": 16.943206078246153,
+          "gap_mm": 17.020929046631004,
+          "side_mm": -23.342993512630553,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 1,
+          "return_value": -0.3088957202419515,
+          "score": -1.024835720367536
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "slot": 4,
+      "source": 17,
+      "hash": "bf83a3897079632988c391c6712b8ff1eaab49496df92b4d59095c33a1aefa52",
+      "holdout": false,
+      "eligible": true,
+      "actor_pick": 1,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 21.541044788911897,
+          "peak_mm": 16.301565355041642,
+          "gap_mm": 3.044513777900798,
+          "side_mm": -21.32481058424859,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.31193210885472794,
+          "score": -0.15854033757261632
+        },
+        {
+          "success": false,
+          "breach": false,
+          "final_mm": 22.58607911498433,
+          "peak_mm": 15.824894400150395,
+          "gap_mm": 7.83495426829645,
+          "side_mm": -21.183589436212987,
+          "failure": "lateral",
+          "first_breach": null,
+          "steps": 4,
+          "return_value": -0.065455926987427,
+          "score": -0.13442895899065424
+        }
+      ]
+    },
+    {
+      "split": "east",
+      "slot": 5,
+      "source": 20,
+      "hash": "db7a6895be70e09ea54f3978cfb186984670c34c6122b681f84059c87df1da4e",
+      "holdout": true,
+      "eligible": true,
+      "actor_pick": 0,
+      "alternatives": [
+        {
+          "success": false,
+          "breach": true,
+          "final_mm": 21.31383075743633,
+          "peak_mm": 23.799303327002555,
+          "gap_mm": 20.385646176534486,
+          "side_mm": 6.221319114286284,
+          "failure": "breach",
+          "first_breach": 2220,
+          "steps": 3,
+          "return_value": -1.1979994888258116,
+          "score": -0.2200468877712909
+        },
+        {
+          "success": false,
+          "breach": true,
+          "final_mm": 41.95723724543562,
+          "peak_mm": 21.312630200939203,
+          "gap_mm": 40.248891705901194,
+          "side_mm": 11.850589593619723,
+          "failure": "breach",
+          "first_breach": 990,
+          "steps": 1,
+          "return_value": -2.1623919718843108,
+          "score": -0.7133491446780268
+        }
+      ]
+    }
+  ],
+  "weights": "1249dce5bdca40e5bd64589719e2ef01e69217dc0fbfa20ec70d94bd4496a7dd"
+}

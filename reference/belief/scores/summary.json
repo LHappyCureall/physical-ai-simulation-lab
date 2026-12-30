@@ -1,0 +1,2962 @@
+{
+  "gate": {
+    "v148": {
+      "layouts": 12,
+      "successes": 10,
+      "breaches": 0,
+      "calls": 59,
+      "slow": 3,
+      "p95_ms": 77.9980800580233,
+      "median_ms": 55.5357001721859,
+      "mean_side_mm": 9.437189876731818,
+      "missed": {
+        "lateral": 2,
+        "short": 0,
+        "long": 0
+      },
+      "strokes": 52,
+      "effects": {
+        "side": 6,
+        "early": 1,
+        "brake": 4,
+        "alarm": 4,
+        "joint": 0,
+        "vision": 0
+      },
+      "reviewed": 0,
+      "rl_changed": 0,
+      "risk_changed": 0,
+      "screens": 40,
+      "narrow": 6,
+      "truncated": 4,
+      "by_push": {
+        "1": {
+          "calls": 12,
+          "p95_ms": 38.326634943950914
+        },
+        "2": {
+          "calls": 12,
+          "p95_ms": 79.24935499904677
+        },
+        "3": {
+          "calls": 12,
+          "p95_ms": 96.76843493944034
+        },
+        "4": {
+          "calls": 12,
+          "p95_ms": 76.11591004533693
+        },
+        "5": {
+          "calls": 11,
+          "p95_ms": 64.30909992195666
+        }
+      }
+    },
+    "full": {
+      "layouts": 12,
+      "successes": 10,
+      "breaches": 0,
+      "calls": 57,
+      "slow": 5,
+      "p95_ms": 84.94548015296459,
+      "median_ms": 57.1896000765264,
+      "mean_side_mm": 10.493200078371695,
+      "missed": {
+        "lateral": 2,
+        "short": 0,
+        "long": 0
+      },
+      "strokes": 52,
+      "effects": {
+        "side": 5,
+        "early": 2,
+        "brake": 3,
+        "alarm": 3,
+        "joint": 9,
+        "vision": 40
+      },
+      "reviewed": 40,
+      "rl_changed": 1,
+      "risk_changed": 1,
+      "screens": 40,
+      "narrow": 8,
+      "truncated": 5,
+      "by_push": {
+        "1": {
+          "calls": 12,
+          "p95_ms": 54.55328504322097
+        },
+        "2": {
+          "calls": 12,
+          "p95_ms": 93.20888994261621
+        },
+        "3": {
+          "calls": 12,
+          "p95_ms": 83.79979504970834
+        },
+        "4": {
+          "calls": 12,
+          "p95_ms": 77.99628506181762
+        },
+        "5": {
+          "calls": 9,
+          "p95_ms": 63.41150002554059
+        }
+      }
+    },
+    "families": {
+      "low": {
+        "v148": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 0,
+          "p95_ms": 75.28223998378962,
+          "median_ms": 58.319199830293655,
+          "mean_side_mm": 10.20528944108719,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 14,
+          "effects": {
+            "side": 1,
+            "early": 1,
+            "brake": 3,
+            "alarm": 3,
+            "joint": 0,
+            "vision": 0
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 11,
+          "narrow": 2,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 33.320370060391724
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 74.55776003189385
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 75.08944987785071
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 73.42938005458564
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 58.605400123633444
+            }
+          }
+        },
+        "full": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 14,
+          "slow": 2,
+          "p95_ms": 84.01331987697631,
+          "median_ms": 64.49909997172654,
+          "mean_side_mm": 11.497636190986286,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 13,
+          "effects": {
+            "side": 1,
+            "early": 2,
+            "brake": 2,
+            "alarm": 2,
+            "joint": 2,
+            "vision": 10
+          },
+          "reviewed": 10,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 10,
+          "narrow": 2,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 50.72393000591546
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 85.02831975929439
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 82.34186994377524
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 77.5215900503099
+            },
+            "5": {
+              "calls": 2,
+              "p95_ms": 64.31884496705607
+            }
+          }
+        }
+      },
+      "high": {
+        "v148": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 2,
+          "p95_ms": 87.2521201148629,
+          "median_ms": 52.70909983664751,
+          "mean_side_mm": 3.3948059067367553,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 13,
+          "effects": {
+            "side": 2,
+            "early": 0,
+            "brake": 1,
+            "alarm": 1,
+            "joint": 0,
+            "vision": 0
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 10,
+          "narrow": 0,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 40.88584983255714
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 80.58536020107567
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 94.4624898955226
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 75.41474003810436
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 60.15444989316165
+            }
+          }
+        },
+        "full": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 1,
+          "p95_ms": 77.22676005214448,
+          "median_ms": 58.79619996994734,
+          "mean_side_mm": 5.498592216341572,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 14,
+          "effects": {
+            "side": 3,
+            "early": 0,
+            "brake": 1,
+            "alarm": 1,
+            "joint": 3,
+            "vision": 11
+          },
+          "reviewed": 11,
+          "rl_changed": 1,
+          "risk_changed": 1,
+          "screens": 11,
+          "narrow": 0,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 38.4358299896121
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 98.15116017125547
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 64.62120020296425
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 66.20641998015344
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 60.35841009579599
+            }
+          }
+        }
+      },
+      "west": {
+        "v148": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 14,
+          "slow": 0,
+          "p95_ms": 69.49452995322645,
+          "median_ms": 45.06425012368709,
+          "mean_side_mm": 19.417772643609705,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 12,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 0,
+            "vision": 0
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 9,
+          "narrow": 1,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 35.60602003708482
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 74.10999005660415
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 57.34951999038458
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 64.84440991189331
+            },
+            "5": {
+              "calls": 2,
+              "p95_ms": 38.38191026588902
+            }
+          }
+        },
+        "full": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 14,
+          "slow": 0,
+          "p95_ms": 75.06053000688553,
+          "median_ms": 47.039350029081106,
+          "mean_side_mm": 20.760543499709595,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 13,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 10
+          },
+          "reviewed": 10,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 10,
+          "narrow": 3,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 35.29745992273092
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 73.72625996358693
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 61.47653991356492
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 73.58009004965425
+            },
+            "5": {
+              "calls": 2,
+              "p95_ms": 55.72376996278763
+            }
+          }
+        }
+      },
+      "east": {
+        "v148": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 1,
+          "p95_ms": 82.25749987177548,
+          "median_ms": 55.5357001721859,
+          "mean_side_mm": 4.730891515493622,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 13,
+          "effects": {
+            "side": 2,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 0,
+            "vision": 0
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 10,
+          "narrow": 3,
+          "truncated": 0,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 34.47630989830941
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 75.21363983396441
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 92.58348001167178
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 57.3267801431939
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 55.618519964627914
+            }
+          }
+        },
+        "full": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 14,
+          "slow": 2,
+          "p95_ms": 85.06839014589787,
+          "median_ms": 54.402200039476156,
+          "mean_side_mm": 4.216028406449326,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 12,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 3,
+            "vision": 9
+          },
+          "reviewed": 9,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 9,
+          "narrow": 3,
+          "truncated": 0,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 55.07938005030155
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 84.94695010595024
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 82.50740016810596
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 59.53522976487875
+            },
+            "5": {
+              "calls": 2,
+              "p95_ms": 49.03679001145065
+            }
+          }
+        }
+      }
+    },
+    "changes": {
+      "v148": {
+        "gained": 0,
+        "lost": 0,
+        "both": 10,
+        "neither": 2
+      }
+    },
+    "gain_ci_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "paired": {
+    "v148": {
+      "layouts": 108,
+      "successes": 74,
+      "breaches": 8,
+      "calls": 480,
+      "slow": 11,
+      "p95_ms": 73.63254505908115,
+      "median_ms": 48.27520006801933,
+      "mean_side_mm": 7.559507793094921,
+      "missed": {
+        "lateral": 18,
+        "short": 8,
+        "long": 0
+      },
+      "strokes": 416,
+      "effects": {
+        "side": 28,
+        "early": 20,
+        "brake": 38,
+        "alarm": 42,
+        "joint": 0,
+        "vision": 0
+      },
+      "reviewed": 0,
+      "rl_changed": 0,
+      "risk_changed": 0,
+      "screens": 311,
+      "narrow": 53,
+      "truncated": 49,
+      "by_push": {
+        "1": {
+          "calls": 108,
+          "p95_ms": 42.49844496371224
+        },
+        "2": {
+          "calls": 108,
+          "p95_ms": 77.8000248945318
+        },
+        "3": {
+          "calls": 108,
+          "p95_ms": 76.92233502166346
+        },
+        "4": {
+          "calls": 90,
+          "p95_ms": 71.81579992175102
+        },
+        "5": {
+          "calls": 66,
+          "p95_ms": 67.85824993858114
+        }
+      }
+    },
+    "full": {
+      "layouts": 108,
+      "successes": 67,
+      "breaches": 12,
+      "calls": 472,
+      "slow": 9,
+      "p95_ms": 72.13675498496741,
+      "median_ms": 48.984500113874674,
+      "mean_side_mm": 7.683978797258437,
+      "missed": {
+        "lateral": 19,
+        "short": 10,
+        "long": 0
+      },
+      "strokes": 404,
+      "effects": {
+        "side": 31,
+        "early": 17,
+        "brake": 39,
+        "alarm": 41,
+        "joint": 62,
+        "vision": 296
+      },
+      "reviewed": 296,
+      "rl_changed": 9,
+      "risk_changed": 2,
+      "screens": 299,
+      "narrow": 42,
+      "truncated": 53,
+      "by_push": {
+        "1": {
+          "calls": 108,
+          "p95_ms": 41.390384919941425
+        },
+        "2": {
+          "calls": 108,
+          "p95_ms": 81.75656504463403
+        },
+        "3": {
+          "calls": 108,
+          "p95_ms": 69.58234502235427
+        },
+        "4": {
+          "calls": 88,
+          "p95_ms": 68.33759510191157
+        },
+        "5": {
+          "calls": 60,
+          "p95_ms": 64.93440503254533
+        }
+      }
+    },
+    "families": {
+      "low": {
+        "v148": {
+          "layouts": 27,
+          "successes": 23,
+          "breaches": 1,
+          "calls": 113,
+          "slow": 6,
+          "p95_ms": 80.32838008366518,
+          "median_ms": 45.68689991720021,
+          "mean_side_mm": 5.291457881698254,
+          "missed": {
+            "lateral": 2,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 95,
+          "effects": {
+            "side": 8,
+            "early": 8,
+            "brake": 10,
+            "alarm": 9,
+            "joint": 0,
+            "vision": 0
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 68,
+          "narrow": 9,
+          "truncated": 5,
+          "by_push": {
+            "1": {
+              "calls": 27,
+              "p95_ms": 47.62786007486284
+            },
+            "2": {
+              "calls": 27,
+              "p95_ms": 83.53219002019614
+            },
+            "3": {
+              "calls": 27,
+              "p95_ms": 86.12484990153462
+            },
+            "4": {
+              "calls": 19,
+              "p95_ms": 70.53983004298058
+            },
+            "5": {
+              "calls": 13,
+              "p95_ms": 67.73581998422742
+            }
+          }
+        },
+        "full": {
+          "layouts": 27,
+          "successes": 23,
+          "breaches": 2,
+          "calls": 113,
+          "slow": 3,
+          "p95_ms": 73.48120016977188,
+          "median_ms": 44.746199855580926,
+          "mean_side_mm": 5.815113854564139,
+          "missed": {
+            "lateral": 1,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 96,
+          "effects": {
+            "side": 11,
+            "early": 5,
+            "brake": 9,
+            "alarm": 8,
+            "joint": 20,
+            "vision": 69
+          },
+          "reviewed": 69,
+          "rl_changed": 3,
+          "risk_changed": 0,
+          "screens": 69,
+          "narrow": 8,
+          "truncated": 9,
+          "by_push": {
+            "1": {
+              "calls": 27,
+              "p95_ms": 41.53146997559816
+            },
+            "2": {
+              "calls": 27,
+              "p95_ms": 79.97477005701512
+            },
+            "3": {
+              "calls": 27,
+              "p95_ms": 70.08822979405522
+            },
+            "4": {
+              "calls": 19,
+              "p95_ms": 69.91365011781451
+            },
+            "5": {
+              "calls": 13,
+              "p95_ms": 60.15440011397003
+            }
+          }
+        }
+      },
+      "high": {
+        "v148": {
+          "layouts": 27,
+          "successes": 16,
+          "breaches": 1,
+          "calls": 128,
+          "slow": 1,
+          "p95_ms": 69.05164510244502,
+          "median_ms": 50.595899927429855,
+          "mean_side_mm": 9.205985620538156,
+          "missed": {
+            "lateral": 4,
+            "short": 6,
+            "long": 0
+          },
+          "strokes": 117,
+          "effects": {
+            "side": 6,
+            "early": 5,
+            "brake": 11,
+            "alarm": 15,
+            "joint": 0,
+            "vision": 0
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 92,
+          "narrow": 13,
+          "truncated": 23,
+          "by_push": {
+            "1": {
+              "calls": 27,
+              "p95_ms": 41.90073993522674
+            },
+            "2": {
+              "calls": 27,
+              "p95_ms": 69.14501010905951
+            },
+            "3": {
+              "calls": 27,
+              "p95_ms": 66.72945998143405
+            },
+            "4": {
+              "calls": 26,
+              "p95_ms": 70.19024988403544
+            },
+            "5": {
+              "calls": 21,
+              "p95_ms": 73.29359999857843
+            }
+          }
+        },
+        "full": {
+          "layouts": 27,
+          "successes": 12,
+          "breaches": 1,
+          "calls": 126,
+          "slow": 1,
+          "p95_ms": 68.3352499618195,
+          "median_ms": 51.4585500350222,
+          "mean_side_mm": 9.692213446619835,
+          "missed": {
+            "lateral": 6,
+            "short": 8,
+            "long": 0
+          },
+          "strokes": 113,
+          "effects": {
+            "side": 6,
+            "early": 7,
+            "brake": 12,
+            "alarm": 13,
+            "joint": 11,
+            "vision": 86
+          },
+          "reviewed": 86,
+          "rl_changed": 2,
+          "risk_changed": 0,
+          "screens": 89,
+          "narrow": 9,
+          "truncated": 21,
+          "by_push": {
+            "1": {
+              "calls": 27,
+              "p95_ms": 39.33651007246226
+            },
+            "2": {
+              "calls": 27,
+              "p95_ms": 76.8344700569287
+            },
+            "3": {
+              "calls": 27,
+              "p95_ms": 64.84295995905995
+            },
+            "4": {
+              "calls": 26,
+              "p95_ms": 63.37567511945963
+            },
+            "5": {
+              "calls": 19,
+              "p95_ms": 70.8705501863733
+            }
+          }
+        }
+      },
+      "west": {
+        "v148": {
+          "layouts": 27,
+          "successes": 18,
+          "breaches": 4,
+          "calls": 116,
+          "slow": 3,
+          "p95_ms": 75.7566251559183,
+          "median_ms": 47.95949999243021,
+          "mean_side_mm": 7.46653738184049,
+          "missed": {
+            "lateral": 5,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 95,
+          "effects": {
+            "side": 7,
+            "early": 4,
+            "brake": 9,
+            "alarm": 9,
+            "joint": 0,
+            "vision": 0
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 68,
+          "narrow": 15,
+          "truncated": 6,
+          "by_push": {
+            "1": {
+              "calls": 27,
+              "p95_ms": 40.761070093140006
+            },
+            "2": {
+              "calls": 27,
+              "p95_ms": 87.19692993909119
+            },
+            "3": {
+              "calls": 27,
+              "p95_ms": 76.75150993745774
+            },
+            "4": {
+              "calls": 21,
+              "p95_ms": 71.65629998780787
+            },
+            "5": {
+              "calls": 14,
+              "p95_ms": 63.86385508812963
+            }
+          }
+        },
+        "full": {
+          "layouts": 27,
+          "successes": 17,
+          "breaches": 5,
+          "calls": 114,
+          "slow": 2,
+          "p95_ms": 72.6684550056234,
+          "median_ms": 48.801350174471736,
+          "mean_side_mm": 7.647261137723411,
+          "missed": {
+            "lateral": 5,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 93,
+          "effects": {
+            "side": 9,
+            "early": 3,
+            "brake": 10,
+            "alarm": 10,
+            "joint": 15,
+            "vision": 66
+          },
+          "reviewed": 66,
+          "rl_changed": 1,
+          "risk_changed": 2,
+          "screens": 66,
+          "narrow": 14,
+          "truncated": 7,
+          "by_push": {
+            "1": {
+              "calls": 27,
+              "p95_ms": 48.92538990825414
+            },
+            "2": {
+              "calls": 27,
+              "p95_ms": 82.4834900908172
+            },
+            "3": {
+              "calls": 27,
+              "p95_ms": 70.26424987707287
+            },
+            "4": {
+              "calls": 21,
+              "p95_ms": 65.63730025663972
+            },
+            "5": {
+              "calls": 12,
+              "p95_ms": 57.2396200383082
+            }
+          }
+        }
+      },
+      "east": {
+        "v148": {
+          "layouts": 27,
+          "successes": 17,
+          "breaches": 2,
+          "calls": 123,
+          "slow": 1,
+          "p95_ms": 67.08402002695948,
+          "median_ms": 47.05219995230436,
+          "mean_side_mm": 8.27405028830278,
+          "missed": {
+            "lateral": 7,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 109,
+          "effects": {
+            "side": 7,
+            "early": 3,
+            "brake": 8,
+            "alarm": 9,
+            "joint": 0,
+            "vision": 0
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 83,
+          "narrow": 16,
+          "truncated": 15,
+          "by_push": {
+            "1": {
+              "calls": 27,
+              "p95_ms": 36.78293989505619
+            },
+            "2": {
+              "calls": 27,
+              "p95_ms": 69.09108005929738
+            },
+            "3": {
+              "calls": 27,
+              "p95_ms": 66.48802005220205
+            },
+            "4": {
+              "calls": 24,
+              "p95_ms": 67.06234003650025
+            },
+            "5": {
+              "calls": 18,
+              "p95_ms": 59.47016989812255
+            }
+          }
+        },
+        "full": {
+          "layouts": 27,
+          "successes": 15,
+          "breaches": 4,
+          "calls": 119,
+          "slow": 3,
+          "p95_ms": 72.57482970599084,
+          "median_ms": 48.17740013822913,
+          "mean_side_mm": 7.581326750126363,
+          "missed": {
+            "lateral": 7,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 102,
+          "effects": {
+            "side": 5,
+            "early": 2,
+            "brake": 8,
+            "alarm": 10,
+            "joint": 16,
+            "vision": 75
+          },
+          "reviewed": 75,
+          "rl_changed": 3,
+          "risk_changed": 0,
+          "screens": 75,
+          "narrow": 11,
+          "truncated": 16,
+          "by_push": {
+            "1": {
+              "calls": 27,
+              "p95_ms": 38.83218006230891
+            },
+            "2": {
+              "calls": 27,
+              "p95_ms": 84.63577004149555
+            },
+            "3": {
+              "calls": 27,
+              "p95_ms": 69.0605599898845
+            },
+            "4": {
+              "calls": 22,
+              "p95_ms": 73.27204502653329
+            },
+            "5": {
+              "calls": 16,
+              "p95_ms": 56.53982510557398
+            }
+          }
+        }
+      }
+    },
+    "changes": {
+      "v148": {
+        "gained": 1,
+        "lost": 8,
+        "both": 66,
+        "neither": 33
+      }
+    },
+    "gain_ci_pp": [
+      -12.037037037037036,
+      -1.8518518518518516
+    ]
+  },
+  "ablate": {
+    "nofilter": {
+      "layouts": 12,
+      "successes": 8,
+      "breaches": 0,
+      "calls": 52,
+      "slow": 0,
+      "p95_ms": 64.79000999825075,
+      "median_ms": 49.20280002988875,
+      "mean_side_mm": 6.700212564761184,
+      "missed": {
+        "lateral": 2,
+        "short": 2,
+        "long": 0
+      },
+      "strokes": 44,
+      "effects": {
+        "side": 4,
+        "early": 2,
+        "brake": 4,
+        "alarm": 4,
+        "joint": 8,
+        "vision": 0
+      },
+      "reviewed": 32,
+      "rl_changed": 0,
+      "risk_changed": 0,
+      "screens": 32,
+      "narrow": 2,
+      "truncated": 5,
+      "by_push": {
+        "1": {
+          "calls": 12,
+          "p95_ms": 42.140275123529136
+        },
+        "2": {
+          "calls": 12,
+          "p95_ms": 62.227540160529315
+        },
+        "3": {
+          "calls": 12,
+          "p95_ms": 65.83053008653224
+        },
+        "4": {
+          "calls": 10,
+          "p95_ms": 65.21576510276645
+        },
+        "5": {
+          "calls": 6,
+          "p95_ms": 54.89387520356104
+        }
+      }
+    },
+    "nojoint": {
+      "layouts": 12,
+      "successes": 7,
+      "breaches": 0,
+      "calls": 53,
+      "slow": 0,
+      "p95_ms": 66.7147799860686,
+      "median_ms": 47.786900075152516,
+      "mean_side_mm": 7.363614300287156,
+      "missed": {
+        "lateral": 3,
+        "short": 2,
+        "long": 0
+      },
+      "strokes": 46,
+      "effects": {
+        "side": 4,
+        "early": 1,
+        "brake": 2,
+        "alarm": 2,
+        "joint": 0,
+        "vision": 34
+      },
+      "reviewed": 34,
+      "rl_changed": 0,
+      "risk_changed": 0,
+      "screens": 34,
+      "narrow": 2,
+      "truncated": 5,
+      "by_push": {
+        "1": {
+          "calls": 12,
+          "p95_ms": 41.79561500204727
+        },
+        "2": {
+          "calls": 12,
+          "p95_ms": 67.97855003969742
+        },
+        "3": {
+          "calls": 12,
+          "p95_ms": 58.572694880422205
+        },
+        "4": {
+          "calls": 10,
+          "p95_ms": 67.53106012474746
+        },
+        "5": {
+          "calls": 7,
+          "p95_ms": 65.48591998871416
+        }
+      }
+    },
+    "norl": {
+      "layouts": 12,
+      "successes": 8,
+      "breaches": 1,
+      "calls": 52,
+      "slow": 4,
+      "p95_ms": 87.28603499475865,
+      "median_ms": 49.44949992932379,
+      "mean_side_mm": 6.845732820019177,
+      "missed": {
+        "lateral": 1,
+        "short": 2,
+        "long": 0
+      },
+      "strokes": 44,
+      "effects": {
+        "side": 3,
+        "early": 2,
+        "brake": 4,
+        "alarm": 4,
+        "joint": 8,
+        "vision": 32
+      },
+      "reviewed": 0,
+      "rl_changed": 0,
+      "risk_changed": 0,
+      "screens": 32,
+      "narrow": 2,
+      "truncated": 5,
+      "by_push": {
+        "1": {
+          "calls": 12,
+          "p95_ms": 53.961815009824925
+        },
+        "2": {
+          "calls": 12,
+          "p95_ms": 101.39898986089973
+        },
+        "3": {
+          "calls": 12,
+          "p95_ms": 82.67192001221702
+        },
+        "4": {
+          "calls": 10,
+          "p95_ms": 80.85459000431
+        },
+        "5": {
+          "calls": 6,
+          "p95_ms": 62.029499909840524
+        }
+      }
+    },
+    "norisk": {
+      "layouts": 12,
+      "successes": 8,
+      "breaches": 0,
+      "calls": 53,
+      "slow": 2,
+      "p95_ms": 70.77149995602667,
+      "median_ms": 46.77209979854524,
+      "mean_side_mm": 7.399331475527771,
+      "missed": {
+        "lateral": 3,
+        "short": 1,
+        "long": 0
+      },
+      "strokes": 46,
+      "effects": {
+        "side": 2,
+        "early": 1,
+        "brake": 3,
+        "alarm": 3,
+        "joint": 6,
+        "vision": 34
+      },
+      "reviewed": 34,
+      "rl_changed": 1,
+      "risk_changed": 0,
+      "screens": 34,
+      "narrow": 2,
+      "truncated": 5,
+      "by_push": {
+        "1": {
+          "calls": 12,
+          "p95_ms": 38.82430001394823
+        },
+        "2": {
+          "calls": 12,
+          "p95_ms": 83.01413502776995
+        },
+        "3": {
+          "calls": 12,
+          "p95_ms": 63.840854971203946
+        },
+        "4": {
+          "calls": 10,
+          "p95_ms": 65.63392494572327
+        },
+        "5": {
+          "calls": 7,
+          "p95_ms": 58.08776002377271
+        }
+      }
+    },
+    "nospin": {
+      "layouts": 12,
+      "successes": 7,
+      "breaches": 0,
+      "calls": 51,
+      "slow": 0,
+      "p95_ms": 65.7252500532195,
+      "median_ms": 46.36169993318617,
+      "mean_side_mm": 7.137117028702527,
+      "missed": {
+        "lateral": 3,
+        "short": 2,
+        "long": 0
+      },
+      "strokes": 43,
+      "effects": {
+        "side": 5,
+        "early": 2,
+        "brake": 3,
+        "alarm": 3,
+        "joint": 7,
+        "vision": 31
+      },
+      "reviewed": 32,
+      "rl_changed": 0,
+      "risk_changed": 0,
+      "screens": 32,
+      "narrow": 2,
+      "truncated": 5,
+      "by_push": {
+        "1": {
+          "calls": 12,
+          "p95_ms": 36.02548501221463
+        },
+        "2": {
+          "calls": 12,
+          "p95_ms": 65.58700505411252
+        },
+        "3": {
+          "calls": 12,
+          "p95_ms": 65.64348005922511
+        },
+        "4": {
+          "calls": 10,
+          "p95_ms": 67.04478992614894
+        },
+        "5": {
+          "calls": 5,
+          "p95_ms": 56.291059823706746
+        }
+      }
+    },
+    "full": {
+      "layouts": 12,
+      "successes": 7,
+      "breaches": 0,
+      "calls": 53,
+      "slow": 1,
+      "p95_ms": 66.45206003449857,
+      "median_ms": 48.0724002700299,
+      "mean_side_mm": 7.2151998629890635,
+      "missed": {
+        "lateral": 3,
+        "short": 2,
+        "long": 0
+      },
+      "strokes": 46,
+      "effects": {
+        "side": 5,
+        "early": 1,
+        "brake": 1,
+        "alarm": 2,
+        "joint": 6,
+        "vision": 34
+      },
+      "reviewed": 34,
+      "rl_changed": 0,
+      "risk_changed": 0,
+      "screens": 34,
+      "narrow": 2,
+      "truncated": 5,
+      "by_push": {
+        "1": {
+          "calls": 12,
+          "p95_ms": 39.11524494178593
+        },
+        "2": {
+          "calls": 12,
+          "p95_ms": 80.5189999635331
+        },
+        "3": {
+          "calls": 12,
+          "p95_ms": 56.45331995328888
+        },
+        "4": {
+          "calls": 10,
+          "p95_ms": 73.35738510591908
+        },
+        "5": {
+          "calls": 7,
+          "p95_ms": 61.565470090135925
+        }
+      }
+    },
+    "twin": {
+      "layouts": 12,
+      "successes": 8,
+      "breaches": 0,
+      "calls": 52,
+      "slow": 1,
+      "p95_ms": 66.55271505005656,
+      "median_ms": 49.534899881109595,
+      "mean_side_mm": 6.554268467134336,
+      "missed": {
+        "lateral": 2,
+        "short": 2,
+        "long": 0
+      },
+      "strokes": 45,
+      "effects": {
+        "side": 5,
+        "early": 3,
+        "brake": 4,
+        "alarm": 4,
+        "joint": 8,
+        "vision": 33
+      },
+      "reviewed": 33,
+      "rl_changed": 0,
+      "risk_changed": 0,
+      "screens": 33,
+      "narrow": 2,
+      "truncated": 5,
+      "by_push": {
+        "1": {
+          "calls": 12,
+          "p95_ms": 44.5513999206014
+        },
+        "2": {
+          "calls": 12,
+          "p95_ms": 80.86903494549915
+        },
+        "3": {
+          "calls": 12,
+          "p95_ms": 59.72186488797888
+        },
+        "4": {
+          "calls": 10,
+          "p95_ms": 64.30716504110022
+        },
+        "5": {
+          "calls": 6,
+          "p95_ms": 63.430325069930404
+        }
+      }
+    },
+    "families": {
+      "low": {
+        "nofilter": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 0,
+          "p95_ms": 60.08395516546443,
+          "median_ms": 40.4031501384452,
+          "mean_side_mm": 4.432475440275048,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 9,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 4,
+            "vision": 0
+          },
+          "reviewed": 6,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 6,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 41.58050015103072
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 55.09376011323184
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 58.349140104837716
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 57.72038020659238
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 0.059099867939949036
+            }
+          }
+        },
+        "nojoint": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 0,
+          "p95_ms": 59.8013199865818,
+          "median_ms": 36.504599964246154,
+          "mean_side_mm": 5.760417274390651,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 0,
+            "vision": 7
+          },
+          "reviewed": 7,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 36.46201996598393
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 46.629850077442825
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 57.71145988255739
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 61.10251003410667
+            },
+            "5": {
+              "calls": 2,
+              "p95_ms": 0.06396990502253175
+            }
+          }
+        },
+        "norl": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 0,
+          "p95_ms": 57.3221450438723,
+          "median_ms": 37.576550035737455,
+          "mean_side_mm": 4.793241355334845,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 9,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 4,
+            "vision": 6
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 6,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 38.09307001065463
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 56.97585013695061
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 52.401130204088986
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 53.72378496685997
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 0.06480002775788307
+            }
+          }
+        },
+        "norisk": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 0,
+          "p95_ms": 63.24763996526599,
+          "median_ms": 33.735400065779686,
+          "mean_side_mm": 6.786391268499213,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 2,
+            "vision": 7
+          },
+          "reviewed": 7,
+          "rl_changed": 1,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 31.70346007682383
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 52.30103007052094
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 58.131329994648695
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 63.450645038392395
+            },
+            "5": {
+              "calls": 2,
+              "p95_ms": 0.08628485957160592
+            }
+          }
+        },
+        "nospin": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 11,
+          "slow": 0,
+          "p95_ms": 56.85530009213835,
+          "median_ms": 33.09879987500608,
+          "mean_side_mm": 8.341863024347726,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 8,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 3,
+            "vision": 5
+          },
+          "reviewed": 6,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 6,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 33.09210988227278
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 51.671649888157845
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 54.97293018270284
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 55.088534962851554
+            }
+          }
+        },
+        "full": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 0,
+          "p95_ms": 57.100060116499655,
+          "median_ms": 33.57269987463951,
+          "mean_side_mm": 6.982309531159207,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 2,
+            "vision": 7
+          },
+          "reviewed": 7,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 33.28649993054569
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 47.472489811480045
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 53.855870151892304
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 58.82975503336638
+            },
+            "5": {
+              "calls": 2,
+              "p95_ms": 0.07990990998223424
+            }
+          }
+        },
+        "twin": {
+          "layouts": 3,
+          "successes": 3,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 0,
+          "p95_ms": 59.196715080179274,
+          "median_ms": 32.50605007633567,
+          "mean_side_mm": 6.466139718705079,
+          "missed": {
+            "lateral": 0,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 9,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 3,
+            "vision": 6
+          },
+          "reviewed": 6,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 6,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 33.52865008637309
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 49.662040011025965
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 58.65410987753421
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 56.47214031778276
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 0.07770000956952572
+            }
+          }
+        }
+      },
+      "high": {
+        "nofilter": {
+          "layouts": 3,
+          "successes": 1,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 0,
+          "p95_ms": 66.7432302609086,
+          "median_ms": 54.99559990130365,
+          "mean_side_mm": 9.462619121468606,
+          "missed": {
+            "lateral": 1,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 14,
+          "effects": {
+            "side": 3,
+            "early": 2,
+            "brake": 3,
+            "alarm": 3,
+            "joint": 2,
+            "vision": 0
+          },
+          "reviewed": 11,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 11,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 34.95422995183617
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 63.8017401099205
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 68.27722010202706
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 65.47907027415931
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 55.24653026368469
+            }
+          }
+        },
+        "nojoint": {
+          "layouts": 3,
+          "successes": 0,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 0,
+          "p95_ms": 70.04521016497164,
+          "median_ms": 58.97259991616011,
+          "mean_side_mm": 10.033158759534365,
+          "missed": {
+            "lateral": 2,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 15,
+          "effects": {
+            "side": 3,
+            "early": 1,
+            "brake": 2,
+            "alarm": 2,
+            "joint": 0,
+            "vision": 12
+          },
+          "reviewed": 12,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 12,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 40.532909985631704
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 74.33702992275357
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 58.4238299401477
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 66.73466023057699
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 65.52829002030194
+            }
+          }
+        },
+        "norl": {
+          "layouts": 3,
+          "successes": 1,
+          "breaches": 1,
+          "calls": 15,
+          "slow": 3,
+          "p95_ms": 88.76584998797625,
+          "median_ms": 58.0702000297606,
+          "mean_side_mm": 9.278321166073766,
+          "missed": {
+            "lateral": 0,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 14,
+          "effects": {
+            "side": 2,
+            "early": 2,
+            "brake": 4,
+            "alarm": 4,
+            "joint": 2,
+            "vision": 11
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 11,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 40.09122992865741
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 86.71002993360162
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 86.22427000664175
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 83.46817996352911
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 63.10428995639086
+            }
+          }
+        },
+        "norisk": {
+          "layouts": 3,
+          "successes": 1,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 1,
+          "p95_ms": 77.18927999958395,
+          "median_ms": 53.48309990949929,
+          "mean_side_mm": 10.828940834978248,
+          "missed": {
+            "lateral": 2,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 15,
+          "effects": {
+            "side": 1,
+            "early": 1,
+            "brake": 3,
+            "alarm": 3,
+            "joint": 2,
+            "vision": 12
+          },
+          "reviewed": 12,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 12,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 38.89674008823931
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 84.78444013744593
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 65.38017992861569
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 63.6373798828572
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 53.332970035262406
+            }
+          }
+        },
+        "nospin": {
+          "layouts": 3,
+          "successes": 1,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 0,
+          "p95_ms": 71.2709000101313,
+          "median_ms": 54.85809990204871,
+          "mean_side_mm": 8.979734073694301,
+          "missed": {
+            "lateral": 1,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 14,
+          "effects": {
+            "side": 3,
+            "early": 2,
+            "brake": 3,
+            "alarm": 3,
+            "joint": 2,
+            "vision": 11
+          },
+          "reviewed": 11,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 11,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 33.53379010222852
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 66.35779005009681
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 69.75756005849689
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 71.3343198876828
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 54.18560991529375
+            }
+          }
+        },
+        "full": {
+          "layouts": 3,
+          "successes": 0,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 1,
+          "p95_ms": 84.98939012642947,
+          "median_ms": 56.48060003295541,
+          "mean_side_mm": 9.847333459863606,
+          "missed": {
+            "lateral": 2,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 15,
+          "effects": {
+            "side": 3,
+            "early": 1,
+            "brake": 1,
+            "alarm": 2,
+            "joint": 2,
+            "vision": 12
+          },
+          "reviewed": 12,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 12,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 38.489239872433245
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 98.29850008245558
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 56.475640018470585
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 76.36289012152702
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 62.91139007080346
+            }
+          }
+        },
+        "twin": {
+          "layouts": 3,
+          "successes": 1,
+          "breaches": 0,
+          "calls": 15,
+          "slow": 0,
+          "p95_ms": 65.08742999285458,
+          "median_ms": 52.6209999807179,
+          "mean_side_mm": 9.589837187017684,
+          "missed": {
+            "lateral": 1,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 15,
+          "effects": {
+            "side": 3,
+            "early": 2,
+            "brake": 3,
+            "alarm": 3,
+            "joint": 2,
+            "vision": 12
+          },
+          "reviewed": 12,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 12,
+          "narrow": 1,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 41.693409881554544
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 76.00052992347628
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 54.30408990941942
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 58.85540000163019
+            },
+            "5": {
+              "calls": 3,
+              "p95_ms": 54.29452008102089
+            }
+          }
+        }
+      },
+      "west": {
+        "nofilter": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 0,
+          "p95_ms": 63.31096012145281,
+          "median_ms": 42.17520006932318,
+          "mean_side_mm": 9.952208518945655,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 11,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 0
+          },
+          "reviewed": 8,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 8,
+          "narrow": 0,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 41.95194006897509
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 56.75442980136722
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 61.60633007530123
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 57.65700018964707
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 52.51209996640682
+            }
+          }
+        },
+        "nojoint": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 0,
+          "p95_ms": 65.31521994620562,
+          "median_ms": 42.93560003861785,
+          "mean_side_mm": 10.77149934953055,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 11,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 0,
+            "vision": 8
+          },
+          "reviewed": 8,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 8,
+          "narrow": 0,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 42.377130035310984
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 57.2188600897789
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 57.03469989821315
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 60.76496995519846
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 63.853099942207336
+            }
+          }
+        },
+        "norl": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 0,
+          "p95_ms": 75.60911998152733,
+          "median_ms": 50.048100063577294,
+          "mean_side_mm": 10.581063334818365,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 11,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 8
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 8,
+          "narrow": 0,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 50.02742998767644
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 74.81373988557607
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 55.64333996735513
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 66.8011500267312
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 56.10209982842207
+            }
+          }
+        },
+        "norisk": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 1,
+          "p95_ms": 72.33795998618005,
+          "median_ms": 40.12149991467595,
+          "mean_side_mm": 10.7054244466362,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 11,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 8
+          },
+          "reviewed": 8,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 8,
+          "narrow": 0,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 38.32123994361609
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 78.51710992399603
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 59.71778999082744
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 60.194380022585385
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 60.04010001197457
+            }
+          }
+        },
+        "nospin": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 0,
+          "p95_ms": 59.596259985119104,
+          "median_ms": 37.29350003413856,
+          "mean_side_mm": 10.16329888235911,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 11,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 8
+          },
+          "reviewed": 8,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 8,
+          "narrow": 0,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 34.08941011875868
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 58.24568998068571
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 56.38806000351906
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 54.16304997634142
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 51.28409992903471
+            }
+          }
+        },
+        "full": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 0,
+          "p95_ms": 62.312539946287856,
+          "median_ms": 45.558399986475706,
+          "mean_side_mm": 10.794356289443686,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 11,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 8
+          },
+          "reviewed": 8,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 8,
+          "narrow": 0,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 34.448870131745934
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 57.34558990225196
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 52.921200171113014
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 61.3696300657466
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 56.72350013628602
+            }
+          }
+        },
+        "twin": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 13,
+          "slow": 1,
+          "p95_ms": 74.65774002484974,
+          "median_ms": 46.964799985289574,
+          "mean_side_mm": 9.88593582919699,
+          "missed": {
+            "lateral": 1,
+            "short": 0,
+            "long": 0
+          },
+          "strokes": 11,
+          "effects": {
+            "side": 1,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 8
+          },
+          "reviewed": 8,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 8,
+          "narrow": 0,
+          "truncated": 2,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 45.804849988780916
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 82.41044997703284
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 59.63120993692428
+            },
+            "4": {
+              "calls": 3,
+              "p95_ms": 61.39750005677342
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 65.19700004719198
+            }
+          }
+        }
+      },
+      "east": {
+        "nofilter": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 0,
+          "p95_ms": 59.9374801851809,
+          "median_ms": 40.3446500422433,
+          "mean_side_mm": 2.9535471783554264,
+          "missed": {
+            "lateral": 0,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 1,
+            "alarm": 1,
+            "joint": 1,
+            "vision": 0
+          },
+          "reviewed": 7,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 0,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 36.26495013013482
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 60.102360183373094
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 52.359279966913164
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 56.12502010772005
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 44.285899959504604
+            }
+          }
+        },
+        "nojoint": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 0,
+          "p95_ms": 57.3843301157467,
+          "median_ms": 45.30429991427809,
+          "mean_side_mm": 2.8893818176930584,
+          "missed": {
+            "lateral": 0,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 0,
+            "vision": 7
+          },
+          "reviewed": 7,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 0,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 33.458119980059564
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 60.41859013494104
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 52.902920078486204
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 50.9589601540938
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 47.56049998104572
+            }
+          }
+        },
+        "norl": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 1,
+          "p95_ms": 95.09043490979818,
+          "median_ms": 46.75974999554455,
+          "mean_side_mm": 2.730305423849732,
+          "missed": {
+            "lateral": 0,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 7
+          },
+          "reviewed": 0,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 0,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 54.80216001160443
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 109.91872979793698
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 73.5554400132969
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 57.86016515921801
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 44.78459991514683
+            }
+          }
+        },
+        "norisk": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 0,
+          "p95_ms": 59.405364899430424,
+          "median_ms": 40.337749873287976,
+          "mean_side_mm": 1.2765693519974144,
+          "missed": {
+            "lateral": 0,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 7
+          },
+          "reviewed": 7,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 0,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 33.99762981571257
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 61.28877988085151
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 54.973559896461666
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 43.919104966335
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 51.819299813359976
+            }
+          }
+        },
+        "nospin": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 0,
+          "p95_ms": 62.41466504288837,
+          "median_ms": 41.1583500681445,
+          "mean_side_mm": 1.0635721344089697,
+          "missed": {
+            "lateral": 0,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 7
+          },
+          "reviewed": 7,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 0,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 36.059370008297265
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 63.3600500645116
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 58.34451001137495
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 43.940055125858635
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 56.649299804121256
+            }
+          }
+        },
+        "full": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 0,
+          "p95_ms": 57.0401601260528,
+          "median_ms": 43.81495015695691,
+          "mean_side_mm": 1.236800171489756,
+          "missed": {
+            "lateral": 0,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 0,
+            "early": 0,
+            "brake": 0,
+            "alarm": 0,
+            "joint": 1,
+            "vision": 7
+          },
+          "reviewed": 7,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 0,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 39.128170046024024
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 56.48000019136816
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 48.98429997265339
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 54.68622999032959
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 48.0724002700299
+            }
+          }
+        },
+        "twin": {
+          "layouts": 3,
+          "successes": 2,
+          "breaches": 0,
+          "calls": 12,
+          "slow": 0,
+          "p95_ms": 58.620485151186585,
+          "median_ms": 43.93225000239909,
+          "mean_side_mm": 0.2751611336175905,
+          "missed": {
+            "lateral": 0,
+            "short": 1,
+            "long": 0
+          },
+          "strokes": 10,
+          "effects": {
+            "side": 0,
+            "early": 1,
+            "brake": 1,
+            "alarm": 1,
+            "joint": 2,
+            "vision": 7
+          },
+          "reviewed": 7,
+          "rl_changed": 0,
+          "risk_changed": 0,
+          "screens": 7,
+          "narrow": 0,
+          "truncated": 1,
+          "by_push": {
+            "1": {
+              "calls": 3,
+              "p95_ms": 35.52797008305788
+            },
+            "2": {
+              "calls": 3,
+              "p95_ms": 58.84894016198814
+            },
+            "3": {
+              "calls": 3,
+              "p95_ms": 53.64168989472091
+            },
+            "4": {
+              "calls": 2,
+              "p95_ms": 49.91091024130583
+            },
+            "5": {
+              "calls": 1,
+              "p95_ms": 58.130300138145685
+            }
+          }
+        }
+      }
+    },
+    "changes": {
+      "nofilter": {
+        "gained": 0,
+        "lost": 1,
+        "both": 7,
+        "neither": 4
+      },
+      "nojoint": {
+        "gained": 0,
+        "lost": 0,
+        "both": 7,
+        "neither": 5
+      },
+      "norl": {
+        "gained": 0,
+        "lost": 1,
+        "both": 7,
+        "neither": 4
+      },
+      "norisk": {
+        "gained": 0,
+        "lost": 1,
+        "both": 7,
+        "neither": 4
+      },
+      "nospin": {
+        "gained": 1,
+        "lost": 1,
+        "both": 6,
+        "neither": 4
+      },
+      "twin": {
+        "gained": 0,
+        "lost": 1,
+        "both": 7,
+        "neither": 4
+      }
+    },
+    "repeat": {
+      "camera": 0,
+      "physical": 0,
+      "commands": 0,
+      "success": 11
+    }
+  }
+}

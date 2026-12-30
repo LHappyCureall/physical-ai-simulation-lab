@@ -6,6 +6,16 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V149–V152 · Franka 下一推该怎么选？
+
+**[横纵向联合补偿](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=joint#film)** · [24 对物理分支](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html#forks) · [108 组独立配对](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html#trials) · [评测报告](BELIEF_RESULTS.md) · [复现实验](BELIEF_CONTROL.md) · [离线复核](../examples/v152-review.zip)
+
+[![Isaac Sim 中 V148 与 V152 在第二推的实测轨迹](../reference/belief/film-joint.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=joint#film)
+
+**视觉定位更准，闭环成功率却下降了。** 在可见的推送和抬升观测上，RGB-D 递归估计把平均平面位置误差从 0.262 mm 降到 0.108 mm。24 对历史分支用于策略训练和留出检查。在另外 108 个新布局中，V152 通过 **67 个（62.04%）**，同期 V148 通过 74 个。逐对比较，[新增 1 个成功](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=gain#film)，[丢掉 8 个成功](../reference/belief/scores/changes.json)。
+
+472 次规划的 P95 为 **72.14 ms**，单独看第二推是 81.76 ms。对同样 40 条完整四步序列，新旧预测器的平均旋转误差分别为 **14.77°** 和 14.51°。保留 V46 为默认控制器。[查看退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=loss#film)和[四场景实录](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=studio#film)。
+
 ## V145–V148 · 怎样复现一次碰撞？
 
 **[提前减速与横向补偿](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=early#film)** · [四种恢复方式](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html#reset) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html#trials) · [评测报告](REPEAT_RESULTS.md) · [复现实验](REPEAT_CONTROL.md) · [离线复核](../examples/v148-review.zip)

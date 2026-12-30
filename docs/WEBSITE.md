@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V152 evidence
+
+[Learning from contact](../web/belief.html) · [Exporter](../tools/belief_site.py) · [Trial protocol](BELIEF_CONTROL.md) · [Films](BELIEF_VIDEO.md)
+
+Run `python -B -m tools.belief_site` to verify the data behind the branch curves, independent pairs, camera estimates and four-step results. The page opens directly from disk. Links can specify `?fork=high-4#forks` for a recorded historical source or `?layout=high-1&push=3#trials` for an independent test. Only listed branch IDs exist. The exporter writes a missing data file with `--publish`. Build the portable recount separately using `python -B -m tools.belief_review --build reference/belief` when the ZIP destination is unused.
+
 ## V148 evidence
 
 [Replaying contact](../web/repeat.html) · [Exporter](../tools/repeat_site.py) · [Trial protocol](REPEAT_CONTROL.md) · [Films](REPEAT_VIDEO.md)

@@ -4,6 +4,16 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V149–V152 · Which push should Franka try next?
+
+**[Watch the two-axis correction](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=joint#film)** · [Compare 24 pairs of physical branches](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html#forks) · [Explore 108 tests](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html#trials) · [Results](docs/BELIEF_RESULTS.md) · [Reproduce](docs/BELIEF_CONTROL.md) · [Offline review](examples/v152-review.zip)
+
+[![Recorded V148 and V152 trials during the second push in Isaac Sim](reference/belief/film-joint.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=joint#film)
+
+**Better position estimates did not yield more successful pushes.** Recursive RGB-D filtering cut mean visible servo position error from 0.262 to 0.108 mm. With 20 historical pairs used to learn and four held out, V152 passed **67/108** new layouts (62.04%) against 74/108 for V148. [One layout improved](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=gain#film) and [eight regressed](reference/belief/scores/changes.json).
+
+Planning P95 was **72.14 ms** over 472 calls and 81.76 ms on the second push. On 40 complete four-command sequences, mean rotation error was **14.77°** with the new predictor and 14.51° with V148. V46 remains the default. [Watch a regression](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=loss#film) or [see the four studio cameras](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=studio#film).
+
 ## V145–V148 · Can we replay a collision?
 
 **[Watch Franka brake and steer](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=early#film)** · [Compare four restart methods](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html#reset) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html#trials) · [Results](docs/REPEAT_RESULTS.md) · [Reproduce](docs/REPEAT_CONTROL.md) · [Offline review](examples/v148-review.zip)

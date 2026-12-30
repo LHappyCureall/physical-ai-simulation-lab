@@ -1,0 +1,240 @@
+{
+  "films": {
+    "joint": {
+      "split": "west",
+      "case": 16,
+      "full": {
+        "final_mm": 6.932722181528946,
+        "peak_mm": 12.373581385605654,
+        "success": true
+      },
+      "v148": {
+        "final_mm": 8.029033990823626,
+        "peak_mm": 11.499805876218101,
+        "success": true
+      },
+      "title": "Correcting a push along both axes",
+      "selection": "both_axes",
+      "outcome_change": "unchanged",
+      "limit_ratio_drop": 0.10963118092946811,
+      "vision_shift_mm": 0.559333061701923,
+      "vision_sigma_mm": 0.15569408629749618,
+      "vision_missing": 0,
+      "joint_forward_mm": 4.0,
+      "joint_left_mm": 1.5,
+      "joint_gain_mm": 3.3088735743933135,
+      "predicted_gap_mm": 29.786147253603467,
+      "predicted_side_mm": 6.120699503287483,
+      "tick": 973,
+      "push": 2,
+      "peak_turn_deg": 58.842371346965884,
+      "fps": 30,
+      "poster_index": 158,
+      "frame_count": 499,
+      "source_sha256": [
+        {
+          "npz": "59ed090f223bbdac683d751e944e2d837c7bab7e289131d733599c8774235ede",
+          "json": "33a0abc6c0726badb2ad65b188937cf772c6a2bd2ec009b6b09f72a8572ed7db"
+        },
+        {
+          "npz": "b413342d7e09ce1ef420b0a4a48410a90ad473c98877745bb8b2e91d7b9409ed",
+          "json": "9b47990d6b601ab69ee4d7d7c77a77a5ac93f5af0d65756585f2272365c04a43"
+        }
+      ],
+      "timeline_sha256": "3d6f3bc5269cd0319571c2f82fa37c31b954ef1cde4bba0fbc62fc77e866bac5",
+      "mp4_sha256": "f85f3bedf762f645b04dfec63ebf363648f5f7a789a85d86581569612becd831",
+      "png_sha256": "a025a3b71d8c46a11036928072e5f23dc39608434b12667589efb41660e19f86"
+    },
+    "vision": {
+      "split": "low",
+      "case": 10,
+      "full": {
+        "final_mm": 6.433080314668831,
+        "peak_mm": 16.319281009563387,
+        "success": true
+      },
+      "v148": {
+        "final_mm": 7.459381925457295,
+        "peak_mm": 12.81887795475932,
+        "success": true
+      },
+      "title": "How far did the visual estimate move?",
+      "selection": "shift_after_turn",
+      "outcome_change": "unchanged",
+      "limit_ratio_drop": -0.07002585793243976,
+      "vision_shift_mm": 0.7816397459813553,
+      "vision_sigma_mm": 0.15196284501520368,
+      "vision_missing": 0,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": null,
+      "predicted_side_mm": null,
+      "tick": 1021,
+      "push": 2,
+      "peak_turn_deg": 79.62322376575226,
+      "fps": 30,
+      "poster_index": 164,
+      "frame_count": 576,
+      "source_sha256": [
+        {
+          "npz": "df10f7aadf21beace381c10ecdd5019ac2227a8b35e772ac841263c175f1ad82",
+          "json": "10700776555d60ee95a12da6d48214eabac68de8a70f1033d3930acd13bbae68"
+        },
+        {
+          "npz": "5ed3b00eb72c6a666a64b2191bbe9d945b41e7216fca766f40615c761c24755b",
+          "json": "7e0250f24be95277efd7ac5618bef734d1982b15d682256c545da5a9a244f632"
+        }
+      ],
+      "timeline_sha256": "86f3ce36bceccffc94365d18b9b093cb84199ea8efd368e0672f3d72d9578cde",
+      "mp4_sha256": "b53f33c3bd38702b273165366ede74dc1974986058f54d76231d4dbe457c5525",
+      "png_sha256": "bf97722f9f43820e3e9abe2b6a09a829ca42943251cd1bb738859c1696400597"
+    },
+    "gain": {
+      "split": "low",
+      "case": 21,
+      "full": {
+        "final_mm": 7.521535439849281,
+        "peak_mm": 18.84514790035239,
+        "success": true
+      },
+      "v148": {
+        "final_mm": 12.753116746983538,
+        "peak_mm": 15.228817225840961,
+        "success": false
+      },
+      "title": "Only V152 met both limits",
+      "selection": "paired_gain",
+      "outcome_change": "gain",
+      "limit_ratio_drop": 0.3330542796807344,
+      "vision_shift_mm": 0.5593901046932653,
+      "vision_sigma_mm": 0.15495198685869976,
+      "vision_missing": 0,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": null,
+      "predicted_side_mm": null,
+      "tick": 3287,
+      "push": 5,
+      "peak_turn_deg": 0.18130672370000203,
+      "fps": 30,
+      "poster_index": 447,
+      "frame_count": 629,
+      "source_sha256": [
+        {
+          "npz": "4b56081230810b0ee708b0d271f40cbd37fea30050797f563656d91cf4b39927",
+          "json": "b45e8363aff961c95f3014da2d42a3d157eeec56af4eca0901077bce2316cc34"
+        },
+        {
+          "npz": "8d8436a30703ecc1ba8d790e2fcccd73385137e49e169d50dc75e0765388c2ae",
+          "json": "e7e2a39cb07353e0e53b9baa503f4dff1d31fdc612552d070fcba4ad672c699d"
+        }
+      ],
+      "timeline_sha256": "1c4b39a65f504baf72a90a96c26275ee8e5fdbf42c6d06edd1389b27cf7bc29c",
+      "mp4_sha256": "7e2273093f4ec8cbdd34919b2793a2041c74eda1fceb1b1d98a65a8d7a1e9406",
+      "png_sha256": "bf1facc56a874c714bd83da904fd632eeb10b84a3eb9495e9cd21c2bff67a1fb"
+    },
+    "loss": {
+      "split": "low",
+      "case": 14,
+      "full": {
+        "final_mm": 30.508397151221725,
+        "peak_mm": 21.00400182311795,
+        "success": false
+      },
+      "v148": {
+        "final_mm": 9.843603013010538,
+        "peak_mm": 19.431065537645267,
+        "success": true
+      },
+      "title": "Only V148 met both limits",
+      "selection": "paired_loss",
+      "outcome_change": "loss",
+      "limit_ratio_drop": -2.066479413821119,
+      "vision_shift_mm": 0.8002256853980025,
+      "vision_sigma_mm": 0.09652632640463572,
+      "vision_missing": 0,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": null,
+      "predicted_side_mm": null,
+      "tick": 1553,
+      "push": 3,
+      "peak_turn_deg": 1.346924755242404,
+      "fps": 30,
+      "poster_index": 231,
+      "frame_count": 573,
+      "source_sha256": [
+        {
+          "npz": "2e1b567e5771d332576c89b9aaf0420600237c19fddce80832d8a104ea5f5b60",
+          "json": "ff8742fac957727d9f55263315eb6f9c8acbbd46618c704d8e83242ce2da5bfe"
+        },
+        {
+          "npz": "d7146a63af8b83a351401c0669677f253167abc95159126b6445ab1f2625aa69",
+          "json": "0bda6f18b65d87506aa98ac4f89b95bdeb3e723fd3c6b27c14fe244036439a8d"
+        }
+      ],
+      "timeline_sha256": "17e45a3e5e8a00a889dfbce406e4b06434e86618eadd1e780a0f9235c7ef258c",
+      "mp4_sha256": "8d877e4ea960ca9783fd886168c94b73f78d56341c988c7a3b64e561e521d5d2",
+      "png_sha256": "82a623a5199227a1a2025098a729831d562072ca99b2894dcafbb7e0800978d3"
+    },
+    "studio": {
+      "panels": [
+        {
+          "split": "low",
+          "case": 0,
+          "final_mm": 3.0698950826727427,
+          "peak_mm": 24.819369095581326,
+          "success": false
+        },
+        {
+          "split": "high",
+          "case": 0,
+          "final_mm": 7.789015041358823,
+          "peak_mm": 18.243127587283233,
+          "success": true
+        },
+        {
+          "split": "west",
+          "case": 0,
+          "final_mm": 18.683871205961008,
+          "peak_mm": 32.83818787333429,
+          "success": false
+        },
+        {
+          "split": "east",
+          "case": 0,
+          "final_mm": 9.99376101953567,
+          "peak_mm": 24.20731919903902,
+          "success": false
+        }
+      ],
+      "fps": 15,
+      "poster_index": 19,
+      "frame_count": 203,
+      "source_sha256": [
+        {
+          "npz": "83e1418054b06202e55b336d3e7ecbf41797e727663b8d90e11054397947a16d",
+          "json": "c07649544598e8bc1a0adabc889c1458f1c6d65a1116ea710b3ebd4fa3e17ef7"
+        },
+        {
+          "npz": "b4bb2b51c70957d68b0ab7a387cffad85f1ea0d5a7437ed010e450e623016251",
+          "json": "92736f0613b255a6f9facd191f2b7246ff5d64d145915d31f90ab0ab2200bc7d"
+        },
+        {
+          "npz": "f168ab7273b479feca76e5d57084dd81b1b9495fb0d44b93fc960f73e206e600",
+          "json": "6b32c0d68e573cd0a78209604e2b9745af3b3c3d614ed5ff25c25e70980cbbaa"
+        },
+        {
+          "npz": "6c9d1b6026801aea4cde2c6225fc3d18285f8ae525747ddf5693ed58ce69671a",
+          "json": "5e147ef374519d978946c45b3c9a845ae2838d00ff0771dc4a900b9ee4febed1"
+        }
+      ],
+      "timeline_sha256": "7d0edf3371a0ea54c880156727f42aeba6c580e401fa90bbbff5fd051c28ec13",
+      "mp4_sha256": "ccbab20407011e4f9f38bb591bf5daa0a27ecf0e23a685d85d25311de9f6ad03",
+      "png_sha256": "ed61f40fc4a9ed688292dcdfe857be2cb4f1d23f72099255475eaa9fc2cca322"
+    }
+  }
+}

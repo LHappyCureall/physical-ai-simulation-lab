@@ -1,0 +1,3101 @@
+{
+  "cases": [
+    {
+      "split": "low",
+      "case": 0,
+      "first": "v148",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 7.035626918242337,
+        "peak_mm": 16.8679489159616,
+        "gap_mm": 4.185406805781591,
+        "side_mm": 5.6552998154663126,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          32.46779995970428,
+          74.57960001192987,
+          57.5441000983119,
+          58.905000099912286,
+          0.07180008105933666
+        ],
+        "probe": "d723fdab7b8429911c327a42fd78f6caeb2105271148a90a01b1ec963b234e57",
+        "status": "planner stop",
+        "ticks": 2509,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 42.5569975559617,
+              "tail_prob": 0.0590282492204235
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 78,
+              "screen_cells": 390,
+              "truncated": true
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 10.318247995558847,
+              "tail_prob": 0.003943145839614114
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 109,
+              "screen_cells": 327,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 10.234988875173721,
+              "tail_prob": 0.002898504804898892
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 45,
+              "screen_cells": 225,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "059c357d34b187db49cb6ab37eb31d855eb9eeeb660a3f15518583cf5292c388",
+        "camera": "44dbd684692e1ab70c6d80801bac82b3ed86d49ccc86ad819163d35d3d0f28c8",
+        "commands": "b8fd83584e3d29b09081ee72e5115464e77984361bedf2d102aff44055a3e95a"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 8.946556332777076,
+        "peak_mm": 17.552173745932233,
+        "gap_mm": 5.351740891967027,
+        "side_mm": 7.16936117382864,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          52.396300015971065,
+          85.90169972740114,
+          64.74169995635748,
+          0.08099991828203201
+        ],
+        "probe": "d723fdab7b8429911c327a42fd78f6caeb2105271148a90a01b1ec963b234e57",
+        "status": "planner stop",
+        "ticks": 1893,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": 989,
+            "brake": 989,
+            "alarm": 989,
+            "joint": 973,
+            "vision": 941
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 1574
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 37.551614387956924,
+              "tail_prob": 0.052157390891426444
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 78,
+              "screen_cells": 390,
+              "truncated": true
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 10.235825219974746,
+              "tail_prob": 0.003664251597212548
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 47,
+              "screen_cells": 235,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "8709988a1afa8a8ffdb96e87fe63370b9420fc6fa081b1d14275951860e55fab",
+        "camera": "a54321c9cfc55ac4725fb63e09a051f1cfab21b79de7e13eebfce5e922174b59",
+        "commands": "655853d701534ab06f02dbda121baa704a2e87160077623d5928f52076b0aff1"
+      }
+    },
+    {
+      "split": "low",
+      "case": 1,
+      "first": "full",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 9.894410248199614,
+        "peak_mm": 14.257847031802838,
+        "gap_mm": -1.7489218015298478,
+        "side_mm": -9.73861523481707,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          30.90139990672469,
+          74.36120021156967,
+          75.83999983035028,
+          75.04320004954934,
+          58.637200156226754
+        ],
+        "probe": "8288e02b76320d217ff8780ea97a78b8142fb9456843c6c6b4efe6b4aea3078d",
+        "status": "budget",
+        "ticks": 3138,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": 1605,
+            "brake": 1605,
+            "alarm": 1605,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": 2234,
+            "alarm": 2234,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 33.49097452036811,
+              "tail_prob": 0.0582651690883427
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 67,
+              "screen_cells": 335,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 25.185659453582375,
+              "tail_prob": 0.08093810287958496
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 123,
+              "screen_cells": 615,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 12.019877396153493,
+              "tail_prob": 0.015098149180050148
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 120,
+              "screen_cells": 600,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 9.45046877856332,
+              "tail_prob": 0.007793057469980801
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 96,
+              "screen_cells": 480,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "cb86b183a7739fe3ebe43f6964576fd0f09cffa722dd3657ae9b4d405bdc58a0",
+        "camera": "4ad9c54b2a15a4cd775a1c8a54d2c7b74730f74641e76b4b24ce37b5ea84c9b5",
+        "commands": "dff4412ce247619b4071129134295c74826eee1fd2982eca0d6d970a6bb3515f"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 6.413761587400646,
+        "peak_mm": 15.312407034358062,
+        "gap_mm": 1.1897295974976092,
+        "side_mm": -6.302450411138055,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          35.002199932932854,
+          77.16790004633367,
+          82.99649995751679,
+          79.7526000533253,
+          57.439800119027495
+        ],
+        "probe": "8288e02b76320d217ff8780ea97a78b8142fb9456843c6c6b4efe6b4aea3078d",
+        "status": "budget",
+        "ticks": 3136,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 941
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": 1605,
+            "brake": 1605,
+            "alarm": 1605,
+            "joint": null,
+            "vision": 1573
+          },
+          {
+            "push": 4,
+            "side": 2218,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": 2218,
+            "vision": 2202
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2817
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 29.64519365976822,
+              "tail_prob": 0.12051809050679291
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 67,
+              "screen_cells": 335,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 21.63513138679303,
+              "tail_prob": 0.04311471069412712
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 123,
+              "screen_cells": 615,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 9.78742342302414,
+              "tail_prob": 0.0028328058926075715
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 122,
+              "screen_cells": 610,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 10.100804850566703,
+              "tail_prob": 0.0026649271903932963
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 106,
+              "screen_cells": 530,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          }
+        ],
+        "physical": "555aa77e54894cc32d9975229d3677eec49c499d8f7ad876d16c2f79b9798744",
+        "camera": "f5b651c6199854f621741a341e75f558f1ee40d3ac085e7a23b12d9da18c3fc6",
+        "commands": "013a45133087d1a61cd7b4f600f842628a6f61af0ccab6427006ffb10d9d5a95"
+      }
+    },
+    {
+      "split": "low",
+      "case": 2,
+      "first": "v148",
+      "v148": {
+        "success": false,
+        "breach": false,
+        "final_mm": 16.07952902267534,
+        "peak_mm": 17.960226129423535,
+        "gap_mm": 5.181060909343474,
+        "side_mm": 15.221953272978192,
+        "failure": "lateral",
+        "first_breach": null,
+        "profile": [
+          33.41510007157922,
+          57.986700208857656,
+          68.3345003053546,
+          50.29370007105172,
+          58.319199830293655
+        ],
+        "probe": "ae582cfafa7e9c390e070de2fa9a46eff3a1630f63974b2555c1e7212a4c192a",
+        "status": "budget",
+        "ticks": 3131,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": 1585,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": 2229,
+            "alarm": 2229,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 20.70701909931535,
+              "tail_prob": 0.015930427643456476
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 76,
+              "screen_cells": 380,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 15.062166677058226,
+              "tail_prob": 0.00890446395665899
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 153,
+              "screen_cells": 765,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 9.419912377944861,
+              "tail_prob": 0.0029743505844869985
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 66,
+              "screen_cells": 198,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 8.857530972859646,
+              "tail_prob": 0.003153263313857964
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 101,
+              "screen_cells": 505,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "7207621b88f82f9343b8c9dc13c3e3d1e7506c69d9e2380d98f5c7844e3df403",
+        "camera": "2eb57e39a539af4b4848e6101a909c7eb5e902a1bcfd265a7e666ef6423e1f2b",
+        "commands": "091256cb6495d8d057705c3f1feb7b99bac7846e0bcff99dca695506dedc86e1"
+      },
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 21.15273862954893,
+        "peak_mm": 14.831662463476365,
+        "gap_mm": 2.3562327880407166,
+        "side_mm": 21.021096987992166,
+        "failure": "lateral",
+        "first_breach": null,
+        "profile": [
+          35.67259991541505,
+          64.3172999843955,
+          76.45019982010126,
+          57.442500023171306,
+          64.68089995905757
+        ],
+        "probe": "ae582cfafa7e9c390e070de2fa9a46eff3a1630f63974b2555c1e7212a4c192a",
+        "status": "budget",
+        "ticks": 3130,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 941
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 1569
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2193
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2812
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 18.24679553812922,
+              "tail_prob": 0.01663566628612306
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 76,
+              "screen_cells": 380,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 10.829262526406136,
+              "tail_prob": 0.005956074445877207
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 153,
+              "screen_cells": 765,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 8.832488090489635,
+              "tail_prob": 0.00244957725959165
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 72,
+              "screen_cells": 216,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 8.751852652890506,
+              "tail_prob": 0.002145036798795657
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 108,
+              "screen_cells": 324,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          }
+        ],
+        "physical": "8c84cafc94170c5fe8227ebd62f8e795c3ecb8020e4f0dba106340e70aa8390b",
+        "camera": "7f85da352e53f8e32128a2962ef3fbd451d304566ac9ebc7f90df016fae69043",
+        "commands": "8bf8e5f51cb750c399e337810ed61d3f4541592d0d2f48a6d6ffbf5e9101b2d1"
+      }
+    },
+    {
+      "split": "high",
+      "case": 0,
+      "first": "full",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 5.237934704020214,
+        "peak_mm": 15.42482544568158,
+        "gap_mm": -0.5478354051462483,
+        "side_mm": 5.209206881325368,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          35.08850000798702,
+          83.13780021853745,
+          96.85219987295568,
+          77.42700004018843,
+          66.8279998935759
+        ],
+        "probe": "fdf38a989fdbcd5b86c64520c0f5f78dcd2b4b810644b1ef34e77db9c1c4ec7b",
+        "status": "budget",
+        "ticks": 3141,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": 1594,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 17.495055979978588,
+              "tail_prob": 0.024866024616529033
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 59,
+              "screen_cells": 295,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 12.62487342528767,
+              "tail_prob": 0.011929950671607239
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 50,
+              "screen_cells": 250,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 10.53041184866268,
+              "tail_prob": 0.009551941304153173
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 46,
+              "screen_cells": 230,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 9.566165157204521,
+              "tail_prob": 0.007887107803229829
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 91,
+              "screen_cells": 455,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "812226685695f409d1b56437586b60e7ab1d8bde87968dbf45eba4a92be23947",
+        "camera": "eda931c401ce2c2195aa779ba3a0190d04388fdc7e3d84a8c1336a819cc55d50",
+        "commands": "e88734e8c39d317c96dab31a24a8b47ad07092b76d19481f18c056bbe422a931"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 5.787587650955556,
+        "peak_mm": 16.36544716108367,
+        "gap_mm": 3.0104289498425536,
+        "side_mm": 4.943024211496754,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          38.93969999626279,
+          102.13990020565689,
+          65.14430022798479,
+          66.54969998635352,
+          61.50740012526512
+        ],
+        "probe": "fdf38a989fdbcd5b86c64520c0f5f78dcd2b4b810644b1ef34e77db9c1c4ec7b",
+        "status": "budget",
+        "ticks": 3139,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 941
+          },
+          {
+            "push": 3,
+            "side": 1594,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 1578
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": 2235,
+            "vision": 2203
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2823
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 15.474721129656063,
+              "tail_prob": 0.016822718455590423
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 59,
+              "screen_cells": 295,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 11.195457317820608,
+              "tail_prob": 0.008905380332971538
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 50,
+              "screen_cells": 250,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 8.945358216163122,
+              "tail_prob": 0.004443215393260722
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 46,
+              "screen_cells": 230,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 8.090446978524577,
+              "tail_prob": 0.003211570603910834
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 90,
+              "screen_cells": 450,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          }
+        ],
+        "physical": "e4bfc285c7abeffd0d61dc1d0c62a67932f537d9ddf579846becccba85c140c2",
+        "camera": "96ec8d48bd9eda41a99995ccab0e9bbd141a66cac56a3614e080613b8536ae5b",
+        "commands": "a1f1aab366df25a12083385a48627592a28d2edb0420eda13b0128ef563cd477"
+      }
+    },
+    {
+      "split": "high",
+      "case": 1,
+      "first": "v148",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 6.753396430271652,
+        "peak_mm": 12.00401627629021,
+        "gap_mm": 6.73575996541289,
+        "side_mm": -0.48775099461389737,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          41.52999981306493,
+          57.61340004391968,
+          52.70909983664751,
+          57.30440001934767,
+          0.09249988943338394
+        ],
+        "probe": "bce7c4720bfb278b1d26a45610b99f46cd9038a49828fadb64b27f98eeaa9562",
+        "status": "planner stop",
+        "ticks": 2489,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": 1562,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 23.45737217386084,
+              "tail_prob": 0.014920853776359
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 73,
+              "screen_cells": 365,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 15.154950273673931,
+              "tail_prob": 0.006012310889308051
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 68,
+              "screen_cells": 340,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 10.997564664940827,
+              "tail_prob": 0.0036091663541988404
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 55,
+              "screen_cells": 275,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "6a02709bdec70467a007a307dc5c9c98d26b00e8ba19d7a84b731a69720ab463",
+        "camera": "709702378165d9048064da1709caff3b2d74b95389af9efaaef6d52e53805855",
+        "commands": "9bbd7dcd31b47f2d94cf97e29c4ec9cd4e4d311600744c0f6d9dfa65dc881cc8"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 7.085524364274575,
+        "peak_mm": 10.47320975844518,
+        "gap_mm": 6.078617757061806,
+        "side_mm": -3.64075015350704,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          33.900999929755926,
+          58.79619996994734,
+          59.91329997777939,
+          63.116899924352765,
+          0.05970010533928871
+        ],
+        "probe": "bce7c4720bfb278b1d26a45610b99f46cd9038a49828fadb64b27f98eeaa9562",
+        "status": "planner stop",
+        "ticks": 2488,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 912
+          },
+          {
+            "push": 3,
+            "side": 1554,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": 1570,
+            "vision": 1546
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2172
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 20.763824669574163,
+              "tail_prob": 0.027272253020226657
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 73,
+              "screen_cells": 365,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 13.48717425808029,
+              "tail_prob": 0.005286920516604665
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 68,
+              "screen_cells": 340,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 9.494071724289777,
+              "tail_prob": 0.004782262802885109
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 35,
+              "screen_cells": 175,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 4,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "34009fd2e916976e792831b623ee591b18bbc8ddc1a55a5af5e1f3d1ff60a303",
+        "camera": "4ab618b76419bb661f6a5d8bc70392720e4293d1ac96d1ad52452d118d851ef7",
+        "commands": "f104172ddee14ab2ab42d2a747f99e7f4607eca401f2d50b412cf6017e8461da"
+      }
+    },
+    {
+      "split": "high",
+      "case": 2,
+      "first": "full",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 6.713371286060308,
+        "peak_mm": 11.974675794660987,
+        "gap_mm": -4.993201194680054,
+        "side_mm": 4.487459844271002,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          30.280900187790394,
+          51.41779989935458,
+          72.95510009862483,
+          48.30590006895363,
+          0.07859990000724792
+        ],
+        "probe": "f7cb9e32aa45cc703f27025072ca28089775adbc1c23e80dce4baee2f7ab1457",
+        "status": "planner stop",
+        "ticks": 2520,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": 2225,
+            "alarm": 2225,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 8.19746036573711,
+              "tail_prob": 0.005628173255434845
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 82,
+              "screen_cells": 410,
+              "truncated": true
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 43.35709996542063,
+              "tail_prob": 0.08875127979743618
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 148,
+              "screen_cells": 740,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 19.006823199719868,
+              "tail_prob": 0.024431288880534578
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 63,
+              "screen_cells": 315,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "19c4aae4a7c76f2157801cbc720181d3563011cee6d46aa1e5cf6413c3eaf86a",
+        "camera": "2b8a6dc197d34d3da18811e89078a7a250cd32fb7f6d1cffde256b714018d510",
+        "commands": "4e5c117b55bda3be937b2eacf92a3d3c56e7b113db64847a6f2a2484f2e46e8e"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 8.626847434411387,
+        "peak_mm": 13.835158809458848,
+        "gap_mm": -3.438417734112311,
+        "side_mm": 7.9120022840209225,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          29.998800018802285,
+          62.25249986164272,
+          47.40659985691309,
+          54.22280007041991,
+          50.0174998305738
+        ],
+        "probe": "f7cb9e32aa45cc703f27025072ca28089775adbc1c23e80dce4baee2f7ab1457",
+        "status": "budget",
+        "ticks": 3135,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": 957,
+            "alarm": 957,
+            "joint": null,
+            "vision": 941
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 1560
+          },
+          {
+            "push": 4,
+            "side": 2204,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": 2212,
+            "vision": 2196
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2818
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 7.220724591425082,
+              "tail_prob": 0.0023967566684132157
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 82,
+              "screen_cells": 410,
+              "truncated": true
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 30.26384942802637,
+              "tail_prob": 0.060934939069586504
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 148,
+              "screen_cells": 740,
+              "truncated": true
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 10.762403210353371,
+              "tail_prob": 0.008048986321464736
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 119,
+              "screen_cells": 595,
+              "truncated": false
+            },
+            "rl_changed": true,
+            "risk_changed": true
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 8.155920779488197,
+              "tail_prob": 0.002172605711266684
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 21,
+              "screen_cells": 105,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          }
+        ],
+        "physical": "5ac41ad2e90c62e170107c5960980c062ca79bc150a3c366695826f005c1db3b",
+        "camera": "63067543fbd889386397d81d709f3d2826925f04c3a6a9eab93a1d5a8d27cd80",
+        "commands": "053fca138694ef6911aa5204aedea5969e15733055dcd500d66368ff5f3db5d5"
+      }
+    },
+    {
+      "split": "west",
+      "case": 0,
+      "first": "v148",
+      "v148": {
+        "success": false,
+        "breach": false,
+        "final_mm": 50.66082614241217,
+        "peak_mm": 5.689279213252372,
+        "gap_mm": -11.684234113841375,
+        "side_mm": 49.29500967242685,
+        "failure": "lateral",
+        "first_breach": null,
+        "profile": [
+          34.25040002912283,
+          65.99550019018352,
+          50.364800030365586,
+          49.72989996895194,
+          40.398600278422236
+        ],
+        "probe": "b409b773700e7c02611b47a06c0b965cb38ac5796a6bd76afa2860cabe896d6c",
+        "status": "budget",
+        "ticks": 3117,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": 2194,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 11.506236067030395,
+              "tail_prob": 0.01361951390592445
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 71,
+              "screen_cells": 355,
+              "truncated": true
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 13.40519027105227,
+              "tail_prob": 0.023255378210795954
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 131,
+              "screen_cells": 655,
+              "truncated": true
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 7.928580672505952,
+              "tail_prob": 0.006588490513008711
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 26,
+              "screen_cells": 130,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 8.31206487167806,
+              "tail_prob": 0.0066007775059147965
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 10,
+              "screen_cells": 50,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "6498f5a69e90586366e3e893c63ffc9e73aeac95cd89bffbb7dd2d2594baf233",
+        "camera": "17f6d945ec2d7799db8c2dffb97ce40c4be1fe9247437d3a32f978402e775951",
+        "commands": "79b0ef99bd0f2a72d22fbdbd61be0e5d571bda66aefeb498221df166d1dd43e6"
+      },
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 51.5816218553796,
+        "peak_mm": 11.098200556063125,
+        "gap_mm": -13.231314009426232,
+        "side_mm": 49.855752354320515,
+        "failure": "lateral",
+        "first_breach": null,
+        "profile": [
+          33.05490012280643,
+          47.31150018051267,
+          62.23009992390871,
+          46.767199877649546,
+          46.73999990336597
+        ],
+        "probe": "b409b773700e7c02611b47a06c0b965cb38ac5796a6bd76afa2860cabe896d6c",
+        "status": "budget",
+        "ticks": 3117,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 912
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 1536
+          },
+          {
+            "push": 4,
+            "side": 2194,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2178
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2798
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 10.240480509892691,
+              "tail_prob": 0.008047323478939291
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 71,
+              "screen_cells": 355,
+              "truncated": true
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 12.122333008588079,
+              "tail_prob": 0.022188038091991075
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 131,
+              "screen_cells": 655,
+              "truncated": true
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 7.069298939425611,
+              "tail_prob": 0.0013417017918736572
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 26,
+              "screen_cells": 130,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 6.747615311531117,
+              "tail_prob": 0.0019203773569663265
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 10,
+              "screen_cells": 50,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          }
+        ],
+        "physical": "e9d1fa6f0baeafba35417183f3907150ced39f3faddfdc14cf221ad5135a103a",
+        "camera": "5b7952002df077d8aedaf99a506e22d1c9e40aafa4efb49a9dbb7e7317cfb21a",
+        "commands": "6709c47232ae03b83b6cc28383da42e13ec51450d9c387c5d06f5242f503abcd"
+      }
+    },
+    {
+      "split": "west",
+      "case": 1,
+      "first": "full",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 7.8948323428905365,
+        "peak_mm": 14.624337630973466,
+        "gap_mm": 6.374786984650468,
+        "side_mm": -4.657302719673853,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          34.70889991149306,
+          75.011600041762,
+          37.18430013395846,
+          0.09689992293715477
+        ],
+        "probe": "181d8341e4e1c5ad118510972cace33447167234069b00614d2d8e2bfdbf3f14",
+        "status": "planner stop",
+        "ticks": 1906,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 18.77118957703,
+              "tail_prob": 0.02305445141704799
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 75,
+              "screen_cells": 375,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 14.852444575304508,
+              "tail_prob": 0.008855869121305699
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 67,
+              "screen_cells": 201,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "808d1a6beb7a839dda2b80daf10823832f4be518f86883490f6834c2fc5fbe32",
+        "camera": "00f3e68978d882716af44e0947783df7c131d388997188d4e932d892270cc67a",
+        "commands": "2029ff79be0d6058ac2eb39809d0a5416f48ea70d891504fceda205abd4a78d9"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 8.554052775578993,
+        "peak_mm": 14.620375017300654,
+        "gap_mm": 7.254151583219997,
+        "side_mm": -4.5331119217439895,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          34.533899975940585,
+          74.25349997356534,
+          43.0956999771297,
+          0.06150011904537678
+        ],
+        "probe": "181d8341e4e1c5ad118510972cace33447167234069b00614d2d8e2bfdbf3f14",
+        "status": "planner stop",
+        "ticks": 1906,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 941
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 1581
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 16.662934447468405,
+              "tail_prob": 0.03133271589348553
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 75,
+              "screen_cells": 375,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 13.18093563225736,
+              "tail_prob": 0.00223652222961732
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 67,
+              "screen_cells": 201,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "89fc3828529a2c669b934cd2830505d8a6a4ee29e2b27978392fef976769945d",
+        "camera": "d96f09dcaebcfa018e1c362d38cfd4cf8b07fc7381083de4801f0b216527639b",
+        "commands": "3ea50a232cfe2fd46be91992ad5ed0222dbe0ec10f208e934d013a9c7616882c"
+      }
+    },
+    {
+      "split": "west",
+      "case": 2,
+      "first": "v148",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 9.378049008870972,
+        "peak_mm": 13.243967167108423,
+        "gap_mm": 8.333615935991613,
+        "side_mm": 4.301005538728415,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          35.70570005103946,
+          62.22910014912486,
+          58.125599985942245,
+          66.52379990555346,
+          0.06480002775788307
+        ],
+        "probe": "7893fb9e007a55725d4a9b2c3f0a34e990c089463232d8669ed886f7b9e52512",
+        "status": "planner stop",
+        "ticks": 2491,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 17.5064730999205,
+              "tail_prob": 0.014757014829952512
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 72,
+              "screen_cells": 360,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 13.58053168443853,
+              "tail_prob": 0.008954380371950782
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 65,
+              "screen_cells": 325,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 7.879903341047681,
+              "tail_prob": 0.002551046163732813
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 51,
+              "screen_cells": 255,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "b3cfcded613aa75a5d18499f7def743d0ab9a247801ac1991689cc6889cbce6b",
+        "camera": "5dbeb39499a45dd06b97f95e675e79ac3ba65de0e1358b1e4bfd0f0c36045996",
+        "commands": "e67e58b6a34724da828a9d20bc8caf92b47575e6163e9e39c65bea0599e492a8"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 8.578553157748155,
+        "peak_mm": 12.863787934972496,
+        "gap_mm": 3.360924817422516,
+        "side_mm": 7.8927662230642746,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          35.38229991681874,
+          68.9810998737812,
+          54.69449982047081,
+          76.55930006876588,
+          56.196599965915084
+        ],
+        "probe": "7893fb9e007a55725d4a9b2c3f0a34e990c089463232d8669ed886f7b9e52512",
+        "status": "budget",
+        "ticks": 3108,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 912
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": 1564,
+            "vision": 1548
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2174
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2791
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 15.520898052530798,
+              "tail_prob": 0.013812283019763118
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 72,
+              "screen_cells": 360,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 11.917314644552215,
+              "tail_prob": 0.002986928513765062
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 65,
+              "screen_cells": 325,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 6.834535707645931,
+              "tail_prob": 0.0005246818067075298
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 49,
+              "screen_cells": 147,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 7.4537945928015,
+              "tail_prob": 0.000857180776086922
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 110,
+              "screen_cells": 330,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          }
+        ],
+        "physical": "c726eee1e8c54acb3a01023c53f42cca73c9cf185a5629d54e0f5c5b345409aa",
+        "camera": "2dc6057db429804d673b2fa82385d486c28e7225cbd64e5726a53d48702b093d",
+        "commands": "778279793fb20886a5e45e5559daf99da6f0b3df28ffeda84e500bbc6c44ed66"
+      }
+    },
+    {
+      "split": "east",
+      "case": 0,
+      "first": "full",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 8.895363600141197,
+        "peak_mm": 11.28178111055028,
+        "gap_mm": -3.359652413600789,
+        "side_mm": 8.236518028785184,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          34.613699885085225,
+          67.52529996447265,
+          42.147299740463495,
+          57.36930016428232,
+          0.07340009324252605
+        ],
+        "probe": "fea70373793e6f2746d5f0562fb56908bb3e1ccc22a098d5ff8ed40f5abbf427",
+        "status": "planner stop",
+        "ticks": 2526,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": 1597,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 19.22497220509396,
+              "tail_prob": 0.01598344391386907
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 80,
+              "screen_cells": 400,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 14.068743156806333,
+              "tail_prob": 0.009993407856600118
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 66,
+              "screen_cells": 330,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 10.100530065391911,
+              "tail_prob": 0.0031378346200096486
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 37,
+              "screen_cells": 185,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "7323d2b7b75986eaf12e6ed63c03cbe85018e745c00d22a5fcae4c12a2d0a7a1",
+        "camera": "785fc79c0733a08ff66c820dd0c956feda19219c552ba9bf10ace4968a466e6c",
+        "commands": "f9f0ad596a8b2e1bb09893bfd5daf2680c5e96499701af6ea032f1d3719baf3d"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 6.290966324654888,
+        "peak_mm": 15.893507883341936,
+        "gap_mm": -1.852381487748792,
+        "side_mm": 6.012066210695571,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          36.08739981427789,
+          85.60100011527538,
+          35.97950004041195,
+          0.0849999487400055
+        ],
+        "probe": "fea70373793e6f2746d5f0562fb56908bb3e1ccc22a098d5ff8ed40f5abbf427",
+        "status": "planner stop",
+        "ticks": 1904,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 941
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": 1597,
+            "vision": 1581
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 17.02298425687525,
+              "tail_prob": 0.02179727019842434
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 80,
+              "screen_cells": 400,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 12.612682508020201,
+              "tail_prob": 0.003382043864990831
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 66,
+              "screen_cells": 330,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "9846b97f0f88d3de79dfd68fe66762713e16cd580fc7ad11ddfd18297577a6af",
+        "camera": "4b7714ca9fcd7df8c2a322a4d2c02fde72dce8df7b0c4106281ed5830a461181",
+        "commands": "522523f32ff7ebe097b70da3e91ba59f770b668e9e1bdf558d4221b15f916b06"
+      }
+    },
+    {
+      "split": "east",
+      "case": 1,
+      "first": "v148",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 7.821964197930538,
+        "peak_mm": 14.691212927416718,
+        "gap_mm": 6.628306152518976,
+        "side_mm": -4.15315319512611,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          33.23980001732707,
+          76.06789981946349,
+          55.5357001721859,
+          56.94409995339811,
+          0.0700000673532486
+        ],
+        "probe": "1a1c716ad24be96c22d43b24531d48947abde0b397ad2a2e6aa2fea68ef97919",
+        "status": "planner stop",
+        "ticks": 2489,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": 1568,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 27.39714170633948,
+              "tail_prob": 0.019819634309710007
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 80,
+              "screen_cells": 400,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 11.355337693301221,
+              "tail_prob": 0.004808423530438452
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 46,
+              "screen_cells": 230,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 7.783817235068513,
+              "tail_prob": 0.002864072069675495
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 46,
+              "screen_cells": 230,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "d0a5a139b559d153f5e676f409d70a48f4d8f3ab27862a0e7630f3fb2814e536",
+        "camera": "f4615105f16e566b81f87ac16034e768a9f2c73fb7dd4cc8cab334f03c464626",
+        "commands": "c23194b8afc5d3a1f1e23c2974349c9ac0957ea05f3f695767197bceff27caf8"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 7.622723096372381,
+        "peak_mm": 15.162197231499784,
+        "gap_mm": 6.53899447632041,
+        "side_mm": -3.9175832655631084,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          33.39730016887188,
+          63.945700181648135,
+          62.03960021957755,
+          60.754999751225114,
+          0.05460018292069435
+        ],
+        "probe": "1a1c716ad24be96c22d43b24531d48947abde0b397ad2a2e6aa2fea68ef97919",
+        "status": "planner stop",
+        "ticks": 2488,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 912
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": 1584,
+            "vision": 1552
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2172
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 3,
+            "angular": {
+              "radius_deg": 24.27336280454841,
+              "tail_prob": 0.035228387242823414
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 80,
+              "screen_cells": 400,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 9.537890985666818,
+              "tail_prob": 0.002908783956792867
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 46,
+              "screen_cells": 230,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 7.724751633395201,
+              "tail_prob": 0.0007500686937703145
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 45,
+              "screen_cells": 225,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 4,
+            "queue_length": 0,
+            "angular": null,
+            "budget": null,
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "e22a8153b1283e5e0158957ace5549040fac4ab72bb4afedf3c14502bc1523f1",
+        "camera": "b1a4467667819f073a68a83beb692a5d8289b73a20e1829e6168b4814ea9b231",
+        "commands": "b2bcbf35afe74ad4ba897493fa41e7cf8ff3fac910476174bde521d326dce6ff"
+      }
+    },
+    {
+      "split": "east",
+      "case": 2,
+      "first": "full",
+      "v148": {
+        "success": true,
+        "breach": false,
+        "final_mm": 3.6384087633438438,
+        "peak_mm": 12.926815036952714,
+        "gap_mm": 3.160252734826815,
+        "side_mm": 1.803003322569572,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          33.16259989514947,
+          59.748300118371844,
+          96.69989999383688,
+          51.24430009163916,
+          61.79019995033741
+        ],
+        "probe": "52b179c8945048aefec65176bcb979e6267868f345115e85b7c1dbe4f9d94574",
+        "status": "budget",
+        "ticks": 3134,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 7.019932125840355,
+              "tail_prob": 0.0030828815256267734
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 86,
+              "screen_cells": 430,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 18.12718997961627,
+              "tail_prob": 0.01211673064582095
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 127,
+              "screen_cells": 381,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 13.225392807521862,
+              "tail_prob": 0.009491772614498423
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 126,
+              "screen_cells": 378,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 11.727711308196707,
+              "tail_prob": 0.005329500151300247
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 43,
+              "screen_cells": 129,
+              "truncated": false
+            },
+            "rl_changed": null,
+            "risk_changed": null
+          }
+        ],
+        "physical": "8d58eeb3d9978c4c32de045ac202b7547370ddccafe7c4ae7a35b33ed5c5d4c9",
+        "camera": "a96fb6fd415ed79e1caf42fa41b334ec4196cc88c6375bc1954e6e140fb59789",
+        "commands": "3709d4341b55deaa852d83c157431cc640a455e7fba79440687f168f09bf1c75"
+      },
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 4.238093188345321,
+        "peak_mm": 11.838332569137105,
+        "gap_mm": 3.251390623070924,
+        "side_mm": 2.7184357430893002,
+        "failure": "pass",
+        "first_breach": null,
+        "profile": [
+          57.1896000765264,
+          79.06050002202392,
+          84.7816001623869,
+          48.557299887761474,
+          51.61480000242591
+        ],
+        "probe": "52b179c8945048aefec65176bcb979e6267868f345115e85b7c1dbe4f9d94574",
+        "status": "budget",
+        "ticks": 3134,
+        "effects": [
+          {
+            "push": 1,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": null
+          },
+          {
+            "push": 2,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 941
+          },
+          {
+            "push": 3,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 1560
+          },
+          {
+            "push": 4,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": 2206,
+            "vision": 2182
+          },
+          {
+            "push": 5,
+            "side": null,
+            "early": null,
+            "brake": null,
+            "alarm": null,
+            "joint": null,
+            "vision": 2815
+          }
+        ],
+        "searches": [
+          {
+            "stroke": 1,
+            "queue_length": 2,
+            "angular": {
+              "radius_deg": 6.191346042847083,
+              "tail_prob": 0.0029365328018792626
+            },
+            "budget": {
+              "lanes": 5,
+              "device": "cuda",
+              "width": 86,
+              "screen_cells": 430,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 2,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 15.978056269643252,
+              "tail_prob": 0.006431956939758547
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 127,
+              "screen_cells": 381,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 3,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 11.685562816888424,
+              "tail_prob": 0.007773557756074807
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 126,
+              "screen_cells": 378,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          },
+          {
+            "stroke": 4,
+            "queue_length": 1,
+            "angular": {
+              "radius_deg": 9.878919239388695,
+              "tail_prob": 0.0026260080234085654
+            },
+            "budget": {
+              "lanes": 3,
+              "device": "cuda",
+              "width": 52,
+              "screen_cells": 156,
+              "truncated": false
+            },
+            "rl_changed": false,
+            "risk_changed": false
+          }
+        ],
+        "physical": "d0ffbd08e75731406374ea6f6e655dacd3daafcad1d8fbdab518db890822eb97",
+        "camera": "5d2832ca86a54cf6e77a8490a0a3280437f4a48532a69f8d19261aa584812468",
+        "commands": "c4a3e53963bddb246e1509a2fb45e8d93ca76931e6a34214636be51198e14431"
+      }
+    }
+  ],
+  "layouts": 12
+}

@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V152](BELIEF_RESULTS.md) | [Matched branch learning](BELIEF_POLICY.md) · [Risk-adaptive MPC](BELIEF_CONTROL.md) · [Films](BELIEF_VIDEO.md) | [108 pairs](../reference/belief/scores/paired.json) · [84 controls](../reference/belief/scores/ablate.json) · [Review](../examples/v152-review.zip) | [belief](../reference/belief/) |
+| [V151](BELIEF_JOINT.md) | [Coupled travel and steering](../belief_lab/joint.py) | [Held-out predictions](../reference/belief/joint/fit.json) | [joint](../reference/belief/joint/) |
+| [V150](BELIEF_SPIN.md) | [Rare rotation replay and angular momentum hypotheses](../belief_lab/spin.py) | [Calibration and training](../reference/belief/world/fit.json) | [world](../reference/belief/world/) |
+| [V149](BELIEF_VISION.md) | [RGB-D noise and recursive pose estimates](../belief_lab/vision.py) | [Held-out poses](../reference/belief/vision/fit.json) | [vision](../reference/belief/vision/) |
 | [V148](REPEAT_RESULTS.md) | [Multi-step returns and GPU search](REPEAT_POLICY.md) · [Rotation model](REPEAT_SPIN.md) · [Films](REPEAT_VIDEO.md) | [108 pairs](../reference/repeat/scores/paired.json) · [84 controls](../reference/repeat/scores/ablate.json) · [Review](../examples/v148-review.zip) | [repeat](../reference/repeat/) |
 | [V147](REPEAT_EARLY.md) | [Stopping distance and earlier braking](../repeat_lab/early.py) | [Held-out estimates](../reference/repeat/early/fit.json) | [early](../reference/repeat/early/) |
 | [V146](REPEAT_LATERAL.md) | [Lateral motion identification](../repeat_lab/lateral.py) | [Held-out estimates](../reference/repeat/lateral/fit.json) | [lateral](../reference/repeat/lateral/) |
