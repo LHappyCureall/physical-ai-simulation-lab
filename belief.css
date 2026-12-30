@@ -1,0 +1,90 @@
+#belief #forks{color:var(--ink);font-weight:400}
+#belief main{max-width:1136px}
+#belief section{padding:60px 0;border-bottom:1px solid var(--line);scroll-margin:10px}
+#belief h1,#belief h2{letter-spacing:-.046em;line-height:1.08;max-width:none;margin:12px 0 16px}
+#belief h1{font-size:clamp(38px,6vw,80px)}
+#belief h2{font-size:clamp(30px,4.2vw,56px)}
+#belief h3{font-size:22px;letter-spacing:-.025em;margin:28px 0 10px}
+#belief .intro{font-size:clamp(17px,1.65vw,21px);max-width:860px;color:var(--sub);margin:8px 0 24px}
+#belief .note{font-size:15px;color:var(--sub);max-width:94ch;margin:18px 0 0}
+#belief main a{color:var(--blue)}
+#belief video{display:block;width:100%;aspect-ratio:16/9;background:#0c1729;border-radius:13px}
+#belief figcaption{margin:14px 0;font-size:15px;align-items:baseline;gap:16px;flex-wrap:wrap}
+#belief .tabs,#belief .controls,#belief .links{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:24px 0 14px}
+#belief .links{gap:24px}
+#belief button,#belief select{font-weight:600;line-height:1.5;font-family:inherit;font-size:15px;color:var(--ink);border-radius:7px;background:#edf2fa;border:1px solid #d8e1ef;padding:9px 13px}
+#belief button:disabled{opacity:.45;cursor:default}
+#belief button[aria-pressed=true]{color:#fff;background:var(--ink);border-color:var(--ink)}
+#belief label{display:flex;gap:10px;font-weight:600;font-size:15px}
+#belief input{accent-color:var(--blue);min-width:32px;flex:1}
+#belief output{font:14px var(--mono)}
+#belief #findings{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:1px solid var(--line);gap:20px}
+#belief #findings div{padding:20px 0 0}
+#belief #findings strong{display:block;font-size:clamp(28px,4vw,48px);letter-spacing:-.04em}
+#belief #findings span,#belief #findings small{color:var(--sub);display:block;font-size:15px}
+#belief .chart,#belief #readout{background:#101e34;border-radius:12px;color:#f8fafc;padding:18px 24px}
+#belief svg{width:100%;display:block}
+#belief .chart input{accent-color:#61e1bc}
+#belief #legend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 36px;margin:20px 0}
+#belief #legend div{display:flex;align-items:center;gap:10px;font-size:14px}
+#belief #legend b{font:14px var(--mono);margin-left:auto;white-space:nowrap}
+#belief i{display:inline-block;flex-shrink:0;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px}
+#belief #grid{display:grid;gap:5px;grid-template-columns:54px repeat(27,1fr);align-items:center}
+#belief #grid button{padding:0;border:0;border-radius:4px;font:600 12px var(--mono);height:32px;color:#142542}
+#belief #grid button[aria-pressed=true]{color:white;outline:2px solid #0b172d;outline-offset:1px}
+#belief #grid button:disabled{opacity:.19}
+#belief .both{background:#b6e5d6}
+#belief .neither{background:#e2e6eb}
+#belief .gained{background:#7cb0ff}
+#belief .lost{background:#ffab91}
+#belief #maps,#belief .tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+#belief #maps article{border:1px solid var(--line);border-radius:11px;overflow:hidden}
+#belief #maps article.on{border-color:var(--blue)}
+#belief #maps article p{padding:10px 14px;font-size:14px}
+#belief #maps article b{font-size:16px}
+#belief #maps article p:last-child{font:13px/1.6 var(--mono);background:#f3f6fa}
+#belief .scrub{margin-bottom:14px}
+#belief #readout strong{color:#70edcd}
+#belief #readout{font-size:15px;line-height:1.9}
+#belief table{width:100%;border-collapse:collapse;font-size:15px}
+#belief th,#belief td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#belief th:first-child,#belief td:first-child{text-align:left}
+#belief #gate{font-size:18px;border-left:4px solid var(--blue);padding:12px 18px;background:#eef3fa;margin-top:24px}
+@media(max-width:960px){
+#belief #grid{grid-template-columns:48px repeat(9,1fr)}
+#belief #grid b{grid-row:span 3}
+#belief nav{display:none}
+#belief .tables{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+#belief section{padding:36px 0}
+#belief #maps,#belief #legend{grid-template-columns:1fr;gap:12px}
+#belief #findings{gap:8px;grid-template-columns:1fr}
+#belief #findings div{padding-top:8px}
+#belief #findings strong{display:inline;margin-right:12px}
+#belief #findings small{display:inline;font-size:13px}
+#belief .chart{padding:10px}
+#belief #grid{gap:4px}
+#belief .controls{gap:10px}
+#belief button,#belief select{font-size:14px;padding:8px}
+#belief table{font-size:13px}
+#belief th,#belief td{padding:8px 3px}
+#belief .links{gap:12px}
+#belief .scrub{flex-wrap:wrap}
+#belief .scrub output{width:100%}
+}
+
+#belief #forks{scroll-margin-top:20px}
+#belief #forks #tick{color:#9af6e6}
+#belief h1{font-size:clamp(41px,5.2vw,72px);text-wrap:balance}
+#belief #choices,#belief #vision{font-variant-numeric:tabular-nums}
+#belief #readout strong{color:#69e8d5}
+#belief #readout .hyp{display:flex;gap:2px;width:100%;overflow:hidden;border-radius:5px;margin-top:12px}
+#belief #readout .hyp span{height:7px}
+#belief #forks select{max-width:100%}
+@media(max-width:600px){
+#belief #forks .controls label{flex:1 1 100%;justify-content:space-between}
+#belief #forks #tick{min-width:58px}
+#belief #choices,#belief #vision{font-size:12px}
+#belief #choices :is(td,th),#belief #vision :is(td,th){padding-inline:2px}
+}

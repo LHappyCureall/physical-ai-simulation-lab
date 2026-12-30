@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning from contact · Physical AI Simulation Lab</title>
+<meta name="description" content="Compare two Franka pushes from the same physical history and inspect all 108 paired Isaac Sim layouts.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v152-joint.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="belief.css">
+<script defer src="belief-data.js"></script>
+<script defer src="belief.js"></script>
+</head>
+<body id="belief">
+<a class="skip" href="#trials">Skip to the 108 pairs</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#film">Films</a><a href="#forks">Branches</a><a href="#trials">Trials</a><a href="#results">Results</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/belief_lab">Code ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V149–V152 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>Which push should Franka try next?</h1>
+<p class="intro">Franka can correct a short push and a sideways miss at the same time. Watch the controller use live RGB-D estimates, then compare what happened when we changed just the second push and let the arm replan.</p>
+<div class="tabs" id="films" role="group" aria-label="Choose a recording">
+<button data-film="joint">Two-axis correction</button><button data-film="vision">Vision update</button><button data-film="gain">Gained pass</button><button data-film="loss">Lost pass</button><button data-film="studio">Four scenes</button>
+</div>
+<figure>
+<video id="movie" controls muted playsinline preload="metadata" aria-label="Franka in Isaac Sim with measured motion" poster="v152-joint.png" src="v152-joint.mp4"></video>
+<figcaption><span id="caption"></span><a href="#trials" id="jump">Inspect this push ↓</a></figcaption>
+</figure>
+<div id="findings"></div>
+<p class="note">V148 and V152 start from the same probe. Timing includes planning, arm checks and stop decisions. Camera processing, rendering and execution are separate. Rotation compares V148 and V150 on the same four-command sequences.</p>
+</section>
+<section id="forks">
+<p class="tag">01 &nbsp; / &nbsp; Learning from physical branches</p>
+<h2>One start, two second pushes</h2>
+<p class="intro">We replayed the same joint targets through the first contact. Then we ran two distinct commands in Isaac Sim, keeping the controller free to replan later moves. See how a change in the contact path affected both the target and its neighbors.</p>
+<div class="controls"><label>V148 layout <select id="fork"></select></label><label>Measure <select id="metric"><option value="err">Distance to goal</option><option value="peak">Peak neighbor drift</option></select></label><button id="worst">Largest return gap</button></div>
+<div class="chart">
+<svg id="plot" role="img" aria-label="Recorded distance for the nominal and alternate branches over time"></svg>
+<label>After probe <input id="cursor" type="range" min="0" value="0"><output id="tick"></output></label>
+</div>
+<div id="legend"></div>
+<table id="choices"></table>
+<p id="actor" class="note"></p>
+<p class="note">Both branches use V148 after the intervention. Curves show sampled measurements until each run stops. The dashed horizontal line marks the limit. Final scores use every 240 Hz physics tick. These historical trials trained or checked the policy. The independent trials below use entirely new layouts. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BELIEF_POLICY.md">How we assigned returns ↗</a></p>
+</section>
+<section id="trials">
+<p class="tag">02 &nbsp; / &nbsp; Independent paired evaluation</p>
+<h2>Follow a push from both sides</h2>
+<p class="intro">Five actions include the probe. Reach within 10 mm of the target and keep each neighbor within 20 mm of its starting point throughout the trial. Every colored cell opens a pair.</p>
+<div id="filters" class="tabs" aria-label="Filter layouts" role="group"></div>
+<div id="grid"></div>
+<div class="controls"><label>Layout <select id="trial"></select></label><label>Push <select id="stroke"></select></label><button id="next">Next pair →</button></div>
+<div id="maps"></div>
+<p class="note">Top view reconstructed from recorded 3D poses. Orange marks the target, the green ring marks its goal and blue pieces are neighbors. Dashed lines show the nominal paddle path. The white dot tracks the measured tool center. Results above each view cover the entire episode.</p>
+<div class="controls"><label>Inspect <select id="side"><option value="full">V152</option><option value="v148">V148</option></select></label><button id="contact">Peak hand impulse</button><button id="peak">Peak drift</button><button id="event">Next correction</button></div>
+<label class="scrub">Sample <input id="sample" type="range" min="0" value="0"><output id="time"></output></label>
+<div id="readout" aria-live="polite"></div>
+<p class="note">Each arm has its own clock. Scrubbing changes the selected view. A blank forecast means the camera did not update at that sample. Increments are signed in the forward and left directions of the push before rate limiting. The three probabilities describe negative, unresolved and positive angular momentum. The risk fee changes the planning cost in equivalent millimeters. The GPU budget counts material hypotheses in the first candidate screen. All final safety checks retain the complete model.</p>
+</section>
+<section id="results">
+<p class="tag">03 &nbsp; / &nbsp; Evidence and limits</p>
+<h2>Where did the policy change the outcome?</h2>
+<p class="intro" id="gain"></p>
+<div class="tables"><div><h3>Independent pairs</h3><table id="pairs"></table></div><div><h3>Open-loop rotation</h3><table id="spin"></table></div></div>
+<p id="spinNote" class="note"></p>
+<p id="tail" class="note"></p>
+<h3>Did visual feedback reduce position error?</h3>
+<table id="vision"></table>
+<p class="note" id="noise"></p>
+<h3>Component tests on 12 additional layouts</h3>
+<table id="controls"></table>
+<p class="note" id="twin"></p>
+<div id="gate"></div>
+<p class="note">These are calibrated RGB-D experiments with known tabletop pieces in new combinations. They do not establish transfer to new real-world objects or hardware. The test layouts never update the trained parameters.</p>
+<div class="links"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BELIEF_RESULTS.md">Methods and results ↗</a><a href="https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/examples/v152-review.zip">Offline trial review ↓</a><a href="repeat.html">Previous experiment →</a></div>
+</section>
+</main>
+</body>
+</html>
