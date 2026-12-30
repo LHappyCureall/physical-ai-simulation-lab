@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replaying contact · Physical AI Simulation Lab</title>
+<meta name="description" content="Replay a Franka push, test four ways to restart contact physics and inspect all 108 paired Isaac Sim layouts.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v148-early.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="repeat.css">
+<script defer src="repeat-data.js"></script>
+<script defer src="repeat.js"></script>
+</head>
+<body id="repeat">
+<a class="skip" href="#trials">Skip to the 108 pairs</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#film">Films</a><a href="#reset">Restarts</a><a href="#trials">Trials</a><a href="#results">Results</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/repeat_lab">Code ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V145–V148 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>Can we replay a collision?</h1>
+<p class="intro">Rebuilding the first push restored the next collision exactly in 36 fixed-command repeats. With the same start, can Franka steer more accurately and brake sooner?</p>
+<div class="tabs" id="films" role="group" aria-label="Choose a recording">
+<button data-film="early">Early braking</button><button data-film="lateral">Side correction</button><button data-film="gain">Gained pass</button><button data-film="loss">Lost pass</button><button data-film="studio">Four scenes</button>
+</div>
+<figure>
+<video id="movie" controls muted playsinline preload="metadata" aria-label="Franka in Isaac Sim with measured motion" poster="v148-early.png" src="v148-early.mp4"></video>
+<figcaption><span id="caption"></span><a href="#trials" id="jump">Inspect this push ↓</a></figcaption>
+</figure>
+<div id="findings"></div>
+<p class="note">V144 and V148 start from the same probe. Timing includes planning, arm checks and stop decisions. Camera processing, rendering and execution are separate. Rotation compares V142 and V148 on the same four-command sequences.</p>
+</section>
+<section id="reset">
+<p class="tag">01 &nbsp; / &nbsp; Replay physics</p>
+<h2>Same joint targets, different paths</h2>
+<p class="intro">Writing the poses and velocities back left up to 20.69 mm of disagreement. Resetting the whole scene made trials repeatable, yet they could still differ from the uninterrupted motion. Replaying the probe closed that gap in these tests.</p>
+<div class="controls"><label>Historical layout <select id="tape"></select></label><button id="worst">Largest difference</button></div>
+<div class="chart">
+<svg id="plot" role="img" aria-label="Position differences over the second stroke"></svg>
+<label>Physics tick <input id="cursor" type="range" min="0" value="0"><output id="tick"></output></label>
+</div>
+<div id="legend"></div>
+<p class="note">The first three curves show the largest disagreement among three repeats at each tick. The fourth compares one cold reset with uninterrupted motion. The fifth compares all three reconstructed histories with their own uninterrupted reference. Zero curves overlap. All experiments use the same 12 historical layouts. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/REPEAT_RESET.md">Read the tape protocol ↗</a></p>
+</section>
+<section id="trials">
+<p class="tag">02 &nbsp; / &nbsp; Independent paired evaluation</p>
+<h2>Follow a push from both sides</h2>
+<p class="intro">Five actions include the probe. Reach within 10 mm of the target and keep each neighbor within 20 mm of its starting point throughout the trial. Every colored cell opens a pair.</p>
+<div id="filters" class="tabs" aria-label="Filter layouts" role="group"></div>
+<div id="grid"></div>
+<div class="controls"><label>Layout <select id="trial"></select></label><label>Push <select id="stroke"></select></label><button id="next">Next pair →</button></div>
+<div id="maps"></div>
+<p class="note">Top view reconstructed from recorded 3D poses. Orange marks the target, the green ring marks its goal and blue pieces are neighbors. Dashed lines show the nominal paddle path. The white dot tracks the measured tool center. Results above each view cover the entire episode.</p>
+<div class="controls"><label>Inspect <select id="side"><option value="full">V148</option><option value="v144">V144</option></select></label><button id="contact">Peak hand impulse</button><button id="peak">Peak drift</button><button id="event">Next correction</button></div>
+<label class="scrub">Sample <input id="sample" type="range" min="0" value="0"><output id="time"></output></label>
+<div id="readout" aria-live="polite"></div>
+<p class="note">Each arm has its own clock. Scrubbing changes the selected view. A blank forecast means the camera did not update at that sample. Cyan values are requested corrections in the push frame, before actuator smoothing. The GPU budget counts material hypotheses in the first candidate screen. All final safety checks retain the complete model.</p>
+</section>
+<section id="results">
+<p class="tag">03 &nbsp; / &nbsp; Evidence and limits</p>
+<h2>Where did the policy change the outcome?</h2>
+<p class="intro" id="gain"></p>
+<div class="tables"><div><h3>Independent pairs</h3><table id="pairs"></table></div><div><h3>Open-loop rotation</h3><table id="spin"></table></div></div>
+<p id="spinNote" class="note"></p>
+<p class="note">Five large turns account for 61% of the four-step error. The largest miss was <a href="repeat.html?layout=west-6&amp;push=2#trials">West 006</a>. Its error grew from 30.75° after the first predicted push to 108.39° after four. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/repeat/scores/tails.json">Inspect all 34 sequences ↗</a></p>
+<h3>Component tests on 12 additional layouts</h3>
+<table id="controls"></table>
+<p class="note" id="twin"></p>
+<div id="gate"></div>
+<p class="note">These are calibrated RGB-D experiments with known tabletop pieces in new combinations. They do not establish transfer to new real-world objects or hardware. The test layouts never update the trained parameters.</p>
+<div class="links"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/REPEAT_RESULTS.md">Methods and results ↗</a><a href="https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/examples/v148-review.zip">Offline trial review ↓</a><a href="brake.html">Previous experiment →</a></div>
+</section>
+</main>
+</body>
+</html>
