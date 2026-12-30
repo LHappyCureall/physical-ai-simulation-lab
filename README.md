@@ -4,6 +4,16 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V145–V148 · Can we replay a collision?
+
+**[Watch Franka brake and steer](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=early#film)** · [Compare four restart methods](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html#reset) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html#trials) · [Results](docs/REPEAT_RESULTS.md) · [Reproduce](docs/REPEAT_CONTROL.md) · [Offline review](examples/v148-review.zip)
+
+[![Four recorded Franka trials in Isaac Sim](reference/repeat/film-studio.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=studio#film)
+
+Replaying the probe from a fresh world recovered the uninterrupted second push in **36/36 fixed-command repeats**. With fresh RGB-D feedback, all 12 same-policy repeats agreed on pass or fail, though their physical paths differed. [Track the first divergence](reference/repeat/scores/twins.json).
+
+Franka passed **79/108** new layouts (73.15%) against 75/108 for a matched V144 run. Planning P95 fell from 72.01 to **67.66 ms**. Mean four-step error was **16.02°** across 34 complete sequences. Five large turns accounted for 61% of the error. V46 remains the default. [Watch a gain](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=gain#film) and [a regression](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=loss#film).
+
 ## V141–V144 · Can Franka brake in time?
 
 **[Watch the brake and replan](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?film=peak#film)** · [Compare 60 failure branches](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?fork=east-17#forks) · [108 paired starts](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html#trials) · [Results](docs/BRAKE_RESULTS.md) · [Reproduce](docs/BRAKE_CONTROL.md) · [Offline review](examples/v144-review.zip)

@@ -1,0 +1,157 @@
+"""V148. Matched V142 and reflected-patch forecasts on held-out commands."""
+from argparse import ArgumentParser
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+from anchor_lab.spin_timing import comparison
+from brake_lab import spin as v142
+from brake_lab.spin_replay import refresh_reference
+from brake_lab.score_protocol import reference_uncertainty, rotation_targets
+from descent_lab import spin_timing
+from descent_lab.score_protocol import compare_live as check_issued
+from lateral_lab import score_rollout as replay
+from object_lab.observations import digest
+from object_lab.score import save
+from pose_lab.arm_score import BOOTSTRAP, SEED
+from pose_lab.audit import compare, read
+from refine_lab.score_metrics import indices
+from unified_lab.arm_score import _scan
+from vector_lab.spin_audit import refresh
+from . import robot, spin
+from .spin_fit import INPUTS, distance
+
+
+def setup():
+    bench = SimpleNamespace(WORLD=robot.SPIN,FROZEN=robot.SPIN142,
+                            POLICY=robot.v144.POLICY,TERMINAL=robot.v144.TERMINAL)
+    cache = replay.setup(bench=bench,model=spin,reference=v142)
+    cache.update(history_from=spin.history_from,reference_history=True)
+    return cache
+
+
+def verify_cases(study):
+    expected = {(s,i) for s in robot.FAMILIES for i in range(27)}
+    rows = study['cases']
+    if (len(rows)!=len(expected) or {(r['split'],r['case']) for r in rows}!=expected
+            or any(not set(robot.PAIR).issubset(r) for r in rows)):
+        raise ValueError('Expected 108 paired test layouts')
+
+
+def compare_live(study,mode,cases):
+    """Check the forecast at issue time, after the visual preflight."""
+    key = 'v124' if mode=='v144' else 'full'
+    rows = [dict(split=r['split'],case=r['case'],**{key:r[mode]}) for r in study['cases']]
+    return check_issued(dict(cases=rows),key,cases)
+
+
+def components(root,cases,draws):
+    """Reconstruct the labels, including reversal and severe residuals."""
+    rows,_ = spin_timing.records(root,cases)
+    if not rows:
+        return []
+    def stack(k):
+        return np.stack([r[k] for r in rows])
+    net = spin.load()
+    s = spin.signals(net['prior'],*(stack(k) for k in INPUTS))
+    o = spin.observe(*(stack(k) for k in spin.PAST),stack('props'))
+    z = spin.predict(net,s,o)
+    p = z['parent']
+    truth = stack('actual')[:,:,0,3:]
+    reference,updated = (distance(m['quaternion'],truth) for m in (p,z))
+    labels = v142.reversed_spin(stack('profile'))
+    inputs = stack('index')
+    scene = np.array([c['split'] for c in cases])[inputs]
+    report = []
+    for k in range(4):
+        ok = stack('h')>k
+        issued = [r['windows'][k] for r in rows if r['h']>k]
+        for values,field in ((reference,'rotation_reference_deg'),(updated,'rotation_after_deg'),
+                             (p['prob'],'tail_reference_prob'),(z['prob'],'tail_prob')):
+            np.testing.assert_allclose(values[ok,k],[w[field] for w in issued],rtol=0.,atol=1.e-5)
+        def stats(mask):
+            idx = np.flatnonzero(mask&ok)
+            if not len(idx):
+                return dict(windows=0)
+            ids = inputs[idx]
+            a,b = reference[idx,k],updated[idx,k]
+            earlier,current = p['reverse_prob'][idx,k],z['reverse_prob'][idx,k]
+            event = labels[idx,k]
+            return dict(windows=len(idx),layouts=len(set(ids)),angle=comparison(ids,a,b,draws),
+                        improved=int((b<a).sum()),below_ten=int((b<10.).sum()),
+                        severe=int((b>spin.TAIL).sum()),expected=float(z['prob'][idx,k].sum()),
+                        reversal=int(event.sum()),reversal_expected=float(current.sum()),
+                        reversal_brier=comparison(ids,(earlier-event)**2,(current-event)**2,draws),
+                        mean_correction_deg=float(np.mean(abs(np.degrees(z['correction'][idx,k])))),
+                        mean_member_sd_deg=float(z['patch_std_deg'][idx,k].mean()))
+        report.append(dict(all=stats(True),reversal=stats(labels[:,k]),other=stats(~labels[:,k]),
+                           by_scene={name:stats(scene==name) for name in robot.FAMILIES}))
+    return report
+
+
+def analyze(root,study,layouts,cache):
+    verify_cases(study)
+    paired = {}
+    for mode in robot.PAIR:
+        panel = replay.analyze(root,'paired',mode,study,cache,layouts,compare_live=compare_live)
+        panel['uncertainty_reference'] = reference_uncertainty(panel['cases'])
+        compare(panel['all']['4'],panel['four_steps']['4'],'Complete post-probe sequences')
+        print(mode,panel['online_estimates'],'verified issued estimates',flush=True)
+        paired[mode] = panel
+    return paired
+
+
+def recordings(root):
+    return {path.relative_to(root).as_posix():digest(path)
+            for path in sorted((root/'paired').glob('*/*')) if path.suffix in ('.json','.npz')}
+
+
+def audit(root,publish=False):
+    root = Path(root)
+    rollout,review,image = [root/name for name in ('rollout.json','uncertainty.json','spin.png')]
+    if publish and any(p.exists() for p in (rollout,review,image)):
+        raise FileExistsError('Choose a new evaluation directory')
+    study = read(root/'scores/paired.json')
+    files = recordings(root)
+    results = dict(weights=digest(robot.SPIN),v142=digest(robot.SPIN142),
+                   guide=digest(robot.v144.TERMINAL),bootstrap=BOOTSTRAP,seed=SEED)
+    layouts = {}
+    for name in robot.FAMILIES:
+        folder = root/'paired'/name
+        meta = read(folder/'manifest.json')
+        if (meta['spin_sha256']!=results['weights'] or meta['spin142_sha256']!=results['v142']
+                or meta['split']!=name or meta['block']!='paired'):
+            raise ValueError('Wrong recording or checkpoint')
+        layouts['paired',name] = _scan(folder/'scan.npz',meta['scan_sha256'])[2]
+    cache = setup()
+    try:
+        paired = analyze(root,study,layouts,cache)
+    finally:
+        cache['engine'].close()
+    full = paired['full']
+    results.update(paired=paired,targets=rotation_targets(full['all']['4']))
+    cases = full['cases']
+    draws = indices(cases)
+    info = dict(paired_sha256=digest(root/'scores/paired.json'),files=files,
+                components=components(root,cases,draws),
+                refresh=refresh(cases,draws),refresh_reference=refresh_reference(cases,draws))
+    compare(recordings(root),files,'V148 forecasts')
+    if publish:
+        from .spin_figure import draw
+        draw(results,info,image)
+        save(rollout,results)
+        save(review,info)
+    else:
+        compare(results,read(rollout),'V148 forecasts')
+        compare(info,read(review),'V148 diagnostics')
+    print('Four-step eligibility',results['targets'])
+    print('Matched forecasts',full['reference']['all']['4'].get('rotation_deg'))
+    return results
+
+
+if __name__=='__main__':
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument('root',type=Path)
+    cli.add_argument('--publish',action='store_true')
+    audit(**vars(cli.parse_args()))

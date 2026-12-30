@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V148](REPEAT_RESULTS.md) | [Multi-step returns and GPU search](REPEAT_POLICY.md) · [Rotation model](REPEAT_SPIN.md) · [Films](REPEAT_VIDEO.md) | [108 pairs](../reference/repeat/scores/paired.json) · [84 controls](../reference/repeat/scores/ablate.json) · [Review](../examples/v148-review.zip) | [repeat](../reference/repeat/) |
+| [V147](REPEAT_EARLY.md) | [Stopping distance and earlier braking](../repeat_lab/early.py) | [Held-out estimates](../reference/repeat/early/fit.json) | [early](../reference/repeat/early/) |
+| [V146](REPEAT_LATERAL.md) | [Lateral motion identification](../repeat_lab/lateral.py) | [Held-out estimates](../reference/repeat/lateral/fit.json) | [lateral](../reference/repeat/lateral/) |
+| [V145](REPEAT_RESET.md) | [Replay the contact history](../repeat_lab/prefix.py) | [Three reset methods](../reference/repeat/tapes.json) · [36 history replays](../reference/repeat/prefix.json) | [prefix](../reference/repeat/prefix/) |
 | [V144](BRAKE_RESULTS.md) | [Event-triggered braking and recovery](BRAKE_CONTROL.md) · [Films](BRAKE_VIDEO.md) | [108 pairs](../reference/brake/scores/paired.json) · [60 control runs](../reference/brake/scores/ablate.json) · [Offline review](../examples/v144-review.zip) | [brake](../reference/brake/) |
 | [V143](BRAKE_BRANCHES.md) | [Risk-sensitive policy from physical failure branches](BRAKE_POLICY.md) | [60 continuations](../reference/brake/branches/audit.json) · [Fit](../reference/brake/policy/fit.json) | [branches](../reference/brake/branches/) |
 | [V142](BRAKE_SPIN.md) | [Friction and angular reversals](BRAKE_WORLD.md) | [Matched commands](../reference/brake/rollout.json) · [Calibration](../reference/brake/uncertainty.json) | [world](../reference/brake/world/) |

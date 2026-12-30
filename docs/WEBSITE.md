@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V148 evidence
+
+[Replaying contact](../web/repeat.html) · [Exporter](../tools/repeat_site.py) · [Trial protocol](REPEAT_CONTROL.md) · [Films](REPEAT_VIDEO.md)
+
+Run `python -B -m tools.repeat_site` to verify the static diagrams. The build reads archived poses, intervention logs, matched forecast scores and the recorded film index. The HTML needs no runtime server. Use `--publish` only in a fresh checkout without the generated data file. The ZIP can be generated separately with `python -B -m tools.repeat_review --build reference/repeat` when the destination is unused.
+
 ## V144 evidence
 
 [Braking at contact](../web/brake.html) · [Exporter](../tools/brake_site.py) · [Physical branches](BRAKE_BRANCHES.md) · [Films](BRAKE_VIDEO.md)

@@ -6,6 +6,16 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V145–V148 · 怎样复现一次碰撞？
+
+**[提前减速与横向补偿](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=early#film)** · [四种恢复方式](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html#reset) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html#trials) · [评测报告](REPEAT_RESULTS.md) · [复现实验](REPEAT_CONTROL.md) · [离线复核](../examples/v148-review.zip)
+
+[![Isaac Sim 中四个场景的 Franka 实录](../reference/repeat/film-studio.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=studio#film)
+
+从新建的物理场景重放首推关节指令，**36 次固定指令复跑**均逐帧复现连续执行的第二推。重新采集 RGB-D 后，同策略的 12 组复跑成败一致，但每组的物理轨迹都有差异。[查看首次分歧时刻](../reference/repeat/scores/twins.json)。
+
+V148 在 108 个独立新布局中通过 **79 个（73.15%）**，同期重跑的 V144 通过 75 个。规划 P95 从 72.01 ms 降至 **67.66 ms**。34 条完整序列的四步旋转平均误差为 **16.02°**，5 个大误差样本贡献了 61% 的总误差。默认控制器保留 V46。[查看成功案例](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=gain#film)和[退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/repeat.html?film=loss#film)。
+
 ## V141–V144 · 机械臂能在邻物越界前制动吗？
 
 **[制动与恢复回放](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?film=peak#film)** · [20 个失败起点的分支对比](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?fork=east-17#forks) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html#trials) · [评测报告](BRAKE_RESULTS.md) · [复现实验](BRAKE_CONTROL.md) · [离线复核包](../examples/v144-review.zip)
