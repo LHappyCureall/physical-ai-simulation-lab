@@ -42,7 +42,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="belief.html?film=joint#film">Watch V152 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="steady.html?film=joint#film">Watch V156 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -54,7 +54,16 @@
 </figure>
 </section>
 <section class="wrap panel" id="latest">
-<div class="sect"><p class="tag">V149–V152 &nbsp; / &nbsp; Latest experiment</p><a href="belief.html#trials">Explore 108 paired layouts ↗</a></div>
+<div class="sect"><p class="tag">V153–V156 &nbsp; / &nbsp; Latest experiment</p><a href="steady.html#trials">Explore 108 paired layouts ↗</a></div>
+<h2>When should Franka switch back?</h2>
+<p class="intro" id="latest156">All four scenes <a href="steady.html#routes">kept the earlier controller</a>. The challenger passed 64 of 108 tests against 68 for V148. Planning P95 was 72.54 ms. <a href="steady.html#forks">Compare the second and third pushes</a> to see what Franka learned from 24 high-friction pairs.</p>
+<div class="boundFeature">
+<a href="steady.html?film=joint#film"><img alt="A recorded comparison of two Franka controllers after a shared probe" src="v156-joint.png" width="1920" height="1080" loading="lazy">Follow a two-axis correction ↗</a>
+<a href="steady.html?film=studio#film"><img alt="Four views of simulated Franka trials across four scenes" src="v156-studio.png" width="1920" height="1080" loading="lazy">Watch the four camera recordings ↗</a>
+</div>
+</section>
+<section class="wrap panel" id="previous152">
+<div class="sect"><p class="tag">V149–V152 &nbsp; / &nbsp; Earlier experiment</p><a href="belief.html#trials">Explore 108 paired layouts ↗</a></div>
 <h2>Which push should Franka try next?</h2>
 <p class="intro" id="latest152">The controller saw the target more accurately, yet passed seven fewer layouts. <a href="belief.html#forks">Compare two pushes from the same physical start</a> and see where the predictions broke down. Franka passed 67 of 108 tests. Planning P95 was 72.14 ms and four-step rotation error averaged 14.77°.</p>
 <div class="boundFeature">
