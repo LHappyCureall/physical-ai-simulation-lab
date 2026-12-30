@@ -6,6 +6,16 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V153–V156 · Franka 什么时候该退回旧策略？
+
+**[观看实测对比](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=joint#film)** · [24 对高摩擦分支](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#forks) · [分场景资格判定](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#routes) · [108 组独立测试](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#trials) · [评测报告](STEADY_RESULTS.md) · [复现实验](STEADY_CONTROL.md) · [离线复核](../examples/v156-review.zip)
+
+[![从相同首推开始的 V148 和 V156 实测轨迹](../reference/steady/film-joint.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=joint#film)
+
+**四个场景在资格测试后都沿用 V148。** 为检验学习效果，我们也在每个独立布局上运行了 V156。逐对比较，新增 5 个成功，丢掉 9 个成功，最终通过 **64/108（59.26%）**，同期 V148 通过 68 个。478 次规划的 P95 为 **72.54 毫秒**。默认策略仍为 V46。
+
+第二推有 41 个候选的费用发生变化，初始首选却一次也没变。第三推有 312 个候选通过安全检查，没有一个越过不确定性门槛。可查看[动作评分明细](../reference/steady/scores/credit.json)、[新增成功](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=gain#film)、[退步案例](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=loss#film)和[独立的误晋升回滚演练](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#drill)。
+
 ## V149–V152 · Franka 下一推该怎么选？
 
 **[横纵向联合补偿](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=joint#film)** · [24 对物理分支](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html#forks) · [108 组独立配对](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html#trials) · [评测报告](BELIEF_RESULTS.md) · [复现实验](BELIEF_CONTROL.md) · [离线复核](../examples/v152-review.zip)

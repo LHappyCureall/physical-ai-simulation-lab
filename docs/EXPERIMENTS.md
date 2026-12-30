@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V156](STEADY_RESULTS.md) | [Conservative MPC and scene policy rollback](STEADY_CONTROL.md) · [Films](STEADY_VIDEO.md) | [Independent pairs](../reference/steady/scores/paired.json) · [Routing](../reference/steady/scores/routes.json) · [Portable review](../examples/v156-review.zip) | [steady](../reference/steady/) |
+| [V155](STEADY_SPIN.md) | [Extreme rotations and angular momentum reversals](../steady_lab/spin.py) | [Training and evaluation](../reference/steady/world/fit.json) | [world](../reference/steady/world/) |
+| [V154](STEADY_VISION.md) | [RGB-D randomization](../steady_lab/vision_noise.py) | [Noisy observations](../reference/steady/vision/fit.json) | [vision](../reference/steady/vision/) |
+| [V153](STEADY_BRANCHES.md) | [High-friction interventions on pushes two and three](../steady_lab/branches.py) | [Matched physical states](../reference/steady/branches/audit.json) | [branches](../reference/steady/branches/) |
 | [V152](BELIEF_RESULTS.md) | [Matched branch learning](BELIEF_POLICY.md) · [Risk-adaptive MPC](BELIEF_CONTROL.md) · [Films](BELIEF_VIDEO.md) | [108 pairs](../reference/belief/scores/paired.json) · [84 controls](../reference/belief/scores/ablate.json) · [Review](../examples/v152-review.zip) | [belief](../reference/belief/) |
 | [V151](BELIEF_JOINT.md) | [Coupled travel and steering](../belief_lab/joint.py) | [Held-out predictions](../reference/belief/joint/fit.json) | [joint](../reference/belief/joint/) |
 | [V150](BELIEF_SPIN.md) | [Rare rotation replay and angular momentum hypotheses](../belief_lab/spin.py) | [Calibration and training](../reference/belief/world/fit.json) | [world](../reference/belief/world/) |

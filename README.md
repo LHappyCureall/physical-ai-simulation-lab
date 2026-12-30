@@ -4,6 +4,16 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V153–V156 · When should Franka switch back?
+
+**[Watch the comparison](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=joint#film)** · [24 high-friction pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#forks) · [Inspect the policy decisions](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#routes) · [All 108 tests](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#trials) · [Results](docs/STEADY_RESULTS.md) · [Reproduce](docs/STEADY_CONTROL.md) · [Offline review](examples/v156-review.zip)
+
+[![V148 and V156 executing a push after the same probe](reference/steady/film-joint.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=joint#film)
+
+**All four scenes kept V148 after qualification.** We also ran the V156 challenger on every independent layout. It gained 5 passes and lost 9, finishing at **64/108 (59.26%)** against 68/108 for V148. Planning P95 was **72.54 ms** over 478 decisions. V46 remains the default.
+
+The learned return changed 41 second-push candidate costs without changing the top choice. None of the 312 unblocked third-push candidates cleared the uncertainty margin. [Trace the decisions](reference/steady/scores/credit.json), compare a [gain](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=gain#film) and a [loss](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=loss#film), or inspect the [separate rollback drill](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#drill).
+
 ## V149–V152 · Which push should Franka try next?
 
 **[Watch the two-axis correction](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html?film=joint#film)** · [Compare 24 pairs of physical branches](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html#forks) · [Explore 108 tests](https://lhappycureall.github.io/physical-ai-simulation-lab/belief.html#trials) · [Results](docs/BELIEF_RESULTS.md) · [Reproduce](docs/BELIEF_CONTROL.md) · [Offline review](examples/v152-review.zip)

@@ -1,0 +1,117 @@
+{
+  "split": "high",
+  "block": "drill",
+  "description": "V152 high / forced V156 start / excluded from evaluation",
+  "history": [
+    1,
+    6,
+    8,
+    22,
+    2,
+    5
+  ],
+  "freeze": "cad8875c86abdade43fabe7a74daa9aad2dee5f300732542ba7e0b6a219a13f7",
+  "recordings": [
+    "full-000",
+    "full-001",
+    "full-002",
+    "full-003",
+    "v148-004",
+    "v148-005"
+  ],
+  "route": [
+    {
+      "case": 0,
+      "chosen": "full",
+      "success": true,
+      "breach": false,
+      "rollback": false,
+      "next": "full"
+    },
+    {
+      "case": 1,
+      "chosen": "full",
+      "success": true,
+      "breach": false,
+      "rollback": false,
+      "next": "full"
+    },
+    {
+      "case": 2,
+      "chosen": "full",
+      "success": true,
+      "breach": false,
+      "rollback": false,
+      "next": "full"
+    },
+    {
+      "case": 3,
+      "chosen": "full",
+      "success": false,
+      "breach": true,
+      "rollback": true,
+      "next": "v148"
+    },
+    {
+      "case": 4,
+      "chosen": "v148",
+      "success": false,
+      "breach": false,
+      "rollback": false,
+      "next": "v148"
+    },
+    {
+      "case": 5,
+      "chosen": "v148",
+      "success": false,
+      "breach": false,
+      "rollback": false,
+      "next": "v148"
+    }
+  ],
+  "scan_sha256": "5fa2521c796d8f227d6e41c39f5ec6b8f5c78a2a3fccef6e77995603af0a2ee3",
+  "hz": 240,
+  "renders": 6,
+  "shared_probe": true,
+  "isaac": "6.2.0-rc.14+release.52805.02189a84.gl",
+  "base_mass_kg": [
+    0.22499999403953552,
+    0.22099998593330383,
+    0.25600001215934753
+  ],
+  "base_inertia_kg_m2": [
+    [
+      0.00010369998926762491,
+      -2.1125004423083737e-05,
+      0.0,
+      -2.1125004423083737e-05,
+      0.00010369999654358253,
+      0.0,
+      0.0,
+      0.0,
+      0.00016899996262509376
+    ],
+    [
+      0.0001898510381579399,
+      -4.878238178207539e-05,
+      0.0,
+      -4.8782389058033004e-05,
+      9.22863109735772e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0002444199926685542
+    ],
+    [
+      0.00010548907448537648,
+      -3.461119922576472e-05,
+      0.0,
+      -3.4611206501722336e-05,
+      0.00013317805132828653,
+      0.0,
+      0.0,
+      0.0,
+      0.0001949764264281839
+    ]
+  ]
+}

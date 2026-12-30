@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V156 evidence
+
+[Trusting a learned push](../web/steady.html) · [Exporter](../tools/steady_site.py) · [Trial protocol](STEADY_CONTROL.md) · [Films](STEADY_VIDEO.md)
+
+Run `python -B -m tools.steady_site` to compare the public data with the paired records, scene choices and counterfactual branches. Use `?fork=high-8-3#forks` for the third-push decision in archived High 008, `?scene=high#routes` to review the high-friction policy sequence, or `?layout=high-8&push=2#trials` for a primary test. Append `--publish` to build the data file in an unused location. The portable review is built independently with `python -B -m tools.steady_review --build reference/steady`.
+
 ## V152 evidence
 
 [Learning from contact](../web/belief.html) · [Exporter](../tools/belief_site.py) · [Trial protocol](BELIEF_CONTROL.md) · [Films](BELIEF_VIDEO.md)
