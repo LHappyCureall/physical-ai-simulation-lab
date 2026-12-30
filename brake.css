@@ -1,0 +1,13 @@
+#cross .brakeWindow figure{margin:0}
+#cross .brakeWindow svg,#cross #eventStep{display:block;width:100%}
+#cross .brakeWindow .sect{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#cross .brakeWindow .sect span{font:13px var(--mono);color:#c4d5e8}
+#cross #eventStep{accent-color:#2549e5;margin:22px 0 14px}
+#cross .brakeWindow figcaption{font-size:13px}
+#cross .brakeWindow .planned{color:#80b1ff}
+#cross .brakeWindow .actual{color:#6ff0ce}
+#cross .brakeWindow .boundary{color:#ffb099}
+#cross #forks .bar96 button{background:#edf1f7;color:#183063;border-radius:6px;padding:8px 12px;font-size:15px}
+#cross #forks .bar96 button:hover{background:#d5dff4}
+#cross #forks .bar96 button:disabled{opacity:.5}
+@media(max-width:740px){#cross #forks :is(th,td){font-size:12px;padding:8px 4px}}
