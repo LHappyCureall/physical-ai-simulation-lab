@@ -42,7 +42,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="phase.html?film=peak#film">Watch V140 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="brake.html?film=peak#film">Watch V144 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -54,7 +54,16 @@
 </figure>
 </section>
 <section class="wrap panel" id="latest">
-<div class="sect"><p class="tag">V137–V140 &nbsp; / &nbsp; Latest experiment</p><a href="phase.html#trials">Explore 108 paired layouts ↗</a></div>
+<div class="sect"><p class="tag">V141–V144 &nbsp; / &nbsp; Latest experiment</p><a href="brake.html#trials">Explore 108 paired layouts ↗</a></div>
+<h2>Can Franka brake in time?</h2>
+<p class="intro" id="latest144">In <a href="brake.html?contact=east-20-2#drift">East 020</a> a visual warning cut the requested travel by 2.64 mm. The next plan changed, but the arm still missed the goal. Across 108 new starts V140 and V144 each passed 71. <a href="brake.html?fork=east-17#forks">Compare three physical continuations</a> from an earlier failure.</p>
+<div class="boundFeature">
+<a href="brake.html?film=peak#film"><img alt="The first brake in East 020 with the live visual prediction and travel correction" src="v144-peak-pair.png" width="1920" height="1080" loading="lazy">Two warnings, two new contacts · Watch East 020 ↗</a>
+<a href="brake.html?film=action#film"><img alt="Both Franka controllers approach the fifth push on High 016" src="v144-action-pair.png" width="1920" height="1080" loading="lazy">From 34.33 mm to 4.88 mm on the last push · Watch High 016 ↗</a>
+</div>
+</section>
+<section class="wrap panel" id="previous140">
+<div class="sect"><p class="tag">V137–V140 &nbsp; / &nbsp; Earlier experiment</p><a href="phase.html#trials">Explore 108 paired layouts ↗</a></div>
 <h2>When does a push end?</h2>
 <p class="intro" id="latest140">In <a href="phase.html?contact=low-17-2&amp;moment=3#drift">Low 017</a> a neighbor had moved 15.61 mm when Franka stopped pushing. During lift it crossed the 20 mm limit and reached 22.89 mm. Follow the forecasts for 271 executed contacts and see where they went wrong. On 108 new starts V140 passed 69 and V136 passed 64. <a href="phase.html#checks">Inspect the release decision</a>.</p>
 <div class="boundFeature">

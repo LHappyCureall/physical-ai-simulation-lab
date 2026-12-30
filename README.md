@@ -4,6 +4,16 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V141–V144 · Can Franka brake in time?
+
+**[Watch the brake and replan](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?film=peak#film)** · [Compare 60 failure branches](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?fork=east-17#forks) · [108 paired starts](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html#trials) · [Results](docs/BRAKE_RESULTS.md) · [Reproduce](docs/BRAKE_CONTROL.md) · [Offline review](examples/v144-review.zip)
+
+[![Franka responds to a live RGB-D warning on East 020](reference/brake/peak-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?film=peak#film)
+
+In [East 020](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?contact=east-20-2#drift), a forecast of 20.25 mm triggered a 2.64 mm reduction in forward travel request. Recovery changed the next contact, but the robot still missed the goal. We combined [visual braking](docs/BRAKE_STOP.md), [angular reversal learning](docs/BRAKE_SPIN.md) and a [risk-sensitive critic](docs/BRAKE_POLICY.md) trained with [60 physical continuations](docs/BRAKE_BRANCHES.md).
+
+V140 and V144 each passed **71/108 (65.74%)** in four simulated scenes. Three layouts improved and three regressed. Neighbor violations fell from nine to eight. Planning P95 rose from 83.75 to **86.81 ms**. [Four-step orientation error](docs/BRAKE_WORLD.md) averaged **14.93°** over 31 sequences versus 15.77° for V139 on the same commands. In the High scene it rose from 14.12° to 14.22°. The [promotion rule](reference/brake/promotion.json) kept V46 as the default. Tests used new layouts and familiar shape families in Isaac Sim.
+
 ## V137–V140 · From contact to lift
 
 **[Watch the paired replay](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html?film=peak#film)** · [Inspect 271 strokes](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html#drift) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html#trials) · [Results](docs/PHASE_RESULTS.md) · [Reproduce](docs/PHASE_CONTROL.md) · [Offline review](examples/v140-review.zip)

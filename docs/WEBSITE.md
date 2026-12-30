@@ -4,6 +4,18 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V144 evidence
+
+[Braking at contact](../web/brake.html) · [Exporter](../tools/brake_site.py) · [Physical branches](BRAKE_BRANCHES.md) · [Films](BRAKE_VIDEO.md)
+
+After the [independent replay and promotion check](BRAKE_CONTROL.md), run `python -B -m tools.brake_site` from the checkout. This verifies event times against servo measurements, checks branch endpoints and builds the portable ZIP, comparison data, on-demand camera files and seven pairs of videos and posters.
+
+- `brake.html?film=peak#film` opens the brake comparison.
+- `brake.html#drift` selects a stroke. Scrub through individual exposures or select **Next brake**.
+- `brake.html?fork=east-17#forks` compares three physical continuations from East 017.
+- `brake.html#updates` ranks complete forecasts by the effect of their first visual refresh.
+- `brake.html#checks` shows the decision and separate controls.
+
 ## V140 evidence
 
 [From contact to lift](../web/phase.html) · [Data exporter](../tools/phase_site.py) · [Film production](PHASE_VIDEO.md)

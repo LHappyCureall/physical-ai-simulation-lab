@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V144](BRAKE_RESULTS.md) | [Event-triggered braking and recovery](BRAKE_CONTROL.md) · [Films](BRAKE_VIDEO.md) | [108 pairs](../reference/brake/scores/paired.json) · [60 control runs](../reference/brake/scores/ablate.json) · [Offline review](../examples/v144-review.zip) | [brake](../reference/brake/) |
+| [V143](BRAKE_BRANCHES.md) | [Risk-sensitive policy from physical failure branches](BRAKE_POLICY.md) | [60 continuations](../reference/brake/branches/audit.json) · [Fit](../reference/brake/policy/fit.json) | [branches](../reference/brake/branches/) |
+| [V142](BRAKE_SPIN.md) | [Friction and angular reversals](BRAKE_WORLD.md) | [Matched commands](../reference/brake/rollout.json) · [Calibration](../reference/brake/uncertainty.json) | [world](../reference/brake/world/) |
+| [V141](BRAKE_STOP.md) | [Forecast neighbor motion from servo observations](../brake_lab/stop.py) | [Historical replay](../reference/brake/stop/fit.json) | [stop](../reference/brake/stop/) |
 | [V140](PHASE_RESULTS.md) | [Adaptive search and constrained Franka MPC](PHASE_CONTROL.md) · [Films](PHASE_VIDEO.md) | [108 pairs](../reference/phase/scores/paired.json) · [60 control runs](../reference/phase/scores/ablate.json) · [Offline review](../examples/v140-review.zip) | [phase](../reference/phase/) |
 | [V139](PHASE_SPIN.md) | [Reversal learning and gated visual state updates](PHASE_WORLD.md) | [Angular audit](../reference/phase/uncertainty.json) · [Matched forecasts](../reference/phase/rollout.json) | [world](../reference/phase/world/) |
 | [V138](PHASE_RISK.md) | [Constrained policy improvement](PHASE_POLICY.md) · [Execution audit](PHASE_EFFECTS.md) | [Calibration](../reference/phase/risk/fit.json) · [Critics](../reference/phase/safe/fit.json) | [safe](../reference/phase/safe/) |

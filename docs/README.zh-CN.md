@@ -6,6 +6,16 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V141–V144 · 机械臂能在邻物越界前制动吗？
+
+**[制动与恢复回放](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?film=peak#film)** · [20 个失败起点的分支对比](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?fork=east-17#forks) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html#trials) · [评测报告](BRAKE_RESULTS.md) · [复现实验](BRAKE_CONTROL.md) · [离线复核包](../examples/v144-review.zip)
+
+[![East 020 的 RGB-D 预警与 Franka 主动制动](../reference/brake/peak-pair.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?film=peak#film)
+
+[East 020](https://lhappycureall.github.io/physical-ai-simulation-lab/brake.html?contact=east-20-2#drift) 第二推中，模型预测邻物位移将达到 20.25 毫米，控制器将前推请求缩短 2.64 毫米。恢复规划改变了下一次接触动作，最终目标仍未到位。本轮将[视觉制动](BRAKE_STOP.md)、[角动量反转学习](BRAKE_SPIN.md)和基于 [60 条物理分支](BRAKE_BRANCHES.md)训练的[风险敏感价值模型](BRAKE_POLICY.md)接入 Franka 闭环控制。
+
+在 Isaac Sim 四个仿真场景的新布局上，V140 与 V144 均通过 **71/108（65.74%）**，3 组改善、3 组退步。邻物越界从 9 次减至 8 次。规划 P95 从 83.75 升至 **86.81 毫秒**。31 条完整序列的[四步旋转误差](BRAKE_WORLD.md)均值从 V139 的 15.77° 降至 **14.93°**，高摩擦场景反而从 14.12° 升至 14.22°。[自动晋升检查](../reference/brake/promotion.json)保留 V46 作为默认策略。测试使用已知形状的新组合。
+
 ## V137–V140 · 从推送到抬升，邻物还会移动多远？
 
 **[两版策略对照回放](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html?film=peak#film)** · [逐步检查 271 次推送](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html#drift) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/phase.html#trials) · [评测报告](PHASE_RESULTS.md) · [复现实验](PHASE_CONTROL.md) · [离线复核包](../examples/v140-review.zip)

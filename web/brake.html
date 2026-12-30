@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V144 · Braking at contact · Physical AI Simulation Lab</title>
+<meta name="description" content="Compare predicted and measured motion through pushing and lift. Explore 108 paired Franka layouts, two cameras and the effect of constrained policy learning in Isaac Sim.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v144-peak-pair.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lateral.css">
+<link rel="stylesheet" href="focus.css">
+<link rel="stylesheet" href="phase.css">
+<link rel="stylesheet" href="brake.css">
+<script defer src="brake-data.js"></script>
+<script defer src="pair-view.js"></script>
+<script defer src="brake.js"></script>
+</head>
+<body id="cross">
+<a class="skip" href="#trials">Skip to the experiments</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#film">Films</a><a href="#forks">Branches</a><a href="#trials">Trials</a><a href="#checks">Results</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab">GitHub ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V141–V144 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>Braking <span>at contact</span></h1>
+<p class="intro">Can a robot slow down before a collision moves a neighbor too far? Inspect the last RGB-D samples of each push and compare three physical continuations from the same failed start.</p>
+<div class="lead96">
+<figure>
+<div class="feed"><video id="movie" preload="none" muted controls playsinline width="1920" height="1080" src="v144-peak-pair.mp4" poster="v144-peak-pair.png" aria-label="Franka control experiment"></video></div>
+<figcaption><div class="switch" role="group" aria-label="Film">
+<button data-film="peak">Brake event</button><button data-film="action">V144 win</button><button data-film="regression">V140 win</button><button data-film="low">Low</button><button data-film="high">High</button><button data-film="west">West</button><button data-film="east">East</button>
+</div><a id="direct" href="v144-peak-pair.mp4">MP4 ↗</a></figcaption>
+<p id="filmNote" aria-live="polite"></p>
+</figure>
+<div class="box96"><p class="tag">108 new starts · 4 scenes</p>
+<h3 id="compare"></h3>
+<table><thead><tr><th>Policy</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="primary"></tbody></table>
+<p id="delta"></p>
+<p>A pass needs ≤10 mm final target error and ≤20 mm neighbor drift throughout, measured at 240 Hz. Timing includes replanning and excludes registration, rendering, feedback and motion.</p>
+<div class="actions"><a id="toCase" href="#trials">Inspect the trial ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BRAKE_RESULTS.md">Read results ↗</a></div>
+</div></div>
+</section>
+
+<section class="panel" id="drift">
+<div class="sect"><p class="tag">01 &nbsp; / &nbsp; Across one stroke</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BRAKE_RESULTS.md">Forecast audit ↗</a></div>
+<h2>How far will a neighbor move?</h2>
+<p class="intro" id="driftIntro"></p>
+<div class="bar96 chooser"><label>Contact <select id="issued"></select></label>
+<button id="nextBrake">Next brake →</button><button id="worstPeak">Largest underestimate</button><button id="nextBreach">Next crossing →</button><button id="nextPolicy">Next proposal change →</button></div>
+<div class="twins96 brakeWindow">
+<figure><div class="sect"><strong>What the arm saw</strong><span id="alarmClock"></span></div>
+<svg role="img" aria-label="Forecast, measured displacement and extra trim during contact" id="alarmChart" viewBox="0 0 510 248"></svg>
+<figcaption><span class="actual">━ Measured</span><span class="planned">● Forecast</span><span class="boundary">▰ Extra trim</span></figcaption>
+</figure>
+<div>
+<h3 id="alarmTitle">Late push</h3>
+<label for="eventStep">Servo sample <output id="eventNow"></output></label>
+<input type="range" min="0" max="1" value="0" id="eventStep">
+<p class="note96" id="eventReadout"></p><p id="nextCall" class="aside96"></p>
+</div>
+</div>
+<p class="aside96" id="overallBrake"></p>
+<div class="twins96 strokeView">
+<figure><div class="sect"><strong>Maximum neighbor displacement</strong><span>mm</span></div>
+<svg id="history" viewBox="0 0 510 290" role="img" aria-label="Predicted peak in each phase and the measured displacement of the farther neighbor at each physics tick"></svg>
+<figcaption><span class="planned">━ Forecast for phase</span> &nbsp; <span class="actual">━ Measured</span> &nbsp; <span class="boundary">┄ 20 mm</span></figcaption></figure>
+<figure><div class="sect"><strong>Body centers from above</strong><span id="shot"></span></div>
+<svg id="contactMap" viewBox="0 0 510 290" role="img" aria-label="Measured and predicted center positions for all three bodies"></svg>
+<figcaption>○ Forecast &nbsp; ● Measured &nbsp; · &nbsp; yellow target, red and green neighbors</figcaption></figure>
+</div>
+<div class="bar96 snap" role="group" aria-label="Time inside selected stroke">
+<button data-time="0">⅓ push</button><button data-time="1">⅔ push</button><button data-time="2">End of push</button><button data-time="3">Lift</button><button data-time="4">Settled</button><a id="toPush" href="#trials">Inspect the approach ↓</a><a id="nextIssue" href="#drift">Copyable link ↗</a></div>
+<div class="note96" id="driftNote" aria-live="polite"></div>
+<div class="twins96">
+<div><table><caption id="issuedName"></caption><thead><tr><th>Phase</th><th>Predicted</th><th>Measured</th><th>Difference¹</th></tr></thead><tbody id="comparePeak"></tbody></table>
+<p class="aside96">¹ Measured minus predicted, in mm. The history uses the farther neighbor at each tick. The marker locates the selected sample. The four peaks include all 240 Hz ticks. Each phase starts at the end of the previous one.</p></div>
+<div><table><caption>Before the stroke</caption><tbody id="proposal"></tbody></table><p class="aside96">The V137 model predicts five future positions and four phase maxima from a registered scene. V143 learns from the lower tail of returns. V141 brakes during the push. V142 updates the rotation estimate from past commands and visual evidence.</p></div>
+</div>
+<div class="twins96">
+<div><table><caption>All executed strokes after the probe</caption><tbody id="allStages"></tbody></table></div>
+<div><table><caption>Reprice the same candidates</caption><tbody id="changes"></tbody></table><p class="aside96">Each row removes the immediate risk charge or restores V138 return pricing before the visual check. See the <a href="#checks">independent ablations</a> for physical outcomes.</p></div></div>
+<div class="actions"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/PHASE_CONTACT.md">Contact dynamics ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BRAKE_STOP.md">Visual brake ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BRAKE_POLICY.md">Risk-sensitive learning ↗</a></div>
+</section>
+
+<section id="forks" class="panel">
+<div class="sect"><p class="tag">Training &nbsp; / &nbsp; 20 historical starts</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BRAKE_BRANCHES.md">Restoring the arm ↗</a></div>
+<h2>What if Franka had pushed less?</h2>
+<p class="intro">We restored the arm and all three pieces after the first push of a failed V140 trial. Try three lengths for push two. The controller planned each remaining stroke from new RGB-D views.</p>
+<div class="bar96 chooser"><label>Failure <select id="fork"></select></label>
+<button id="rescue">Next rescue →</button><button id="negative">Next lost pass →</button>
+<a id="linkFork" href="#forks">Link to this start ↗</a></div>
+<div class="twins96 strokeView">
+<figure><div class="sect"><strong>Target distance</strong><span>mm</span></div>
+<svg role="img" id="forkMiss" viewBox="0 0 510 225" aria-label="Distance from the goal on all three physical branches"></svg>
+<figcaption><span class="planned">━ Original</span><span class="actual">━ 10 mm less</span><span class="boundary">━ 20 mm less</span></figcaption></figure>
+<figure><div class="sect"><strong>Neighbor drift</strong><span>mm</span></div>
+<svg role="img" id="forkDrift" viewBox="0 0 510 225" aria-label="Maximum displacement of the two neighbors over time"></svg>
+<figcaption>All traces start after the shared probe. The dashed line marks 20 mm.</figcaption></figure>
+</div>
+<div class="twins96"><div><table><caption id="forkStart"></caption><thead><tr><th>Push 2</th><th>Final miss</th><th>Peak drift</th><th>Joint</th></tr></thead><tbody id="forkRows"></tbody></table></div>
+<div><p class="note96" id="forkEffect"></p>
+<p class="aside96">All three branches use V140. Even repeating the original request can change the result because the physics solver loses transient contacts and the arm drive is reset. These starts are excluded from the independent evaluation.</p></div></div>
+</section>
+<section class="panel" id="trials">
+<div class="sect"><p class="tag">02 &nbsp; / &nbsp; Paired evaluation</p><a id="raw" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/brake/paired">Raw decision log ↗</a></div>
+<h2>One probe, two continuations</h2>
+<p class="intro" id="bodyCount"></p>
+<div class="bar96 chooser"><label>Layout <select id="trial"></select></label>
+<label>Find <select id="filter"></select></label><button id="next">Next match →</button><a id="linkTrial" href="#trials">Link to this push ↗</a></div>
+<div id="grid" aria-label="All paired layouts"></div>
+<div id="legend" class="legend96"></div>
+<div class="twins96">
+<figure><div class="sect"><strong>V140 · Baseline</strong><span id="verdict0"></span></div><svg id="scene0" viewBox="0 0 440 308" role="img" aria-label="V140 measured positions"></svg><figcaption id="metric0"></figcaption></figure>
+<figure><div class="sect"><strong>V144 · Challenger</strong><span id="verdict1"></span></div><svg id="scene1" viewBox="0 0 440 308" role="img" aria-label="V144 measured positions"></svg><figcaption id="metric1"></figcaption></figure>
+</div>
+<div class="scrub96"><button id="back" aria-label="Previous push">←</button><label for="stroke">Push <output id="step">2</output> / 5</label><input id="stroke" type="range" min="0" max="5" value="2"><button id="forward" aria-label="Next push">→</button></div>
+<p class="aside96">The cross marks the goal. Circles show the 20 mm displacement limits. White traces the most recent completed target motion. A stopped arm holds its final push pose. Verdicts include any later withdrawal.</p>
+<div class="note96" id="decision" aria-live="polite"></div>
+<p class="aside96" id="probe"></p>
+
+<section id="vision">
+<div class="sect"><p class="tag">03 &nbsp; / &nbsp; Active RGB-D</p><a id="rawView" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/brake/paired">Camera data ↗</a></div>
+<h2>What can the second camera see?</h2>
+<p class="intro" id="coverage"></p>
+<div class="bar96 camActions"><div class="switch" role="group" aria-label="Camera channel"><button data-sensor="rgb">RGB</button><button data-sensor="depth">Depth</button></div>
+<label>Approach <select id="attempt"></select></label>
+<button id="nextTarget">Next recovered target →</button><button id="nextBlind">Next unresolved pose →</button></div>
+<div class="twins96 cameras">
+<figure><div class="sect"><strong>Overhead</strong><span id="camTop"></span></div>
+<div class="glass"><canvas id="top" width="640" height="360" aria-label="Overhead camera"></canvas><span id="blank0"></span></div>
+<figcaption id="range0"></figcaption></figure>
+<figure><div class="sect"><strong>Oblique</strong><span id="camSide"></span></div>
+<div class="glass"><canvas id="side" width="512" height="320" aria-label="Oblique camera"></canvas><span id="blank1"></span></div>
+<figcaption id="range1"></figcaption></figure></div>
+<p class="aside96">Point or tap to read optical depth in either view. In depth mode brighter colors indicate closer surfaces. Each camera has its own scale. The two views share a physics tick. The controller uses the second camera when the first misses a pose.</p>
+<div class="twins96">
+<div><p class="tag" id="clock"></p><h3 id="restored">During descent</h3>
+<table><thead><tr><th>Body</th><th>Pose from</th><th>XYZ error¹</th><th>Angle¹</th></tr></thead><tbody id="poses"></tbody></table>
+<p class="aside96">¹ Errors for newly recovered poses use the recorded simulator state for scoring. An unresolved object retains its previous estimate for the clearance check.</p></div>
+<div><p class="tag" id="servoStep">Push feedback</p><h3>Steering at contact</h3>
+<div id="feedback"><svg id="signal" viewBox="0 0 460 154" role="img" aria-label="Along and left corrections in millimeters at each camera update"></svg>
+<label for="sample">Sample <input id="sample" type="range" min="0" max="1" value="0"></label></div>
+<p id="fine" class="aside96"></p>
+<p id="quality" class="aside96"></p>
+<button id="worst" type="button">Find the largest recovered position error →</button></div></div></section>
+</section>
+
+<section class="panel" id="timing">
+<div class="sect"><p class="tag">04 &nbsp; / &nbsp; Paired measurements</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BRAKE_RESULTS.md">Policy learning ↗</a></div>
+<h2>Where does the time go?</h2>
+<p class="intro" id="second"></p>
+<div class="twins96"><div>
+<table><caption>Planning P95 per decision</caption><thead><tr><th>Push</th><th>V140</th><th>V144</th><th>V144 ≥80 ms</th></tr></thead><tbody id="calls"></tbody></table>
+<p class="aside96">Each row includes stop decisions. Later pushes have fewer calls because controllers can stop early. The first push was executed once and planned again from its logged image in each arm.</p></div>
+<div><table><caption>Post-probe registration and feedback</caption><tbody id="tracking"></tbody></table>
+<p id="fineCount" class="aside96"></p><p class="aside96">Both continuations restart the simulator from the measured state. The controller gets visual poses, joint readings and a simulated paddle impulse. The restarted physics solver does not preserve transient contact caches.</p></div></div>
+</section>
+
+<section class="panel" id="rotation">
+<div class="sect"><p class="tag">05 &nbsp; / &nbsp; Open-loop prediction</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BRAKE_WORLD.md">Model audit ↗</a></div>
+<h2>How often does rotation surprise the model?</h2>
+<p class="intro" id="spin"></p>
+<div class="bar96 camActions"><label>Window <select id="group"><option value="all">All contacts and free motion</option><option value="repeat">Repeated contact</option></select></label>
+<label>Horizon <select id="horizon"><option value="1">1 push</option><option value="2">2 pushes</option><option value="3">3 pushes</option><option value="4" selected>4 pushes</option></select></label></div>
+<div class="twins96"><div><table><caption id="riskNote"></caption><thead><tr><th>Model</th><th>Mean error</th><th>Expected¹</th><th>Actual¹</th></tr></thead><tbody id="risks"></tbody></table>
+<p class="aside96">¹ An event means the model’s own orientation error exceeded 30°. The expected count sums its probabilities. Both forecasts replay exactly the commands issued by V144 with no new images inside a window.</p>
+<p id="sampleRisk" class="aside96"></p></div>
+<div><table><caption>V142 event calibration</caption><thead><tr><th>Probability</th><th>Windows</th><th>Forecast</th><th>Observed</th></tr></thead><tbody id="bins"></tbody></table>
+<p class="aside96" id="riskText"></p></div></div>
+<div class="twins96 updates"><div><table><caption>Same final pose, later observation</caption><thead><tr><th>Last RGB-D</th><th>Horizon</th><th>Mean</th><th>Under 10°</th></tr></thead><tbody id="refresh"></tbody></table></div>
+<div><h3>Update the motion estimate</h3><p class="aside96" id="refreshNote"></p><p class="aside96">The recurrent model reads the observed pose changes, commands and impulses. It predicts clockwise, unresolved and counterclockwise momentum profiles. The reversal model uses a gated visual update. Each new observation shortens the open-loop forecast.</p></div></div>
+</section>
+<div class="panel" id="updates">
+<h3>Does a new observation help every time?</h3>
+<div class="bar96 camActions"><label>Four-step layout <select id="sequence"></select></label>
+<button id="maxGain">Largest improvement</button><button id="maxLoss">Largest regression</button>
+<a id="firstUpdate" href="#vision">Inspect push 3 ↑</a></div>
+<div class="twins96"><div><table><caption id="sequenceName"></caption>
+<thead><tr><th>Last pose</th><th>Pushes left</th><th>Final error</th></tr></thead><tbody id="revised"></tbody></table></div>
+<div><p class="note96" id="refreshEffect" aria-live="polite"></p>
+<p class="aside96">Every row ends after push five. The first update adds a pose measured after push two and shortens the forecast to three steps. The buttons rank this change across all complete sequences.</p>
+<a id="linkSequence" href="#updates">Link to this example ↗</a></div></div></div>
+<section class="panel" id="checks">
+<div class="sect"><p class="tag">06 &nbsp; / &nbsp; Physical ablations</p><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/BRAKE_CONTROL.md">Reproduce ↗</a></div>
+<h2>What passed the release checks?</h2>
+<p class="intro" id="verdict"></p>
+<div class="twins96"><div><table><caption>12 other starts per policy</caption><thead><tr><th>Variant</th><th>Passes</th><th>Breaches</th><th>P95</th></tr></thead><tbody id="controls"></tbody></table>
+<p class="aside96">Each ablation uses the same 12 additional starts. The three extra passes when disabling brake or recovery came from trials where neither arm had triggered braking. The simulated motions diverged under matching second commands. These differences alone cannot establish a benefit from disabling either feature.</p></div>
+<div><table><caption>Frozen promotion rule</caption><tbody id="rules"></tbody></table></div></div>
+<div class="actions"><a class="primary" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/raw/main/examples/v144-review.zip">Offline review ZIP ↓</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/brake">Data and checkpoints ↗</a><a href="index.html">All experiments ↗</a></div>
+</section></main></body></html>
