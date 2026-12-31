@@ -6,6 +6,16 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V161–V164 · 第三推换个动作，收益能重复吗？
+
+**[观看 Franka 实录](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html?film=joint#film)** · [重复分支](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#forks) · [动作复核](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#impact) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#trials) · [评测报告](EVIDENCE_RESULTS.md) · [复现步骤](EVIDENCE_CONTROL.md) · [离线复核](../examples/v164-review.zip)
+
+V161 在 83 个历史起点分别执行两种动作，每种两次。V162 用配对回报学习动作价值和接触风险，第三轮更新未通过验证，保留第二轮策略。V163 在 47 次极端旋转事件中提前识别 44 次，触发 57 次视觉加密，实际多采集 428 帧 RGB-D 图像。
+
+V164 与 V148 在 108 个新布局上均成功 54 次，新增和丢失的成功各 6 次，邻物越界从 14 次降到 11 次。总体规划 P95 为 75.96 ms，第二推仍达 91.47 ms。四步开环旋转误差为 13.77°，允许一次视觉重启的离线预测为 8.58°。新策略未晋升，四个场景的部署测试均继续使用 V148。
+
+单独关闭 V164 的学习回报项后，对 16 个改选动作的起点进行了两轮对照。[West 002](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html?replay=west-2#impact) 两次都修正了横向偏差，[West 006](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html?replay=west-6#impact) 两次都因欠推失去成功。其余 14 个起点的通过结果没有变化。
+
 ## V157–V160 · 学习能让 Franka 的第三推更有效吗？
 
 **[第三推动作改选实录](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html?film=joint#film)** · [历史分支对比](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#forks) · [同起点动作重演](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#impact) · [108 组独立测试](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#trials) · [评测报告](CHOICE_RESULTS.md) · [复现实验](CHOICE_CONTROL.md) · [离线复核](../examples/v160-review.zip)

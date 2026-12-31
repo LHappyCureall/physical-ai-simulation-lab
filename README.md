@@ -4,6 +4,16 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V161–V164 · Does a better push work twice?
+
+**[Watch the third push](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html?film=joint#film)** · [Replay the same contact twice](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#forks) · [Inspect 108 trials](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#trials) · [Results](docs/EVIDENCE_RESULTS.md) · [Reproduce](docs/EVIDENCE_CONTROL.md) · [Offline review](examples/v164-review.zip)
+
+[![Franka repeats a third-push choice in the Low 010 layout](reference/evidence/film-joint.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html?film=joint#film)
+
+**Fewer neighbor violations, unchanged joint success.** V164 and V148 both passed 54 of 108 new layouts. Six gains offset six losses. Neighbor violations fell from 14 to 11. The learned price changed 16 third-push choices. [Compare two repeated wins with two repeated losses](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#impact) to see which effects survived new camera observations.
+
+Franka requested 428 additional RGB-D frames and anticipated 44 of 47 extreme events. Overall planning P95 reached 75.96 ms, with the second decision still at 91.47 ms. Mean four-step open-loop rotation error was 13.77°. An offline test allowing one later observation reached 8.58°. The candidate remains experimental.
+
 ## V157–V160 · Did learning improve the third push?
 
 **[Watch Franka change a contact](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html?film=joint#film)** · [Compare historical branches](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#forks) · [Replay the learned actions](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#impact) · [Explore all 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#trials) · [Report](docs/CHOICE_RESULTS.md) · [Reproduce](docs/CHOICE_CONTROL.md) · [Offline review](examples/v160-review.zip)

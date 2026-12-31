@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V164](EVIDENCE_RESULTS.md) | [Event-driven Franka MPC](EVIDENCE_CONTROL.md) · [Films](EVIDENCE_VIDEO.md) | [Pairs](../reference/evidence/scores/paired.json) · [Action effects](../reference/evidence/scores/impact.json) · [Offline review](../examples/v164-review.zip) | [evidence](../reference/evidence/) |
+| [V163](EVIDENCE_SPIN.md) | [Extreme rotation and adaptive sampling](../evidence_lab/spin.py) | [Fit](../reference/evidence/world/fit.json) · [Forecasts](../reference/evidence/rollout.json) | [world](../reference/evidence/world/) |
+| [V162](EVIDENCE_RETURNS.md) | [Repeated returns and contact risk](../evidence_lab/returns_fit.py) | [Policy retention](../reference/evidence/returns/fit.json) | [returns](../reference/evidence/returns/) |
+| [V161](EVIDENCE_BRANCHES.md) | [Replicated contact assignments](../evidence_lab/branches.py) | [Physical prefix audit](../reference/evidence/branches/audit.json) | [branches](../reference/evidence/branches/) |
 | [V160](CHOICE_RESULTS.md) | [Adaptive Franka switching](CHOICE_CONTROL.md) · [Films](CHOICE_VIDEO.md) | [Pairs](../reference/choice/scores/paired.json) · [Action effects](../reference/choice/scores/impact.json) · [Offline review](../examples/v160-review.zip) | [choice](../reference/choice/) |
 | [V159](CHOICE_SPIN.md) | [Visual recurrence and extreme turns](../choice_lab/spin.py) | [Fit](../reference/choice/world/fit.json) | [world](../reference/choice/world/) |
 | [V158](CHOICE_RETURNS.md) | [Policy gradient with an adaptive margin](../choice_lab/returns_fit.py) | [Policy retention](../reference/choice/returns/fit.json) | [returns](../reference/choice/returns/) |

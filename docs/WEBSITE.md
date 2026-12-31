@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V164 evidence
+
+[Repeated interventions](../web/evidence.html) · [Exporter](../tools/evidence_site.py) · [Protocol](EVIDENCE_CONTROL.md) · [Video guide](EVIDENCE_VIDEO.md)
+
+Run `python -B -m tools.evidence_site` to compare the website data to the reference recordings. Open `evidence.html#forks` to switch repetitions or `evidence.html#impact` to compare different actions on the same two-push history. The trial viewer marks the additional RGB-D exposures and lets the reader jump directly to them. The page shares the styling in `choice.css` with V160. The [offline review](../examples/v164-review.zip) can recount successes, timing and event triggers independently.
+
 ## V160 evidence
 
 [Choosing the third push](../web/choice.html) · [Exporter](../tools/choice_site.py) · [Trial protocol](CHOICE_CONTROL.md) · [Films](CHOICE_VIDEO.md)
