@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V160 evidence
+
+[Choosing the third push](../web/choice.html) · [Exporter](../tools/choice_site.py) · [Trial protocol](CHOICE_CONTROL.md) · [Films](CHOICE_VIDEO.md)
+
+Use `python -B -m tools.choice_site` to verify the published data. The exporter reads physical interventions, the V158 actor, sensor and rotation results, and physical replays of changed choices. Open `choice.html#impact` for matched action replays or `choice.html?scene=west#routes` for a particular stream. The portable review comes from `python -B -m tools.choice_review --build reference/choice`. Both the public and local site use the same files.
+
 ## V156 evidence
 
 [Trusting a learned push](../web/steady.html) · [Exporter](../tools/steady_site.py) · [Trial protocol](STEADY_CONTROL.md) · [Films](STEADY_VIDEO.md)

@@ -1,0 +1,274 @@
+{
+  "films": {
+    "joint": {
+      "split": "high",
+      "case": 19,
+      "v148": {
+        "final_mm": 7.598227263454277,
+        "peak_mm": 16.301524036054044,
+        "success": true
+      },
+      "full": {
+        "final_mm": 11.175658876312657,
+        "peak_mm": 16.25903101501684,
+        "success": false
+      },
+      "title": "Which third push did the arm execute?",
+      "selection": "issued_replacement",
+      "limit_ratio_drop": -0.3024896858285635,
+      "outcome_change": "loss",
+      "vision_shift_mm": 0.7988617235603782,
+      "vision_sigma_mm": 0.19593246727597585,
+      "vision_missing": 0,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": null,
+      "predicted_side_mm": null,
+      "tick": 1650,
+      "push": 3,
+      "expert": "joint",
+      "peak_turn_deg": 6.58169001739249,
+      "decision3": {
+        "before": {
+          "index": 0,
+          "updated": 0.030189565700921177,
+          "prior": 0.029377451802947655,
+          "action": [
+            0.4715227317084425,
+            0.004466936640628166,
+            0.5241109273819075,
+            -0.0021271270388764953,
+            0.38125
+          ]
+        },
+        "after": {
+          "index": 4,
+          "updated": 0.029409403719656554,
+          "prior": 0.0302591441133411,
+          "action": [
+            0.4718958058050971,
+            -0.03431922957354665,
+            0.5235678478246604,
+            -0.02252940033269276,
+            0.38125
+          ]
+        },
+        "reranked": true,
+        "replaced": true,
+        "separation_mm": 43.82982506052538,
+        "duration_ms": 0.0
+      },
+      "fps": 30,
+      "poster_index": 243,
+      "frame_count": 575,
+      "source_sha256": [
+        {
+          "npz": "0209fb0e75074f9d32f51481d74fb761903d5b9f9b31da65f3e96e638756515e",
+          "json": "f701665892c23973c925286a319922c513a6bafc941748d40c7171fd511ace8e"
+        },
+        {
+          "npz": "9f1bf16515826ee183c23cc35f6bdf804003cd897d2d5b19d6d67c9e206aede7",
+          "json": "58574176b6ac4a2f855a6340edabb5257158cd61fa9d6e1d09959775284c8254"
+        }
+      ],
+      "timeline_sha256": "f9ee21e9e84922886d4d2efa2e8cb43ede7fc985da2fba8f854faab96ecdbd2a",
+      "mp4_sha256": "db65981d42d72cf05a99805fca54b3a542e38a8b91a8228790c828c45a00c4cd",
+      "png_sha256": "71a09d61e15b7a7a29ff1ff2a89a6f0618f763fabebdf3eada274758949e1085"
+    },
+    "vision": {
+      "split": "high",
+      "case": 25,
+      "v148": {
+        "final_mm": 6.289930359593693,
+        "peak_mm": 17.71475730305349,
+        "success": true
+      },
+      "full": {
+        "final_mm": 9.375443777925764,
+        "peak_mm": 17.40769997435331,
+        "success": true
+      },
+      "title": "How much does the RGB-D estimate move?",
+      "selection": "shift_after_turn",
+      "limit_ratio_drop": -0.05180651263990199,
+      "outcome_change": "unchanged",
+      "vision_shift_mm": 0.6352200494495073,
+      "vision_sigma_mm": 0.19593246727597585,
+      "vision_missing": 0,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": null,
+      "predicted_side_mm": null,
+      "tick": 1005,
+      "push": 2,
+      "expert": "joint",
+      "peak_turn_deg": 46.733660494918354,
+      "fps": 30,
+      "poster_index": 162,
+      "frame_count": 498,
+      "source_sha256": [
+        {
+          "npz": "11488c963206a31f02260b3b41e3ee246fa73d609d88ca4424a010efa9199401",
+          "json": "ce1f70c2f522c72722fe94acdc79c56ac91d09860220f91eab64c198c07f890a"
+        },
+        {
+          "npz": "938d70ebdaad98871022f0af3655910501defba2c3157bcc6fda8d9f2da81dc2",
+          "json": "242f42e8cf1c5985122ae313e4c484a749988dbb3af867e205af3bc1ffb020fa"
+        }
+      ],
+      "timeline_sha256": "9197015902d06dfbff2dc0c1e0d480c6a057f5599183f2aac6bba3c7f9b8c1ae",
+      "mp4_sha256": "272b4a8ccfecba3f835b7fe8d963f24e1aad5f8cc56bff5dea2041a99e33b6da",
+      "png_sha256": "855ed8d6e55cfa4123b47f5fd0b39ea6a6912ff9f859ddce172bfdb94d88f98b"
+    },
+    "gain": {
+      "split": "west",
+      "case": 3,
+      "v148": {
+        "final_mm": 18.97483465977153,
+        "peak_mm": 22.230286631964958,
+        "success": false
+      },
+      "full": {
+        "final_mm": 9.036610933995995,
+        "peak_mm": 17.692419385762832,
+        "success": true
+      },
+      "title": "Only V160 passed",
+      "selection": "paired_gain",
+      "limit_ratio_drop": 0.9938223725775537,
+      "outcome_change": "gain",
+      "vision_shift_mm": 0.5854301434993843,
+      "vision_sigma_mm": 0.19789018818983992,
+      "vision_missing": 0,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": 8.405398882376629,
+      "predicted_side_mm": -3.222630398757855,
+      "tick": 2851,
+      "push": 5,
+      "expert": "guard",
+      "peak_turn_deg": 6.731697710240534,
+      "fps": 30,
+      "poster_index": 393,
+      "frame_count": 575,
+      "source_sha256": [
+        {
+          "npz": "d6e7509b0c79d360fa10cd7fc4bea81cdd94f444ee96f64db498ed066d22dc3c",
+          "json": "a45b78987eaba44358b186a0637beffacd047b9c4f1421ebea7663f85225d6c6"
+        },
+        {
+          "npz": "92519ec97c2849b68f8e4a2eaaa318126c4fd6c77951412d1fa7e25cea127db8",
+          "json": "7c859207270cb08be0823a142034ea40766bd5d1c2c189216f71a40c537c8b6e"
+        }
+      ],
+      "timeline_sha256": "c64ffe010826c4050ac9a1ca05f391b592f44b308ea84346fa0c073d169b8360",
+      "mp4_sha256": "783d213990dda8e065f580ad2925582b6f4737dbc7c67b8365a4b1d59c30f7ae",
+      "png_sha256": "4b868c022e263bba0b20ca87fac235baff986e893496e457c57732ba9cccc77c"
+    },
+    "loss": {
+      "split": "low",
+      "case": 0,
+      "v148": {
+        "final_mm": 8.40816085949512,
+        "peak_mm": 18.273880047087594,
+        "success": true
+      },
+      "full": {
+        "final_mm": 27.662854196796914,
+        "peak_mm": 23.29266131219136,
+        "success": false
+      },
+      "title": "Where V160 lost a pass",
+      "selection": "paired_loss",
+      "limit_ratio_drop": -1.8525914173253115,
+      "outcome_change": "loss",
+      "vision_shift_mm": 0.6046123161303624,
+      "vision_sigma_mm": 0.19789018818983992,
+      "vision_missing": 0,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": null,
+      "predicted_side_mm": null,
+      "tick": 2256,
+      "push": 4,
+      "expert": "guard",
+      "peak_turn_deg": 19.324859953865335,
+      "fps": 30,
+      "poster_index": 318,
+      "frame_count": 575,
+      "source_sha256": [
+        {
+          "npz": "2b5d6dbe333c8b1f55ab01f44884ecba89cd137d250ced9f26278fa9771b2d10",
+          "json": "0e4e79461bfd8087dbe678e43559855abc2ea5d07f939995e49ea581a23b6a88"
+        },
+        {
+          "npz": "6201056d5c25d611b6fa3d465baf94cac03ce25e221b07317ab95cda5703dde6",
+          "json": "d377fcf7d3e4b5fc1e85e39d4b40ddfc97b72710fd4b3ecad376084beaae5ed1"
+        }
+      ],
+      "timeline_sha256": "5ffba826199722555ff57de523227d8f9110521378b52164bd168ed7f9972f0a",
+      "mp4_sha256": "c0fc46bb7222a9c07f4a108de1fcc42cd582d200cc622631f67b22dc27cbd342",
+      "png_sha256": "ac96201c5234a03464d96b9209a8e21c6e86ead16e63ad4fafe393d3c4ca3f4f"
+    },
+    "studio": {
+      "panels": [
+        {
+          "split": "low",
+          "case": 0,
+          "final_mm": 27.662854196796914,
+          "peak_mm": 23.29266131219136,
+          "success": false
+        },
+        {
+          "split": "high",
+          "case": 0,
+          "final_mm": 17.86709043031882,
+          "peak_mm": 14.720300820549651,
+          "success": false
+        },
+        {
+          "split": "west",
+          "case": 0,
+          "final_mm": 9.569788104695064,
+          "peak_mm": 13.815129174072485,
+          "success": true
+        },
+        {
+          "split": "east",
+          "case": 0,
+          "final_mm": 8.200478784909844,
+          "peak_mm": 17.095657255105035,
+          "success": true
+        }
+      ],
+      "fps": 15,
+      "poster_index": 19,
+      "frame_count": 241,
+      "source_sha256": [
+        {
+          "npz": "6201056d5c25d611b6fa3d465baf94cac03ce25e221b07317ab95cda5703dde6",
+          "json": "d377fcf7d3e4b5fc1e85e39d4b40ddfc97b72710fd4b3ecad376084beaae5ed1"
+        },
+        {
+          "npz": "b70b6ccd58f0d7f918893dd885115d4bc11423fd8ace972cd7e76d63e46c91bd",
+          "json": "2cd811a5e925b4a9f2442a59cebc8f3c4c0f755847b7b9a8154911a1dffd9a6e"
+        },
+        {
+          "npz": "8979306212b7e59fbfe14d46c3b77b9f1ebb69e003b16df381dd5268238e9f98",
+          "json": "5be6cfcfb78a0e4a554d22acb6c54fc833a945a46d03159cc59a48ba60606223"
+        },
+        {
+          "npz": "bf7118b727fd5e42f0ae772acfd70561fdb422dc0316219581f2db0735c16f4c",
+          "json": "e3f65acb71af95df21338b779a9eb569bf465bdfd9270e1fe0edb65b013bfac4"
+        }
+      ],
+      "timeline_sha256": "20f2015644b83346c0c10cab400929ee3dc1301839f1ce69fc97fddc0a1abb40",
+      "mp4_sha256": "9a1816b42d04654a95aadbafd0eebedf2c934325bfb708ca16063f2f4161ebbd",
+      "png_sha256": "1cbcd2516adb474de9ab67a1035ce672130e477cd6613fd418e96b8e5e44402f"
+    }
+  }
+}

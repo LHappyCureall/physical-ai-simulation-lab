@@ -4,6 +4,16 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V157–V160 · Did learning improve the third push?
+
+**[Watch Franka change a contact](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html?film=joint#film)** · [Compare historical branches](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#forks) · [Replay the learned actions](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#impact) · [Explore all 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#trials) · [Report](docs/CHOICE_RESULTS.md) · [Reproduce](docs/CHOICE_CONTROL.md) · [Offline review](examples/v160-review.zip)
+
+[![High 019 in Isaac Sim, showing the third contact on V148 and V160](reference/choice/film-joint.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html?film=joint#film)
+
+**The new return model changed four executed third pushes.** Replaying the same physical histories with the learning term switched off produced different commands in all four cases, yet each retained its pass or fail outcome. V157 collected 174 trajectories to train and check the policy. V158 learned a confidence margin, V159 updated the rotation forecast using visual history, and V160 switched among three feedback modes.
+
+V160 passed **71/108** new layouts (65.74%) against 73/108 for V148. Planning P95 was **71.55 ms** over 479 calls. The four-step mean was **11.47°** on 33 complete sequences. The candidate did not qualify for promotion. [View the camera recordings](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html?film=studio#film) or [inspect the qualification checks](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#routes).
+
 ## V153–V156 · When should Franka switch back?
 
 **[Watch the comparison](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=joint#film)** · [24 high-friction pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#forks) · [Inspect the policy decisions](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#routes) · [All 108 tests](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#trials) · [Results](docs/STEADY_RESULTS.md) · [Reproduce](docs/STEADY_CONTROL.md) · [Offline review](examples/v156-review.zip)

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning the third push · Physical AI Simulation Lab</title>
+<meta name="description" content="Compare two Franka pushes from the same physical history and inspect all 108 paired Isaac Sim layouts.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v160-joint.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="choice.css">
+<script defer src="choice-data.js"></script>
+<script defer src="choice.js"></script>
+</head>
+<body id="choice">
+<a class="skip" href="#trials">Skip to the 108 pairs</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#film">Films</a><a href="#forks">Branches</a><a href="#impact">Actions</a><a href="#routes">Policy</a><a href="#trials">Trials</a><a href="#results">Results</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/choice_lab">Code ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V157–V160 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>Can Franka learn a better third push?</h1>
+<p class="intro">Two pushes bring Franka to the same physical state. On the third, a learned value can change which contact it chooses. <a href="#impact">Replay the same decision with the learning term switched off</a> and compare the outcomes.</p>
+<div class="tabs" id="films" role="group" aria-label="Choose a recording">
+<button data-film="joint">Push choice</button><button data-film="vision">Vision update</button><button data-film="gain">Gained pass</button><button data-film="loss">Lost pass</button><button data-film="studio">Four scenes</button>
+</div>
+<figure>
+<video id="movie" controls muted playsinline preload="metadata" aria-label="Franka in Isaac Sim with measured motion" poster="v160-joint.png" src="v160-joint.mp4"></video>
+<figcaption><span id="caption"></span><a href="#trials" id="jump">Inspect this push ↓</a></figcaption>
+</figure>
+<div id="findings"></div>
+<p class="note">These numbers describe the V160 challenger. V148 and V160 start from the same probe. Timing includes planning, arm checks and stop decisions. Pose estimation, rendering, servo feedback and motion are timed separately. Rotation compares V155 and V159 on the same complete four-command sequences after the probe.</p>
+</section>
+<section id="forks">
+<p class="tag">01 &nbsp; / &nbsp; Learning from physical branches</p>
+<h2>Try two contacts from the same state</h2>
+<p class="intro">Each pair starts at the third push. Both branches share every recorded object state and impulse up to that instant. We change one command and let the same controller plan the remaining moves.</p>
+<div class="controls"><label>V156 layout <select id="fork"></select></label><label>Measure <select id="metric"><option value="err">Distance to goal</option><option value="peak">Peak neighbor drift</option></select></label><button id="worst">Largest return gap</button></div>
+<div class="chart">
+<svg id="plot" role="img" aria-label="Recorded distance for the nominal and alternate branches over time"></svg>
+<label>Since fork <input id="cursor" type="range" min="0" value="0"><output id="tick"></output></label>
+</div>
+<div id="legend"></div>
+<table id="choices"></table>
+<p id="actor" class="note"></p>
+<p class="note">Both branches use V156 after the intervention. Curves show sampled measurements until each run stops. The dashed horizontal line marks the limit. Final scores use every 240 Hz physics tick. These historical trials trained or checked the policy. The independent trials below use entirely new layouts. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CHOICE_RETURNS.md">How we assigned returns ↗</a></p>
+</section>
+<section id="impact">
+<p class="tag">02 &nbsp; / &nbsp; Action selection</p>
+<h2>Did the learned return change the push?</h2>
+<p class="intro" id="pathCount"></p>
+<div id="actual">
+<div class="tabs" role="group" aria-label="Selection method"><button id="cost" aria-pressed="true">MPC cost</button><button id="binary" aria-pressed="false">Direct policy</button></div>
+<p id="explain" class="note"></p>
+<div class="controls"><label>Replay <select id="rerank"></select></label><button id="advance">Next decision →</button></div>
+<div class="chart"><svg id="paths" role="img" aria-label="Target paths starting after the second push"></svg></div>
+<table id="pathsTable"></table>
+<p id="observed"></p>
+</div>
+<p class="note">The curves track target centers in the tabletop plane from the same recorded two-push history. Circles mark the endpoints and the dashed ring shows the 10 mm goal. Both arms run again with fresh images after the fork. The first tab includes all changed proposals that survived the original approach. The second shows a separate exploratory strategy. Some cases occur in both tabs. Neither set estimates the overall success rate.</p>
+<h3>Did the two changed results repeat?</h3>
+<p class="note">We revisited both layouts where the direct policy changed a pass flag. Each controller ran first twice. The table includes the original comparison and three fresh repetitions. <a href="choice.html?method=direct&amp;replay=high-23#impact">Inspect the repeated failure on High 023</a>. These are repeated measurements of two selected layouts.</p>
+<table id="repeatTest"></table>
+<h3>Which feedback policy ran?</h3>
+<table id="experts"></table>
+<p class="note">The guard keeps steering and braking active while disabling the optional joint correction. Damped mode scales that optional request to 40%. The final column counts actual requests after the safety checks.</p>
+</section>
+<section id="routes">
+<p class="tag">03 &nbsp; / &nbsp; Scene qualification</p>
+<h2>Which controller was in charge?</h2>
+<p class="intro">Six preliminary pairs per scene determine whether V160 can take control. A failure returns the next layout to V148. Both run on the 108 evaluation pairs, but the choice is recorded before either arm executes. On a separate set of 12 layouts only the selected controller runs.</p>
+<div id="routeStats"></div>
+<div id="routeTabs" class="tabs" role="group" aria-label="Select a scene"></div>
+<p id="reason"></p>
+<div id="strip" aria-label="Selected controller in layout order"></div>
+<p class="note">Each cell opens a paired trial below. The letter A identifies V148 and B identifies V160. The second symbol shows whether the selected controller met both limits. The 12 single-controller checks restart from the same qualification decision.</p>
+<p id="revoke" class="note"></p>
+</section>
+<section id="trials">
+<p class="tag">04 &nbsp; / &nbsp; Independent paired evaluation</p>
+<h2>Follow a push from both sides</h2>
+<p class="intro">Five actions include the probe. Reach within 10 mm of the target and keep each neighbor within 20 mm of its starting point throughout the trial. Every colored cell opens a pair.</p>
+<div id="filters" class="tabs" aria-label="Filter layouts" role="group"></div>
+<div id="grid"></div>
+<div class="controls"><label>Layout <select id="trial"></select></label><label>Push <select id="stroke"></select></label><button id="next">Next pair →</button></div>
+<div id="maps"></div>
+<p class="note">Top view reconstructed from recorded 3D poses. Orange marks the target, the green ring marks its goal and blue pieces are neighbors. Dashed lines show the nominal paddle path. The white dot tracks the measured tool center. Results above each view cover the entire episode.</p>
+<div class="controls"><label>Inspect <select id="side"><option value="full">V160</option><option value="v148">V148</option></select></label><button id="contact">Peak hand impulse</button><button id="peak">Peak drift</button><button id="event">Next correction</button></div>
+<label class="scrub">Sample <input id="sample" type="range" min="0" value="0"><output id="time"></output></label>
+<div id="readout" aria-live="polite"></div>
+<p class="note">Each arm has its own clock. Scrubbing changes the selected view. A blank forecast means the camera did not update at that sample. Increments are signed in the forward and left directions of the push before rate limiting. The three inherited V150 probabilities describe negative, unresolved and positive angular momentum. The risk fee changes the planning cost in equivalent millimeters. The GPU budget counts material hypotheses in the first candidate screen. All final safety checks retain the complete model.</p>
+</section>
+<section id="results">
+<p class="tag">05 &nbsp; / &nbsp; Evidence and limits</p>
+<h2>Where did the policy change the outcome?</h2>
+<p class="intro" id="gain"></p>
+<div class="tables"><div><h3>Independent pairs</h3><table id="pairs"></table></div><div><h3>Open-loop rotation</h3><table id="spin"></table></div></div>
+<p id="spinNote" class="note"></p>
+<p id="tail" class="note"></p>
+<h3>Did Franka anticipate a reversal?</h3>
+<p class="note">A reversal means that the target’s angular momentum changes sign after its peak within one push. The Brier score averages squared differences between the predicted probability and the event. Lower is better. Each horizon uses the last push in that window.</p>
+<table id="reversals"></table>
+<p class="note" id="refresh"></p>
+<h3>Did visual feedback reduce position error?</h3>
+<table id="vision"></table>
+<p class="note" id="noise"></p>
+<h3>Component tests on 12 additional layouts</h3>
+<table id="controls"></table>
+<p class="note" id="twin"></p>
+<div id="gate"></div>
+<p class="note">These are calibrated RGB-D experiments with known tabletop pieces in new combinations. They do not establish transfer to new real-world objects or hardware. The test layouts never update the trained parameters.</p>
+<div class="links"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CHOICE_RESULTS.md">Methods and results ↗</a><a href="https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/examples/v160-review.zip">Offline trial review ↓</a><a href="steady.html">Previous experiment →</a></div>
+</section>
+</main>
+</body>
+</html>

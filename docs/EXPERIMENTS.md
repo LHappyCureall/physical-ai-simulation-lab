@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V160](CHOICE_RESULTS.md) | [Adaptive Franka switching](CHOICE_CONTROL.md) · [Films](CHOICE_VIDEO.md) | [Pairs](../reference/choice/scores/paired.json) · [Action effects](../reference/choice/scores/impact.json) · [Offline review](../examples/v160-review.zip) | [choice](../reference/choice/) |
+| [V159](CHOICE_SPIN.md) | [Visual recurrence and extreme turns](../choice_lab/spin.py) | [Fit](../reference/choice/world/fit.json) | [world](../reference/choice/world/) |
+| [V158](CHOICE_RETURNS.md) | [Policy gradient with an adaptive margin](../choice_lab/returns_fit.py) | [Policy retention](../reference/choice/returns/fit.json) | [returns](../reference/choice/returns/) |
+| [V157](CHOICE_BRANCHES.md) | [Third-push intervention replay](../choice_lab/branches.py) | [Matched starts](../reference/choice/branches/audit.json) | [branches](../reference/choice/branches/) |
 | [V156](STEADY_RESULTS.md) | [Conservative MPC and scene policy rollback](STEADY_CONTROL.md) · [Films](STEADY_VIDEO.md) | [Independent pairs](../reference/steady/scores/paired.json) · [Routing](../reference/steady/scores/routes.json) · [Portable review](../examples/v156-review.zip) | [steady](../reference/steady/) |
 | [V155](STEADY_SPIN.md) | [Extreme rotations and angular momentum reversals](../steady_lab/spin.py) | [Training and evaluation](../reference/steady/world/fit.json) | [world](../reference/steady/world/) |
 | [V154](STEADY_VISION.md) | [RGB-D randomization](../steady_lab/vision_noise.py) | [Noisy observations](../reference/steady/vision/fit.json) | [vision](../reference/steady/vision/) |

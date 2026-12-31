@@ -6,6 +6,16 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V157–V160 · 学习能让 Franka 的第三推更有效吗？
+
+**[第三推动作改选实录](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html?film=joint#film)** · [历史分支对比](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#forks) · [同起点动作重演](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#impact) · [108 组独立测试](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#trials) · [评测报告](CHOICE_RESULTS.md) · [复现实验](CHOICE_CONTROL.md) · [离线复核](../examples/v160-review.zip)
+
+[![Isaac Sim 中 V148 和 V160 在 High 019 第三推的实测对比](../reference/choice/film-joint.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html?film=joint#film)
+
+**本轮学到的回报改变了 4 次真实下发的第三推动作。** 在相同物理起点关闭学习项后，4 组重演都执行了不同的动作，成败结论均未改变。V157 采集了 174 条物理轨迹，V158 引入自适应置信门槛，V159 用视觉历史修正旋转预测，V160 根据风险在三种反馈模式间切换。
+
+V160 在 108 个新布局中通过 **71 个（65.74%）**，同期 V148 通过 73 个。479 次规划的 P95 为 **71.55 毫秒**。33 条完整序列的四步旋转平均误差为 **11.47°**。候选策略未晋升。[查看四场景视频](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html?film=studio#film)或[核对各场景资格](https://lhappycureall.github.io/physical-ai-simulation-lab/choice.html#routes)。
+
 ## V153–V156 · Franka 什么时候该退回旧策略？
 
 **[观看实测对比](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html?film=joint#film)** · [24 对高摩擦分支](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#forks) · [分场景资格判定](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#routes) · [108 组独立测试](https://lhappycureall.github.io/physical-ai-simulation-lab/steady.html#trials) · [评测报告](STEADY_RESULTS.md) · [复现实验](STEADY_CONTROL.md) · [离线复核](../examples/v156-review.zip)
