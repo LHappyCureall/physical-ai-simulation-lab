@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Looking past the next push · Physical AI Simulation Lab</title>
+<meta name="description" content="Compare two Franka pushes from the same physical history and inspect all 108 paired Isaac Sim layouts.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v168-joint.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="choice.css">
+<script defer src="carry-data.js"></script>
+<script defer src="carry.js"></script>
+</head>
+<body id="choice">
+<a class="skip" href="#trials">Skip to the 108 pairs</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#film">Films</a><a href="#forks">Branches</a><a href="#impact">Actions</a><a href="#routes">Policy</a><a href="#trials">Trials</a><a href="#results">Results</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/carry_lab">Code ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V165–V168 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>What happens after the next push?</h1>
+<p class="intro">Franka has three moves left. A push can bring the target closer but leave the next contact out of reach. <a href="#forks">Compare two continuations</a> and follow the lateral and forward error through the final move.</p>
+<div class="tabs" id="films" role="group" aria-label="Choose a recording">
+<button data-film="joint">Two-axis control</button><button data-film="vision">Occlusion</button><button data-film="gain">Gained pass</button><button data-film="loss">Lost pass</button><button data-film="studio">Four scenes</button>
+</div>
+<figure>
+<video id="movie" controls muted playsinline preload="metadata" aria-label="Franka in Isaac Sim with measured motion" poster="v168-joint.png" src="v168-joint.mp4"></video>
+<figcaption><span id="caption"></span><a href="#trials" id="jump">Inspect this push ↓</a></figcaption>
+</figure>
+<div id="findings"></div>
+<p class="note">These numbers describe the V168 challenger. V148 and V168 start from the same probe. Timing includes planning, arm checks and stop decisions. Pose estimation, rendering, servo feedback and motion are timed separately. Rotation compares V163 and V167 on the same complete four-command sequences after the probe.</p>
+</section>
+<section id="forks">
+<p class="tag">01 &nbsp; / &nbsp; Learning from physical branches</p>
+<h2>Try two contacts from the same state</h2>
+<p class="intro">Each pair starts after the same two pushes. We change the next contact, then let V164 plan the rest. We run the same comparison again in reverse order with new images after the fork.</p>
+<div class="controls"><label>V164 layout <select id="fork"></select></label><label>Measure <select id="metric"><option value="err">Distance to goal</option><option value="peak">Peak neighbor drift</option></select></label><button id="other">Switch repetition</button><button id="worst">Largest return gap</button></div>
+<div class="chart">
+<svg id="plot" role="img" aria-label="Recorded distance for the nominal and alternate branches over time"></svg>
+<label>Since fork <input id="cursor" type="range" min="0" value="0"><output id="tick"></output></label>
+</div>
+<div id="legend"></div>
+<table id="choices"></table>
+<h3>What happened on later pushes?</h3>
+<table id="stepValues"></table>
+<p class="note">The along and side columns show the remaining distance in the original goal frame. Positive along means short of the goal. The three return terms score the first move, subsequent progress and terminal outcome.</p>
+<table id="components"></table>
+<p id="actor"  class="note"></p>
+<p class="note">Both branches use V164 after the intervention. Curves show sampled measurements until each run stops. The dashed horizontal line marks the limit. Final scores use every 240 Hz physics tick. These historical trials trained or checked the policy. The independent trials below use entirely new layouts. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CARRY_RETURNS.md">How we assigned returns ↗</a></p>
+</section>
+<section id="impact">
+<p class="tag">02 &nbsp; / &nbsp; Action selection</p>
+<h2>Did the learned return change the push?</h2>
+<p class="intro" id="pathCount"></p>
+<p class="note">V165 scores only unblocked target commands competing with another target command. It keeps the original price when either the policy or the repeated-return model lacks support for a change. A neighbor push can still be selected by the baseline planner.</p>
+<table id="competition"></table>
+<div id="actual">
+<p id="explain" class="note"></p>
+<div class="controls"><label>Replay <select id="rerank"></select></label><button id="advance">Next decision →</button></div>
+<div class="chart"><svg id="paths" role="img" aria-label="Target paths starting after the second push"></svg></div>
+<table id="pathsTable"></table>
+<p id="observed"></p>
+</div>
+<p class="note">The curves track target centers in the tabletop plane from the same recorded two-push history. Circles mark the endpoints and the dashed ring shows the 10 mm goal. Both arms run again with fresh images after the fork. A new approach check can still reject a command.</p>
+<h3 id="repHeading">Were the effects repeatable?</h3>
+<p class="note" id="repNote">We repeated each changed decision twice, using fresh observations after the fork. Both policies passed the same 8 of 18 runs. The learned one breached the neighbor limit once. The control had no breaches. These nine selected layouts isolate the effect of changing the third contact. Use the 108 independent pairs below for overall performance.</p>
+<table id="repeatTest"></table>
+<h3>Did the contact model anticipate neighbor drift?</h3>
+<table id="riskReport"></table>
+<p class="note">Among executed third pushes on the target with two or more target candidates and no prior breach, compare predicted and observed violations through the end of the task. The high-friction subset uses a probe estimate of at least 0.355. The last column counts selected actions denied a positive learning bonus.</p>
+<h3>Which feedback policy ran?</h3>
+<table id="experts"></table>
+<p class="note">The guard keeps steering and braking active while disabling the optional joint correction. Damped mode scales that optional request to 40%. The final column counts actual requests after the safety checks.</p>
+</section>
+<section id="routes">
+<p class="tag">03 &nbsp; / &nbsp; Scene qualification</p>
+<h2>Which controller was in charge?</h2>
+<p class="intro">V168 must first pass a historical safety check. It lost two passes and added two neighbor violations on repeated runs of East 021, so all four scenes kept V148. We still ran six preliminary pairs per scene to measure local performance. A failure returns the next layout to V148. Both run on the 108 evaluation pairs, but the choice is recorded before either arm executes. On a separate set of 12 layouts only the selected controller runs.</p>
+<div id="routeStats"></div>
+<div id="routeTabs" class="tabs" role="group" aria-label="Select a scene"></div>
+<p id="reason"></p>
+<div id="strip" aria-label="Selected controller in layout order"></div>
+<p class="note">Each cell opens a paired trial below. The letter A identifies V148 and B identifies V168. The second symbol shows whether the selected controller met both limits. The 12 single-controller checks restart from the same qualification decision.</p>
+<p id="revoke" class="note"></p>
+</section>
+<section id="trials">
+<p class="tag">04 &nbsp; / &nbsp; Independent paired evaluation</p>
+<h2>Follow a push from both sides</h2>
+<p class="intro">Five actions include the probe. Reach within 10 mm of the target and keep each neighbor within 20 mm of its starting point throughout the trial. Every colored cell opens a pair.</p>
+<div id="filters" class="tabs" aria-label="Filter layouts" role="group"></div>
+<div id="grid"></div>
+<div class="controls"><label>Layout <select id="trial"></select></label><label>Push <select id="stroke"></select></label><button id="next">Next pair →</button></div>
+<div id="maps"></div>
+<p class="note">Top view reconstructed from recorded 3D poses. Orange marks the target, the green ring marks its goal and blue pieces are neighbors. Dashed lines show the nominal paddle path. The white dot tracks the measured tool center. Results above each view cover the entire episode.</p>
+<div class="controls"><label>Inspect <select id="side"><option value="full">V168</option><option value="v148">V148</option></select></label><button id="contact">Peak hand impulse</button><button id="peak">Peak drift</button><button id="event">Next correction</button><button id="extra">Next extra image</button><button id="bridge">Next reconstructed pose</button><button id="axes">Next axis adjustment</button></div>
+<label class="scrub">Sample <input id="sample" type="range" min="0" value="0"><output id="time"></output></label>
+<div id="readout" aria-live="polite"></div>
+<p class="note">Each arm has its own clock. Scrubbing changes the selected view. A blank forecast means the camera did not update at that sample. Increments are signed in the forward and left directions of the push before rate limiting. The three inherited V150 probabilities describe negative, unresolved and positive angular momentum. The risk fee changes the planning cost in equivalent millimeters. The GPU budget counts material hypotheses in the first candidate screen. All final safety checks retain the complete model.</p>
+</section>
+<section id="results">
+<p class="tag">05 &nbsp; / &nbsp; Evidence and limits</p>
+<h2>Where did the policy change the outcome?</h2>
+<p class="intro" id="gain"></p>
+<div class="tables"><div><h3>Independent pairs</h3><table id="pairs"></table></div><div><h3>Open-loop rotation</h3><table id="spin"></table></div></div>
+<p id="spinNote" class="note"></p>
+<p class="note">Pooled planning P95 met the 80 ms target. The Low scene exceeded it at 82.44 ms. No scene qualified for automatic promotion.</p>
+<p id="tail" class="note"></p>
+<h3>How often did Franka anticipate an extreme event?</h3>
+<p class="note">An event means an absolute target yaw change or V159 orientation error above 30°. An event counts as detected when its predicted probability reaches the request threshold. Brier score averages squared probability errors. Lower is better. Each horizon uses the last push of that forecast. The first row corresponds to the live controller.</p>
+<table id="reversals"></table>
+<p class="note" id="refresh"></p>
+<h3 id="extremes">Which severe turns did a later image resolve?</h3>
+<p class="note">These are all four-step endpoint errors above 30°. Select a layout to inspect the recorded push. The restart uses the first event trigger and the observation after that push. A dash means the model never requested a restart.</p>
+<table id="extremeRows"></table>
+<h3>When did Franka take a closer look?</h3>
+<p class="note" id="exposures"></p>
+<table id="cameras"></table>
+<h3>Can Franka track a hidden object?</h3>
+<p class="note">Compare holding the last visible pose with advancing it using measured motion and the planned push. The simulator supplies the reference pose only during scoring. An inferred pose keeps its missing-data flag.</p>
+<table id="hiddenPose"></table>
+<p class="note" id="actuation"></p>
+<h3>Was the warning early enough?</h3>
+<p class="note">Of 14 trials with a neighbor violation, six had no hidden-neighbor alert and five first warned after the crossing. Two first warned on an earlier stroke. Only <a href="carry.html?film=vision#film">East 008</a> first warned on the same stroke before crossing. The guard stopped extra forward adjustments, but the nominal push continued. Five physics ticks later, about 21 ms, the neighbor crossed 20 mm. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/carry/scores/alerts.json">View the timing audit ↗</a></p>
+<h3>Did visual feedback reduce position error?</h3>
+<table id="vision"></table>
+<p class="note" id="noise"></p>
+<h3>Component tests on 12 additional layouts</h3>
+<table id="controls"></table>
+<p class="note" id="twin"></p>
+<div id="gate"></div>
+<p class="note">These are calibrated RGB-D experiments with known tabletop pieces in new combinations. They do not establish transfer to new real-world objects or hardware. The test layouts never update the trained parameters.</p>
+<div class="links"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/CARRY_RESULTS.md">Methods and results ↗</a><a href="https://raw.githubusercontent.com/LHappyCureall/physical-ai-simulation-lab/main/examples/v168-review.zip">Offline trial review ↓</a><a href="evidence.html">Previous experiment →</a></div>
+</section>
+</main>
+</body>
+</html>

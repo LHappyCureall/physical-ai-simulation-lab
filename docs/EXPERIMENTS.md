@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V168](CARRY_RESULTS.md) | [Franka policy competition](CARRY_CONTROL.md) · [Films](CARRY_VIDEO.md) | [Pairs](../reference/carry/scores/paired.json) · [Action replays](../reference/carry/scores/impact.json) · [Offline review](../examples/v168-review.zip) | [carry](../reference/carry/) |
+| [V167](CARRY_SPIN.md) | [Rotation memory](../carry_lab/spin.py) · [Hidden pose reconstruction](CARRY_VISION.md) | [Fit](../reference/carry/world/fit.json) · [Sensor audit](../reference/carry/scores/rebuild.json) | [world](../reference/carry/world/) |
+| [V166](CARRY_AXES.md) | [Coupled forward and lateral adjustment](../carry_lab/axes.py) | [Residual travel fit](../reference/carry/axes/fit.json) | [axes](../reference/carry/axes/) |
+| [V165](CARRY_RETURNS.md) | [Multistep causal returns](CARRY_BRANCHES.md) | [Assignment audit](../reference/carry/branches/audit.json) · [Learning rounds](../reference/carry/returns/fit.json) | [returns](../reference/carry/returns/) |
 | [V164](EVIDENCE_RESULTS.md) | [Event-driven Franka MPC](EVIDENCE_CONTROL.md) · [Films](EVIDENCE_VIDEO.md) | [Pairs](../reference/evidence/scores/paired.json) · [Action effects](../reference/evidence/scores/impact.json) · [Offline review](../examples/v164-review.zip) | [evidence](../reference/evidence/) |
 | [V163](EVIDENCE_SPIN.md) | [Extreme rotation and adaptive sampling](../evidence_lab/spin.py) | [Fit](../reference/evidence/world/fit.json) · [Forecasts](../reference/evidence/rollout.json) | [world](../reference/evidence/world/) |
 | [V162](EVIDENCE_RETURNS.md) | [Repeated returns and contact risk](../evidence_lab/returns_fit.py) | [Policy retention](../reference/evidence/returns/fit.json) | [returns](../reference/evidence/returns/) |

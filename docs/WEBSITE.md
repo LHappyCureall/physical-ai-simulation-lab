@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V168 evidence
+
+[Looking beyond one contact](../web/carry.html) · [Exporter](../tools/carry_site.py) · [Protocol](CARRY_CONTROL.md) · [Video guide](CARRY_VIDEO.md)
+
+Run `python -B -m tools.carry_site` to verify the interactive data against the physical recordings. Open `carry.html#forks` for the three return components and `carry.html#results` to inspect each extreme event. The trial viewer can jump to reconstructed poses and extra axis adjustments. The page shares `choice.css` with prior studies. The [offline review](../examples/v168-review.zip) checks paired outcomes and repeated substitutions independently.
+
 ## V164 evidence
 
 [Repeated interventions](../web/evidence.html) · [Exporter](../tools/evidence_site.py) · [Protocol](EVIDENCE_CONTROL.md) · [Video guide](EVIDENCE_VIDEO.md)

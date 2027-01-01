@@ -6,6 +6,14 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V165–V168 · 改变第三推，后面两步会更好吗？
+
+**[五段视频](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#film)** · [分步回报](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#forks) · [108 组独立配对](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#trials) · [评测报告](CARRY_RESULTS.md) · [复现实验](CARRY_CONTROL.md) · [离线复核](../examples/v168-review.zip)
+
+V165 在 76 个起点各执行两种动作、每种两次，用 304 条物理轨迹分别学习当前推进、后续推进和终局成败。V166 联合调整横向和前进方向的推送量。V167 用历史接触记忆预测极端旋转，并重建暂时被遮挡的物体姿态。V168 把这些模块接入 Franka 闭环控制。
+
+V168 在 108 个新布局中通过 50 个，V148 通过 53 个。新策略未晋升。总体规划 P95 为 70.17 ms。遮挡时平均平面位置误差从 1.25 降到 0.65 mm。四步开环旋转误差为 13.29°，允许一次新观测的离线重启实验为 7.99°。[七个极端案例](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#extremes) 占误差总和的 56%。
+
 ## V161–V164 · 第三推换个动作，收益能重复吗？
 
 **[观看 Franka 实录](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html?film=joint#film)** · [重复分支](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#forks) · [动作复核](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#impact) · [108 组配对](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#trials) · [评测报告](EVIDENCE_RESULTS.md) · [复现步骤](EVIDENCE_CONTROL.md) · [离线复核](../examples/v164-review.zip)

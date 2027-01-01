@@ -1,0 +1,320 @@
+{
+  "films": {
+    "joint": {
+      "split": "high",
+      "case": 16,
+      "v148": {
+        "final_mm": 3.8427003376066042,
+        "peak_mm": 8.535439024730996,
+        "success": true
+      },
+      "full": {
+        "final_mm": 2.1100328497425007,
+        "peak_mm": 8.594541518905302,
+        "success": true
+      },
+      "title": "How Franka adjusts a push along two axes",
+      "selection": "both_axes",
+      "limit_ratio_drop": -0.0029551247087152843,
+      "outcome_change": "unchanged",
+      "vision_shift_mm": 0.14075154848440333,
+      "vision_sigma_mm": 0.15853267374176921,
+      "vision_missing": 0,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": 20.782305321801324,
+      "predicted_side_mm": 6.169439251557625,
+      "axes_forward_mm": 3.0,
+      "axes_left_mm": 1.2,
+      "rebuilt": 0,
+      "rebuild_mm": 0.0,
+      "axes_gain_mm": 1.5544068397944422,
+      "axes_error_forward_mm": 20.086988193754216,
+      "axes_error_left_mm": 5.581241137669511,
+      "shadow_brake": false,
+      "shadow_stop": false,
+      "shadow_drift_mm": 0.0,
+      "memory_risk": 0.8649054696879855,
+      "memory_support": 0.7481666541172698,
+      "memory_shift_deg": -3.424372852681427,
+      "tick": 965,
+      "push": 2,
+      "extra_count": 2,
+      "refresh_score": 0.9829442660669984,
+      "extra_frame": true,
+      "refresh_requested": true,
+      "expert": "joint",
+      "previous_expert": "joint",
+      "peak_turn_deg": 29.18656690043323,
+      "fps": 30,
+      "poster_index": 157,
+      "frame_count": 420,
+      "source_sha256": [
+        {
+          "npz": "f7df68e3cc027380b6d26b8ba57ab05e0c7e6f772880ca2d1b52e4a281abccec",
+          "json": "92a6b2bcb9ad5ce2ff85e6b2cfe13f74ab6eeb9e71ccf6a275c7daa499b29cf3"
+        },
+        {
+          "npz": "f11366d448ba719cbcfdeabc44820ac74db6843a1450a8fd99e0ce5913546827",
+          "json": "3fbd38c133642fbceb4dbb3b75404542bf26087c6f80e24a9f535c5bf07b9535"
+        }
+      ],
+      "timeline_sha256": "db9eec8acdba8532771218d0e2d9b9463fb463ee3db281dd81ccb16c07f59876",
+      "mp4_sha256": "9344505612f08d41a5ed50862f8cd69fdf3bf2891abb80b77ebf1ed1948eb0de",
+      "png_sha256": "833e1d46a3bff1ae548d7b3d4b6a2e8862e95332898c37b630b18dff4f72b49c"
+    },
+    "vision": {
+      "split": "east",
+      "case": 8,
+      "v148": {
+        "final_mm": 8.745870849736658,
+        "peak_mm": 21.362474569968143,
+        "success": false
+      },
+      "full": {
+        "final_mm": 9.97698849332827,
+        "peak_mm": 20.47149437530344,
+        "success": false
+      },
+      "title": "When an inferred pose triggers the drift guard",
+      "selection": "drift_guard",
+      "limit_ratio_drop": 0.044549009733235057,
+      "outcome_change": "unchanged",
+      "vision_shift_mm": 0.049892704701105066,
+      "vision_sigma_mm": 1.2158904275192117,
+      "vision_missing": 2,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": null,
+      "predicted_side_mm": null,
+      "axes_forward_mm": 0.0,
+      "axes_left_mm": 0.0,
+      "rebuilt": 2,
+      "rebuild_mm": 6.548694376670436,
+      "axes_gain_mm": 0.0,
+      "axes_error_forward_mm": null,
+      "axes_error_left_mm": null,
+      "shadow_brake": true,
+      "shadow_stop": true,
+      "shadow_drift_mm": 18.080008567674422,
+      "memory_risk": 0.9012813645365877,
+      "memory_support": 0.765618764262232,
+      "memory_shift_deg": -2.6217643868589713,
+      "tick": 956,
+      "push": 2,
+      "extra_count": 6,
+      "refresh_score": 0.989273387280767,
+      "extra_frame": true,
+      "refresh_requested": true,
+      "expert": "guard",
+      "previous_expert": "guard",
+      "peak_turn_deg": 49.896315628256524,
+      "fps": 30,
+      "poster_index": 156,
+      "frame_count": 340,
+      "source_sha256": [
+        {
+          "npz": "4530101f36f682d545ade34d35bfd50e114dfdae7ee56c218c7d787aac2bae60",
+          "json": "41a5508e7f49986918b2edd60cdde1d167a350a8b1befbcdfc46e702067afc2a"
+        },
+        {
+          "npz": "66e42b00da379b9b8de70763192b40c7c98375925ab59403aa72f4111f4ff02b",
+          "json": "52a5fddd9d34042f9af2fc2f46d726c038d6406677a30d9f3f60db6b9a61b3c4"
+        }
+      ],
+      "timeline_sha256": "cd0db50a0c9e0b941658a4ee2175efa132e58d73f204939a42143d2588b24d07",
+      "mp4_sha256": "01a0c7e5af21be281e737092ad1111520495975555e7cf476ca1885d1b989db9",
+      "png_sha256": "eaa2dc51a884b28806fb24c27124c0f0da71116bbff51199fc17596c4495a7d6"
+    },
+    "gain": {
+      "split": "low",
+      "case": 4,
+      "v148": {
+        "final_mm": 10.25869814734712,
+        "peak_mm": 18.015933467096154,
+        "success": false
+      },
+      "full": {
+        "final_mm": 9.576659167569094,
+        "peak_mm": 18.163166940016648,
+        "success": true
+      },
+      "title": "Only V168 passed",
+      "selection": "paired_gain",
+      "limit_ratio_drop": 0.06820389797780269,
+      "outcome_change": "gain",
+      "vision_shift_mm": 0.058797985867117875,
+      "vision_sigma_mm": 1.7002751660714452,
+      "vision_missing": 1,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": null,
+      "predicted_side_mm": null,
+      "axes_forward_mm": 0.0,
+      "axes_left_mm": 0.0,
+      "rebuilt": 1,
+      "rebuild_mm": 0.006231886225030259,
+      "axes_gain_mm": 0.0,
+      "axes_error_forward_mm": null,
+      "axes_error_left_mm": null,
+      "shadow_brake": false,
+      "shadow_stop": false,
+      "shadow_drift_mm": 0.03781793058570471,
+      "memory_risk": 0.03660245018571993,
+      "memory_support": 0.9868568768975929,
+      "memory_shift_deg": -0.43181175282982714,
+      "tick": 2834,
+      "push": 5,
+      "extra_count": 0,
+      "refresh_score": 0.009517893474683962,
+      "extra_frame": false,
+      "refresh_requested": false,
+      "expert": "guard",
+      "previous_expert": "guard",
+      "peak_turn_deg": 7.636383641665691e-06,
+      "fps": 30,
+      "poster_index": 391,
+      "frame_count": 575,
+      "source_sha256": [
+        {
+          "npz": "3936fc4257430218c33e5b47517bfaedbbc28b1290a8bf8d7169e95448445b6e",
+          "json": "abd9dedb510c9ae91971c6c733fb372496938c3f218f0b010f3dcd7d6f320bb6"
+        },
+        {
+          "npz": "f4816d504423d4215bfffbfffc12e1b4df72e4fd1ecd40ffade4c989427301c3",
+          "json": "9d24111ec5a77417e13410d3430740fad95331b40987a7b604f0a0628a306260"
+        }
+      ],
+      "timeline_sha256": "f4bf47b4a62cdde487a83e0418c2b5ecfbdcabeb2d9ed6f6d77a8566dff4da83",
+      "mp4_sha256": "ccee0e7ab40e8280c5136022569227f41d38466a675d1a5556846961135e609b",
+      "png_sha256": "ee7ffe1b80a42b7a451e596d6e710b310438fb46d29b98147e05cfae24ff1e98"
+    },
+    "loss": {
+      "split": "west",
+      "case": 4,
+      "v148": {
+        "final_mm": 7.743151156916407,
+        "peak_mm": 16.92902880496027,
+        "success": true
+      },
+      "full": {
+        "final_mm": 32.34542518044369,
+        "peak_mm": 19.019539041276186,
+        "success": false
+      },
+      "title": "Where V168 lost a pass",
+      "selection": "paired_loss",
+      "limit_ratio_drop": -2.3880910777963553,
+      "outcome_change": "loss",
+      "vision_shift_mm": 0.08186884114879762,
+      "vision_sigma_mm": 1.7002751660714452,
+      "vision_missing": 1,
+      "joint_forward_mm": 0.0,
+      "joint_left_mm": 0.0,
+      "joint_gain_mm": 0.0,
+      "predicted_gap_mm": -12.7387913235941,
+      "predicted_side_mm": 31.152012306120177,
+      "axes_forward_mm": 0.0,
+      "axes_left_mm": 0.0,
+      "rebuilt": 1,
+      "rebuild_mm": 0.021632085543960428,
+      "axes_gain_mm": 0.0,
+      "axes_error_forward_mm": -12.133411079146686,
+      "axes_error_left_mm": 31.012347344213694,
+      "shadow_brake": false,
+      "shadow_stop": false,
+      "shadow_drift_mm": 0.07766475719695308,
+      "memory_risk": 0.045827042203598706,
+      "memory_support": 0.9749969807990779,
+      "memory_shift_deg": 0.062238782858401176,
+      "tick": 2831,
+      "push": 5,
+      "extra_count": 0,
+      "refresh_score": 0.007951384164520322,
+      "extra_frame": false,
+      "refresh_requested": false,
+      "expert": "guard",
+      "previous_expert": "guard",
+      "peak_turn_deg": 2.7507341229860773,
+      "fps": 30,
+      "poster_index": 390,
+      "frame_count": 576,
+      "source_sha256": [
+        {
+          "npz": "1c7bb912f944a1e2d7703b848236e96f0f78a6bb8cb3bdb0edfdaac87a8860f4",
+          "json": "8928ba05adb5020e1ee17e8b6f2f80c96cfeefbfa12ba8064889257b3c83ba51"
+        },
+        {
+          "npz": "c3587391615265242de1783bde58fda49314e285dd66cc8ee936a13d46f14486",
+          "json": "2d57103fd1b3c2974642b13aabd708c08cbccb0e2317bdae1081f44e457a0fa9"
+        }
+      ],
+      "timeline_sha256": "3938a814bbcacfa81f2e2261f461086c660a1aba3149975ab87a7d5bba82ffaf",
+      "mp4_sha256": "5ed26ca740cbe44ddb8892641966d0ccddf4e754692259637b65245a28f2b3a3",
+      "png_sha256": "5a555df026649fcddfb4b578604b59e3cc6f291af8e0ba1761bb2b3929e55f5c"
+    },
+    "studio": {
+      "panels": [
+        {
+          "split": "low",
+          "case": 0,
+          "extra_frames": 14,
+          "final_mm": 10.3638145772671,
+          "peak_mm": 15.706252811211872,
+          "success": false
+        },
+        {
+          "split": "high",
+          "case": 0,
+          "extra_frames": 0,
+          "final_mm": 4.682939160322533,
+          "peak_mm": 12.709364496620502,
+          "success": true
+        },
+        {
+          "split": "west",
+          "case": 0,
+          "extra_frames": 10,
+          "final_mm": 21.41776879246204,
+          "peak_mm": 22.232488715217226,
+          "success": false
+        },
+        {
+          "split": "east",
+          "case": 0,
+          "extra_frames": 0,
+          "final_mm": 2.638871687694511,
+          "peak_mm": 8.369609384584066,
+          "success": true
+        }
+      ],
+      "fps": 15,
+      "poster_index": 19,
+      "frame_count": 242,
+      "source_sha256": [
+        {
+          "npz": "80f9f2977778a6b8a0fa821aefff9383c03d5438772ea44f3e1856eef13ea4b1",
+          "json": "62dbe564881e225910b106e162a76d6fc9cdd273abf65f2cd8c737b17899dbbf"
+        },
+        {
+          "npz": "a53823c81a26881acb96e46d4a9687f2c9187313f2e887a4446646417cda9c4b",
+          "json": "6067402c312f8268c190778aa03810e6768338fffba500b302b35461197ad872"
+        },
+        {
+          "npz": "3ffea91603722e549bd89a1bb8991654dbd4d76ecd33821046a3f56d79907d57",
+          "json": "2c7336bfb516fc5fef966a86d6b01bbeb9682d9172a328b336b8588f1c50487c"
+        },
+        {
+          "npz": "b5390f63827e1786b98c598273ebb4d3b2b3c37603b2f7bd3bef8fe7e3299939",
+          "json": "2feb7c98a57487a875b29a7c10960a3108cf514564e38bd91d97bb3ff4a3d734"
+        }
+      ],
+      "timeline_sha256": "175a79bfc8f02113a0213ab41c2aa4d149927641aad4da54183acc49afb4fb79",
+      "mp4_sha256": "678d3e378d66e09381ecd421fb6d784df5701756665f4e64a9df3a0841850b32",
+      "png_sha256": "5120cd7c61c36a89ff5ffdde3a6f1a5de5957e4f755b7a78a80013c69d69180a"
+    }
+  }
+}

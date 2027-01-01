@@ -1,0 +1,2390 @@
+{
+  "counts": {
+    "distinct_starts": 9,
+    "stable_wins": 0,
+    "ever_lost": 0,
+    "choices": 91,
+    "valid": 265,
+    "repriced": 30,
+    "reranked": 9,
+    "survived": 18,
+    "distinct": 18,
+    "wins": 0,
+    "lost": 0
+  },
+  "feedback": {
+    "axes_gain_mm": 47,
+    "axes_forward_mm": 43,
+    "axes_left_mm": 29,
+    "rebuilt": 1395,
+    "shadow_brake": 82,
+    "shadow_stop": 182,
+    "both": 25
+  },
+  "reasons": {
+    "actor": 77,
+    "incumbent": 66,
+    "credit": 36,
+    "uncertain": 12,
+    "outside": 16,
+    "contact": 19,
+    "other body": 10,
+    "raw return veto": 2
+  },
+  "contacts": {
+    "all": {
+      "n": 66,
+      "observed": 3,
+      "expected": 4.200921668231156,
+      "restricted": 3,
+      "brier": 0.042934045708538884
+    },
+    "high": {
+      "n": 20,
+      "observed": 0,
+      "expected": 1.2917877371410598,
+      "restricted": 2,
+      "brier": 0.00759760161125983
+    },
+    "by_family": {
+      "low": {
+        "n": 18,
+        "observed": 2,
+        "expected": 1.2473042866149202,
+        "restricted": 1,
+        "brier": 0.10471634023681835
+      },
+      "high": {
+        "n": 12,
+        "observed": 0,
+        "expected": 0.6570596931191471,
+        "restricted": 1,
+        "brier": 0.005319746149535574
+      },
+      "west": {
+        "n": 16,
+        "observed": 0,
+        "expected": 0.8799351093136785,
+        "restricted": 0,
+        "brier": 0.003874533679158707
+      },
+      "east": {
+        "n": 20,
+        "observed": 1,
+        "expected": 1.416622579183409,
+        "restricted": 1,
+        "brier": 0.041146169991993525
+      }
+    },
+    "rows": [
+      {
+        "split": "low",
+        "case": 0,
+        "risk": 0.04762570820523235,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 1,
+        "risk": 0.05532745579526929,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 2,
+        "risk": 0.1081259787558817,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 3,
+        "risk": 0.1173625277189217,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 4,
+        "risk": 0.09220163002066996,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 7,
+        "risk": 0.03892748736434053,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 9,
+        "risk": 0.036617023185265926,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 11,
+        "risk": 0.013717683504505147,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 12,
+        "risk": 0.050660748924165194,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 14,
+        "risk": 0.05194216238057309,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 16,
+        "risk": 0.01647301803852961,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 17,
+        "risk": 0.1324181684348327,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 18,
+        "risk": 0.10069173008319554,
+        "high": false,
+        "restricted": false,
+        "breach": true
+      },
+      {
+        "split": "low",
+        "case": 21,
+        "risk": 0.049774299917238085,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 22,
+        "risk": 0.2095480949137331,
+        "high": true,
+        "restricted": true,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 23,
+        "risk": 0.03710885094226521,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "low",
+        "case": 25,
+        "risk": 0.021034383346720205,
+        "high": false,
+        "restricted": false,
+        "breach": true
+      },
+      {
+        "split": "low",
+        "case": 26,
+        "risk": 0.06774733508358094,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 1,
+        "risk": 0.032207737126805164,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 5,
+        "risk": 0.015921249767512042,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 6,
+        "risk": 0.03015290244920804,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 7,
+        "risk": 0.04468055036933581,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 8,
+        "risk": 0.0793253907375237,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 12,
+        "risk": 0.0878460113113762,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 13,
+        "risk": 0.02898411520445838,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 14,
+        "risk": 0.0693059185005501,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 16,
+        "risk": 0.00874285785331432,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 17,
+        "risk": 0.1939185913445836,
+        "high": false,
+        "restricted": true,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 18,
+        "risk": 0.0410675706863061,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "high",
+        "case": 21,
+        "risk": 0.024906797768173866,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 1,
+        "risk": 0.06978285073708321,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 2,
+        "risk": 0.09849878183737498,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 5,
+        "risk": 0.028484604468510075,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 7,
+        "risk": 0.035019604851092394,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 9,
+        "risk": 0.04516137436587948,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 10,
+        "risk": 0.1297964281999786,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 11,
+        "risk": 0.06253018267027208,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 12,
+        "risk": 0.08630009738019129,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 15,
+        "risk": 0.05245778867119459,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 17,
+        "risk": 0.037886831482389416,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 19,
+        "risk": 0.028165798683846593,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 20,
+        "risk": 0.016438948993205464,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 21,
+        "risk": 0.042155825551386916,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 23,
+        "risk": 0.058915470413456544,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 25,
+        "risk": 0.06337691495331699,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "west",
+        "case": 26,
+        "risk": 0.02496360605449985,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 0,
+        "risk": 0.03918942985165212,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 1,
+        "risk": 0.00789852813931765,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 4,
+        "risk": 0.050814725360614835,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 5,
+        "risk": 0.06521227818389208,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 6,
+        "risk": 0.2162829977522222,
+        "high": true,
+        "restricted": true,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 7,
+        "risk": 0.028061681500535438,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 11,
+        "risk": 0.03515206721171954,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 12,
+        "risk": 0.03062412256516065,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 13,
+        "risk": 0.028345302951458602,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 14,
+        "risk": 0.14961809776343438,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 15,
+        "risk": 0.03066092120241308,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 16,
+        "risk": 0.09131885612111593,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 18,
+        "risk": 0.019624073655637297,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 19,
+        "risk": 0.11692806921173782,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 20,
+        "risk": 0.09626713717727452,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 21,
+        "risk": 0.028680208839590188,
+        "high": true,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 22,
+        "risk": 0.030040326187694814,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 23,
+        "risk": 0.16905073149431926,
+        "high": false,
+        "restricted": false,
+        "breach": true
+      },
+      {
+        "split": "east",
+        "case": 24,
+        "risk": 0.08701326743781171,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      },
+      {
+        "split": "east",
+        "case": 26,
+        "risk": 0.09583975657580686,
+        "high": false,
+        "restricted": false,
+        "breach": false
+      }
+    ]
+  },
+  "experts": {
+    "joint": 543,
+    "guard": 2396,
+    "damped": 296
+  },
+  "active": {
+    "joint": 26,
+    "guard": 0,
+    "damped": 18
+  },
+  "rows": [
+    {
+      "split": "low",
+      "case": 1,
+      "repeat": 0,
+      "prefix": "17cab1aa6c29cb12784e275e6b8849dc7f80d3d82c6a74093e5f969e8923335a",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 22.88698466017772,
+        "peak_mm": 18.641486639986997,
+        "gap_mm": 13.04022897175038,
+        "side_mm": -18.80868137854252,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.49742109561119013,
+          -0.04615045335329443,
+          0.5148596382454139,
+          -0.02169601975163483,
+          0.36041666666666666
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 20.433915634977332,
+        "peak_mm": 19.37621957968111,
+        "gap_mm": 11.612428890711776,
+        "side_mm": -16.813577948656064,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.49691624820995345,
+          0.10073739290344798,
+          0.5332623393890169,
+          0.07884695826722608,
+          0.36875
+        ]
+      }
+    },
+    {
+      "split": "low",
+      "case": 23,
+      "repeat": 0,
+      "prefix": "608e5f9e540ca2c4edf01a5af2920be3bb9701600a6484f32f1acfe11c234c36",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 22.740901302084986,
+        "peak_mm": 14.113766868844744,
+        "gap_mm": 5.4963251732893355,
+        "side_mm": -22.066694397227614,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.45363872464075455,
+          0.05870222724832702,
+          0.5049662499023846,
+          0.04549294450789297,
+          0.38125
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 17.4275363489198,
+        "peak_mm": 15.036730498453965,
+        "gap_mm": 6.116573342977563,
+        "side_mm": -16.318901731823047,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4553172880245579,
+          0.07988771382280849,
+          0.5027768194017717,
+          0.05629549304020169,
+          0.38125
+        ]
+      }
+    },
+    {
+      "split": "low",
+      "case": 26,
+      "repeat": 0,
+      "prefix": "1a0017d0f0e408561dc537399ed6259e940efb0d4fa73ffb3b87272c4fd0368d",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 34.63940496177994,
+        "peak_mm": 18.3141353946804,
+        "gap_mm": 4.072833472931843,
+        "side_mm": 34.39913376246487,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4192617616887002,
+          0.017108637424552965,
+          0.46822576828984713,
+          -0.0031774676122164423,
+          0.38125
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 37.94220306532527,
+        "peak_mm": 16.185672297362252,
+        "gap_mm": 18.57424786806586,
+        "side_mm": 33.084861939957214,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4167001645666671,
+          0.007922082216358064,
+          0.4691173838979389,
+          8.402648949884604e-05,
+          0.38125
+        ]
+      }
+    },
+    {
+      "split": "low",
+      "case": 1,
+      "repeat": 1,
+      "prefix": "17cab1aa6c29cb12784e275e6b8849dc7f80d3d82c6a74093e5f969e8923335a",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 22.846433382788998,
+        "peak_mm": 18.664732243791256,
+        "gap_mm": 12.810722991327111,
+        "side_mm": -18.916788700878865,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.49742109561119013,
+          -0.04615045335329443,
+          0.5148596382454139,
+          -0.02169601975163483,
+          0.36041666666666666
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 20.52576673996635,
+        "peak_mm": 19.459779520849075,
+        "gap_mm": 11.709593505862477,
+        "side_mm": -16.858010564445973,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.49691624820995345,
+          0.10073739290344798,
+          0.5332623393890169,
+          0.07884695826722608,
+          0.36875
+        ]
+      }
+    },
+    {
+      "split": "low",
+      "case": 23,
+      "repeat": 1,
+      "prefix": "608e5f9e540ca2c4edf01a5af2920be3bb9701600a6484f32f1acfe11c234c36",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": true,
+        "final_mm": 18.523737539171456,
+        "peak_mm": 20.83354683255842,
+        "gap_mm": -0.040196249259052276,
+        "side_mm": -18.52369392647307,
+        "failure": "breach",
+        "first_breach": 2853,
+        "kept": true,
+        "action": [
+          0.45363872464075455,
+          0.05870222724832702,
+          0.5049662499023846,
+          0.04549294450789297,
+          0.38125
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 17.465187021421524,
+        "peak_mm": 15.015156691549473,
+        "gap_mm": 6.117996725193799,
+        "side_mm": -16.35857187421166,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4553172880245579,
+          0.07988771382280849,
+          0.5027768194017717,
+          0.05629549304020169,
+          0.38125
+        ]
+      }
+    },
+    {
+      "split": "low",
+      "case": 26,
+      "repeat": 1,
+      "prefix": "1a0017d0f0e408561dc537399ed6259e940efb0d4fa73ffb3b87272c4fd0368d",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 46.96070356530277,
+        "peak_mm": 15.478947018801254,
+        "gap_mm": 16.89982846818664,
+        "side_mm": 43.81442088050587,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4192617616887002,
+          0.017108637424552965,
+          0.46822576828984713,
+          -0.0031774676122164423,
+          0.38125
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 40.988327292123195,
+        "peak_mm": 17.98819975300284,
+        "gap_mm": 25.13453096567307,
+        "side_mm": 32.37743546579675,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4167001645666671,
+          0.007922082216358064,
+          0.4691173838979389,
+          8.402648949884604e-05,
+          0.38125
+        ]
+      }
+    },
+    {
+      "split": "high",
+      "case": 18,
+      "repeat": 0,
+      "prefix": "ae5cadebc5e67c0fdaab3da8c32c7d176fa32f0fa4ff649af16cf391b2d63f8a",
+      "changed": true,
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 9.778471572378582,
+        "peak_mm": 12.438092709350144,
+        "gap_mm": 6.832197669321456,
+        "side_mm": 6.995683047361034,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.46408950574808217,
+          0.010885526267880172,
+          0.5215728979452139,
+          -0.014793425561217478,
+          0.38958333333333334
+        ]
+      },
+      "norl": {
+        "success": true,
+        "breach": false,
+        "final_mm": 6.461624657692433,
+        "peak_mm": 14.04079536977946,
+        "gap_mm": 4.345282299129283,
+        "side_mm": 4.782375451360193,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4623079626572756,
+          -0.0035184723243196414,
+          0.5172934629030637,
+          -0.011153268586807659,
+          0.38125
+        ]
+      }
+    },
+    {
+      "split": "high",
+      "case": 18,
+      "repeat": 1,
+      "prefix": "ae5cadebc5e67c0fdaab3da8c32c7d176fa32f0fa4ff649af16cf391b2d63f8a",
+      "changed": true,
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 9.70690280256021,
+        "peak_mm": 11.31670233582739,
+        "gap_mm": 6.826713787490869,
+        "side_mm": 6.900720316172317,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.46408950574808217,
+          0.010885526267880172,
+          0.5215728979452139,
+          -0.014793425561217478,
+          0.38958333333333334
+        ]
+      },
+      "norl": {
+        "success": true,
+        "breach": false,
+        "final_mm": 6.565486645233629,
+        "peak_mm": 13.925082085695601,
+        "gap_mm": 4.343496339067119,
+        "side_mm": 4.923378356499902,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4623079626572756,
+          -0.0035184723243196414,
+          0.5172934629030637,
+          -0.011153268586807659,
+          0.38125
+        ]
+      }
+    },
+    {
+      "split": "west",
+      "case": 19,
+      "repeat": 0,
+      "prefix": "e819a19effa62b13a2a5deb7e7d991e706adf33bf0e21c3acfecf275662c3702",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 14.49434394818714,
+        "peak_mm": 18.210733764953634,
+        "gap_mm": -1.557179119532135,
+        "side_mm": -14.410454527114764,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.583878072779076,
+          0.10891613091803201,
+          0.577133604809896,
+          0.073583821414816,
+          0.3645833333333333
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 16.320438435590162,
+        "peak_mm": 16.967548870445917,
+        "gap_mm": -3.952213881112833,
+        "side_mm": -15.834668173593906,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.5633369885283307,
+          0.08959041618794009,
+          0.5732961999214439,
+          0.055294962275106344,
+          0.3645833333333333
+        ]
+      }
+    },
+    {
+      "split": "west",
+      "case": 19,
+      "repeat": 1,
+      "prefix": "e819a19effa62b13a2a5deb7e7d991e706adf33bf0e21c3acfecf275662c3702",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 14.348495493143451,
+        "peak_mm": 18.40676475279481,
+        "gap_mm": -1.7202869963257916,
+        "side_mm": -14.244996860899281,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.583878072779076,
+          0.10891613091803201,
+          0.577133604809896,
+          0.073583821414816,
+          0.3645833333333333
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 15.943276318615471,
+        "peak_mm": 17.246912737445882,
+        "gap_mm": -3.917393810994387,
+        "side_mm": -15.454516669935291,
+        "failure": "lateral",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.5633369885283307,
+          0.08959041618794009,
+          0.5732961999214439,
+          0.055294962275106344,
+          0.3645833333333333
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 4,
+      "repeat": 0,
+      "prefix": "be650a0f34e07f1f28dff81462740f8af2baa9fa73f302567df375de0e6ba08d",
+      "changed": true,
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 5.306791610040023,
+        "peak_mm": 13.448831734349692,
+        "gap_mm": -1.7769098459375985,
+        "side_mm": 5.00046283775824,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.3858483855548267,
+          -0.05163690563307224,
+          0.514617618555873,
+          -0.043094400978070976,
+          0.45208333333333334
+        ]
+      },
+      "norl": {
+        "success": true,
+        "breach": false,
+        "final_mm": 2.750344578750309,
+        "peak_mm": 13.501196072820388,
+        "gap_mm": 2.250283247709863,
+        "side_mm": 1.5813350710515364,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.3862504846387427,
+          -0.02077622425357305,
+          0.5122162586022599,
+          -0.006263688682481932,
+          0.45208333333333334
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 13,
+      "repeat": 0,
+      "prefix": "5e97a952e98730a594a4064f1fd9cee45fec9071187a06a85e08dcaf48bde102",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 15.011201268741875,
+        "peak_mm": 19.498045435535634,
+        "gap_mm": 14.196065515334672,
+        "side_mm": -4.879332681320619,
+        "failure": "short",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.5443568244497481,
+          -0.06130997397311584,
+          0.5619768044350807,
+          -0.044002856786349055,
+          0.35208333333333336
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 15.011201268741875,
+        "peak_mm": 19.498045435535634,
+        "gap_mm": 14.196065515334672,
+        "side_mm": -4.879332681320619,
+        "failure": "short",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.5443568244497481,
+          -0.06130997397311584,
+          0.5549910582358554,
+          -0.03758418480220705,
+          0.35208333333333336
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 16,
+      "repeat": 0,
+      "prefix": "712f990f60c0c5b6219c1780446d8d38de3a1e23be973df66263dd03b06a3bb8",
+      "changed": true,
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 5.97739265783547,
+        "peak_mm": 13.495512870371796,
+        "gap_mm": -1.006585036281792,
+        "side_mm": 5.892029323643847,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4703779630656043,
+          -0.06504770647977316,
+          0.5302785584615654,
+          -0.050306752376614125,
+          0.38958333333333334
+        ]
+      },
+      "norl": {
+        "success": true,
+        "breach": false,
+        "final_mm": 6.974442279026034,
+        "peak_mm": 11.121962954036144,
+        "gap_mm": 0.8585166823109663,
+        "side_mm": 6.921401173870768,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.471052679114315,
+          -0.06348731629298701,
+          0.5269826808350772,
+          -0.043503281590865826,
+          0.3854166666666667
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 19,
+      "repeat": 0,
+      "prefix": "87ce0818574b2b451fe79c625dda086c8d2e8f1f45765a138f7f7d774c54c2ee",
+      "changed": true,
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 9.543743844857314,
+        "peak_mm": 14.8561341255925,
+        "gap_mm": 9.00773205899924,
+        "side_mm": -3.153380682621299,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4076105940113087,
+          0.03173627758766233,
+          0.49895727346641555,
+          0.017201066937154272,
+          0.41875
+        ]
+      },
+      "norl": {
+        "success": true,
+        "breach": false,
+        "final_mm": 7.217065673599315,
+        "peak_mm": 12.994524095617349,
+        "gap_mm": 4.248147344417117,
+        "side_mm": -5.834319247107354,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4073701483188436,
+          0.011739619993632662,
+          0.5138092596671903,
+          0.018571103581312115,
+          0.43125
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 4,
+      "repeat": 1,
+      "prefix": "be650a0f34e07f1f28dff81462740f8af2baa9fa73f302567df375de0e6ba08d",
+      "changed": true,
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 5.022699283509099,
+        "peak_mm": 13.448831734349692,
+        "gap_mm": 0.3736625329488447,
+        "side_mm": 5.00878073028088,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.3858483855548267,
+          -0.05163690563307224,
+          0.514617618555873,
+          -0.043094400978070976,
+          0.45208333333333334
+        ]
+      },
+      "norl": {
+        "success": true,
+        "breach": false,
+        "final_mm": 2.7910885026912498,
+        "peak_mm": 13.502507102802102,
+        "gap_mm": 2.299005768180197,
+        "side_mm": 1.582639411783197,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.3862504846387427,
+          -0.02077622425357305,
+          0.5122162586022599,
+          -0.006263688682481932,
+          0.45208333333333334
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 13,
+      "repeat": 1,
+      "prefix": "5e97a952e98730a594a4064f1fd9cee45fec9071187a06a85e08dcaf48bde102",
+      "changed": true,
+      "full": {
+        "success": false,
+        "breach": false,
+        "final_mm": 15.011201268741875,
+        "peak_mm": 19.498045435535634,
+        "gap_mm": 14.196065515334672,
+        "side_mm": -4.879332681320619,
+        "failure": "short",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.5443568244497481,
+          -0.06130997397311584,
+          0.5619768044350807,
+          -0.044002856786349055,
+          0.35208333333333336
+        ]
+      },
+      "norl": {
+        "success": false,
+        "breach": false,
+        "final_mm": 15.011201268741875,
+        "peak_mm": 19.498045435535634,
+        "gap_mm": 14.196065515334672,
+        "side_mm": -4.879332681320619,
+        "failure": "short",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.5443568244497481,
+          -0.06130997397311584,
+          0.5549910582358554,
+          -0.03758418480220705,
+          0.35208333333333336
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 16,
+      "repeat": 1,
+      "prefix": "712f990f60c0c5b6219c1780446d8d38de3a1e23be973df66263dd03b06a3bb8",
+      "changed": true,
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 5.985032054747854,
+        "peak_mm": 13.539236152481031,
+        "gap_mm": -1.0380623164768552,
+        "side_mm": 5.894322295520498,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4703779630656043,
+          -0.06504770647977316,
+          0.5302785584615654,
+          -0.050306752376614125,
+          0.38958333333333334
+        ]
+      },
+      "norl": {
+        "success": true,
+        "breach": false,
+        "final_mm": 6.974442279026034,
+        "peak_mm": 11.121962954036144,
+        "gap_mm": 0.8585166823109663,
+        "side_mm": 6.921401173870768,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.471052679114315,
+          -0.06348731629298701,
+          0.5269826808350772,
+          -0.043503281590865826,
+          0.3854166666666667
+        ]
+      }
+    },
+    {
+      "split": "east",
+      "case": 19,
+      "repeat": 1,
+      "prefix": "87ce0818574b2b451fe79c625dda086c8d2e8f1f45765a138f7f7d774c54c2ee",
+      "changed": true,
+      "full": {
+        "success": true,
+        "breach": false,
+        "final_mm": 8.617247395574074,
+        "peak_mm": 15.676432462357653,
+        "gap_mm": 8.092164321110552,
+        "side_mm": -2.9620650358615674,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4076105940113087,
+          0.03173627758766233,
+          0.49895727346641555,
+          0.017201066937154272,
+          0.41875
+        ]
+      },
+      "norl": {
+        "success": true,
+        "breach": false,
+        "final_mm": 6.419455131992821,
+        "peak_mm": 13.118006990871027,
+        "gap_mm": 3.8077608031663086,
+        "side_mm": -5.168206831923354,
+        "failure": "pass",
+        "first_breach": null,
+        "kept": true,
+        "action": [
+          0.4073701483188436,
+          0.011739619993632662,
+          0.5138092596671903,
+          0.018571103581312115,
+          0.43125
+        ]
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "split": "low",
+      "case": 0,
+      "full": 4,
+      "norl": 4,
+      "repriced": 0,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 1,
+      "full": 1,
+      "norl": 2,
+      "repriced": 2,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.9995331442430588
+    },
+    {
+      "split": "low",
+      "case": 2,
+      "full": 4,
+      "norl": 4,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 3,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 4,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 5,
+      "full": 3,
+      "norl": 3,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 6,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 7,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 8,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 9,
+      "full": 0,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 10,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 11,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 12,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 13,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 14,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 15,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 16,
+      "full": 5,
+      "norl": 5,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 17,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 18,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 20,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 21,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 22,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 23,
+      "full": 0,
+      "norl": 2,
+      "repriced": 4,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 2.1217425283512337
+    },
+    {
+      "split": "low",
+      "case": 24,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 25,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "low",
+      "case": 26,
+      "full": 1,
+      "norl": 0,
+      "repriced": 3,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 0.51786989998584
+    },
+    {
+      "split": "high",
+      "case": 1,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 2,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 4,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 5,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 6,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 7,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 8,
+      "full": 0,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 10,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 11,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 12,
+      "full": 2,
+      "norl": 2,
+      "repriced": 1,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 13,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 14,
+      "full": 3,
+      "norl": 3,
+      "repriced": 1,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 16,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 17,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 18,
+      "full": 3,
+      "norl": 2,
+      "repriced": 1,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.7078210036729031
+    },
+    {
+      "split": "high",
+      "case": 19,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 21,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 22,
+      "full": 4,
+      "norl": 4,
+      "repriced": 0,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 23,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 24,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "high",
+      "case": 26,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 1,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 6,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 2,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 4,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 5,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 6,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 7,
+      "full": 4,
+      "norl": 4,
+      "repriced": 0,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 9,
+      "full": 0,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 10,
+      "full": 0,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 11,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 12,
+      "full": 0,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 13,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 15,
+      "full": 2,
+      "norl": 2,
+      "repriced": 2,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 17,
+      "full": 0,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 18,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 19,
+      "full": 3,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 3.0047301297909588
+    },
+    {
+      "split": "west",
+      "case": 20,
+      "full": 3,
+      "norl": 3,
+      "repriced": 3,
+      "valid": 6,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 21,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 22,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 23,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 24,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 25,
+      "full": 0,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "west",
+      "case": 26,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 0,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 1,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 4,
+      "full": 0,
+      "norl": 1,
+      "repriced": 1,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 2.671095632493223
+    },
+    {
+      "split": "east",
+      "case": 5,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 6,
+      "full": 4,
+      "norl": 4,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 7,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 9,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 11,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 12,
+      "full": 3,
+      "norl": 3,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 13,
+      "full": 2,
+      "norl": 0,
+      "repriced": 2,
+      "valid": 5,
+      "survived": true,
+      "penalty_mm": 1.0779726819294608
+    },
+    {
+      "split": "east",
+      "case": 14,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 15,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 16,
+      "full": 1,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 2.5867601283977306
+    },
+    {
+      "split": "east",
+      "case": 17,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 1,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 18,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 19,
+      "full": 2,
+      "norl": 0,
+      "repriced": 1,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 3.0718030618249372
+    },
+    {
+      "split": "east",
+      "case": 20,
+      "full": 2,
+      "norl": 2,
+      "repriced": 0,
+      "valid": 4,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 21,
+      "full": 1,
+      "norl": 1,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 22,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 23,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 24,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 3,
+      "survived": true,
+      "penalty_mm": 0.0
+    },
+    {
+      "split": "east",
+      "case": 26,
+      "full": 0,
+      "norl": 0,
+      "repriced": 0,
+      "valid": 2,
+      "survived": true,
+      "penalty_mm": 0.0
+    }
+  ],
+  "files": {
+    "impact/east/full-004.json": "36aab68964834268959c78881b172bda9158601b5d175504a09688c7cef45f7e",
+    "impact/east/full-004.npz": "e1a2c1de557fb9994596506f9c699315006a1f1bb6cf6b5323c666972e0a7122",
+    "impact/east/full-013.json": "a2d895d66c18ea0160821e2cc16564ac9b1460d52a25ea93f6ffd7b4aea63cbf",
+    "impact/east/full-013.npz": "56e123950a833b58771a70f58fd0cf17a5c5379c7fbc864f9e850ad7cc47278b",
+    "impact/east/full-016.json": "0de9f0437d24d355c7f70ee3488168568ae4f3810f382ee44f9f2a56e69b1f29",
+    "impact/east/full-016.npz": "a695ff04b9a6e400ef56310ee0972882943547af1dd819c0e5aa15b7b2677748",
+    "impact/east/full-019.json": "5384a2ffdf28ac3abccf7fbf469b96d278b7df52fc8238aeabd906abf4a861b2",
+    "impact/east/full-019.npz": "bf27daf07c57c1c2277e9e8fea51b3645cf2246127c3e6107129bce28c0b7d3a",
+    "impact/east/full-104.json": "3d5919215a3defad78b048e50ce7062caf52416f3aad898348412df646993e33",
+    "impact/east/full-104.npz": "bcfef222990264bfe674deae035265268f9338ed7e547217cea6e5269d7bd59f",
+    "impact/east/full-113.json": "d57a2cebf0ef1df73968a0aa71188bccfab31f9a8f94d333ceef0550302f638e",
+    "impact/east/full-113.npz": "b2ce10587dfc59a21f294367ef98ee15d88634ef918603ad3706dc1f5fb1170e",
+    "impact/east/full-116.json": "f60d9bc24a0e5e15246a3b22cd9361da27bb3a6f1e5caf9d4b294b1c911f52b2",
+    "impact/east/full-116.npz": "b70558e5bde041857674327e2730bd6c4a2956674f914299f75b45fb286ea310",
+    "impact/east/full-119.json": "c54a3bfc18a222a0419c3a96a5b8a19c602fd3facffbda7590e7438615071139",
+    "impact/east/full-119.npz": "beeade365b5afd08b48000735214348112d351cec31c2509cb2617ce12a2ba3d",
+    "impact/east/manifest.json": "0d327939b70ffe389cd8ac925187570eeb97abf31181d3af68f7f4480720466e",
+    "impact/east/norl-004.json": "7fdf9ad7d8e9b03bb4f7813c664913a8401a5a4ff5e6d6579ef26472221aaae7",
+    "impact/east/norl-004.npz": "d523471a3b873b3ed037ca3239ee36b5001e75dcccc262b111948e1672bb7a65",
+    "impact/east/norl-013.json": "efddb44453a75484dff7011ef05794815005d582a11714fe8a466007771f06a4",
+    "impact/east/norl-013.npz": "cc686c510f248535441b38d2a4d0102a4c67bb0afb3a967a93416fe2bb481c7b",
+    "impact/east/norl-016.json": "3b2b140807eacb33e53371e55b27b71b77b93034a231a92a406f075388feb348",
+    "impact/east/norl-016.npz": "48ae82b2bb7321afee54ee1f36075cfbb8552720257e87d9438037280a7c16c3",
+    "impact/east/norl-019.json": "8ef349c5865da15806f2c9ca980912117e76792d7377ae6170f74c45c7e35fa0",
+    "impact/east/norl-019.npz": "9539f4c99c65ba3c04055d66ecee3b9c9f8dd8ede304afe1ae1a5f1f6e769b12",
+    "impact/east/norl-104.json": "c7839fae0aee768bc81f5a75b1bdd597bd66957f7aeb2e64da359c806bc6fe8a",
+    "impact/east/norl-104.npz": "41f90a785ec298414542fd931024279dcc6606c997b2f450edff8395d27d3810",
+    "impact/east/norl-113.json": "bd76f6457ed4429739088e61feb55882e5546650136990c46916eacee38d3ac3",
+    "impact/east/norl-113.npz": "76efbcb2c412bfc8081e0985ef265b7fae727830455fbaadbfb9cd55218296dc",
+    "impact/east/norl-116.json": "14547243550aec4eb5f36338806a0eee583ad20dc636c93162401f4a7c1ab419",
+    "impact/east/norl-116.npz": "04f26cb22725d7e45a0dd6633ceadfa80465fb783bc7b43ca60efbbeee05ba92",
+    "impact/east/norl-119.json": "ced43c369ed160a9ea795fee19e6501af3fb32e17de0687dd7445f1d085a9dc3",
+    "impact/east/norl-119.npz": "dcd119497360769c466028e73ca6a0617e880d5c81ec5881ed930cb261042b61",
+    "impact/east/scan.npz": "a81c33e8b0961179a14be7b50c3f53ac68b47c0da321a0866860c344bf714612",
+    "impact/high/full-018.json": "9f706753421ff922f4c1d221577cc84a24c69f67019875fe2de8690ca65e6f1b",
+    "impact/high/full-018.npz": "46ada9c2a582ce68c3f24051f2e9d4cde7acc614be69568083544e4ed35a4c2b",
+    "impact/high/full-118.json": "a147a7b823a9868826f13bd0338a998e3aeb3102397e48b8c78ff982ac4e06ab",
+    "impact/high/full-118.npz": "27f6cb22dd5c131590441971a9d75694d59d5f4d7e8fc8c24d9eeb99c04d28cd",
+    "impact/high/manifest.json": "8cfac857e0200cc5a6f4fc61163c169bf5817ab30c3e008edaa2f20600a955c7",
+    "impact/high/norl-018.json": "71b494df3efd01b156e916d276049c0a88c1859d99588658949a9ff06c303a59",
+    "impact/high/norl-018.npz": "8ad5e472d42b6fde15def55c74413d9cb3e6b05513ea3f321d41118a7d206b8b",
+    "impact/high/norl-118.json": "0cb7b793c047cc61adf32deca6a76d8c000c839f10add7f51ec8bba7ff70b349",
+    "impact/high/norl-118.npz": "4ad14b8d207b050332bf9077ecb3f3d6dbfd2729cca568e037a3e1bb4728db39",
+    "impact/high/scan.npz": "635fa4ffc9ace90260d4caf5936f47e8f13031bd5308f28e990e7f07100cfadc",
+    "impact/low/full-001.json": "74dd4e69a050c980109a9f20ddcd61498e51e2b6d02aa438896980dcf54de560",
+    "impact/low/full-001.npz": "e8859793d2b42cb2b0bd700473acac5dad1cd2c6f612b98daaeaef8a144301af",
+    "impact/low/full-023.json": "3e73934bbbbfcb86380c8fd35f23b7df8b962f0279feade1205fa0e62de1b4dd",
+    "impact/low/full-023.npz": "48447b44d747645caa1d0f6f074153c23dce85a6b9e1969cb4946af283ac7f03",
+    "impact/low/full-026.json": "ebdda268520fd2ac20e135ff47553b3a58abb8dadebddf0331c19e5a9b3979ab",
+    "impact/low/full-026.npz": "3811641033daa82f5841f515f94b6130ca94f26fea075e0e5de3542d710927ed",
+    "impact/low/full-101.json": "e6bdec3d2f9a66c8e5e4891084de0cc8f61700ae5d88985c71b060183f844291",
+    "impact/low/full-101.npz": "5ac40852d769bdff4c5a61542007cf5fa1611be5859ba6a76a71cf3650f753d6",
+    "impact/low/full-123.json": "cd65da55c26e8707fdb68ae662dc85e4886ffabb07d0347acf4d169456c8a674",
+    "impact/low/full-123.npz": "ddd29c097f7775eee03797b738e3eaed0dff93c473d83efe9fb0f1075add948d",
+    "impact/low/full-126.json": "9942562b503e987d260e1dc29252bb9091a6f7b5ebd0540f401e15b5bdac9988",
+    "impact/low/full-126.npz": "80c9463b8928a8b1bf9e6b0561a9a6a54b995c2c0c87b1c466c7c451928999f4",
+    "impact/low/manifest.json": "7bead87715207bb551b1bb6816203a2dcf31bf2d5d0f8b446e452fbebd36b052",
+    "impact/low/norl-001.json": "369e157c2591d9c193114adf2b23b47daeec56f95748ddeae4fbdb19f081bd1a",
+    "impact/low/norl-001.npz": "ddd055e0c865a829d6a9ca163c286920363612f7b3ede26a22db912a79157164",
+    "impact/low/norl-023.json": "1fe2515e1d548f895b6a7943eebb65ecdfa70e8a85a6df035d043006cd70d8c8",
+    "impact/low/norl-023.npz": "72ab49487d94cdb2cddf422312d42a4d2dd01f292cfbed33b0f67dab4155d519",
+    "impact/low/norl-026.json": "d81e99154054afe1c20aac313f0fea326992e56f273fcdde4092248006270eab",
+    "impact/low/norl-026.npz": "04f53378c08954f4b60e396239e9d07b7606a530380ec7eea55142e5ef9238e9",
+    "impact/low/norl-101.json": "cc7a50c36b4fef81bbb9eeb6b78119abf9463f96ee581f63d3b56845d636b928",
+    "impact/low/norl-101.npz": "bbd30751eabd9b8c77f211da3597962d5399c31ef5794cda2a63046095980a89",
+    "impact/low/norl-123.json": "d5e2fa9186a37426dfa94c621a36c8836dda1fcba842b8ce26cbecafc43082bd",
+    "impact/low/norl-123.npz": "a162d53faa15804826069b4f28f62a21e4df15b76502bf299c7bfdd6db2b7ab9",
+    "impact/low/norl-126.json": "7824276e03c7d9cd325637554443e1032fa830e6ac08cd8ad5fee89695066f0c",
+    "impact/low/norl-126.npz": "e0e9b11da3faa71e0c9a35f3a86873ac842ce42f97080b10cabbdf17bed39303",
+    "impact/low/scan.npz": "11d3d99b6e09bfef3f19aea5c9889fd4ac85fc2d3c4082890d97469df43bb433",
+    "impact/west/full-019.json": "375c5542f704cc8b53605532681ef18feb4c37f66eb3df8ae267ebbc9462f743",
+    "impact/west/full-019.npz": "26973fad1595d308ab08224313c780eec34357be9ba7b65e5c1442a3277b6b25",
+    "impact/west/full-119.json": "15a2086053c325da4c98eb6b108335fc2e32e41c06556bf53eafb34cd36f6978",
+    "impact/west/full-119.npz": "944072c268fcbbea02deb8ca5e5120b3829695f0012bcc0925d525931a0d7176",
+    "impact/west/manifest.json": "2c7a28fa67f83a78864c48d73174677f5c6ad8f4c37898d4e9bc09bac43bed0d",
+    "impact/west/norl-019.json": "f0fd7326a76526cf8a35866a56f7ae5263a07ed3a7b8dd91a037ea48da42b8d4",
+    "impact/west/norl-019.npz": "b144c584e4591c3bd3909ecd6c5d87d5e83e391890305e5b803575a1bc404698",
+    "impact/west/norl-119.json": "8fc9fa240d79f8377e1af2eb8517c5de7cca67c5c061fd4058ca57773775b219",
+    "impact/west/norl-119.npz": "1095c30174a162a9efb607718e41a623f811d2ccf92eb407771a6e5c28785d5d",
+    "impact/west/scan.npz": "63fa98fdb78be90441c541b6ae3acdd8b3c828543a8e4b47d629177847b57b63"
+  }
+}

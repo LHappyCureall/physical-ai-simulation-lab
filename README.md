@@ -4,6 +4,16 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V165–V168 · What happens after the next push?
+
+**[Watch Franka correct a push](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html?film=joint#film)** · [Inspect repeated returns](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#forks) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#trials) · [Report](docs/CARRY_RESULTS.md) · [Reproduce](docs/CARRY_CONTROL.md) · [Offline review](examples/v168-review.zip)
+
+[![Franka adjusting the second push on High 016](reference/carry/film-joint.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html?film=joint#film)
+
+**V168 passed 50 of 108 new layouts, three fewer than V148.** This experiment combines multistep value learning from 304 physical continuations, lateral and forward compensation, and memory of extreme rotations. The controller remains experimental. Planning P95 was 70.17 ms.
+
+During occlusions, mean XY error fell from 1.25 to 0.65 mm. The four-step open-loop rotation error averaged 13.29°. [Seven severe errors](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#extremes) accounted for 56% of the sum. A separate offline experiment that allowed one later observation averaged 7.99°.
+
 ## V161–V164 · Does a better push work twice?
 
 **[Watch the third push](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html?film=joint#film)** · [Replay the same contact twice](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#forks) · [Inspect 108 trials](https://lhappycureall.github.io/physical-ai-simulation-lab/evidence.html#trials) · [Results](docs/EVIDENCE_RESULTS.md) · [Reproduce](docs/EVIDENCE_CONTROL.md) · [Offline review](examples/v164-review.zip)
