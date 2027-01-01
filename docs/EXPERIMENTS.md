@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V172](PULSE_RESULTS.md) | [Franka controller study](PULSE_CONTROL.md) · [Conservative returns](PULSE_RETURNS.md) · [Films](PULSE_VIDEO.md) | [Matched trials](../reference/pulse/scores/paired.json) · [Promotion](../reference/pulse/promotion.json) | [pulse](../reference/pulse/) |
+| [V171](PULSE_SPIN.md) | [Adaptive trigger](../pulse_lab/spin.py) · [Repeated contacts](PULSE_BRANCHES.md) | [Physical repetitions](../reference/pulse/world/repeated.json) · [Forecasts](../reference/pulse/rollout.json) | [world](../reference/pulse/world/) |
+| [V170](PULSE_CLOCK.md) | [Second-push image scheduling](../pulse_lab/clock.py) | [48 matched pairs](../reference/pulse/images/pairs.json) | [images](../reference/pulse/images/) |
+| [V169](PULSE_STOP.md) | [Active braking](../pulse_lab/stop.py) | [16 isolation tests](../reference/pulse/isolate/audit.json) | [isolate](../reference/pulse/isolate/) |
 | [V168](CARRY_RESULTS.md) | [Franka policy competition](CARRY_CONTROL.md) · [Films](CARRY_VIDEO.md) | [Pairs](../reference/carry/scores/paired.json) · [Action replays](../reference/carry/scores/impact.json) · [Offline review](../examples/v168-review.zip) | [carry](../reference/carry/) |
 | [V167](CARRY_SPIN.md) | [Rotation memory](../carry_lab/spin.py) · [Hidden pose reconstruction](CARRY_VISION.md) | [Fit](../reference/carry/world/fit.json) · [Sensor audit](../reference/carry/scores/rebuild.json) | [world](../reference/carry/world/) |
 | [V166](CARRY_AXES.md) | [Coupled forward and lateral adjustment](../carry_lab/axes.py) | [Residual travel fit](../reference/carry/axes/fit.json) | [axes](../reference/carry/axes/) |

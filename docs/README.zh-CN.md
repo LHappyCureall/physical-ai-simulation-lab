@@ -6,6 +6,14 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V169–V172 · Franka 应该什么时候制动？
+
+**[制动实录](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html?film=brake#film)** · [第二推取样时序](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html?film=clock#film) · [逐帧对照](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html#braking) · [108 个新布局](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html#trials) · [实测报告](PULSE_RESULTS.md) · [复现实验](PULSE_CONTROL.md) · [离线复核](../examples/v172-review.zip)
+
+V169 根据邻物运动提前限制推送速度，V170 在帧数不变时调整第二推的视觉采样，V171 调节极端旋转预警阈值，V172 用重复执行的收益保守地调整第三推选择。所有版本均在本地 Isaac Sim 验证。
+
+三套控制器在相同的 108 个新布局中运行。V172 和 V168 都通过 59 个，V148 通过 60 个。相比 V168，V172 的邻物越界从 14 次减为 8 次，规划 P95 从 68.63 降至 65.63 ms。四步开环旋转误差为 12.94°，离线允许一次新观测时为 7.15°。新策略未晋升。
+
 ## V165–V168 · 改变第三推，后面两步会更好吗？
 
 **[五段视频](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#film)** · [分步回报](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#forks) · [108 组独立配对](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#trials) · [评测报告](CARRY_RESULTS.md) · [复现实验](CARRY_CONTROL.md) · [离线复核](../examples/v168-review.zip)

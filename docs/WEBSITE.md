@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V172 evidence
+
+[When should Franka brake?](../web/pulse.html) · [Exporter](../tools/pulse_site.py) · [Evaluation](PULSE_CONTROL.md) · [Recordings](PULSE_VIDEO.md)
+
+Use `python -B -m tools.pulse_site` to compare the interactive data with the published archives. At `pulse.html#braking` the slider shows a fixed feedback intervention. Compare the original and speed-limited paths at each physics tick. The camera panel below compares fresh exposures on equal budgets. At `pulse.html#trials` switch the left panel between V148 and V168. The right side shows V172 on the same probe. The independent [review package](../examples/v172-review.zip) recounts the three success rates from recorded distances.
+
 ## V168 evidence
 
 [Looking beyond one contact](../web/carry.html) · [Exporter](../tools/carry_site.py) · [Protocol](CARRY_CONTROL.md) · [Video guide](CARRY_VIDEO.md)

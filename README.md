@@ -4,6 +4,16 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V169–V172 · When should Franka brake?
+
+**[Watch the active brake](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html?film=brake#film)** · [Compare 16 replays and 48 camera pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html#braking) · [Explore all 108 layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html#trials) · [Results](docs/PULSE_RESULTS.md) · [Reproduce](docs/PULSE_CONTROL.md) · [Offline review](examples/v172-review.zip)
+
+[![East 010 in Isaac Sim. A visual warning limits the commanded push.](reference/pulse/film-brake.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html?film=brake#film)
+
+V172 and V168 each passed **59 of 108 new layouts**. In the same trials, V172 reduced neighbor violations from 14 to 8 and planning P95 from 68.63 to 65.63 ms. The earlier V148 reference passed 60. The challenger did not qualify for promotion.
+
+Franka saw 42 of 46 extreme events coming. Four-step open-loop rotation error averaged 12.94° on the 46 complete sequences. A separate offline experiment with a later observation averaged 7.15°. [Compare the forecasts](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html#extremes) or [watch the second-push camera schedule](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html?film=clock#film).
+
 ## V165–V168 · What happens after the next push?
 
 **[Watch Franka correct a push](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html?film=joint#film)** · [Inspect repeated returns](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#forks) · [Explore 108 pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/carry.html#trials) · [Report](docs/CARRY_RESULTS.md) · [Reproduce](docs/CARRY_CONTROL.md) · [Offline review](examples/v168-review.zip)

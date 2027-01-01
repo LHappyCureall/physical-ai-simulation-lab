@@ -1,0 +1,315 @@
+{
+  "films": {
+    "brake": {
+      "split": "east",
+      "case": 10,
+      "v148": {
+        "final_mm": 14.891724626464974,
+        "peak_mm": 16.70052350440325,
+        "success": false
+      },
+      "full": {
+        "final_mm": 8.776831976342663,
+        "peak_mm": 15.74134277511766,
+        "success": true
+      },
+      "title": "When Franka limits forward motion",
+      "selection": "first_latch",
+      "limit_ratio_drop": 0.6114892650122312,
+      "outcome_change": "gain",
+      "extra_frame": true,
+      "refresh_requested": true,
+      "retimed": false,
+      "stop_alarm": true,
+      "stop_latched": true,
+      "stop_body": 1,
+      "stop_distance_mm": 10.86018683381175,
+      "stop_peak_mm": 20.215232808187316,
+      "stop_rate_mm_tick": 0.6682175695982545,
+      "vision_shift_mm": 0.5998466308797387,
+      "peak_setpoint_cut_mm": 29.959623251023242,
+      "tick": 965,
+      "push": 2,
+      "local_tick": 72,
+      "peak_turn_deg": 27.658379676706133,
+      "full_drift_mm": 10.716801896109683,
+      "v148_drift_mm": 10.451696163418127,
+      "fps": 30,
+      "poster_index": 157,
+      "frame_count": 343,
+      "source_sha256": [
+        {
+          "npz": "146f6afeb6c98c0edd48abad74a3ab9e5b989e7865887a1e46a5981c304e0931",
+          "json": "e154a3c8ca3f52b9fecc2e83cd6931351f4867c2836db3cbd565a7f634dfd79c"
+        },
+        {
+          "npz": "79dcf918f4f97a0fa8407402e23d1d2bd346917eb9d71e815879e7e0515fe904",
+          "json": "e0a146594ff68171cb1c347f7c131668b6da9a2e0b6e135e232b4f0f05a252ec"
+        }
+      ],
+      "timeline_sha256": "c0d526053005f55f16d2f4aa0ed0c087f8743ce75dc954db0dd8c1c133673e63",
+      "mp4_sha256": "d75d666eb7565f63e84d151683024312bcaacc71e73417f8d3a89c2be9289efc",
+      "png_sha256": "5a28b253511661f1d8669103bbd76a370523b8fbd4ffd88cbc76346f29206d95"
+    },
+    "clock": {
+      "split": "low",
+      "case": 4,
+      "v148": {
+        "final_mm": 2.371411047469533,
+        "peak_mm": 9.568586906026253,
+        "success": true
+      },
+      "full": {
+        "final_mm": 1.3991196245943036,
+        "peak_mm": 8.738333431616574,
+        "success": true
+      },
+      "title": "An earlier look at the second push",
+      "selection": "early_frame",
+      "limit_ratio_drop": 0.04151267372048395,
+      "outcome_change": "unchanged",
+      "extra_frame": true,
+      "refresh_requested": true,
+      "retimed": true,
+      "stop_alarm": false,
+      "stop_latched": false,
+      "stop_body": 1,
+      "stop_distance_mm": 0.15025154405935545,
+      "stop_peak_mm": 0.15025154405935545,
+      "stop_rate_mm_tick": 0.0,
+      "vision_shift_mm": 0.5442484789781247,
+      "tick": 933,
+      "push": 2,
+      "local_tick": 40,
+      "peak_turn_deg": 0.08825247387516505,
+      "full_drift_mm": 5.9604644775390625e-05,
+      "v148_drift_mm": 5.9604644775390625e-05,
+      "schedule": {
+        "start_tick": 893,
+        "duration_ticks": 146,
+        "lift_tick": 107,
+        "regular": [
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104,
+          112,
+          120,
+          128,
+          136,
+          144
+        ],
+        "midpoint": [
+          52,
+          60,
+          68,
+          76,
+          84,
+          92,
+          100,
+          108,
+          116,
+          124
+        ],
+        "assigned": [
+          40,
+          44,
+          52,
+          60,
+          68,
+          76,
+          84,
+          92,
+          100,
+          108
+        ],
+        "first_contact_tick": 40,
+        "first_frame_lead_ticks": 8,
+        "actual_wait_ticks": 0,
+        "midpoint_wait_ticks": 8
+      },
+      "fps": 30,
+      "poster_index": 153,
+      "frame_count": 420,
+      "source_sha256": [
+        {
+          "npz": "80e7bd2fa1efa302e14ca01c10e43ba10069f2838620a7b3370639545b9af0cb",
+          "json": "f0d5231c78c421228faaccc837f1b3ee7835b81264f1bd698adf490e002b244f"
+        },
+        {
+          "npz": "84bbec5e7c4c1cd83b4918856203253a87c290dd0c71e3a116839a10775d96c3",
+          "json": "38f85fc6caf43921aa01a16fd2f7464115dfae3a390641c9989596c595d88555"
+        }
+      ],
+      "timeline_sha256": "688b2f520206d2af4b2ab70de15160546c1f63a034c22e71292668f6b28622aa",
+      "mp4_sha256": "ce299f0a21a782f3ca3411cc341d5e6c98e35f8882b1db8d1775381086de2494",
+      "png_sha256": "78e2c26613ae6c1efa84e3e2272b61089c269a372645b24cd0e805484aae622d"
+    },
+    "gain": {
+      "split": "low",
+      "case": 20,
+      "v148": {
+        "final_mm": 10.81278262205911,
+        "peak_mm": 16.332138279166827,
+        "success": false
+      },
+      "full": {
+        "final_mm": 9.641596389430779,
+        "peak_mm": 17.02379989234888,
+        "success": true
+      },
+      "title": "Only V172 passed",
+      "selection": "paired_gain",
+      "limit_ratio_drop": 0.11711862326283307,
+      "outcome_change": "gain",
+      "extra_frame": false,
+      "refresh_requested": false,
+      "retimed": false,
+      "stop_alarm": false,
+      "stop_latched": false,
+      "stop_body": 1,
+      "stop_distance_mm": 17.15228747431171,
+      "stop_peak_mm": 17.222128473510388,
+      "stop_rate_mm_tick": 0.017460249799669647,
+      "vision_shift_mm": 0.537220576376583,
+      "tick": 2865,
+      "push": 5,
+      "local_tick": 96,
+      "peak_turn_deg": 3.720869582467715,
+      "full_drift_mm": 17.02372382955102,
+      "v148_drift_mm": 16.2847487423569,
+      "metric": "goal",
+      "fps": 30,
+      "poster_index": 395,
+      "frame_count": 575,
+      "source_sha256": [
+        {
+          "npz": "6dc54cbedf0561c244bbc3c2225c2c5dbf3d1d8614cee42d31dbc20911ea4447",
+          "json": "34c060dcc3f5909da48f498a2c81c97bd9c67fde118f8d7ed4ea754c4b0a7d78"
+        },
+        {
+          "npz": "3f1fe1387e1e7ef7e0804b52a6c98172d5f90b49950802a6a74d161b009ae4b9",
+          "json": "ab4cec04cf881a348667e053c714463c2f188d75dbbe4441e723333285defd63"
+        }
+      ],
+      "timeline_sha256": "994f7eb907d35f8433320e0eb4d3526a08b481318a727f07f7ecd5f3c4c4b514",
+      "mp4_sha256": "385644ddecc45a88160d409bbbbe33c32c9604e9c752e8fff0b69ccb80cfb000",
+      "png_sha256": "5a2e30971592799a1993e295fb07f6ef109acdb95ff805cbe5abfb03314f0e41"
+    },
+    "loss": {
+      "split": "low",
+      "case": 3,
+      "v148": {
+        "final_mm": 9.970507260482368,
+        "peak_mm": 18.639947293875554,
+        "success": true
+      },
+      "full": {
+        "final_mm": 38.87355885102652,
+        "peak_mm": 8.736773398843647,
+        "success": false
+      },
+      "title": "Only V148 passed",
+      "selection": "paired_loss",
+      "limit_ratio_drop": -2.8903051590544155,
+      "outcome_change": "loss",
+      "extra_frame": false,
+      "refresh_requested": false,
+      "retimed": false,
+      "stop_alarm": false,
+      "stop_latched": false,
+      "stop_body": 1,
+      "stop_distance_mm": 8.012942479761897,
+      "stop_peak_mm": 8.012942479761897,
+      "stop_rate_mm_tick": 0.0,
+      "vision_shift_mm": 0.5316461486882345,
+      "tick": 1021,
+      "push": 2,
+      "local_tick": 128,
+      "peak_turn_deg": 14.228023860919725,
+      "full_drift_mm": 8.736772535793412,
+      "v148_drift_mm": 8.810021218064305,
+      "metric": "goal",
+      "fps": 30,
+      "poster_index": 164,
+      "frame_count": 574,
+      "source_sha256": [
+        {
+          "npz": "e5451c1591ba88acd5f7003d37b6366c193c93e68b3db9872b602b08b48e7611",
+          "json": "358dad78220cd46ff0fa310c5876daadfb8d77ecfd609e5e9cc53ff4ca28ca01"
+        },
+        {
+          "npz": "59e7a4eaa356c827499980e81837050a76ab8cf712e6cc633b0a11f80bd002ac",
+          "json": "8d7c18f2480408d51c78d4bb3d17cb8629b4067e80e5c250085359dcf8e666dc"
+        }
+      ],
+      "timeline_sha256": "6b864af184a32177ffeac449ffa1f38b2b36637ea4e15703cb745a0d44b283cd",
+      "mp4_sha256": "50bb59329c7616061bbc1b376b675dd2a09a4a99dc720e6e8e447f27fdef5351",
+      "png_sha256": "7d70497f0ab3aa0db65cc3d1a51bff9d322556ee7476989eed81fd40e8f8f9f4"
+    },
+    "studio": {
+      "panels": [
+        {
+          "split": "low",
+          "case": 0,
+          "extra_frames": 5,
+          "final_mm": 18.70345765907048,
+          "peak_mm": 19.532048766629806,
+          "success": false
+        },
+        {
+          "split": "high",
+          "case": 0,
+          "extra_frames": 0,
+          "final_mm": 10.831292568739258,
+          "peak_mm": 16.992756772312504,
+          "success": false
+        },
+        {
+          "split": "west",
+          "case": 0,
+          "extra_frames": 6,
+          "final_mm": 47.55464997880581,
+          "peak_mm": 17.63183819237716,
+          "success": false
+        },
+        {
+          "split": "east",
+          "case": 0,
+          "extra_frames": 6,
+          "final_mm": 6.746934895770509,
+          "peak_mm": 12.809966949762366,
+          "success": true
+        }
+      ],
+      "fps": 15,
+      "poster_index": 19,
+      "frame_count": 242,
+      "source_sha256": [
+        {
+          "npz": "041063d942431d00b39ea766c975984f842dca82244f94556f400f77f567d28b",
+          "json": "06e1c8a9c8f1e6804ac72e9760a35e09c7ad7e55aa8fa499c3b9c6efab840375"
+        },
+        {
+          "npz": "b1ec045868e42d4017760da91cc92d631c19d62f3e6bd55e17aad3790239e288",
+          "json": "a5e45b7c8ddc32ac48415dc51b51f483729cd52b777584ef6067deef728ecaeb"
+        },
+        {
+          "npz": "4dddb016cfa086c3ed10b68b67d027441b5048db53a9e07d51ba6b91afc386f3",
+          "json": "82b7ce20d85c8977b9442a5be770f17d68b068eb8115bd0be3b05130b50d0b49"
+        },
+        {
+          "npz": "4eee72ede89cff44ed2227a3e6555a7ffbaded9d427afefca9922cbc129477d5",
+          "json": "9b105a29e2a0079869460821df2846a4d0b55607ca9ad0852c9bee495fcafd94"
+        }
+      ],
+      "timeline_sha256": "80aeda94a8fddda16793b67df61a653c2ccf8bcba13e1b6a080b9ace389d4239",
+      "mp4_sha256": "290ca27352068183c6f457cdd1dbba7d3805cd6f267b82d7c9fe81a8e11f5174",
+      "png_sha256": "df49cf639178f5c02d6568eee10db28a75cd592abece159a3ac97c7eada5e94c"
+    }
+  }
+}
