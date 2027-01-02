@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can Franka recover after braking? · Physical AI Simulation Lab</title>
+<meta name="description" content="Explore five Franka films, compare three controllers across 108 Isaac Sim layouts and trace each recovery from candidate to execution.">
+<meta property="og:image" content="https://lhappycureall.github.io/physical-ai-simulation-lab/v176-topup.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="choice.css">
+<link rel="stylesheet" href="regain.css">
+<script defer src="regain-data.js"></script>
+<script defer src="regain.js"></script>
+</head>
+<body id="choice">
+<a class="skip" href="#trials">Skip to paired trials</a>
+<header class="wrap">
+<a class="brand" href="index.html"><img src="mark.svg" width="32" height="32" alt="">Physical AI Simulation Lab</a>
+<nav aria-label="Study"><a href="#recovery">Recovery</a><a href="#priority">Short push</a><a href="#trials">Trials</a><a href="#forks">Learning</a><a href="#rotation">Rotation</a><a href="#results">Results</a></nav>
+<a class="ext" href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/regain_lab">Code ↗</a>
+</header>
+<main class="wrap">
+<section id="film">
+<p class="tag">V173–V176 &nbsp; / &nbsp; Franka in Isaac Sim</p>
+<h1>Can Franka recover after braking?</h1>
+<p class="intro">A brake can protect a neighbor and leave the target short. Follow the next decision from the camera estimate to the push that reached the arm.</p>
+<div class="tabs" id="films" role="group" aria-label="Choose a recording">
+<button data-film="topup">After braking</button><button data-film="side">Lateral recovery</button><button data-film="gain">Gain check</button><button data-film="loss">Loss check</button><button data-film="studio">Four scenes</button>
+</div>
+<figure>
+<video id="movie" controls muted playsinline preload="metadata" aria-label="Franka in Isaac Sim with measured motion" poster="v176-topup.png" src="v176-topup.mp4"></video>
+<figcaption><span id="caption"></span><a href="#trials" id="jump">Inspect the trial ↓</a></figcaption>
+</figure>
+<div id="findings"></div>
+<p id="status" class="note">Loading the verified traces. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/regain">Browse the source recordings ↗</a></p>
+<noscript>Enable JavaScript for the interactive traces and score tables.</noscript>
+</section>
+<section id="recovery">
+<p class="tag">01 &nbsp; / &nbsp; V173 and V174</p>
+<h2>Which proposals reached the arm?</h2>
+<p class="intro" id="outcome"></p>
+<div class="tables">
+<div><h3>Recovery commands</h3><table id="pipeline"></table>
+<p class="note">A new command enters the search only after the material and collision checks. The arm can still choose an inherited proposal or abandon an approach.</p></div>
+<div><h3>Predicted resting position</h3><table id="gap"></table><p class="note" id="support"></p></div>
+</div>
+<div id="decisionPanel">
+<div class="controls"><label>Recovery decision <select id="decision"></select></label><button id="nextDecision">Next decision →</button><button id="viewDecision">Open trial ↓</button></div>
+<div class="inspect">
+<div class="chart"><svg id="offers" role="img" aria-label="Proposed and issued paddle paths from the prior resting state"></svg></div>
+<div><h3 id="decisionTitle"></h3><p id="decisionInfo"></p><table id="offersTable"></table>
+<p class="note">The map shows the target and neighbors after the previous push. Lines show commanded paddle paths in the tabletop plane. Thin dashed lines indicate proposals that stayed outside the search.</p></div>
+</div>
+</div>
+<p class="note">The follow-up uses a fresh RGB-D observation to confirm the direction of the predicted gap. The lateral model estimates motion both along and across the original goal direction. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/docs/REGAIN_RUNOUT.md">Read the brake study ↗</a></p>
+</section>
+<section id="priority">
+<p class="tag">Supplementary test &nbsp; / &nbsp; Two starting states</p>
+<h2>What if the short push went first?</h2>
+<p class="intro">Only two starts across the qualification, paired and ablation panels had a new short push on the verified shortlist. We replayed the first three strokes and changed the fourth decision. This follow-up study is separate from the 108-layout score.</p>
+<figure>
+<video id="priorityMovie" controls muted playsinline preload="none" aria-label="Repeated fourth-push alternatives in West 008 and East 001" poster="v176-priority.png" src="v176-priority.mp4"></video>
+<figcaption>First repetition at half speed. The curves show the measured distance to the goal. <a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/reference/regain/priority/audit.json">Check both repetitions ↗</a></figcaption>
+</figure>
+<p class="note">West 008 finished 10.74 and 10.76 mm away, closer than the original ranking but outside 10 mm. In the East 001 ablation layout, both policies passed twice. Giving priority to the shorter push required one more stroke there.</p>
+</section>
+<section id="trials">
+<p class="tag">02 &nbsp; / &nbsp; Independent evaluation</p>
+<h2>Replay the same layout</h2>
+<p class="intro">All three controllers share the measured probe. Franka has five actions including that probe. A pass requires finishing within 10 mm of the goal while both neighbors stay within 20 mm of their initial positions at every physics tick.</p>
+<div class="controls"><label>Compare V176 with <select id="compare"><option value="v172">V172</option><option value="v148">V148</option></select></label><span class="note">Grid colors follow this comparison.</span></div>
+<div id="filters" class="tabs" aria-label="Filter layouts" role="group"></div>
+<div id="grid"></div>
+<div class="controls"><label>Layout <select id="trial"></select></label><label>Push <select id="stroke"></select></label><button id="next">Next pair →</button></div>
+<div id="maps"></div>
+<p class="note">Top view reconstructed from recorded 3D poses. Orange marks the target, the green ring marks its goal and blue pieces are neighbors. Dashed lines show the nominal paddle path. The white dot tracks the measured tool center. Results above each view cover the entire episode.</p>
+<div class="controls"><label>Inspect <select id="side"><option value="full">V176</option><option value="v172">V172</option></select></label><button id="contact">Peak hand impulse</button><button id="peak">Peak drift</button><button id="event">Next correction</button><button id="extra">Next extra image</button><button id="cap">Next brake</button></div>
+<label class="scrub">Sample <input id="sample" type="range" min="0" value="0"><output id="time"></output></label>
+<div id="readout" aria-live="polite"></div>
+<p class="note">Each side has its own clock. The slider moves the selected arm. Goal error and peak drift above each view cover the entire run. The lower panel reports sampled observations and planning costs for the selected stroke. Risk and rotation costs use equivalent millimeters. No new reading appears between exposures.</p>
+</section>
+<section id="forks">
+<p class="tag">03 &nbsp; / &nbsp; Repeated historical interventions</p>
+<h2>Change the third push</h2>
+<p class="intro">From the same two-push history, Franka tries a nominal and an alternative contact. V172 then plans the remaining pushes. The repeat reverses the order of the two contacts and captures fresh images after each fork.</p>
+<div class="controls"><label>V172 layout <select id="fork"></select></label><label>Measure <select id="metric"><option value="err">Distance to goal</option><option value="peak">Peak neighbor drift</option></select></label><button id="other">Switch repetition</button><button id="worst">Largest return gap</button></div>
+<div class="chart">
+<svg id="plot" role="img" aria-label="Recorded distance for the nominal and alternate branches over time"></svg>
+<label>Since fork <input id="cursor" type="range" min="0" value="0"><output id="tick"></output></label>
+</div>
+<div id="legend"></div>
+<table id="choices"></table>
+<h3>What happened on later pushes?</h3>
+<table id="stepValues"></table>
+<p class="note">The along and side columns show the remaining distance in the original goal frame. Positive along means short of the goal. The three return terms score the first move, subsequent progress and terminal outcome.</p>
+<table id="components"></table>
+<p id="actor"  class="note"></p>
+<p class="note">Both curves show sampled measurements from historical runs. We score the full 240 Hz trace. The paired evaluation above uses fresh layouts and frozen weights.</p>
+</section>
+<section id="impact">
+<p class="tag">04 &nbsp; / &nbsp; V176 policy competition</p>
+<h2>Did learning change the choice?</h2>
+<p class="intro" id="pathCount"></p>
+<table id="stages"></table>
+<p class="note">Only push three has paired interventions. The other models learned from observed continuations, with a smaller limit on their influence. Credit counts candidates awarded a bonus. Rotation and return changes count decisions whose preferred candidate changed when that cost was removed. Kept counts return changes that survived the approach.</p>
+<p class="note" id="learning"></p>
+<div class="tables"><div><h3>Third-push decisions</h3><table id="competition"></table></div><div><h3>Predicted drift violations</h3><table id="riskReport"></table><p class="note">We sum risk estimates for selected third pushes with multiple target candidates and no earlier violation. High friction means the probe estimate was at least 0.355.</p></div></div>
+<div id="actual">
+<h3>Replay third-push changes</h3>
+<p class="note">One arm uses the V176 return model and the other restores the V148 term on the same shortlist. Both repeat the physical prefix and use fresh images after the fork. Circles mark endpoints. The ring is the 10 mm goal.</p>
+<div class="controls"><label>Replay <select id="rerank"></select></label><button id="advance">Next decision →</button></div>
+<div class="chart"><svg id="paths" role="img" aria-label="Target paths starting after the second push"></svg></div>
+<table id="pathsTable"></table>
+<p id="observed"></p>
+<table id="repeatTest"></table>
+</div>
+</section>
+<section id="rotation">
+<p class="tag">05 &nbsp; / &nbsp; V175 motion forecasts</p>
+<h2>How does rotation error grow?</h2>
+<p class="intro" id="spinNote"></p>
+<div class="tables"><div><h3>Open-loop SO(3) error</h3><table id="spin"></table></div>
+<div><h3>Remove one correction</h3><table id="removed"></table></div></div>
+<p class="note">Both models forecast the same executed V176 command sequences. Each cell shows mean endpoint error in degrees except for counts and P95. The second table removes the stepwise, endpoint or extreme-event correction from V175. Open-loop predictions receive no later camera observations.</p>
+<p class="note" id="refresh"></p>
+<details id="extremes"><summary>Four-step errors above 30°</summary><table id="extremeRows"></table></details>
+</section>
+<section id="routes">
+<p class="tag">06 &nbsp; / &nbsp; Scene qualification</p>
+<h2>Who controlled each layout?</h2>
+<p class="intro">Before each test, the router chooses between V148 and V176 using the historical retention check and six qualification pairs per scene. A failure under V176 returns control to V148 for the next layout. Twelve separate trials run only the selected controller.</p>
+<div id="routeStats"></div>
+<div id="routeTabs" class="tabs" role="group" aria-label="Select a scene"></div>
+<p id="reason"></p>
+<div id="strip" aria-label="Selected controller in layout order"></div>
+<p class="note">Each cell opens a paired trial below. The letter A identifies V148 and B identifies V176. The second symbol shows whether the selected controller met both limits. The 12 single-controller checks restart from the same qualification decision.</p>
+<p id="revoke" class="note"></p>
+</section>
+<section id="results">
+<p class="tag">07 &nbsp; / &nbsp; Evidence and limits</p>
+<h2>What changed across controllers?</h2>
+<p class="intro" id="gain"></p>
+<div class="tables"><div><h3>Joint passes</h3><table id="pairs"></table></div>
+<div><h3>Paired differences</h3><table id="changes"></table></div></div>
+<p class="note" id="latencies"></p>
+<h3>Component tests on separate layouts</h3>
+<table id="controls"></table>
+<p class="note" id="twin"></p>
+<div id="gate"></div>
+<details><summary>Review promotion checks</summary><table id="checks"></table></details>
+<p class="note">The calibrated RGB-D experiments use known tabletop pieces in new combinations. The results do not establish transfer to unfamiliar real objects or physical hardware.</p>
+<div class="links"><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/tree/main/reference/regain/scores">Scored records ↗</a><a href="https://github.com/LHappyCureall/physical-ai-simulation-lab/blob/main/tools/regain_site.py">Rebuild this page ↗</a><a href="pulse.html">Previous experiment →</a></div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+#choice [hidden]{display:none!important}
+#choice #status{max-width:94ch}
+#choice #findings{margin-top:22px}
+#choice #findings small{font-variant-numeric:tabular-nums}
+#choice #trials .controls .note{margin:0}
+#choice .inspect{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:26px;align-items:center}
+#choice .inspect h3{margin:0 0 12px}
+#choice .inspect p{margin-bottom:14px;font-size:15px}
+#choice .inspect .chart{padding:0;overflow:hidden}
+#choice #decisionPanel{margin-top:32px}
+#choice #decisionTitle{letter-spacing:-.02em}
+#choice #offersTable{font-size:14px}
+#choice #readout{font-variant-numeric:tabular-nums}
+#choice details{margin-top:24px;padding:14px 18px;border-radius:10px;border:1px solid var(--line)}
+#choice summary{font-weight:600;cursor:pointer}
+#choice details[open] summary{margin-bottom:10px}
+#choice #actual{border-top:1px solid var(--line);margin-top:28px}
+#choice .controls label,#choice .controls select{min-width:0;max-width:100%}
+#choice .controls select{text-overflow:ellipsis}
+#choice #offers text,#choice #plot text,#choice #paths text{font-family:var(--mono)}
+#choice #offers text{font-size:15px}
+#choice .tables h3{font-size:21px}
+#choice #maps article{display:flex;flex-direction:column}
+#choice #maps article p:last-child{flex:1}
+#choice #gate,#choice #checks{font-variant-numeric:tabular-nums}
+#choice #readout .em{color:#ffbf90}
+@media(max-width:880px){
+ #choice .inspect{grid-template-columns:1fr}
+ #choice .inspect .chart{width:100%;max-width:580px;justify-self:center}
+}
+@media(max-width:600px){
+ #choice #findings strong{display:block}
+ #choice .controls label{flex:1 1 100%}
+ #choice #decisionPanel .controls label{display:block}
+ #choice #decisionPanel select{display:block;width:100%;margin-top:6px}
+ #choice .tabs{gap:6px}
+ #choice .tabs button{padding:7px 9px}
+ #choice #readout{padding:14px;font-size:14px}
+ #choice #offersTable{font-size:13px}
+ #choice #offers text{font-size:18px}
+ #choice #checks{font-size:12px}
+ #choice details{padding:10px}
+ #choice table{font-size:12px}
+ #choice #maps p{overflow-wrap:anywhere}
+ #choice .chart label{flex-wrap:wrap}
+ #choice .chart output{min-width:54px}
+ #choice .brand{font-size:16px}
+ #choice .ext{white-space:nowrap}
+}

@@ -42,7 +42,7 @@
 <p class="tag">Independent robotics research</p>
 <h1>Physical AI<br>Simulation Lab<span>.</span></h1>
 <p class="lede">What can a robot learn from a push? Follow contact forces through a differentiable solver, a world model and a Franka arm in Isaac Sim.</p>
-<div class="actions"><a class="primary" href="pulse.html?film=brake#film">Watch V172 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
+<div class="actions"><a class="primary" href="regain.html?film=side#film">Watch V176 <span>↗</span></a><a href="#labs">Seven Python labs →</a></div>
 </div>
 <figure>
 <div class="feed"><video id="recording" aria-label="Franka pushing the target on a high-friction surface in Isaac Sim" width="960" height="540" controls muted playsinline preload="none" poster="v80-high.jpg" src="v80-high.mp4">See the linked annotated replay.</video><div aria-hidden="true" class="cam">V80 &nbsp;/&nbsp; ISAAC SIM</div></div>
@@ -54,7 +54,17 @@
 </figure>
 </section>
 <section class="wrap panel" id="latest">
-<div class="sect"><p class="tag">V169–V172 &nbsp; / &nbsp; Latest experiment</p><a href="pulse.html#trials">Explore 108 matched layouts ↗</a></div>
+<div class="sect"><p class="tag">V173–V176 &nbsp; / &nbsp; Latest experiment</p><a href="regain.html#trials">Explore 108 matched layouts ↗</a></div>
+<h2>Can Franka recover after braking?</h2>
+<p class="intro" id="latest176"><a href="regain.html#recovery">Follow a proposed push from camera to contact.</a> V176 passed 53 of 108 layouts, matching V148 and gaining five over V172. Neighbor violations fell from 15 to 9 versus V172. Planning P95 reached 83.65 ms and four-step rotation error averaged 13.31°.</p>
+<div class="boundFeature">
+<a href="regain.html?film=side#film"><img alt="Franka changes direction on the fourth push" src="v176-side.png" width="1920" height="1080" loading="lazy">High 007 · Recover sideways ↗</a>
+<a href="regain.html?film=topup#film"><img alt="Franka declines a short follow-up after braking" src="v176-topup.png" width="1920" height="1080" loading="lazy">West 008 · Inspect a missed goal ↗</a>
+</div>
+<p><a href="regain.html#results">Compare all controllers ↗</a></p>
+</section>
+<section class="wrap panel" id="previous172">
+<div class="sect"><p class="tag">V169–V172 &nbsp; / &nbsp; Earlier experiment</p><a href="pulse.html#trials">Explore 108 matched layouts ↗</a></div>
 <h2>When should Franka brake?</h2>
 <p class="intro" id="latest172"><a href="pulse.html#braking">Compare the same push with and without braking.</a> On 108 new layouts V172 cut neighbor violations from 14 to 8 compared with V168. Both passed 59 layouts. V172 planning P95 was 65.63 ms.</p>
 <div class="boundFeature">
