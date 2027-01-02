@@ -8,6 +8,10 @@ A version can introduce a model, a controller or an evaluation. Two versions oft
 
 | Version · 报告 | Experiment | Scores · 结果 | Archive · 目录 |
 |---|---|---|---|
+| [V176](REGAIN_RESULTS.md) | [Closed-loop study](REGAIN_CONTROL.md) · [Multistage returns](REGAIN_RETURNS.md) · [Films](REGAIN_VIDEO.md) | [Paired trials](../reference/regain/scores/paired.json) · [Promotion](../reference/regain/promotion.json) | [regain](../reference/regain/) |
+| [V175](REGAIN_SPIN.md) | [Long-horizon rotation correction](../regain_lab/spin.py) | [Forecasts](../reference/regain/rollout.json) · [Extreme events](../reference/regain/uncertainty.json) | [world](../reference/regain/world/) |
+| [V174](REGAIN_SIDE.md) | [Lateral response](../regain_lab/side.py) · [Physical alternatives](../regain_lab/interventions.py) | [296 contacts](../reference/regain/side/branches.json) | [branches](../reference/regain/branches/) |
+| [V173](REGAIN_RUNOUT.md) | [Settled distance](../regain_lab/runout.py) · [Short push generator](../regain_lab/topup.py) | [Online measurements](../reference/regain/scores/runout.json) | [runout](../reference/regain/runout/) |
 | [V172](PULSE_RESULTS.md) | [Franka controller study](PULSE_CONTROL.md) · [Conservative returns](PULSE_RETURNS.md) · [Films](PULSE_VIDEO.md) | [Matched trials](../reference/pulse/scores/paired.json) · [Promotion](../reference/pulse/promotion.json) | [pulse](../reference/pulse/) |
 | [V171](PULSE_SPIN.md) | [Adaptive trigger](../pulse_lab/spin.py) · [Repeated contacts](PULSE_BRANCHES.md) | [Physical repetitions](../reference/pulse/world/repeated.json) · [Forecasts](../reference/pulse/rollout.json) | [world](../reference/pulse/world/) |
 | [V170](PULSE_CLOCK.md) | [Second-push image scheduling](../pulse_lab/clock.py) | [48 matched pairs](../reference/pulse/images/pairs.json) | [images](../reference/pulse/images/) |

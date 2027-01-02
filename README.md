@@ -4,6 +4,16 @@
 
 [English project site](https://lhappycureall.github.io/physical-ai-simulation-lab/) · [中文说明](docs/README.zh-CN.md) · [Experiment index](docs/EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [MIT](LICENSE) · [Reuse and BibTeX](docs/REUSE.md)
 
+## V173–V176 · Can Franka recover after braking?
+
+**[Watch a lateral recovery](https://lhappycureall.github.io/physical-ai-simulation-lab/regain.html?film=side#film)** · [Replay the short push](https://lhappycureall.github.io/physical-ai-simulation-lab/regain.html#priority) · [Explore 108 layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/regain.html#trials) · [Results](docs/REGAIN_RESULTS.md) · [Reproduce](docs/REGAIN_CONTROL.md) · [Offline review](examples/v176-review.zip)
+
+[![High 007 in Isaac Sim. Franka changes the contact direction on push four.](reference/regain/film-side.png)](https://lhappycureall.github.io/physical-ai-simulation-lab/regain.html?film=side#film)
+
+Franka can now estimate where the target will stop, generate a short follow-up or change the contact direction, and compare actions using returns from repeated execution. On the same 108 layouts V176 passed **53**, V172 passed **48** and V148 passed **53**. Neighbor violations fell from 15 with V172 to 9 with V176. The new policy did not qualify for promotion.
+
+Planning P95 was **83.65 ms**. Across 50 complete sequences the mean four-step rotation error was **13.31°**. One offline visual restart brought it to 7.73° in a separate feedback experiment. [Inspect the rotation errors](https://lhappycureall.github.io/physical-ai-simulation-lab/regain.html#rotation).
+
 ## V169–V172 · When should Franka brake?
 
 **[Watch the active brake](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html?film=brake#film)** · [Compare 16 replays and 48 camera pairs](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html#braking) · [Explore all 108 layouts](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html#trials) · [Results](docs/PULSE_RESULTS.md) · [Reproduce](docs/PULSE_CONTROL.md) · [Offline review](examples/v172-review.zip)

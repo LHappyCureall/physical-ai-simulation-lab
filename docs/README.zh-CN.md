@@ -6,6 +6,14 @@
 
 [机械臂视频](../reference/franka/demo.mp4) · [接触试验回放](../reference/franka/inspect.html) · [多物体世界模型回放](../reference/world/replay.html)
 
+## V173–V176 · 制动后如何补推？
+
+**[横向恢复视频](https://lhappycureall.github.io/physical-ai-simulation-lab/regain.html?film=side#film)** · [补推重演](https://lhappycureall.github.io/physical-ai-simulation-lab/regain.html#priority) · [逐帧对照](https://lhappycureall.github.io/physical-ai-simulation-lab/regain.html#trials) · [结果与失败分析](REGAIN_RESULTS.md) · [复现实验](REGAIN_CONTROL.md) · [离线复核](../examples/v176-review.zip)
+
+V173 预测制动后的剩余距离，V174 估计不同接触方向的横向响应，V175 修正连续推送的旋转偏差，V176 用三轮执行经验训练多阶段动作价值模型。第三推有重复执行的配对证据，其余阶段使用实际执行轨迹估计回报。
+
+同一批 108 个新布局中，V176 与 V148 均通过 53 个，V172 通过 48 个。相对 V172，V176 多通过 5 个布局，邻物越界从 15 次降到 9 次。规划 P95 为 83.65 毫秒。50 条完整轨迹的四步开环旋转误差为 13.31°，另一次允许视觉修正的离线评测为 7.73°。三项目标均未达成，新策略未晋升。
+
 ## V169–V172 · Franka 应该什么时候制动？
 
 **[制动实录](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html?film=brake#film)** · [第二推取样时序](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html?film=clock#film) · [逐帧对照](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html#braking) · [108 个新布局](https://lhappycureall.github.io/physical-ai-simulation-lab/pulse.html#trials) · [实测报告](PULSE_RESULTS.md) · [复现实验](PULSE_CONTROL.md) · [离线复核](../examples/v172-review.zip)

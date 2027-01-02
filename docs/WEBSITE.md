@@ -4,6 +4,12 @@
 
 The site is static. Open `web/index.html` locally or serve the directory with `python -m http.server 8000 --bind 127.0.0.1 --directory web`. No third-party scripts, build system or analytics are required.
 
+## V176 evidence
+
+[Can Franka recover after braking?](../web/regain.html) · [Exporter](../tools/regain_site.py) · [Protocol](REGAIN_CONTROL.md) · [Video sources](REGAIN_VIDEO.md)
+
+Run `python -B -m tools.regain_site` to compare the public data with the local release. The exporter checks the source hashes, controller outcomes, film selections and all 108 sets of matching probes. On first publication, generate the films before adding `--publish` to the exporter. The recovery view distinguishes a request from a screened candidate and from an executed contact. A link such as `regain.html?layout=high-7&push=4&compare=v172#trials` opens the corresponding trial. The separate priority test uses `regain.html#priority` and `tools.regain_priority_video`. Its two starting states do not enter the paired scores again.
+
 ## V172 evidence
 
 [When should Franka brake?](../web/pulse.html) · [Exporter](../tools/pulse_site.py) · [Evaluation](PULSE_CONTROL.md) · [Recordings](PULSE_VIDEO.md)
